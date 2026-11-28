@@ -41,6 +41,9 @@ const PICO_KEYS = 'PART keys = KEYPAD4X4 ROWS GP0 GP1 GP2 GP3 COLS GP4 GP5 GP6 G
 const CASES = [
     // DEVICE
     ['DEVICE NOPE', /Unknown DEVICE "NOPE"/],
+    // Console machines cannot acquire circuit GPIO or peripheral declarations.
+    ['DEVICE I80386\nPIN led = P1.0 OUTPUT', /I80386 DOS console has no GPIO, ports, peripherals, or circuit memory map/],
+    ['DEVICE RISCV32\nPIN led = GP0 OUTPUT', /RISC-V console has no GPIO, ports, peripherals, or circuit memory map/],
     // MAP / CHIP (the 6502 machine)
     ['DEVICE PICO\nMAP RAM $0000-$3FFF', /fixed memory map/],
     ['DEVICE EATER6502\nMAP RAM $4000-$3FFF', /start must be below end/],
