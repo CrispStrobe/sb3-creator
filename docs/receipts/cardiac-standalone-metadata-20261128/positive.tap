@@ -1,0 +1,198 @@
+TAP version 13
+# Subtest: all ten mnemonics encode decimal words and preserve source locations
+ok 1 - all ten mnemonics encode decimal words and preserve source locations
+  ---
+  duration_ms: 3.631902
+  type: 'test'
+  ...
+# Subtest: forward labels, sparse origins and ENTRY resolve independently of sorted memory
+ok 2 - forward labels, sparse origins and ENTRY resolve independently of sorted memory
+  ---
+  duration_ms: 0.633616
+  type: 'test'
+  ...
+# Subtest: numeric listings accept signed words, explicit addresses and comment styles
+ok 3 - numeric listings accept signed words, explicit addresses and comment styles
+  ---
+  duration_ms: 0.396819
+  type: 'test'
+  ...
+# Subtest: fixed cell 00 is enforced and return cell 99 is a non-blocking warning
+ok 4 - fixed cell 00 is enforced and return cell 99 is a non-blocking warning
+  ---
+  duration_ms: 0.626776
+  type: 'test'
+  ...
+# Subtest: labels and allocations cannot silently overwrite one another
+ok 5 - labels and allocations cannot silently overwrite one another
+  ---
+  duration_ms: 8.608532
+  type: 'test'
+  ...
+# Subtest: incomplete edits and invalid operands are located and rejected atomically
+ok 6 - incomplete edits and invalid operands are located and rejected atomically
+  ---
+  duration_ms: 1.850153
+  type: 'test'
+  ...
+# Subtest: integer and source bounds reject unrepresentable input without coercion
+ok 7 - integer and source bounds reject unrepresentable input without coercion
+  ---
+  duration_ms: 0.974311
+  type: 'test'
+  ...
+# Subtest: data-only and empty sources do not invent an instruction entry
+ok 8 - data-only and empty sources do not invent an instruction entry
+  ---
+  duration_ms: 0.512103
+  type: 'test'
+  ...
+# Subtest: addressed export restores exact cells and entry, including data-only sources
+ok 9 - addressed export restores exact cells and entry, including data-only sources
+  ---
+  duration_ms: 1.688188
+  type: 'test'
+  ...
+# Subtest: input strips are numeric values, separate from addressed program listings
+ok 10 - input strips are numeric values, separate from addressed program listings
+  ---
+  duration_ms: 0.89474
+  type: 'test'
+  ...
+# Subtest: strip and formatting bounds are explicit
+ok 11 - strip and formatting bounds are explicit
+  ---
+  duration_ms: 5.348192
+  type: 'test'
+  ...
+# Subtest: six original examples agree with source files and survive numeric export
+ok 12 - six original examples agree with source files and survive numeric export
+  ---
+  duration_ms: 2.581976
+  type: 'test'
+  ...
+# Subtest: gallery entries name the real CARDIAC files and the capstone circuit contains the same assembled image
+ok 13 - gallery entries name the real CARDIAC files and the capstone circuit contains the same assembled image
+  ---
+  duration_ms: 5.262743
+  type: 'test'
+  ...
+# Subtest: only the five standalone CARDIAC strip examples declare device-only ownership
+ok 14 - only the five standalone CARDIAC strip examples declare device-only ownership
+  ---
+  duration_ms: 4.125827
+  type: 'test'
+  ...
+# Subtest: capstone decisions are stored before OUT and the bootstrap starts from fixed 001 alone
+ok 15 - capstone decisions are stored before OUT and the bootstrap starts from fixed 001 alone
+  ---
+  duration_ms: 0.375457
+  type: 'test'
+  ...
+# Subtest: gate enrolment per example is recorded, not discovered
+    # Subtest: the map covers the whole catalog and no example falls through every gate
+    ok 1 - the map covers the whole catalog and no example falls through every gate
+      ---
+      duration_ms: 1.718193
+      type: 'test'
+      ...
+    # Subtest: every test file that reads the catalog is accounted for
+    ok 2 - every test file that reads the catalog is accounted for
+      ---
+      duration_ms: 13.798685
+      type: 'test'
+      ...
+    # Subtest: every declared predicate actually selects something
+    ok 3 - every declared predicate actually selects something
+      ---
+      duration_ms: 0.188675
+      type: 'test'
+      ...
+    # Subtest: the recorded map still matches what the predicates compute
+    ok 4 - the recorded map still matches what the predicates compute
+      ---
+      duration_ms: 1.427114
+      type: 'test'
+      ...
+    # Subtest: the fixture records which engine and catalog it was measured against
+    ok 5 - the fixture records which engine and catalog it was measured against
+      ---
+      duration_ms: 0.266863
+      type: 'test'
+      ...
+    1..5
+ok 16 - gate enrolment per example is recorded, not discovered
+  ---
+  duration_ms: 18.560112
+  type: 'suite'
+  ...
+# Subtest: index metadata agrees with the files and the compiler
+    # Subtest: device-specific electrical lessons cannot regrow cross-family benches
+    ok 1 - device-specific electrical lessons cannot regrow cross-family benches
+      ---
+      duration_ms: 1.894489
+      type: 'test'
+      ...
+    # Subtest: the denominator: every field the index uses is either checked here or named as not
+    ok 2 - the denominator: every field the index uses is either checked here or named as not
+      ---
+      duration_ms: 2.836651
+      type: 'test'
+      ...
+    # Subtest: every path an entry names exists on disk
+    ok 3 - every path an entry names exists on disk
+      ---
+      duration_ms: 20.189551
+      type: 'test'
+      ...
+    # Subtest: the catalog and the directory tree describe the same set of examples
+    ok 4 - the catalog and the directory tree describe the same set of examples
+      ---
+      duration_ms: 0.513745
+      type: 'test'
+      ...
+    # Subtest: every offered device has something to load, and every bench is offered
+    ok 5 - every offered device has something to load, and every bench is offered
+      ---
+      duration_ms: 3.552932
+      type: 'test'
+      ...
+    # Subtest: authored names the chip the program actually declares
+    ok 6 - authored names the chip the program actually declares
+      ---
+      duration_ms: 7.578693
+      type: 'test'
+      ...
+    # Subtest: a ledgered refusal names a device the catalog does not offer, and the compiler agrees
+    ok 7 - a ledgered refusal names a device the catalog does not offer, and the compiler agrees
+      ---
+      duration_ms: 134.988432
+      type: 'test'
+      ...
+    # Subtest: target names the seated machine or a valid standalone CARDIAC program
+    ok 8 - target names the seated machine or a valid standalone CARDIAC program
+      ---
+      duration_ms: 4.478379
+      type: 'test'
+      ...
+    # Subtest: tier is a value something recognises
+    ok 9 - tier is a value something recognises
+      ---
+      duration_ms: 0.310148
+      type: 'test'
+      ...
+    1..9
+ok 17 - index metadata agrees with the files and the compiler
+  ---
+  duration_ms: 177.734171
+  type: 'suite'
+  ...
+1..17
+# tests 29
+# suites 2
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2320.225978

@@ -17417,6 +17417,7 @@
     "difficulty": 1,
     "kind": "program",
     "target": "cardiac",
+    "deviceOnly": true,
     "files": {
       "cardiac": "cardiac-echo/program.cardiac",
       "deck": "cardiac-echo/input.deck",
@@ -17436,6 +17437,7 @@
     "difficulty": 1,
     "kind": "program",
     "target": "cardiac",
+    "deviceOnly": true,
     "files": {
       "cardiac": "cardiac-add/program.cardiac",
       "deck": "cardiac-add/input.deck",
@@ -17455,6 +17457,7 @@
     "difficulty": 1,
     "kind": "program",
     "target": "cardiac",
+    "deviceOnly": true,
     "files": {
       "cardiac": "cardiac-countdown/program.cardiac",
       "deck": "cardiac-countdown/input.deck",
@@ -17494,6 +17497,7 @@
     "difficulty": 2,
     "kind": "program",
     "target": "cardiac",
+    "deviceOnly": true,
     "files": {
       "cardiac": "cardiac-bootstrap/program.cardiac",
       "deck": "cardiac-bootstrap/input.deck",
@@ -17513,6 +17517,7 @@
     "difficulty": 3,
     "kind": "program",
     "target": "cardiac",
+    "deviceOnly": true,
     "files": {
       "cardiac": "cardiac-self-modify/program.cardiac",
       "deck": "cardiac-self-modify/input.deck",
