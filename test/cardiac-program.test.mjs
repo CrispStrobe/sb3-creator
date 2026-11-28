@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {assembleCardiac, exportCardiacListing, parseCardiacDeck, formatCardiacDeck,
     formatCardiacWord, CARDIAC_MNEMONICS, CARDIAC_SOURCE_LIMITS} from '../src/utils/cardiacProgram.js';
 import {CARDIAC_EXAMPLES} from '../src/utils/cardiacExamples.js';
@@ -17,6 +21,64 @@ const reject = source => {
     assert.ok(result.diagnostics.every(item => item.line > 0 && item.column > 0 && item.message));
     return result.diagnostics;
 };
+
+// These five lessons run on CARDIAC's input/output strips. The night-light
+// lesson owns external sensor/LED wiring, so a missing circuit is an error.
+const standaloneCardiac = new Set(['cardiac-echo', 'cardiac-add', 'cardiac-countdown',
+    'cardiac-bootstrap', 'cardiac-self-modify']);
+const assertGalleryOwnership = entries => {
+    assert.deepEqual(entries.map(entry => entry.id).sort(), Object.keys(CARDIAC_EXAMPLES).sort());
+    for (const entry of entries) {
+        if (standaloneCardiac.has(entry.id)) {
+            assert.equal(entry.deviceOnly, true, `${entry.id} must explicitly declare standalone ownership`);
+            assert.equal(entry.files.circuit, undefined, `${entry.id} uses the machine's input/output strips`);
+        } else {
+            assert.notEqual(entry.deviceOnly, true, `${entry.id} cannot discard its external wiring`);
+            assert.equal(entry.files.circuit, 'cardiac-night-light/circuit.json',
+                `${entry.id} must retain its required circuit`);
+        }
+    }
+};
+
+test('standalone CARDIAC ownership is explicit and never inferred from a missing circuit', () => {
+    const index = JSON.parse(readFileSync(new URL('../examples/index.json', import.meta.url), 'utf8'));
+    const entries = index.filter(entry => entry.target === 'cardiac');
+    assertGalleryOwnership(entries);
+    for (const id of standaloneCardiac) {
+        const missingFlag = structuredClone(entries);
+        delete missingFlag.find(entry => entry.id === id).deviceOnly;
+        assert.throws(() => assertGalleryOwnership(missingFlag), /must explicitly declare standalone ownership/);
+    }
+    const missingCircuit = structuredClone(entries);
+    delete missingCircuit.find(entry => entry.id === 'cardiac-night-light').files.circuit;
+    assert.throws(() => assertGalleryOwnership(missingCircuit), /must retain its required circuit/);
+    const hiddenCircuit = structuredClone(entries);
+    hiddenCircuit.find(entry => entry.id === 'cardiac-night-light').deviceOnly = true;
+    assert.throws(() => assertGalleryOwnership(hiddenCircuit), /cannot discard its external wiring/);
+});
+
+test('canonical bench-index regeneration preserves the authored CARDIAC ownership declarations', () => {
+    const index = JSON.parse(readFileSync(new URL('../examples/index.json', import.meta.url), 'utf8'));
+    const entries = index.filter(entry => entry.target === 'cardiac');
+    const fixture = structuredClone(entries);
+    // Make the maintenance operation observable without inventing a circuit:
+    // its existing responsibility is to remove an obsolete computed bench map.
+    fixture[0].benches = {removed: 'missing/circuit.removed.json'};
+    const directory = mkdtempSync(join(tmpdir(), 'cardiac-gallery-index-'));
+    try {
+        mkdirSync(join(directory, 'examples'));
+        const indexPath = join(directory, 'examples', 'index.json');
+        writeFileSync(indexPath, JSON.stringify(fixture, null, 1) + '\n');
+        const result = spawnSync(process.execPath,
+            [fileURLToPath(new URL('../scripts/gen-device-benches.mjs', import.meta.url)), 'index'],
+            {cwd: directory, encoding: 'utf8'});
+        assert.equal(result.status, 0, result.stderr || result.stdout);
+        const regenerated = JSON.parse(readFileSync(indexPath, 'utf8'));
+        assert.equal(regenerated[0].benches, undefined, 'the real maintenance command removed the obsolete map');
+        assert.deepEqual(regenerated, entries, 'only computed bench metadata may change');
+        assertGalleryOwnership(regenerated);
+    } finally { rmSync(directory, {recursive: true, force: true}); }
+});
 
 test('all ten mnemonics encode decimal words and preserve source locations', () => {
     assert.deepEqual(CARDIAC_MNEMONICS, ['INP', 'CLA', 'ADD', 'TAC', 'SFT', 'OUT', 'STO', 'SUB', 'JMP', 'HRS']);
