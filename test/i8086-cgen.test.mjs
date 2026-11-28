@@ -16,6 +16,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import SB3Creator from '../src/utils/sb3Creator.js';
 import {corpusFloor} from './helpers/corpus-floor.mjs';
 
@@ -67,6 +68,68 @@ WHEN flag clicked:
         'toggle hard-coded the port-A address or P1.0 mask instead of mapping port C');
     assert.doesNotMatch(c, /BW_I8255:/,
         'the non-lvalue sentinel escaped because the i8086 toggle branch was skipped');
+});
+
+test('i8086 electrical writes preserve other latch bits and do not invert ACTIVE LOW', () => {
+    const c = cOf(`DEVICE i8086
+PIN first = P1.0 OUTPUT ACTIVE LOW
+PIN second = P2.3 OUTPUT ACTIVE LOW
+PIN third = P3.7 OUTPUT ACTIVE LOW
+PIN sample = P3.0 INPUT
+WHEN flag clicked:
+  set first to read sample
+  set second to 0
+  set third to -2
+`);
+    assert.match(c, /if \(\(\(bw_inb\(0x62u\) >> 0\) & 1\)\) bw_port_a \|= 0x1u; else bw_port_a &= 0xfeu; bw_outb\(0x60u, bw_port_a\);/);
+    assert.match(c, /if \(0\) bw_port_b \|= 0x8u; else bw_port_b &= 0xf7u; bw_outb\(0x61u, bw_port_b\);/);
+    assert.match(c, /if \(-2\) bw_port_c \|= 0x80u; else bw_port_c &= 0x7fu; bw_outb\(0x62u, bw_port_c\);/);
+    assert.equal((c.match(/bw_inb\(0x62u\)/g) || []).length, 1,
+        'the electrical value must be evaluated once, not once per output branch');
+    assert.equal((c.match(/bw_outb\(0x63u,/g) || []).length, 1,
+        'electrical writes must not reset the whole 8255 mode or its other latches');
+    assert.doesNotMatch(c, /BW_I8255:|P1_0|P2_3|P3_7/,
+        'an 8051 lvalue or unexpanded pin marker must never reach i8086 C');
+});
+
+test('i8086 electrical writes still refuse an input, unmapped bus pin or missing binding', () => {
+    for (const [name, reason] of [['sample', /INPUT pin and cannot be driven/],
+        ['bus', /not an 8255 port pin/], ['missing', /undeclared pin/]]) {
+        const creator = build(`DEVICE i8086
+PIN led = P1.0 OUTPUT
+PIN sample = P3.0 INPUT
+PIN bus = P0.0 OUTPUT
+WHEN flag clicked:
+  set led to 1
+`);
+        const write = creator.project.targets.flatMap(target => Object.values(target.blocks))
+            .find(block => block.opcode === 'stc12_writepin');
+        assert.ok(write, 'the fixture must exercise the real electrical-write opcode');
+        write.fields.PIN[0] = name;
+        const c = creator.generateC();
+        assert.match([...creator.warnings, ...creator._cWarnings].join('\n'), reason, name);
+        assert.doesNotMatch(c.slice(c.indexOf('int main(void)')), /bw_outb\(|BW_I8255:/,
+            `${name}: a rejected binding must not drive the valid neighbouring output`);
+    }
+});
+
+test('the six gallery electrical-write regressions generate actual port writes without lvalue markers', () => {
+    const programs = ['09-relay-clicker', '20-shift-register-binary', '33-inductive-no-flyback',
+        '60-retro-console', 'arduino-sk-p09-motorized-pinwheel', 'arduino-sk-p15-hacking-buttons'];
+    for (const name of programs) {
+        const original = readFileSync(new URL(`../examples/${name}/program.bw`, import.meta.url), 'utf8');
+        const retargeted = SB3Creator.retargetPseudocode(original, 'stc12c5a60s2');
+        assert.notEqual(retargeted?.ok, false, `${name}: retarget refused`);
+        const source = (typeof retargeted === 'string' ? retargeted :
+            retargeted.pseudocode || retargeted.text || retargeted.source || retargeted.code)
+            .replace(/^DEVICE .*$/m, 'DEVICE i8086');
+        const creator = build(source);
+        assert.ok(creator.project.targets.some(target => Object.values(target.blocks)
+            .some(block => block.opcode === 'stc12_writepin')), `${name}: electrical input disappeared`);
+        const c = creator.generateC();
+        assert.doesNotMatch(c, /No C emitted|BW_I8255:/, name);
+        assert.match(c, /if \([^\n]+\) bw_port_[abc] \|= 0x[0-9a-f]+u; else bw_port_[abc] &= 0x[0-9a-f]+u; bw_outb\(0x6[012]u, bw_port_[abc]\);/, name);
+    }
 });
 
 const TOGGLE_GOLDENS = Object.freeze({

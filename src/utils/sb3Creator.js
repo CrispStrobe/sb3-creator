@@ -13849,6 +13849,16 @@ class SB3Creator {
                     return line(`if (${v('VALUE')}) _z80_sh |= (uint8_t)(1 << ${bit}); `
                         + `else _z80_sh &= (uint8_t)~(1 << ${bit}); BW_PORT_OUT = _z80_sh;`);
                 }
+                if (this._core === 'i8086') {
+                    // Electrical levels ignore ACTIVE LOW. Preserve the other
+                    // output bits in the write-only 8255 latch's shadow, then
+                    // publish the whole byte through the existing I/O boundary.
+                    const hw = this.i8255Hw(this.cPin(f('PIN')));
+                    const sh = `bw_port_${hw.letter}`;
+                    return line(`if (${v('VALUE')}) ${sh} |= 0x${hw.mask.toString(16)}u; `
+                        + `else ${sh} &= 0x${((~hw.mask) & 0xff).toString(16)}u; `
+                        + `bw_outb(0x${hw.addr.toString(16)}u, ${sh});`);
+                }
                 return line(`${sfr} = (${v('VALUE')}) ? 1 : 0;`);
             }
             case 'stc12_toggle': {
