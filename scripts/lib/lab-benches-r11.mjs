@@ -92,3 +92,58 @@ export const BENCHES = {
     'lab-vhf-superhet': VHF_SUPERHET(),
     'lab-skywave': SKYWAVE_RX(),
 };
+
+/**
+ * A VHF FM superhet that tracks across the whole band, with a discrete
+ * local oscillator (lab-vhf-tracking-superhet).
+ *
+ * The aerial tank (77.8 nH ‖ 10 pF ‖ a BB910 through 1 nF) and the oscillator
+ * tank (63 nH ‖ 8.2 pF, its BB910 behind a 470 pF padder) are fitted to one
+ * varicap curve so that they stay 10.7 MHz apart across the band
+ * (measured on the engine: 87.3 MHz at the low end stop, about 109 MHz at the top);
+ * the tuning voltage runs 1.45–4.55 V (47 kΩ, the 100 kΩ pot, 47 kΩ across
+ * the 6 V supply). The oscillator is an RF transistor in common base
+ * (Colpitts: 2.2 pF collector–emitter, 22 pF emitter–ground, 2.2 kΩ emitter), its collector
+ * coupled through 2.2 pF into the mixer IC's oscillator pin, whose own
+ * transistor is then only a buffer. A marker carrier sits just below the
+ * band (87.3 MHz), where the pot's low end stop belongs: trimming the
+ * oscillator coil puts it there.
+ */
+const TRACK_STATIONS = [
+    { id: 'mark', name: 'Marker 87.3 MHz', hz: 87.3e6, mod: 'fm', deviationHz: 15e3, fieldVPerM: 0.01, bearingDeg: 0, audio: { type: 'tone', hz: 400 } },
+    { id: 'fm92', name: 'FM 92.0 MHz', hz: 92e6, mod: 'fm', deviationHz: 75e3, fieldVPerM: 0.02, bearingDeg: 0, audio: { type: 'tone', hz: 600 } },
+    { id: 'fm98', name: 'FM 98.0 MHz', hz: 98e6, mod: 'fm', deviationHz: 75e3, fieldVPerM: 0.05, bearingDeg: 0, audio: { type: 'tone', hz: 1000 } },
+    { id: 'fm106', name: 'FM 106.0 MHz', hz: 106e6, mod: 'fm', deviationHz: 75e3, fieldVPerM: 0.03, bearingDeg: 0, audio: { type: 'tone', hz: 1500 } },
+];
+const BF199 = ['npn', { part: 'BF199' }];
+
+function VHF_TRACKING(tune = 0.378) {
+    return {
+        vcc: 6, supply: SUP,
+        parts: { bat: BAT6, gnd: ['gnd', {}],
+            dp: ['dipole', { heightM: 0.95, ohms: 300, angleDeg: 0, stations: TRACK_STATIONS }], ca: C(1e-12),
+            l1: ['vhf_coil', { henrys: 77.8e-9, q: 60 }, 'aerial coil'], cp1: C(10e-12), v1: BB, cv1: C(1e-9), rt1: R(100000),
+            rtop: R(47000), tune: POT(100000, tune), rbot: R(47000),
+            ci: C(2.2e-12), u: ['sa612', {}], cb: C(100e-9),
+            q: BF199, rb1: R(10000), rb2: R(4700), cbb: C(1e-9), re: R(2200), cfb: C(2.2e-12), cem: C(22e-12),
+            l2: ['vhf_coil', { henrys: 63e-9, q: 60 }, 'oscillator coil'], cp2: C(8.2e-12), cpad: C(470e-12), v2: BB, rt2: R(100000),
+            cko: C(2.2e-12),
+            f: ['ceramic_filter', {}], ifc: ['fm_if', {}], cau: C(10e-9),
+            cc: C(100e-9), ep: ['earphone', { type: 'crystal' }] },
+        nets: [
+            ['dp.a', 'ca.a'], ['ca.b', 'l1.b', 'cp1.a', 'cv1.a', 'ci.a'], ['cv1.b', 'v1.cathode', 'rt1.a'],
+            ['rtop.b', 'tune.a'], ['tune.b', 'rbot.a'], ['tune.wiper', 'rt1.b', 'rt2.b'],
+            ['ci.b', 'u.in_a'], ['u.in_b', 'cb.a'],
+            ['q.base', 'rb1.b', 'rb2.a', 'cbb.a'], ['q.emitter', 're.a', 'cfb.b', 'cem.a'],
+            ['q.collector', 'l2.b', 'cp2.a', 'cpad.a', 'cfb.a', 'cko.a'], ['cpad.b', 'v2.cathode', 'rt2.a'],
+            ['cko.b', 'u.osc_b'],
+            ['u.out_a', 'f.in'], ['f.out', 'ifc.in'], ['ifc.out', 'cau.a', 'cc.a'], ['cc.b', 'ep.a'],
+            ['bat.pos', 'rtop.a', 'u.vcc', 'ifc.vcc', 'rb1.a', 'l2.a'],
+            ['bat.neg', 'gnd.gnd', 'dp.b', 'l1.a', 'cp1.b', 'v1.anode', 'rbot.b', 'u.gnd', 'cb.b', 'rb2.b', 'cbb.b', 're.b', 'cem.b',
+                'cp2.b', 'v2.anode', 'f.gnd', 'ifc.gnd', 'cau.b', 'ep.b'],
+        ],
+        open: ['u.out_b', 'u.osc_e'],
+    };
+}
+
+BENCHES['lab-vhf-tracking-superhet'] = VHF_TRACKING();

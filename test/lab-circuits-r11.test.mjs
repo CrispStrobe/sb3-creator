@@ -19,6 +19,9 @@ import { requireSiblings, siblingGuardTest } from './helpers/siblings.mjs';
 import { injectEngine } from '../scripts/lib/engine-surface.mjs';
 import { BENCHES, benchIds } from '../scripts/lib/lab-benches-r11.mjs';
 
+const LOG_R11 = process.env.R11_LOG ? (...a) => console.log(...a) : () => {};
+const near = (got, want, tol, what) => assert.ok(Math.abs(got - want) <= tol, `${what}: ${got} (want ${want} ± ${tol})`);
+
 const gate = requireSiblings('bw-board', 'bw-circuit-ui');
 siblingGuardTest(gate, 'the lab bench scenarios (set r11, radio)');
 const SKIP = gate.skip || false;
@@ -71,6 +74,16 @@ const amplitude = (tr, hz) => {
     for (const [t, v] of tr) { re += (v - m) * Math.cos(2 * Math.PI * hz * t / 1000); im += (v - m) * Math.sin(2 * Math.PI * hz * t / 1000); }
     return 2 * Math.hypot(re, im) / tr.length;
 };
+/** Amplitude of the `hz` component of a [[tMs, v], …] trace, Hann-windowed about its mean (a short window leaks less). */
+const hannAmplitude = (tr, hz) => {
+    const m = tr.reduce((a, x) => a + x[1], 0) / tr.length;
+    let re = 0, im = 0, w0 = 0;
+    tr.forEach(([t, v], i) => {
+        const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (tr.length - 1));
+        w0 += w; re += w * (v - m) * Math.cos(2 * Math.PI * hz * t / 1000); im += w * (v - m) * Math.sin(2 * Math.PI * hz * t / 1000);
+    });
+    return 2 * Math.hypot(re, im) / w0;
+};
 /** Zero-crossing frequency (Hz) of a [[tMs, v], …] trace about its mean. */
 const crossings = (tr) => {
     const m = tr.reduce((a, x) => a + x[1], 0) / tr.length;
@@ -94,6 +107,75 @@ describe('lab radio benches (set r11) behave as documented', { skip: SKIP }, () 
         assert.ok(on.a2k < on.a1k / 5, `undistorted: 2 kHz ${on.a2k} V`); // MEASURED 2026-11-25: 2.8e-3 against 0.220 -> observed 1.3 %.
         assert.ok(on.ifv > 1e-3, `the IF out of the ceramic filter: ${on.ifv} V`); // MEASURED 2026-11-25: on.ifv > 1e-3 -> observed 7.2e-3.
         assert.ok(off.a1k < on.a1k / 100, `tuned away: ${off.a1k} V at 1 kHz`); // MEASURED 2026-11-25: 6.8e-7 against 0.220 -> observed 3e5x.
+    });
+
+    // lab-vhf-tracking-superhet: one tuning voltage, two tanks fitted to the
+    // varicap curve, a discrete local oscillator. Each scenario reads, after
+    // 2.5 ms (the tuning voltage settled, the oscillator steady): the
+    // oscillator's frequency (its band's centre plus its own rotation), the
+    // aerial tank's resonance, the IF at the ceramic filter's output and
+    // 3 ms of the FM IF chip's output.
+    const tracking = (pos, l2) => {
+        const x = bench('lab-vhf-tracking-superhet', (j) => {
+            const ids = benchIds(BENCHES['lab-vhf-tracking-superhet']);
+            j.parts.find(p => p.id === ids.tune).params.position = pos;
+            if (l2) j.parts.find(p => p.id === ids.l2).params.henrys = l2;
+        });
+        x.run(2.5, 0.5);
+        const R = x.b._radio;
+        // The oscillator's band: the one swinging the discrete transistor's collector.
+        const qc = x.b.getNets().find(n => n.terminals.some(t => t.part === x.ids.q && t.terminal === 'collector')).id;
+        const swing = (b) => R.bandAmplitudes(qc, x.t / 1000).find(a => a.hz === b.hz)?.volts ?? 0;
+        const lo = R._bands.filter(b => b.hz > 50e6 && swing(b) > 0.1).sort((a, b) => swing(b) - swing(a))[0];
+        LOG_R11('bands', pos, l2, R._bands.map(b => `${(b.hz / 1e6).toFixed(2)}:${swing(b).toExponential(2)}`).join(' '));
+        assert.ok(lo, `tune ${pos}: the local oscillator runs`);
+        const fLo = lo.hz + lo.rotationHz();
+        const aerial = R._resonances.map(r => r.hz).filter(f => f > 50e6 && Math.abs(f - lo.hz) > 2e6);
+        const ifv = x.band('f', 'out', 10.7e6);
+        const tr = x.trace('ifc', 'out', 5, 0.01);
+        const a = (hz) => hannAmplitude(tr, hz);
+        const r = { fLo, fRx: fLo - 10.7e6, aerial, ifv, a400: a(400), a600: a(600), a1k: a(1000), a1k5: a(1500), hz: crossings(tr),
+            loCollector: x.band('q', 'collector', lo.hz), loAtMixer: x.band('u', 'osc_b', lo.hz) };
+        return r;
+    };
+    test('lab-vhf-tracking-superhet: the discrete oscillator and the aerial tank track 10.7 MHz apart across the band; each station plays where it is', () => {
+        const lo = tracking(0.148), mid = tracking(0.378), hi = tracking(0.783);
+        LOG_R11('tracking', JSON.stringify({ lo, mid, hi }));
+        for (const [name, r, f] of [['92 MHz', lo, 92e6], ['98 MHz', mid, 98e6], ['106 MHz', hi, 106e6]]) {
+            // MEASURED 2026-11-28: the oscillator 10.7 MHz above each station within 0.1 MHz.
+            near(r.fRx / 1e6, f / 1e6, 0.15, `${name}: oscillator − 10.7 MHz (MHz)`);
+            // MEASURED 2026-11-28: the aerial tank within 0.7 MHz of the received frequency (its loaded half-width is ~2.5 MHz).
+            assert.ok(r.aerial.some(fa => Math.abs(fa - r.fRx) < 1e6), `${name}: the aerial tank tracks (${r.aerial.map(fa => (fa / 1e6).toFixed(2))} MHz against ${(r.fRx / 1e6).toFixed(2)})`);
+        }
+        // The oscillator is the discrete transistor: its collector carries the
+        // swing, the mixer IC's oscillator pin a part of it through 2.2 pF.
+        // MEASURED 2026-11-28: collector 1.94 / 2.13 / 2.35 V, osc_b 0.68 / 0.75 / 0.83 V (92 / 98 / 106 MHz).
+        for (const r of [lo, mid, hi]) assert.ok(r.loCollector > 0.5 && r.loAtMixer > 0.05 && r.loAtMixer < r.loCollector, `the discrete oscillator drives the mixer (${r.loCollector} V at its collector, ${r.loAtMixer} V at osc_b)`);
+        // Each station's own programme where it is tuned in: its tone's
+        // frequency from the detector output's zero crossings over 5 ms, and
+        // its level (Hann-windowed). MEASURED 2026-11-28: 601 / 1002 / 1503 Hz,
+        // 0.249 / 0.226 / 0.196 V; oscillator − 10.7 MHz 92.006 / 98.002 / 105.998
+        // MHz; aerial tank 91.79 / 97.57 / 105.28 MHz.
+        for (const [name, r, hz, amp] of [['92 MHz', lo, 600, lo.a600], ['98 MHz', mid, 1000, mid.a1k], ['106 MHz', hi, 1500, hi.a1k5]]) {
+            near(r.hz, hz, 0.1 * hz, `${name}: the programme's tone (Hz)`);
+            assert.ok(amp > 0.1, `${name}: its ${hz} Hz at the detector (${amp} V)`);
+        }
+    });
+    test('lab-vhf-tracking-superhet: the marker just below the band sits at the pot\'s low end stop once the oscillator coil is trimmed', () => {
+        const trimmed = tracking(0);
+        LOG_R11('marker trimmed', JSON.stringify(trimmed));
+        const off = tracking(0, 65e-9);
+        LOG_R11('marker off', JSON.stringify(off));
+        // MEASURED 2026-11-28: trimmed (63 nH) 87.291 MHz, 400 Hz 0.054 V, IF 2.4 mV;
+        // 65 nH 85.76 MHz, 400 Hz 3.5e-6 V, IF 2.6e-7 V.
+        near(trimmed.fRx / 1e6, 87.3, 0.1, 'trimmed: received at the end stop (MHz)');
+        assert.ok(trimmed.a400 > 0.01 && trimmed.ifv > 1e-3, `trimmed: the marker's 400 Hz (${trimmed.a400} V), IF ${trimmed.ifv} V`);
+        // 65 nH, not 61 nH: at 61 nH the oscillator tank lands 1.2 MHz from the
+        // 98 MHz station, the engine centres the oscillator's band on that
+        // station and the oscillation never starts (an engine limitation,
+        // measured 2026-11-28; without the station it runs at 99.6 MHz).
+        assert.ok(off.fRx < 86.3e6, `coil 65 nH: the end stop moves down (${(off.fRx / 1e6).toFixed(2)} MHz)`);
+        assert.ok(off.a400 < trimmed.a400 / 20, `coil 65 nH: the marker gone (${off.a400} V)`);
     });
 
     test('lab-skywave: the distant 702 kHz station by day and after dark', () => {
