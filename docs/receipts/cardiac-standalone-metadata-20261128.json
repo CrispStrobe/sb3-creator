@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-28T22:42:18.801782+00:00",
+  "repository": "CrispStrobe/sb3-creator",
+  "base": "e2d9021e746f3bb1de6fe03c8f30bed50437e8ad",
+  "reason": "Five standalone CARDIAC examples need explicit deviceOnly metadata. Brickwright correctly distinguished them from the wired night-light but could not retain locally edited canonical gallery bytes.",
+  "sourceChanges": [
+    {
+      "path": "examples/index.json",
+      "sha256": "d425265b6e332b04148a2bfb23f347f8b8d33d84c58ace9a87a87a85ea38dcd4"
+    },
+    {
+      "path": "test/cardiac-program.test.mjs",
+      "sha256": "84995fbc3bf8dcdf2d0ba1d0a0a71e360c49b1965e5880f21adecb45713cab5d"
+    }
+  ],
+  "payloadIdentity": {
+    "unchangedSourceTree": "9c970a796904fce518969e84eee86c882b5684a6",
+    "changedTrackedPathsBeforeEvidence": [
+      "examples/index.json",
+      "test/cardiac-program.test.mjs"
+    ],
+    "examplesPayloadsOtherThanIndexUnchanged": true,
+    "generatorSourcesUnchanged": true,
+    "correctedIndexMatchesBrickwrightBoard": "10cac97e17bc4084f5905ce129dc47614b5a1495",
+    "correctedIndexSha256": "d425265b6e332b04148a2bfb23f347f8b8d33d84c58ace9a87a87a85ea38dcd4"
+  },
+  "localValidation": {
+    "runtime": "git version 2.56.1; v24.22.3",
+    "dependency": "existing JSZip 3.10.1",
+    "command": "node --test --test-reporter=tap test/cardiac-program.test.mjs test/index-metadata-matches-disk.test.mjs test/example-gate-enrolment.test.mjs",
+    "exitCode": 0,
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "negativeControls": [
+    {
+      "name": "original-missing-flags",
+      "exitCode": 1,
+      "pass": 14,
+      "fail": 1,
+      "intendedOwnershipGuardFailed": true,
+      "inputSha256": "7c0eeaab95ee174ac357b76c207b4147eb31ba2d151b2fd4a84a47a4e62dd18f",
+      "log": "original-missing-flags.tap",
+      "logSha256": "b44ffa1a5580a70013ea114de04520bb52df20dfa552d7ef46ad32c7c3dec4f7"
+    },
+    {
+      "name": "one-standalone-flag-removed",
+      "exitCode": 1,
+      "pass": 14,
+      "fail": 1,
+      "intendedOwnershipGuardFailed": true,
+      "inputSha256": "173bd1cb6f86efd992a1224bd3974c17b50edbca9758ff9f9140ab45ce498772",
+      "log": "one-standalone-flag-removed.tap",
+      "logSha256": "02bd7635137e82cff748a9d26d4974d8957b105f4c8bf1291557153a3f8dc926"
+    },
+    {
+      "name": "wired-circuit-removed-and-misclassified",
+      "exitCode": 1,
+      "pass": 14,
+      "fail": 1,
+      "intendedOwnershipGuardFailed": true,
+      "inputSha256": "0569eed3abc61a0f31faa6cff81462bbabe7dc476e33c34abfb0310caf3abaae",
+      "log": "wired-circuit-removed-and-misclassified.tap",
+      "logSha256": "e3c09f3aa2800bbb8922956c29ed4cdeccd6ed80f1b6613ba8fa77bef03099cb"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/receipts/cardiac-standalone-metadata-20261128/positive.tap",
+      "bytes": 6828,
+      "sha256": "b277f9f5263069506b2e2e9fefa121146052e4da8fc35eb77dc014702670501a"
+    },
+    {
+      "path": "docs/receipts/cardiac-standalone-metadata-20261128/original-missing-flags.tap",
+      "bytes": 4519,
+      "sha256": "b44ffa1a5580a70013ea114de04520bb52df20dfa552d7ef46ad32c7c3dec4f7"
+    },
+    {
+      "path": "docs/receipts/cardiac-standalone-metadata-20261128/one-standalone-flag-removed.tap",
+      "bytes": 4618,
+      "sha256": "02bd7635137e82cff748a9d26d4974d8957b105f4c8bf1291557153a3f8dc926"
+    },
+    {
+      "path": "docs/receipts/cardiac-standalone-metadata-20261128/wired-circuit-removed-and-misclassified.tap",
+      "bytes": 4698,
+      "sha256": "e3c09f3aa2800bbb8922956c29ed4cdeccd6ed80f1b6613ba8fa77bef03099cb"
+    }
+  ],
+  "limits": [
+    "This metadata repair changes no generator source, program, circuit, firmware or runtime. Existing execution evidence is preserved by exact input identity, not described as newly rerun.",
+    "Hosted CI status is not inferred from these local checks."
+  ]
+}
