@@ -17372,6 +17372,24 @@
     "devices": []
   },
   {
+    "id": "lab-vhf-tracking-superhet",
+    "title": {
+      "en": "A VHF superhet that tracks across the band",
+      "de": "Ein UKW-Superhet, der über das ganze Band mitläuft"
+    },
+    "kind": "circuit",
+    "category": "pure-circuit",
+    "difficulty": 5,
+    "files": {
+      "program": "lab-vhf-tracking-superhet/program.bw",
+      "circuit": "lab-vhf-tracking-superhet/circuit.json",
+      "expected": "lab-vhf-tracking-superhet/EXPECTED.md",
+      "intro": "lab-vhf-tracking-superhet/intro.md",
+      "introDE": "lab-vhf-tracking-superhet/intro.de.md"
+    },
+    "devices": []
+  },
+  {
     "id": "lab-skywave",
     "title": {
       "en": "Distant stations after dark: the sky wave",
