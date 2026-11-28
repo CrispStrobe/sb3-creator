@@ -145,12 +145,12 @@ describe('lab radio benches (set r11) behave as documented', { skip: SKIP }, () 
             // MEASURED 2026-11-28: the oscillator 10.7 MHz above each station within 0.1 MHz.
             near(r.fRx / 1e6, f / 1e6, 0.15, `${name}: oscillator − 10.7 MHz (MHz)`);
             // MEASURED 2026-11-28: the aerial tank within 0.7 MHz of the received frequency (its loaded half-width is ~2.5 MHz).
-            assert.ok(r.aerial.some(fa => Math.abs(fa - r.fRx) < 1e6), `${name}: the aerial tank tracks (${r.aerial.map(fa => (fa / 1e6).toFixed(2))} MHz against ${(r.fRx / 1e6).toFixed(2)})`);
+            assert.ok(r.aerial.some(fa => Math.abs(fa - r.fRx) < 1e6), `${name}: the aerial tank tracks (${r.aerial.map(fa => (fa / 1e6).toFixed(2))} MHz against ${(r.fRx / 1e6).toFixed(2)})`); // MEASURED 2026-11-28: |aerial − received| < 1e6 -> observed 0.21 / 0.43 / 0.72 MHz.
         }
         // The oscillator is the discrete transistor: its collector carries the
         // swing, the mixer IC's oscillator pin a part of it through 2.2 pF.
         // MEASURED 2026-11-28: collector 1.94 / 2.13 / 2.35 V, osc_b 0.68 / 0.75 / 0.83 V (92 / 98 / 106 MHz).
-        for (const r of [lo, mid, hi]) assert.ok(r.loCollector > 0.5 && r.loAtMixer > 0.05 && r.loAtMixer < r.loCollector, `the discrete oscillator drives the mixer (${r.loCollector} V at its collector, ${r.loAtMixer} V at osc_b)`);
+        for (const r of [lo, mid, hi]) assert.ok(r.loCollector > 0.5 && r.loAtMixer > 0.05 && r.loAtMixer < r.loCollector, `the discrete oscillator drives the mixer (${r.loCollector} V at its collector, ${r.loAtMixer} V at osc_b)`); // MEASURED 2026-11-28: collector > 0.5, osc_b > 0.05 -> observed 1.94-2.35 V, 0.68-0.83 V.
         // Each station's own programme where it is tuned in: its tone's
         // frequency from the detector output's zero crossings over 5 ms, and
         // its level (Hann-windowed). MEASURED 2026-11-28: 601 / 1002 / 1503 Hz,
@@ -158,7 +158,7 @@ describe('lab radio benches (set r11) behave as documented', { skip: SKIP }, () 
         // MHz; aerial tank 91.79 / 97.57 / 105.28 MHz.
         for (const [name, r, hz, amp] of [['92 MHz', lo, 600, lo.a600], ['98 MHz', mid, 1000, mid.a1k], ['106 MHz', hi, 1500, hi.a1k5]]) {
             near(r.hz, hz, 0.1 * hz, `${name}: the programme's tone (Hz)`);
-            assert.ok(amp > 0.1, `${name}: its ${hz} Hz at the detector (${amp} V)`);
+            assert.ok(amp > 0.1, `${name}: its ${hz} Hz at the detector (${amp} V)`); // MEASURED 2026-11-28: amp > 0.1 -> observed 0.249 / 0.226 / 0.196.
         }
     });
     test('lab-vhf-tracking-superhet: the marker just below the band sits at the pot\'s low end stop once the oscillator coil is trimmed', () => {
@@ -169,13 +169,13 @@ describe('lab radio benches (set r11) behave as documented', { skip: SKIP }, () 
         // MEASURED 2026-11-28: trimmed (63 nH) 87.291 MHz, 400 Hz 0.054 V, IF 2.4 mV;
         // 65 nH 85.76 MHz, 400 Hz 3.5e-6 V, IF 2.6e-7 V.
         near(trimmed.fRx / 1e6, 87.3, 0.1, 'trimmed: received at the end stop (MHz)');
-        assert.ok(trimmed.a400 > 0.01 && trimmed.ifv > 1e-3, `trimmed: the marker's 400 Hz (${trimmed.a400} V), IF ${trimmed.ifv} V`);
+        assert.ok(trimmed.a400 > 0.01 && trimmed.ifv > 1e-3, `trimmed: the marker's 400 Hz (${trimmed.a400} V), IF ${trimmed.ifv} V`); // MEASURED 2026-11-28: a400 > 0.01, ifv > 1e-3 -> observed 0.054, 2.4e-3.
         // 65 nH, not 61 nH: at 61 nH the oscillator tank lands 1.2 MHz from the
         // 98 MHz station, the engine centres the oscillator's band on that
         // station and the oscillation never starts (an engine limitation,
         // measured 2026-11-28; without the station it runs at 99.6 MHz).
-        assert.ok(off.fRx < 86.3e6, `coil 65 nH: the end stop moves down (${(off.fRx / 1e6).toFixed(2)} MHz)`);
-        assert.ok(off.a400 < trimmed.a400 / 20, `coil 65 nH: the marker gone (${off.a400} V)`);
+        assert.ok(off.fRx < 86.3e6, `coil 65 nH: the end stop moves down (${(off.fRx / 1e6).toFixed(2)} MHz)`); // MEASURED 2026-11-28: off.fRx < 86.3e6 -> observed 85.76 MHz.
+        assert.ok(off.a400 < trimmed.a400 / 20, `coil 65 nH: the marker gone (${off.a400} V)`); // MEASURED 2026-11-28: 3.5e-6 against 0.054 -> observed 1.6e4x.
     });
 
     test('lab-skywave: the distant 702 kHz station by day and after dark', () => {
