@@ -1,0 +1,139 @@
+TAP version 13
+# Subtest: all ten mnemonics encode decimal words and preserve source locations
+ok 1 - all ten mnemonics encode decimal words and preserve source locations
+  ---
+  duration_ms: 3.688807
+  type: 'test'
+  ...
+# Subtest: forward labels, sparse origins and ENTRY resolve independently of sorted memory
+ok 2 - forward labels, sparse origins and ENTRY resolve independently of sorted memory
+  ---
+  duration_ms: 0.660036
+  type: 'test'
+  ...
+# Subtest: numeric listings accept signed words, explicit addresses and comment styles
+ok 3 - numeric listings accept signed words, explicit addresses and comment styles
+  ---
+  duration_ms: 0.431091
+  type: 'test'
+  ...
+# Subtest: fixed cell 00 is enforced and return cell 99 is a non-blocking warning
+ok 4 - fixed cell 00 is enforced and return cell 99 is a non-blocking warning
+  ---
+  duration_ms: 0.648188
+  type: 'test'
+  ...
+# Subtest: labels and allocations cannot silently overwrite one another
+ok 5 - labels and allocations cannot silently overwrite one another
+  ---
+  duration_ms: 8.516814
+  type: 'test'
+  ...
+# Subtest: incomplete edits and invalid operands are located and rejected atomically
+ok 6 - incomplete edits and invalid operands are located and rejected atomically
+  ---
+  duration_ms: 0.802761
+  type: 'test'
+  ...
+# Subtest: integer and source bounds reject unrepresentable input without coercion
+ok 7 - integer and source bounds reject unrepresentable input without coercion
+  ---
+  duration_ms: 0.924015
+  type: 'test'
+  ...
+# Subtest: data-only and empty sources do not invent an instruction entry
+ok 8 - data-only and empty sources do not invent an instruction entry
+  ---
+  duration_ms: 0.434586
+  type: 'test'
+  ...
+# Subtest: addressed export restores exact cells and entry, including data-only sources
+ok 9 - addressed export restores exact cells and entry, including data-only sources
+  ---
+  duration_ms: 1.264609
+  type: 'test'
+  ...
+# Subtest: input strips are numeric values, separate from addressed program listings
+ok 10 - input strips are numeric values, separate from addressed program listings
+  ---
+  duration_ms: 0.797043
+  type: 'test'
+  ...
+# Subtest: strip and formatting bounds are explicit
+ok 11 - strip and formatting bounds are explicit
+  ---
+  duration_ms: 4.797842
+  type: 'test'
+  ...
+# Subtest: six original examples agree with source files and survive numeric export
+ok 12 - six original examples agree with source files and survive numeric export
+  ---
+  duration_ms: 2.483358
+  type: 'test'
+  ...
+# Subtest: gallery entries name the real CARDIAC files and the capstone circuit contains the same assembled image
+ok 13 - gallery entries name the real CARDIAC files and the capstone circuit contains the same assembled image
+  ---
+  duration_ms: 7.752671
+  type: 'test'
+  ...
+# Subtest: only the five standalone CARDIAC strip examples declare device-only ownership
+not ok 14 - only the five standalone CARDIAC strip examples declare device-only ownership
+  ---
+  duration_ms: 6.43286
+  type: 'test'
+  location: '/workspace/scratch/3cdb117b9e13/sb3-cardiac-metadata/test/cardiac-program.test.mjs:199:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    standalone ownership is explicit metadata, not inferred from an absent circuit
+    + actual - expected
+    
+      [
+        'cardiac-add',
+        'cardiac-bootstrap',
+        'cardiac-countdown',
+        'cardiac-echo',
+    +   'cardiac-night-light',
+        'cardiac-self-modify'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'cardiac-add'
+    1: 'cardiac-bootstrap'
+    2: 'cardiac-countdown'
+    3: 'cardiac-echo'
+    4: 'cardiac-self-modify'
+  actual:
+    0: 'cardiac-add'
+    1: 'cardiac-bootstrap'
+    2: 'cardiac-countdown'
+    3: 'cardiac-echo'
+    4: 'cardiac-night-light'
+    5: 'cardiac-self-modify'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/3cdb117b9e13/sb3-cardiac-metadata/test/cardiac-program.test.mjs:203:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: capstone decisions are stored before OUT and the bootstrap starts from fixed 001 alone
+ok 15 - capstone decisions are stored before OUT and the bootstrap starts from fixed 001 alone
+  ---
+  duration_ms: 0.312261
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 14
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 162.624236

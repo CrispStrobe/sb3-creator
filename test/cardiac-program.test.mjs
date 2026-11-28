@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -256,6 +256,26 @@ test('gallery entries name the real CARDIAC files and the capstone circuit conta
     assert.ok(circuit.parts.some(part => part.kind === 'potentiometer'), 'the sensor stand-in exists');
     assert.ok(circuit.parts.some(part => part.kind === 'resistor'), 'LED current has a resistor');
     assert.ok(circuit.parts.some(part => part.kind === 'led'), 'the output device exists');
+});
+
+test('only the five standalone CARDIAC strip examples declare device-only ownership', () => {
+    const index = JSON.parse(readFileSync(new URL('../examples/index.json', import.meta.url), 'utf8'));
+    const entries = index.filter(entry => entry.target === 'cardiac');
+    const standalone = entries.filter(entry => entry.deviceOnly === true);
+    assert.deepEqual(standalone.map(entry => entry.id).sort(), [
+        'cardiac-add', 'cardiac-bootstrap', 'cardiac-countdown', 'cardiac-echo', 'cardiac-self-modify'
+    ], 'standalone ownership is explicit metadata, not inferred from an absent circuit');
+    for (const entry of standalone) {
+        assert.equal(entry.files.cardiac, `${entry.id}/program.cardiac`);
+        assert.equal(entry.files.circuit, undefined, `${entry.id} does not declare an external circuit`);
+        assert.equal(existsSync(new URL(`../examples/${entry.id}/circuit.json`, import.meta.url)), false,
+            `${entry.id} does not contain an undeclared external circuit`);
+    }
+    const wired = entries.find(entry => entry.id === 'cardiac-night-light');
+    assert.ok(wired, 'the wired capstone is still in the catalog');
+    assert.notEqual(wired.deviceOnly, true, 'the capstone requires its sensor and LED circuit');
+    assert.equal(wired.files.circuit, 'cardiac-night-light/circuit.json');
+    assert.ok(existsSync(new URL(`../examples/${wired.files.circuit}`, import.meta.url)));
 });
 
 test('capstone decisions are stored before OUT and the bootstrap starts from fixed 001 alone', () => {
