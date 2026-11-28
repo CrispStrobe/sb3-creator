@@ -13,6 +13,10 @@ on:
       - 'test/cowgol*.test.mjs'
       - 'test/riscv-console*.test.mjs'
       - 'test/fixtures/cowgol/**'
+      - 'test/helpers/siblings.mjs'
+      - 'test/helpers/cowgol-siblings.mjs'
+      - 'test/sibling-profiles.test.mjs'
+      - 'test/dialect-declarations-refused.test.mjs'
       - '.github/workflows/cowgol.yml'
   workflow_dispatch:
   pull_request:
@@ -27,6 +31,10 @@ on:
       - 'test/cowgol*.test.mjs'
       - 'test/riscv-console*.test.mjs'
       - 'test/fixtures/cowgol/**'
+      - 'test/helpers/siblings.mjs'
+      - 'test/helpers/cowgol-siblings.mjs'
+      - 'test/sibling-profiles.test.mjs'
+      - 'test/dialect-declarations-refused.test.mjs'
       - '.github/workflows/cowgol.yml'
 permissions:
   contents: read
@@ -60,8 +68,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m pip install -r _stc_compiler/requirements.txt
-      - run: node --test test/cowgol.test.mjs test/cowgol-compiler.test.mjs test/cowgol-native.test.mjs test/cowgol-native-compiler.test.mjs test/cowgol-surfaces.test.mjs test/riscv-console.test.mjs test/riscv-console-machine.test.mjs test/pico-repl-transport.test.mjs test/pico-repl-chunking.test.mjs test/pico-repl.test.mjs
+      - run: node --test test/sibling-profiles.test.mjs test/dialect-declarations-refused.test.mjs test/cowgol.test.mjs test/cowgol-compiler.test.mjs test/cowgol-native.test.mjs test/cowgol-native-compiler.test.mjs test/cowgol-surfaces.test.mjs test/riscv-console.test.mjs test/riscv-console-machine.test.mjs test/pico-repl-transport.test.mjs test/pico-repl-chunking.test.mjs test/pico-repl.test.mjs
         env:
+          REQUIRE_COWGOL_RISCV_MACHINE: '1'
           COWGOL_ROOT: '${{ github.workspace }}/_cowgol'
           COWGOL_STC_COMPILER: '${{ github.workspace }}/_stc_compiler'
           COWGOL_BW_BOARD: '${{ github.workspace }}/_bw_board'

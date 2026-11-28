@@ -140,12 +140,53 @@ export function requireSiblings (...names) {
 }
 
 /**
+ * Resolve a deliberately separate CI oracle profile without changing the normal
+ * sibling pins. An explicit profile never falls back to another checkout and
+ * cannot turn a missing, dirty, or mismatched checkout into an optional skip.
+ */
+export function requireSiblingProfile ({ name, env, revision, workflow }) {
+    const pin = PINS.siblings[name];
+    if (!pin || !env || !workflow || !/^[0-9a-f]{40}$/.test(revision)) {
+        throw new Error('an explicit sibling profile requires a known name, env, full revision and workflow');
+    }
+    const selected = process.env[env];
+    let path = null, actualRevision = null, dirty = false, problem = null;
+    if (!selected || !existsSync(join(selected, pin.marker))) {
+        problem = `${name} is missing from ${env}${selected === undefined ? ' (unset)' : selected === '' ? ' (empty)' : `=${selected}`}`;
+    } else {
+        try {
+            path = realpathSync(selected);
+            actualRevision = execFileSync('git', ['-C', path, 'rev-parse', 'HEAD'],
+                { encoding: 'utf8', stdio: 'pipe' }).trim();
+            dirty = Boolean(execFileSync('git', ['-C', path, 'status', '--porcelain'],
+                { encoding: 'utf8', stdio: 'pipe' }).trim());
+        } catch {
+            problem = `${name} at ${selected} cannot be inspected as a Git checkout`;
+        }
+        if (!problem && actualRevision !== revision) {
+            problem = `${name} at ${path} has revision ${actualRevision}; expected ${revision}`;
+        }
+        if (!problem && dirty) problem = `${name} at ${path} has an uncommitted worktree`;
+    }
+    const profileError = problem
+        ? `${problem}. Explicit profile ${workflow} requires clean revision ${revision}; no fallback is allowed.`
+        : null;
+    return {
+        skip: profileError || false,
+        profileError,
+        paths: { [name]: profileError ? null : path },
+        name, env, revision, actualRevision, workflow, dirty
+    };
+}
+
+/**
  * Register the always-running half of the guard. Local: passes, with the skip
  * reason attached for the reader. CI: throws, because CI is configured to have
  * these and their absence means fifteen gates just went quiet.
  */
 export function siblingGuardTest (gate, label) {
     test(`cross-repo inputs for ${label}`, () => {
+        if (gate.profileError) throw new Error(`cross-repo gate "${label}" cannot run: ${gate.profileError}`);
         if (!gate.skip) return;                       // siblings present, nothing to say
         if (!IN_CI || OPTED_OUT) {
             // Not a failure on a developer box, but not silent either: node:test

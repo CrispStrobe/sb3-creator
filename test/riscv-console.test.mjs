@@ -71,6 +71,8 @@ test('console C has a structured target, real entry point and block line map', (
         assert.ok(lines[Number(line) - 1].trim());
         assert.ok(c.project.targets.some(t => t.blocks[id]));
     }
+    // MEASURED 2026-11-28 on edd30b1: this PROGRAM maps 18 C lines to 12 block IDs.
+    // The existing floor also requires mappings for control-flow scaffolding.
     assert.ok(Object.keys(result.lineMap).length > 12);
 });
 

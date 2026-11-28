@@ -7,15 +7,18 @@ import path from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import SB3Creator from '../src/utils/sb3Creator.js';
+import {siblingGuardTest} from './helpers/siblings.mjs';
+import {COWGOL_BOARD_REVISION as boardPin, cowgolMachineSiblings} from './helpers/cowgol-siblings.mjs';
 import {boundaryCase, boundaryPrograms, overflowCases, controlCase} from './fixtures/cowgol/native-cases.mjs';
 
 const service = process.env.COWGOL_STC_COMPILER;
 const bundle = process.env.COWGOL_BUNDLE;
-const board = process.env.COWGOL_BW_BOARD;
 const avrRunner = process.env.COWGOL_AVR_RUNNER;
 const avrRoot = process.env.AVR8JS_ROOT;
 const required = process.env.REQUIRE_COWGOL_NATIVE_MACHINES === '1';
-const boardPin = 'd21d6d8b819263eb08231134b7556efa82289a90';
+const boardGate = cowgolMachineSiblings(required);
+siblingGuardTest(boardGate, 'Cowgol native CPU oracles');
+const board = boardGate.configured ? boardGate.paths['bw-board'] : undefined;
 const targets = ['z80-cpm', 'i8080-cpm', 'dos', 'eater6502', 'riscv32', 'atmega328p', 'arduino-nano', 'atmega168p'];
 const isAvr = target => ['atmega328p', 'arduino-nano', 'atmega168p'].includes(target);
 const binaryExtension = target => target === 'dos' ? 'exe' : target === 'eater6502' ? 'bin' :
@@ -31,8 +34,9 @@ const prerequisites = target => [
         target === 'eater6502' ? 'src/m6502-machine.js' : 'src/riscv32-machine.js')]] :
         [[target === 'dos' ? 'COWGOL_EMU2' : 'COWGOL_CPMEMU', oracle(target)]])
 ].filter(([, file]) => !file || !fs.existsSync(file)).map(([name]) => name);
-const gate = target => ({skip: !required && prerequisites(target).length ?
-    `Set ${prerequisites(target).join(', ')} for native machine execution` : false});
+const gate = target => ({skip: (usesBoard(target) && boardGate.skip) ||
+    (!required && prerequisites(target).length ?
+        `Set ${prerequisites(target).join(', ')} for native machine execution` : false)});
 
 async function machine(t, target) {
     assert.deepEqual(prerequisites(target), [], 'CI requires the pinned compiler bundle and native CPU oracles');

@@ -7,13 +7,20 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import SB3Creator from '../src/utils/sb3Creator.js';
+import {siblingGuardTest} from './helpers/siblings.mjs';
+import {cowgolMachineSiblings} from './helpers/cowgol-siblings.mjs';
 import readCowgol from '../src/utils/cowgolToPseudocode.js';
 
 const service = process.env.COWGOL_STC_COMPILER;
-const board = process.env.COWGOL_BW_BOARD;
-const skip = !service || !board ? 'Set COWGOL_STC_COMPILER and COWGOL_BW_BOARD for the pinned local compiler/machine' : false;
+const required = process.env.REQUIRE_COWGOL_RISCV_MACHINE === '1';
+const boardGate = cowgolMachineSiblings(required);
+siblingGuardTest(boardGate, 'Cowgol RISC-V conversion machine');
+const board = boardGate.configured ? boardGate.paths['bw-board'] : undefined;
+const skip = boardGate.skip || (!required && (!service || !board)
+    ? 'Set COWGOL_STC_COMPILER and COWGOL_BW_BOARD for the pinned local compiler/machine' : false);
 
 test('Cowgol subset lowers to RV32 C, compiles and executes on the exact console machine', {skip}, async t => {
+    assert.ok(service, 'required Cowgol conversion qualification needs COWGOL_STC_COMPILER');
     const {RiscV32Machine} = await import(pathToFileURL(path.resolve(board, 'src/riscv32-machine.js')).href);
     const work = fs.mkdtempSync(path.join(process.cwd(), '.riscv-machine-'));
     t.after(() => fs.rmSync(work, {recursive: true, force: true}));
@@ -56,6 +63,8 @@ for source in json.loads((work / "sources.json").read_text()):
 `, path.resolve(service), work], {encoding: 'utf8', timeout: 120000,
         env: {...process.env, TMPDIR: work}, maxBuffer: 1024 * 1024});
     const images = JSON.parse(fs.readFileSync(path.join(work, 'images.json'), 'utf8'));
+    // Counted 2026-11-28: sources.json above contains one success and one overflow case.
+    assert.equal(images.length, 2, 'the fixed qualification corpus must compile both images');
     const machines = images.map(image => {
         const machine = new RiscV32Machine({memSize: 1 << 22, resetPc: image.entry});
         for (const segment of image.segments) machine.load(Buffer.from(segment.bytes, 'base64'), segment.addr);
