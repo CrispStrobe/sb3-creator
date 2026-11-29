@@ -5,6 +5,19 @@ Overcoming the limits of the pseudocode → Scratch 3.0 compiler (`src/utils/sb3
 Each item was reproduced by running code through the real parser. Status legend:
 `[ ]` todo · `[x]` done · `[~]` partial.
 
+## ACK language coordination — 2026-11-29
+
+- [x] Record producer ownership and explicit dialect/round-trip boundaries in
+  [the ACK language plan](docs/ACK-LANGUAGE-PLAN.md).
+- [ ] After the existing ACK service and DOS/CP/M fixtures are qualified,
+  select one concrete language/platform subset and define its numeric,
+  runtime and refusal contract before adding a generator.
+- [ ] Add a reverse reader only for qualified source forms and authored edits;
+  retain explicit diagnostics for unsupported constructs.
+- [ ] Adopt any implementation downstream by a reviewed full SHA and the
+  existing mirror/identity workflow. This documentation checkpoint changes no
+  executable code or dependency pin.
+
 ## 1. Confirmed bugs
 
 - [x] **B1 — `play sound X until done` is dead code.** The `play sound (.+)` rule was
