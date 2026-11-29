@@ -41,5 +41,5 @@ The input is at 100 Hz, well above the cutoff of 15.9 Hz (ratio f/fc = 6.3).
 
 ```assert
 # Function generator DC offset (5Vpp sine midpoint at t=1ms)
-net fg1.vcc V 2.50 +-2.60
+net fg1.pos V 2.50 +-2.60
 ```
