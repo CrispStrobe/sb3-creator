@@ -30,6 +30,8 @@ Two builders, one CPU, two machines. The bus is the same, the memory decode is n
 
 ## Stage one: lights and switches
 
+Click Run to see the bundled ROM walk the eight LEDs.
+
 The classic first I/O of every Searle-lineage build is on the bench:
 a 74HC374 latch drives eight LEDs (`OUT (0),A`), a 74HC244 buffer
 reads four DIP switches (`IN A,(0)`), both strobed from /IORQ with

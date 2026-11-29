@@ -5,11 +5,9 @@ the VIA's port B, walking. The machine is the real thing — W65C02,
 32K RAM, 32K ROM, the 6522 VIA, NAND-gate address decode — seated
 across three breadboards the way the physical build is.
 
-**What to watch:** press the green flag. The program compiles for the
-6502, the bus extractor reads the wiring you see, and the LEDs light
-one after another — each one a real simulated part with a real
-current-limiting resistor, not a picture of an LED.
+**What to watch:** click Run in Circuit. The ROM uses the wiring shown
+on the breadboards and lights the eight LEDs in order.
 
-**Try:** change the wait times, or turn two LEDs on at once. Then open
-the Circuit Check panel and find the address map the extractor derived
-from the NAND wiring.
+**Try:** open the editable program in Code to change the wait times or
+turn two LEDs on at once. The Circuit Check panel shows the address map
+derived from the NAND wiring.

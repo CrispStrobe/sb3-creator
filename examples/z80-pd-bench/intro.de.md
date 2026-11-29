@@ -30,6 +30,8 @@ Zwei Bastler, eine CPU, zwei Maschinen. Der Bus ist derselbe, die Speicherdekodi
 
 ## Stufe eins: Lampen und Schalter
 
+Klicke auf Start, damit das mitgelieferte ROM die acht LEDs der Reihe nach einschaltet.
+
 Das klassische erste I/O jedes Searle-Nachbaus ist auf dem Board:
 ein 74HC374-Latch treibt acht LEDs (`OUT (0),A`), ein 74HC244-Buffer
 liest vier DIP-Schalter (`IN A,(0)`), beide per /IORQ mit /WR bzw.
