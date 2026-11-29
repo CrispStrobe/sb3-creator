@@ -17,7 +17,7 @@ export const MODEL_VERSION = 'bwgame-model-v1';
 // approx: runs, with a documented difference (note).
 const EXACT = new Set(`
 event_whenflagclicked event_whenkeypressed event_whenbroadcastreceived event_broadcast event_broadcastandwait
-event_whenbackdropswitchesto
+event_whenbackdropswitchesto event_whengreaterthan
 control_wait control_repeat control_forever control_if control_if_else control_wait_until control_repeat_until
 control_stop control_create_clone_of control_delete_this_clone control_start_as_clone
 motion_movesteps motion_turnright motion_turnleft motion_gotoxy motion_goto motion_glidesecstoxy motion_glideto
@@ -59,6 +59,8 @@ const APPROX = {
     sound_cleareffects: 'Pitch/pan effects are ignored.',
     data_showlist: 'List monitors are not drawn.',
     data_hidelist: 'List monitors are not drawn.',
+    sensing_loudness: 'Microphone level: -1 (what Scratch reports without a microphone) unless the host supplies a live level.',
+    sensing_loud: 'Microphone level: -1 (what Scratch reports without a microphone) unless the host supplies a live level.',
     sensing_setdragmode: 'Dragging sprites is not implemented; the flag is ignored.',
     pen_clear: 'Pen rendering uses the host 2D canvas/pygame surface; anti-aliasing differs.',
     pen_stamp: 'Pen rendering uses the host 2D canvas/pygame surface; anti-aliasing differs.',
@@ -351,6 +353,14 @@ export class GameModelBuilder {
         if (simple[op]) { this._count(op, this.t.name, id); return { kind: simple[op], arg: null }; }
         if (op === 'event_whenkeypressed') { this._count(op, this.t.name, id); return { kind: 'key', arg: this._field(b, 'KEY_OPTION') }; }
         if (op === 'event_whenbroadcastreceived') { this._count(op, this.t.name, id); return { kind: 'broadcast', arg: this._field(b, 'BROADCAST_OPTION') }; }
+        if (op === 'event_whengreaterthan') {
+            // edge-triggered: evaluated every frame, fires when the comparison becomes true
+            this._count(op, this.t.name, id);
+            const what = String(this._field(b, 'WHENGREATERTHANMENU') || '').toLowerCase();
+            // the loudness source is the approximate part (see sensing_loudness)
+            if (what === 'loudness') this._count('sensing_loudness', this.t.name, id);
+            return { kind: 'edge', arg: what, value: this._input((b.inputs || {}).VALUE) };
+        }
         if (op === 'event_whenbackdropswitchesto') { this._count(op, this.t.name, id); return { kind: 'backdrop', arg: this._field(b, 'BACKDROP') }; }
         if (op === 'procedures_definition') {
             this._count(op, this.t.name, id);

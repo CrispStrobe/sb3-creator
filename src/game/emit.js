@@ -199,6 +199,8 @@ class Emitter {
         case 'sensing_mousex': return N('game.mouse.x');
         case 'sensing_mousey': return N('game.mouse.y');
         case 'sensing_timer': return N('game.timer()');
+        case 'sensing_loudness': return N('game.loudness()');
+        case 'sensing_loud': return B(this.call(h('gt'), 'game.loudness()', '10'));
         case 'sensing_answer': return S('game.answer');
         case 'sensing_of': return X(this.call(h('attributeOf'), 'game', L.str(f('PROPERTY')), A('OBJECT')));
         case 'sensing_current': return N(this.call(h('current'), L.str(f('CURRENTMENU'))));
@@ -391,13 +393,17 @@ class Emitter {
             }
             for (const sc of t.scripts) {
                 if (sc.hat.kind === 'unsupported') continue;
-                const base = { flag: 'when_flag_clicked', key: `when_${sc.hat.arg}_key_pressed`, broadcast: `when_i_receive_${sc.hat.arg}`, clicked: 'when_clicked', clone: 'when_i_start_as_a_clone', backdrop: `when_backdrop_switches_to_${sc.hat.arg}` }[sc.hat.kind];
+                const base = { flag: 'when_flag_clicked', key: `when_${sc.hat.arg}_key_pressed`, broadcast: `when_i_receive_${sc.hat.arg}`, clicked: 'when_clicked', clone: 'when_i_start_as_a_clone', backdrop: `when_backdrop_switches_to_${sc.hat.arg}`, edge: `when_${sc.hat.arg}_greater_than` }[sc.hat.kind];
                 const fn = ident(`${tid}_${base}`, this.used);
                 body.push(...this.fn(fn, ['self'], sc.body, null));
-                fnNames.push([key, sc.hat.kind, sc.hat.arg, fn]);
+                // an edge-triggered hat carries its predicate, evaluated by the runtime each frame
+                const pred = sc.hat.kind === 'edge'
+                    ? (L.name === 'js' ? '(self) => ' : 'lambda self: ') + `game.${this.m('greaterThan')}(${L.str(sc.hat.arg)}, ${this.e(sc.hat.value).c})`
+                    : null;
+                fnNames.push([key, sc.hat.kind, sc.hat.arg, fn, pred]);
             }
         }
-        const reg = fnNames.map(([key, kind, arg, fn]) => `${IND}${L.stmt(`game.on(${L.str(key)}, ${L.str(kind)}, ${arg === null ? L.NULL : L.str(arg)}, ${fn})`)}`);
+        const reg = fnNames.map(([key, kind, arg, fn, pred]) => `${IND}${L.stmt(`game.on(${L.str(key)}, ${L.str(kind)}, ${arg === null ? L.NULL : L.str(arg)}, ${fn}${pred ? `, ${pred}` : ''})`)}`);
         return { body, reg };
     }
 
