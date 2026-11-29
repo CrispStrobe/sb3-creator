@@ -31,6 +31,14 @@ and a bounded integer pen-canvas subset. Source requiring this runtime retains a
 durable marker and refuses generic Blocks or other-runtime export. See
 [the complete contract and CLI commands](docs/CRISPBASIC-GENERATION.md).
 
+## ACK language coordination
+
+The [ACK generation and conversion plan](docs/ACK-LANGUAGE-PLAN.md) defines this
+producer's role in Brickwright's ANSI C, Pascal, Modula-2 and ACK BASIC work.
+The first compiler-service increment can run authored text independently of a
+blocks reader. New generators and reverse conversions require declared subsets
+and actual target execution; no broader round-trip claim is added here.
+
 ## What it converts
 
 ```
