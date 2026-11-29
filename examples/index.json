@@ -17668,24 +17668,6 @@
     "devices": []
   },
   {
-    "id": "lab-rod-pickup",
-    "title": {
-      "en": "An untuned ferrite rod hears all stations at once",
-      "de": "Ein unabgestimmter Ferritstab hört alle Sender auf einmal"
-    },
-    "kind": "circuit",
-    "category": "pure-circuit",
-    "difficulty": 3,
-    "files": {
-      "program": "lab-rod-pickup/program.bw",
-      "circuit": "lab-rod-pickup/circuit.json",
-      "expected": "lab-rod-pickup/EXPECTED.md",
-      "intro": "lab-rod-pickup/intro.md",
-      "introDE": "lab-rod-pickup/intro.de.md"
-    },
-    "devices": []
-  },
-  {
     "id": "lab-magnet-speed",
     "title": {
       "en": "Faster magnet, bigger pulse",

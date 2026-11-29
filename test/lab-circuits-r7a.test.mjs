@@ -322,35 +322,4 @@ describe('lab r7a benches behave as documented', { skip: SKIP }, () => {
         assert.ok(ma() < 0.01, 'gate 1 alone below pinch-off: off, gate 2 high or not');
     });
 
-    test('lab-rod-pickup: all stations at once; the base capacitor removes them; a hand near the rod hums', () => {
-        // The stations are the engine's default bench broadcast (612 kHz with
-        // a 400 Hz tone, 810 kHz two-tone, 1215 kHz 1 kHz). Nothing is
-        // tuned, so all rectify in the base junction together. Compared at the
-        // same moment after switch-on with and without the 4.7 nF at the base,
-        // so the amplifier's switch-on transient is common to both.
-        const level = (position) => {
-            const x = bench('lab-rod-pickup', withParams({ sw: { position } }));
-            x.run(25);
-            return { qc: x.v('q', 'collector'), pp: pp(x, 'u', 'vout', 10, 0.25) };
-        };
-        const open = level(0);
-        near(open.qc, 4.79, 0.15, 'preamp collector (V)');
-        const bypassed = level(1);
-        // MEASURED 2026-11-25: bypassed.pp < 0.5 * open.pp -> observed STATIONS_EVIDENCE.
-        assert.ok(bypassed.pp < 0.5 * open.pp, `4.7 nF at the base: the stations gone (${bypassed.pp} against ${open.pp} V p-p)`);
-        // The hand, with the base capacitor in (no stations), against the same
-        // bench without it: 60 ms after switch-on the amplifier's own
-        // switch-on transient has not quite died away, so the comparison is
-        // with and without the hand at the same moment.
-        const hum = (position) => {
-            const y = bench('lab-rod-pickup', withParams({ sw: { position: 1 }, hand: { position } }));
-            y.run(60);
-            return { pp: pp(y, 'u', 'vout', 20, 0.25), hz: y.tone('spk').hz };
-        };
-        const withHand = hum(1);
-        const without = hum(0);
-        near(withHand.hz, 50, 5, 'hand close: mains hum (Hz)');
-        // MEASURED 2026-11-24: withHand.pp > 1.8 * without.pp -> observed 0.477 against 0.214 V.
-        assert.ok(withHand.pp > 1.8 * without.pp, `hand close: hum (${withHand.pp} against ${without.pp} V p-p)`);
-    });
 });

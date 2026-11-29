@@ -27,17 +27,6 @@ const POT = (ohms, position) => ['potentiometer', { ohms, position }];
 const LM386 = ['lm386', {}];
 const SW = ['slide_switch', { position: 0 }];
 
-/**
- * The rod pickup's broadcast: a strong local transmitter (1 V/m) and two
- * weaker ones. At the bench broadcast's 3–20 mV/m an untuned rod delivers
- * about 0.1 mV to the base, and its square-law programme is microvolts.
- */
-const ROD_STATIONS = [
-    { id: 'loc612', name: 'Local 612 kHz', hz: 612e3, fieldVPerM: 1, depth: 0.5, bearingDeg: 0, audio: { type: 'tone', hz: 400 } },
-    { id: 'reg810', name: 'Regional 810 kHz', hz: 810e3, fieldVPerM: 0.3, depth: 0.5, bearingDeg: 0, audio: { type: 'tone', hz: 1000 } },
-    { id: 'far1215', name: 'Distant 1215 kHz', hz: 1215e3, fieldVPerM: 0.1, depth: 0.5, bearingDeg: 0, audio: { type: 'tone', hz: 1500 } },
-];
-
 export const BENCHES = {
     // A loudspeaker straight on a 4.5 V battery through a push button and
     // 22 Ω (to spare the coil). Two slide switches, thrown together, swap
@@ -118,47 +107,6 @@ export const BENCHES = {
             ['bat.neg', 'ep.b', 're.b', 'vol.b', 'u.gnd', 'u.inn', 'spk.b', 'cs.neg'],
         ],
         open: ['u.gain1', 'u.gain8', 'u.bypass'],
-    },
-
-    // An untuned ferrite rod on a one-transistor preamp: its 250 µH main
-    // winding, one end grounded, couples through 10 nF into the base. Nothing
-    // is tuned, so every station the rod picks up swings the base, and the
-    // base–emitter junction rectifies them all at once: their programmes
-    // come out of the collector mixed together. For that the base must be
-    // held at audio: a stiff divider (4.7 kΩ / 1 kΩ) and an emitter resistor
-    // bypassed by 100 µF. Then the rectified part is collector current. (With
-    // collector-to-base feedback bias through 470 kΩ, the bench's first
-    // design, the base current is fixed at audio, the rectification only
-    // moves v_BE, and the programme never reaches the collector: measured on
-    // the engine, 4–32 µA of rectified current and 0.2 mV at the collector.)
-    // The broadcast is a strong local transmitter (1 V/m, as a few
-    // kilometres from a powerful medium-wave station) and two weaker ones:
-    // an untuned rod delivers only its effective height times the field.
-    // The slide switch puts 4.7 nF from the base to ground: a short for the
-    // carriers that leaves the audio alone, and the stations are gone. 10 nF
-    // at the LM386's input keep the carrier the collector still carries out
-    // of the amplifier (it would rectify it itself). The field probe is the
-    // learner's hand cupped round the rod (up to 150 pF through paper): the
-    // body carries the room's mains hum. The LM386 (gain 200: 10 µF across
-    // its gain pins) drives the speaker; an LED on the output through 100 µF and 470 Ω (a diode across
-    // it for the other half-wave) flickers with the level.
-    'lab-rod-pickup': {
-        vcc: 9, supply: SUP,
-        parts: { bat: BAT9, l: ['ferrite_coil', { stations: ROD_STATIONS }], cc: C(10e-9), sw: SW, cr: C(4.7e-9),
-            hand: ['field_probe', { source: 'body', contact: 'paper', paperFarads: 150e-12, position: 0 }],
-            rb1: R(4700), rb2: R(1000), rc: R(4700), q: NPN, re: R(1000), ce: EL(100e-6), ck: EL(1e-6), vol: POT(10000, 1), cf: C(10e-9),
-            u: LM386, co: EL(220e-6), spk: ['speaker', { ohms: 8 }], cl: EL(100e-6), rl: R(470), led: LED('red'),
-            dl: ['diode', { part: '1N4148' }], cs: EL(100e-6), cg: EL(10e-6) },
-        nets: [
-            ['l.b', 'cc.a'], ['cc.b', 'q.base', 'rb1.b', 'rb2.a', 'sw.com', 'hand.a'], ['sw.b', 'cr.a'],
-            ['q.emitter', 're.a', 'ce.pos'],
-            ['q.collector', 'rc.a', 'ck.pos'], ['ck.neg', 'vol.a'], ['vol.wiper', 'u.inp', 'cf.a'],
-            ['u.vout', 'co.pos', 'cl.pos'], ['co.neg', 'spk.a'], ['cl.neg', 'rl.a'], ['rl.b', 'led.anode', 'dl.cathode'],
-            ['u.gain1', 'cg.pos'], ['cg.neg', 'u.gain8'],
-            ['bat.pos', 'rb1.a', 'rc.b', 'u.vs', 'cs.pos'],
-            ['bat.neg', 'l.a', 'cr.b', 'rb2.b', 're.b', 'ce.neg', 'vol.b', 'u.gnd', 'u.inn', 'spk.b', 'led.cathode', 'dl.anode', 'cs.neg', 'cf.b'],
-        ],
-        open: ['l.tap', 'l.c1', 'l.c2', 'sw.a', 'u.bypass'],
     },
 
     // Faster magnet, bigger pulse. Two identical 500-turn coils; a magnet
