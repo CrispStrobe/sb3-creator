@@ -575,7 +575,20 @@
    },
    "x": 250,
    "y": 620,
-   "rotation": 0
+   "rotation": 0,
+   "terminals": [
+    "a",
+    "wiper",
+    "b"
+   ],
+   "seat": {
+    "boardId": "bb2",
+    "leadMap": {
+     "a": "j55",
+     "wiper": "j57",
+     "b": "j59"
+    }
+   }
   }
  ],
  "wires": [

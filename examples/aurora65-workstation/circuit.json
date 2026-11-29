@@ -322,7 +322,23 @@
    "x": 760,
    "y": 250,
    "declName": "statusOled",
-   "params": {"address": 60}
+   "params": {"address": 60},
+   "rotation": 0,
+   "terminals": [
+    "vcc",
+    "gnd",
+    "sda",
+    "scl"
+   ],
+   "seat": {
+    "boardId": "bb1",
+    "leadMap": {
+     "vcc": "a53",
+     "gnd": "a54",
+     "sda": "a55",
+     "scl": "a56"
+    }
+   }
   },
   {
    "id": "kbd",

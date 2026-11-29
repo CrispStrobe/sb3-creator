@@ -5,11 +5,9 @@ LEDs an Port B des VIA, als Lauflicht. Die Maschine ist echt — W65C02,
 32K RAM, 32K ROM, der 6522 VIA, NAND-Adressdekodierung — aufgesteckt
 auf drei Breadboards wie beim physischen Aufbau.
 
-**Beobachte:** Drücke die grüne Flagge. Das Programm wird für den 6502
-kompiliert, der Bus-Extraktor liest die sichtbare Verdrahtung, und die
-LEDs leuchten nacheinander — jede eine echt simulierte LED mit echtem
-Vorwiderstand, kein Bild einer LED.
+**Beobachte:** Klicke im Schaltkreis auf Start. Das ROM nutzt die
+sichtbare Verdrahtung und lässt die acht LEDs der Reihe nach leuchten.
 
-**Probiere:** Ändere die Wartezeiten, oder schalte zwei LEDs
-gleichzeitig ein. Öffne dann das Circuit-Check-Panel und finde die
-Adresskarte, die der Extraktor aus der NAND-Verdrahtung ableitet.
+**Probiere:** Öffne das bearbeitbare Programm in Code, um die Wartezeiten
+zu ändern oder zwei LEDs gleichzeitig einzuschalten. Die Schaltkreisprüfung
+zeigt die aus der NAND-Verdrahtung abgeleitete Speicherkarte.
