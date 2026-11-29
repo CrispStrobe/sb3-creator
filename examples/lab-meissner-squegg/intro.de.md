@@ -6,12 +6,12 @@ Ein Meißner-Oszillator auf einem Ferritstab erzeugt einen Mittelwellenträger, 
 
 ## Was du tun kannst
 
-Klicke auf **Sim** und warte einige zehn Millisekunden. Schalte dann den **großen Emitterkondensator** zu und höre in den Ohrhörer. Schalte ihn wieder ab. Lege zum Schluss **beide Koppelschalter** um.
+Klicke bei abgeschaltetem **großen Emitterkondensator** auf **Sim** und warte einige zehn Millisekunden. Lege dann **beide Koppelschalter** um, damit die Schwingung aufhört. Die Beschreibung des erwarteten Verhaltens erläutert die Referenzrechnung mit zugeschaltetem Kondensator.
 
 ## Was du beobachten kannst
 
 - Großer Kondensator ab: Der Sender schwingt gleichmäßig (sein Schwingkreis schwingt mit etwa 8,5 V); der Empfänger bekommt einen gleichmäßigen Träger, der Ohrhörer bleibt still.
-- Großer Kondensator zu: Die Schwingung setzt immer wieder ein und aus, etwa tausendmal in der Sekunde. Der Ohrhörer brummt mit einem Ton um 1 kHz: Der Träger ist mit einem Ton getastet.
+- Großer Kondensator zugeschaltet: Die Referenzrechnung mit aufgelöstem Träger ergibt etwa 1.057 Schwingungspakete pro Sekunde. Das Signal im Empfänger würde als Ton um 1 kHz hörbar. Der Schaltungssimulator verliert bei dieser Einstellung derzeit die HF-Lösung.
 - Mit umgepolter Wicklung schwingt gar nichts.
 
 ## Warum das so ist

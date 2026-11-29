@@ -6,12 +6,12 @@ A Meissner oscillator on a ferrite rod makes a medium-wave carrier, and a crysta
 
 ## What to do
 
-Click **Sim** and wait a few tens of milliseconds. Then switch on the **big bypass** and listen to the earphone. Switch it off again. Finally flip **both coupling switches** over.
+Click **Sim** with the **big bypass** off and wait a few tens of milliseconds. Then flip **both coupling switches** to see the carrier stop. The expected-behavior notes describe what happens with the big bypass on in the full-carrier reference.
 
 ## What you should see
 
 - Big bypass off: the transmitter runs steadily (its tank swings about 8.5 V); the receiver gets a steady carrier and the earphone stays quiet.
-- Big bypass on: the oscillation keeps starting and stopping, about a thousand times a second. The earphone buzzes with a tone near 1 kHz: the carrier has been keyed by a tone.
+- Big bypass on: the full-carrier reference produces about 1,057 bursts per second. The resulting receiver signal would sound like a 1 kHz tone. The Circuit simulator currently loses the RF solution in this setting.
 - With the winding reversed nothing oscillates at all.
 
 ## Why it works
