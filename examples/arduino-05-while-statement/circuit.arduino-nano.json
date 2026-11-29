@@ -273,13 +273,13 @@
   },
   {
    "from": "board",
-   "fromTerminal": "d13",
+   "fromTerminal": "d3",
    "to": "r_led",
    "toTerminal": "a"
   },
   {
    "from": "board",
-   "fromTerminal": "d12",
+   "fromTerminal": "d13",
    "to": "r_status",
    "toTerminal": "a"
   },
@@ -436,20 +436,6 @@
    "a": "h14",
    "b": "b30",
    "color": "green"
-  },
-  {
-   "ref": "bbw:bb1:gen_12",
-   "boardId": "bb1",
-   "a": "g17",
-   "b": "b36",
-   "color": "blue"
-  },
-  {
-   "ref": "bbw:bb1:gen_13",
-   "boardId": "bb1",
-   "a": "a17",
-   "b": "b42",
-   "color": "yellow"
   },
   {
    "ref": "bbw:bb1:gen_14",

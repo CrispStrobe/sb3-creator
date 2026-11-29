@@ -20,8 +20,8 @@
    "terminals": [
     "d2",
     "a0",
+    "d9",
     "d13",
-    "d22",
     "gnd",
     "5v"
    ]
@@ -246,13 +246,13 @@
   },
   {
    "from": "board",
-   "fromTerminal": "d13",
+   "fromTerminal": "d9",
    "to": "r_led",
    "toTerminal": "a"
   },
   {
    "from": "board",
-   "fromTerminal": "d22",
+   "fromTerminal": "d13",
    "to": "r_status",
    "toTerminal": "a"
   },

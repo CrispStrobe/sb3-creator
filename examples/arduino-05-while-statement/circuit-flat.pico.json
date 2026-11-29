@@ -247,19 +247,19 @@
         "terminal": "gp15"
       },
       "to": {
-        "part": "r_status",
+        "part": "r_led",
         "terminal": "a"
       }
     },
     {
       "id": "w_flat_6",
-      "netId": "bb1:n-col-t39",
+      "netId": "bb1:n-col-t45",
       "from": {
         "part": "board",
         "terminal": "gp25"
       },
       "to": {
-        "part": "r_led",
+        "part": "r_status",
         "terminal": "a"
       }
     },
