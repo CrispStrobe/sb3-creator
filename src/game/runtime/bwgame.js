@@ -209,6 +209,8 @@ class Target {
         this.volume = def.volume ?? 100;
         this.effects = {};
         this.alive = true;
+        // last value of each edge-triggered hat predicate (scratch-vm _edgeActivatedHatValues)
+        this.edge = new Map();
     }
     get costume () { return this.costumes[this.costumeIndex]; }
     costumeNumber () { return this.costumeIndex + 1; }
@@ -224,6 +226,13 @@ class Target {
         if (s === 'previous costume' || s === 'previous backdrop') { this.costumeIndex = (this.costumeIndex + n - 1) % n; return; }
         if (s === 'random backdrop') { if (n > 1) { let r; do { r = Math.floor(this.game.random() * n); } while (r === this.costumeIndex); this.costumeIndex = r; } return; }
         if (!isWhite(s) && !Number.isNaN(Number(s))) this.costumeIndex = wrapClamp(Math.round(Number(s)) - 1, 0, n - 1);
+    }
+    _targetXY (what) {
+        const w = str(what);
+        if (w === '_mouse_') return [num(this.game.mouse.x), num(this.game.mouse.y)];
+        if (w === '_random_') return [Math.round(STAGE_W * (this.game.random() - 0.5)), Math.round(STAGE_H * (this.game.random() - 0.5))];
+        const t = this.game.sprite(w);
+        return t ? [t.x, t.y] : null;
     }
     setEffect (name, v) { this.effects[String(name).toLowerCase()] = num(v); }
     changeEffect (name, v) { const k = String(name).toLowerCase(); this.effects[k] = (this.effects[k] || 0) + num(v); }
@@ -254,7 +263,34 @@ class Target {
 }
 
 class Stage extends Target {
-    constructor (game, def) { super(game, def, true); }
+    constructor (game, def) {
+        super(game, def, true);
+        // scratch-vm's stage target keeps a sprite's defaults; motion reporters read them
+        this.x = 0; this.y = 0; this.direction = 90; this.size = 100; this.visible = true;
+        this.rotationStyle = 'all around'; this.draggable = false; this.bubble = null;
+    }
+    // Motion, looks and pen blocks on the stage: scratch-vm evaluates their inputs, then
+    // RenderedTarget ignores them (setXY, setDirection, setVisible, setSize return early).
+    getX () { return 0; }
+    getY () { return 0; }
+    getSize () { return 100; }
+    nextCostume () { this._setCostume('next costume'); }
+    switchCostume (req) { this._setCostume(req); }
+    goToTarget (what) { this._targetXY(what); }
+    pointTowards (what) { if (str(what) === '_random_') this.game.random(); }
+    * glideTo (secs) {
+        const dur = 1000 * num(secs), t0 = this.game.nowMs();
+        if (dur <= 0) return;
+        yield WAIT;
+        while (this.game.nowMs() - t0 < dur) yield WAIT;
+    }
+    * glideToTarget (secs, what) { const p = this._targetXY(what); if (p) yield * this.glideTo(secs); }
+    * sayFor (text, secs) { yield * this.game.wait(secs); }
+    * thinkFor (text, secs) { yield * this.game.wait(secs); }
+    touching () { return false; }
+    touchingColor () { return false; }
+    colorTouchingColor () { return false; }
+    distanceTo () { return 10000; }
     backdropNumber () { return this.costumeNumber(); }
     backdropName () { return this.costumeName(); }
     switchBackdrop (req) {
@@ -268,6 +304,11 @@ class Stage extends Target {
         yield * this.game.waitThreads(threads);
     }
 }
+
+for (const m of ['goTo', 'setX', 'setY', 'changeX', 'changeY', 'move', 'pointInDirection', 'turnRight', 'turnLeft',
+    'ifOnEdgeBounce', 'setRotationStyle', 'show', 'hide', 'setSize', 'changeSize', 'say', 'think', 'goToFront',
+    'goToBack', 'goForward', 'goBackward', 'penDown', 'penUp', 'stamp', 'setPenColor', 'setPenParam', 'changePenParam',
+    'setPenSize', 'changePenSize', 'deleteThisClone']) Stage.prototype[m] = function () {};
 
 class Sprite extends Target {
     constructor (game, def) {
@@ -336,18 +377,12 @@ class Sprite extends Target {
     pointInDirection (d) { const n = num(d); if (Number.isFinite(n)) this.direction = wrapClamp(n, -179, 180); }
     turnRight (d) { this.pointInDirection(this.direction + num(d)); }
     turnLeft (d) { this.pointInDirection(this.direction - num(d)); }
-    _targetXY (what) {
-        const w = str(what);
-        if (w === '_mouse_') return [num(this.game.mouse.x), num(this.game.mouse.y)];
-        if (w === '_random_') return [Math.round(STAGE_W * (this.game.random() - 0.5)), Math.round(STAGE_H * (this.game.random() - 0.5))];
-        const t = this.game.sprite(w);
-        return t ? [t.x, t.y] : null;
-    }
     goToTarget (what) { const p = this._targetXY(what); if (p) this.goTo(p[0], p[1]); }
     pointTowards (what) {
+        // scratch-vm draws one random number for a random direction, not a position
+        if (str(what) === '_random_') { this.pointInDirection(Math.round(this.game.random() * 360) - 180); return; }
         const p = this._targetXY(what);
         if (!p) return;
-        if (str(what) === '_random_') { this.pointInDirection(Math.round(this.game.random() * 360) - 180); return; }
         const dx = p[0] - this.x, dy = p[1] - this.y;
         this.pointInDirection(90 - (Math.atan2(dy, dx) * 180 / Math.PI));
     }
@@ -371,7 +406,9 @@ class Sprite extends Target {
             yield WAIT;
         }
     }
-    * glideToTarget (secs, what) { const p = this._targetXY(what); if (p) yield * this.glideTo(secs, p[0], p[1]); }
+    // scratch-vm motion_glideto looks the target up again every frame it runs (a random
+    // position draws twice per frame); only the first lookup sets where it goes.
+    * glideToTarget (secs, what) { const p = this._targetXY(what); if (p) yield * this.glideTo(secs, p[0], p[1], () => this._targetXY(what)); }
     ifOnEdgeBounce () {
         const b = this.bounds();
         const dists = [['left', Math.max(0, (STAGE_W / 2) + b.left)], ['top', Math.max(0, (STAGE_H / 2) - b.top)],
@@ -589,6 +626,7 @@ export class Game {
         this.scripts = [];      // {target name, hat, arg, fn}
         this.procs = {};
         this.onAsk = opts.onAsk || null;
+        this.mic = opts.loudness || null;
         this._init();
     }
     _init () {
@@ -635,7 +673,44 @@ export class Game {
         return rgb;
     }
     // --- registration (called by generated code)
-    on (targetName, hat, arg, fn) { this.scripts.push({ target: targetName, hat, arg: arg == null ? null : String(arg), fn }); }
+    on (targetName, hat, arg, fn, pred = null) {
+        this.scripts.push({ target: targetName, hat, arg: arg == null ? null : String(arg), fn, pred });
+        if (hat === 'edge') this._hasEdge = true;
+    }
+    // --- edge-triggered hats (when timer/loudness > value)
+    // scratch-vm Runtime._step evaluates every edge-activated hat before stepping the
+    // threads: topmost sprite first, the stage last, skipping a script whose thread is
+    // still running. A hat fires when its predicate is true and was not true at its
+    // previous evaluation (the first evaluation after the green flag fires if true).
+    _edgeHats () {
+        if (!this._hasEdge) return;
+        const order = [...this.layers].reverse().concat([this.stage]);
+        for (const t of order) {
+            if (!t.alive) continue;
+            for (const sc of this.scripts) {
+                if (sc.hat !== 'edge' || sc.target !== (t.isStage ? '_stage_' : t.name)) continue;
+                if (this.threads.some(th => th.target === t && th.script === sc && !th.done)) continue;
+                const v = bool(sc.pred(t));
+                const had = t.edge.has(sc), old = t.edge.get(sc);
+                t.edge.set(sc, v);
+                if (had ? (!old && v) : v) this.threads.push(new Thread(t, sc, sc.fn(t)));
+            }
+        }
+    }
+    greaterThan (what, value) {
+        const n = num(value);
+        switch (str(what).toLowerCase()) {
+        case 'timer': return this.timer() > n;
+        case 'loudness': return this.loudness() > n;
+        default: return false;
+        }
+    }
+    // Microphone loudness 0..100 as scratch-audio measures it, or -1 without a microphone
+    // (what Scratch reports when there is none). A host may set opts.loudness / this.mic.
+    loudness () {
+        if (this.mic) { const v = this.mic(); return v === null || v === undefined ? -1 : v; }
+        return -1;
+    }
     // --- clock (milliseconds, like scratch-vm; deterministic mode counts frames)
     nowMs () { return this.deterministic ? (this.frame * 1000) / FPS : performance.now(); }
     now () { return this.nowMs() / 1000; }
@@ -717,6 +792,8 @@ export class Game {
         this.stopAll();
         this.stopped = false;
         this.resetTimer();
+        this.stage.edge.clear();
+        for (const s of this.sprites) s.edge.clear();
         return this._start(sc => sc.hat === 'flag', true);
     }
     restart () { this._init(); return this.greenFlag(); }
@@ -777,6 +854,7 @@ export class Game {
         c.lists = Object.fromEntries(Object.entries(src.lists).map(([k, v]) => [k, [...v]]));
         c.effects = { ...src.effects };
         c.pen = { ...src.pen };
+        c.edge = new Map(src.edge);
         this.sprites.push(c);
         // a clone sits directly behind its parent
         this.layers.splice(this.layers.indexOf(src), 0, c);
@@ -865,6 +943,9 @@ export class Game {
     }
     // --- one frame
     step () {
+        // scratch-vm evaluates edge-triggered hats before it refreshes its millisecond
+        // clock for the step, so their `timer` still reads the previous frame's time.
+        this._edgeHats();
         this.frame++;
         const threads = this.threads;
         for (let i = 0; i < threads.length; i++) {

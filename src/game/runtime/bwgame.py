@@ -1157,6 +1157,8 @@ class Target:
         self.volume = 100 if vol is None else vol
         self.effects = {}
         self.alive = True
+        # last value of each edge-triggered hat predicate (scratch-vm _edgeActivatedHatValues)
+        self.edge = {}
 
     @property
     def costume(self):
@@ -1200,6 +1202,17 @@ class Target:
             return
         if not _is_white(s) and _to_number(s) == _to_number(s):
             self.costume_index = _idx(_wrap_clamp(_jsround(_to_number(s)) - 1, 0, n - 1))
+
+    def _target_xy(self, what):
+        w = str_(what)
+        if w == '_mouse_':
+            return [num(self.game.mouse.x), num(self.game.mouse.y)]
+        if w == '_random_':
+            rx = _jsround(STAGE_W * (self.game.random() - 0.5))
+            ry = _jsround(STAGE_H * (self.game.random() - 0.5))
+            return [rx, ry]
+        t = self.game.sprite(w)
+        return [t.x, t.y] if t else None
 
     def set_effect(self, name, v):
         self.effects[str_(name).lower()] = num(v)
@@ -1253,6 +1266,79 @@ class Target:
 class Stage(Target):
     def __init__(self, game, d):
         super().__init__(game, d, True)
+        # scratch-vm's stage target keeps a sprite's defaults; motion reporters read them
+        self.x = 0
+        self.y = 0
+        self.direction = 90
+        self.size = 100
+        self.visible = True
+        self.rotation_style = 'all around'
+        self.draggable = False
+        self.bubble = None
+
+    # Motion, looks and pen blocks on the stage: scratch-vm evaluates their inputs, then
+    # RenderedTarget ignores them (setXY, setDirection, setVisible, setSize return early).
+    def _noop(self, *a):
+        pass
+
+    go_to = set_x = set_y = change_x = change_y = move = point_in_direction = turn_right = turn_left = _noop
+    if_on_edge_bounce = set_rotation_style = show = hide = set_size = change_size = say = think = _noop
+    go_to_front = go_to_back = go_forward = go_backward = pen_down = pen_up = stamp = set_pen_color = _noop
+    set_pen_param = change_pen_param = set_pen_size = change_pen_size = delete_this_clone = _noop
+
+    def get_x(self):
+        return 0
+
+    def get_y(self):
+        return 0
+
+    def get_size(self):
+        return 100
+
+    def next_costume(self):
+        self._set_costume('next costume')
+
+    def switch_costume(self, req):
+        self._set_costume(req)
+
+    def go_to_target(self, what):
+        self._target_xy(what)
+
+    def point_towards(self, what):
+        if str_(what) == '_random_':
+            self.game.random()
+
+    def glide_to(self, secs, *_):
+        dur = 1000 * num(secs)
+        t0 = self.game.now_ms()
+        if dur <= 0:
+            return
+        yield WAIT
+        while self.game.now_ms() - t0 < dur:
+            yield WAIT
+
+    def glide_to_target(self, secs, what):
+        p = self._target_xy(what)
+        if p:
+            yield from self.glide_to(secs)
+
+    def say_for(self, text, secs):
+        yield from self.game.wait(secs)
+
+    def think_for(self, text, secs):
+        yield from self.game.wait(secs)
+
+    def touching(self, what):
+        return False
+
+    def touching_color(self, color):
+        return False
+
+    def color_touching_color(self, mine, other):
+        return False
+
+    def distance_to(self, what):
+        return 10000
 
     def backdrop_number(self):
         return self.costume_number()
@@ -1385,28 +1471,18 @@ class Sprite(Target):
     def turn_left(self, d):
         self.point_in_direction(self.direction - num(d))
 
-    def _target_xy(self, what):
-        w = str_(what)
-        if w == '_mouse_':
-            return [num(self.game.mouse.x), num(self.game.mouse.y)]
-        if w == '_random_':
-            rx = _jsround(STAGE_W * (self.game.random() - 0.5))
-            ry = _jsround(STAGE_H * (self.game.random() - 0.5))
-            return [rx, ry]
-        t = self.game.sprite(w)
-        return [t.x, t.y] if t else None
-
     def go_to_target(self, what):
         p = self._target_xy(what)
         if p:
             self.go_to(p[0], p[1])
 
     def point_towards(self, what):
-        p = self._target_xy(what)
-        if not p:
-            return
+        # scratch-vm draws one random number for a random direction, not a position
         if str_(what) == '_random_':
             self.point_in_direction(_jsround(self.game.random() * 360) - 180)
+            return
+        p = self._target_xy(what)
+        if not p:
             return
         dx = p[0] - self.x
         dy = p[1] - self.y
@@ -1442,9 +1518,11 @@ class Sprite(Target):
             yield WAIT
 
     def glide_to_target(self, secs, what):
+        # scratch-vm motion_glideto looks the target up again every frame it runs (a random
+        # position draws twice per frame); only the first lookup sets where it goes.
         p = self._target_xy(what)
         if p:
-            yield from self.glide_to(secs, p[0], p[1])
+            yield from self.glide_to(secs, p[0], p[1], lambda: self._target_xy(what))
 
     def if_on_edge_bounce(self):
         b = self.bounds()
@@ -1796,13 +1874,14 @@ class Mouse:
 
 
 class Script:
-    __slots__ = ('target', 'hat', 'arg', 'fn')
+    __slots__ = ('target', 'hat', 'arg', 'fn', 'pred')
 
-    def __init__(self, target, hat, arg, fn):
+    def __init__(self, target, hat, arg, fn, pred=None):
         self.target = target
         self.hat = hat
         self.arg = arg
         self.fn = fn
+        self.pred = pred
 
 
 class Thread:
@@ -1827,7 +1906,7 @@ class AskEntry:
 
 class Game:
     def __init__(self, manifest, *, deterministic=True, realtime=False, seed=None, pen=None, audio=None,
-                 on_ask=None, on_error=None, rasters=None):
+                 on_ask=None, on_error=None, rasters=None, loudness=None):
         self.manifest = manifest
         self.rasters = rasters or {}
         self.contract = CONTRACT
@@ -1839,6 +1918,8 @@ class Game:
         self.procs = {}
         self.on_ask = on_ask
         self.on_error = on_error
+        self.mic = loudness
+        self._has_edge = False
         self.current = None
         self.idle = False
         self.stage = None
@@ -1898,8 +1979,52 @@ class Game:
         return rgb
 
     # --- registration (called by generated code)
-    def on(self, target_name, hat, arg, fn):
-        self.scripts.append(Script(target_name, hat, None if arg is None else str_(arg), fn))
+    def on(self, target_name, hat, arg, fn, pred=None):
+        self.scripts.append(Script(target_name, hat, None if arg is None else str_(arg), fn, pred))
+        if hat == 'edge':
+            self._has_edge = True
+
+    # --- edge-triggered hats (when timer/loudness > value)
+    def _edge_hats(self):
+        """scratch-vm Runtime._step evaluates every edge-activated hat before stepping the
+        threads: topmost sprite first, the stage last, skipping a script whose thread is
+        still running. A hat fires when its predicate is true and was not true at its
+        previous evaluation (the first evaluation after the green flag fires if true)."""
+        if not self._has_edge:
+            return
+        order = list(reversed(self.layers)) + [self.stage]
+        for t in order:
+            if not t.alive:
+                continue
+            key = '_stage_' if t.is_stage else t.name
+            for sc in self.scripts:
+                if sc.hat != 'edge' or sc.target != key:
+                    continue
+                if any(th.target is t and th.script is sc and not th.done for th in self.threads):
+                    continue
+                v = bool_(sc.pred(t))
+                had = sc in t.edge
+                old = t.edge.get(sc)
+                t.edge[sc] = v
+                if ((not old) and v) if had else v:
+                    self.threads.append(Thread(t, sc, sc.fn(t)))
+
+    def greater_than(self, what, value):
+        n = num(value)
+        w = str_(what).lower()
+        if w == 'timer':
+            return self.timer() > n
+        if w == 'loudness':
+            return self.loudness() > n
+        return False
+
+    def loudness(self):
+        """Microphone loudness 0..100 as scratch-audio measures it, or -1 without a
+        microphone (what Scratch reports when there is none)."""
+        if self.mic:
+            v = self.mic()
+            return -1 if v is None else v
+        return -1
 
     # --- clock (milliseconds, like scratch-vm; deterministic mode counts frames)
     def now_ms(self):
@@ -2011,6 +2136,9 @@ class Game:
         self.stop_all()
         self.stopped = False
         self.reset_timer()
+        self.stage.edge.clear()
+        for s in self.sprites:
+            s.edge.clear()
         return self._start(lambda sc: sc.hat == 'flag', True)
 
     def restart(self):
@@ -2101,6 +2229,7 @@ class Game:
         c.lists = {k: list(v) for k, v in src.lists.items()}
         c.effects = dict(src.effects)
         c.pen = dict(src.pen)
+        c.edge = dict(src.edge)
         self.sprites.append(c)
         # a clone sits directly behind its parent (JS indexOf -1 → splice(-1) quirk kept)
         i = _index_of(self.layers, src)
@@ -2236,6 +2365,9 @@ class Game:
 
     # --- one frame
     def step(self):
+        # scratch-vm evaluates edge-triggered hats before it refreshes its millisecond
+        # clock for the step, so their `timer` still reads the previous frame's time.
+        self._edge_hats()
         self.frame += 1
         threads = self.threads
         i = 0
