@@ -322,4 +322,42 @@ describe('lab r7a benches behave as documented', { skip: SKIP }, () => {
         assert.ok(ma() < 0.01, 'gate 1 alone below pinch-off: off, gate 2 high or not');
     });
 
+    test('lab-rod-pickup: the base capacitor attenuates the stations and a hand near the rod adds mains hum', () => {
+        const record = (position, hand) => {
+            const x = bench('lab-rod-pickup', withParams({sw: {position}, hand: {position: hand}}));
+            // The emitter bypass capacitor charges during the first 100 ms.
+            // Compare every configuration over the same settled time window.
+            x.run(120);
+            const bias = x.v('q', 'collector');
+            const samples = Array.from({length: 160}, () => {
+                x.run(0.25);
+                return x.v('u', 'vout');
+            });
+            const mean = samples.reduce((sum, value) => sum + value, 0) / samples.length;
+            const amplitude = hz => {
+                let real = 0;
+                let imaginary = 0;
+                samples.forEach((value, i) => {
+                    const phase = 2 * Math.PI * hz * i / 4000;
+                    real += (value - mean) * Math.cos(phase);
+                    imaginary += (value - mean) * Math.sin(phase);
+                });
+                return 2 * Math.hypot(real, imaginary) / samples.length;
+            };
+            return {bias, amplitude, hz: x.tone('spk').hz};
+        };
+        const open = record(0, 0);
+        const bypassed = record(1, 0);
+        const withHand = record(1, 1);
+        near(open.bias, 4.83, 0.15, 'settled preamp collector (V)');
+        for (const [hz, minimum] of [[400, 0.2], [1000, 0.025], [1500, 0.004]]) {
+            const received = open.amplitude(hz);
+            const attenuated = bypassed.amplitude(hz);
+            assert.ok(received > minimum, `received ${hz} Hz audio: ${received} V`);
+            assert.ok(attenuated < 0.1 * received, `bypassed ${hz} Hz audio: ${attenuated} vs ${received} V`);
+        }
+        near(withHand.hz, 50, 5, 'hand close: mains hum (Hz)');
+        assert.ok(withHand.amplitude(50) > 0.2 && withHand.amplitude(50) > 10 * bypassed.amplitude(50),
+            `50 Hz with and without a hand: ${withHand.amplitude(50)} vs ${bypassed.amplitude(50)} V`);
+    });
 });
