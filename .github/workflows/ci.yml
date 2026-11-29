@@ -19,6 +19,7 @@ on:
     branches: [main]
     paths-ignore: ['*.md', 'docs/**.md', 'test/*.md']
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths-ignore: ['*.md', 'docs/**.md', 'test/*.md']
   workflow_dispatch:
 
@@ -38,7 +39,20 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  source:
+    if: github.event_name == 'pull_request' && github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:fast
+
   test:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:build')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:build')) }}
     name: Lint · test · build (${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     # THREE RUNNERS, ONE SUITE. The unit + VM suite outgrew one runner: from
@@ -225,6 +239,7 @@ jobs:
         run: npm run build
 
   browser:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:browser')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:browser')) }}
     name: Browser render tests (WebGL)
     runs-on: ubuntu-latest
     # Headless-WebGL rendering can be environment-flaky; keep it visible but
