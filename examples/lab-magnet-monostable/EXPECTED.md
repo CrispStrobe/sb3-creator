@@ -27,4 +27,3 @@ net potentiometer_6.a V 0.75 +-0.02
 net potentiometer_6.wiper V 0.65 +-0.02
 net npn_13.collector V 0.03 +-0.05
 ```
-

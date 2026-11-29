@@ -27,4 +27,3 @@ net dual_gate_mosfet_5.gate1 V 0.00 +-0.01
 net dual_gate_mosfet_5.drain V 3.61 +-0.05
 net resistor_3.b V 5.27 +-0.05
 ```
-

@@ -27,4 +27,3 @@ net npn_13.collector V 0.09 +-0.05
 net npn_12.collector V 7.20 +-0.1
 net npn_12.base V 0.00 +-0.05
 ```
-

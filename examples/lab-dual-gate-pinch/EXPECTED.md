@@ -27,4 +27,3 @@ net dual_gate_mosfet_5.source V 3.33 +-0.05
 net dual_gate_mosfet_5.gate1 V 3.24 +-0.02
 net dual_gate_mosfet_5.drain V 4.29 +-0.05
 ```
-

@@ -36,4 +36,3 @@ net npn_4.base V 0.68 +-0.02
 net potentiometer_7.a V 4.84 +-0.05
 net npn_16.collector V 7.24 +-0.1
 ```
-

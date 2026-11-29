@@ -27,4 +27,3 @@ net vsource_2.pos V 9.00 +-0.01
 net lm386_11.bypass V 4.50 +-0.05
 net npn_7.emitter V 0.00 +-0.01
 ```
-

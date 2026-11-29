@@ -32,4 +32,3 @@ net vsource_2.pos V 4.50 +-0.01
 net speaker_8.a V 0.00 +-0.01
 net resistor_4.b V 0.00 +-0.01
 ```
-
