@@ -263,12 +263,6 @@
    "toTerminal": "anode"
   },
   {
-   "from": "led2",
-   "fromTerminal": "cathode",
-   "to": "gnd1",
-   "toTerminal": "gnd"
-  },
-  {
    "from": "board",
    "fromTerminal": "P3.2",
    "to": "btn1",
@@ -294,21 +288,9 @@
   },
   {
    "from": "board",
-   "fromTerminal": "P1.1",
-   "to": "r_status",
-   "toTerminal": "a"
-  },
-  {
-   "from": "board",
    "fromTerminal": "GND",
    "to": "gnd1",
    "toTerminal": "gnd"
-  },
-  {
-   "from": "board",
-   "fromTerminal": "GND",
-   "to": "led2",
-   "toTerminal": "cathode"
   },
   {
    "from": "board",
@@ -372,14 +354,26 @@
   },
   {
    "from": "board",
+   "fromTerminal": "P1.4",
+   "to": "r_led",
+   "toTerminal": "a"
+  },
+  {
+   "from": "led1",
+   "fromTerminal": "cathode",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "board",
    "fromTerminal": "P1.0",
-   "to": "led1",
+   "to": "led2",
    "toTerminal": "cathode"
   },
   {
    "from": "vcc1",
    "fromTerminal": "vcc",
-   "to": "r_led",
+   "to": "r_status",
    "toTerminal": "a"
   }
  ],
@@ -420,20 +414,6 @@
    "color": "green"
   },
   {
-   "ref": "bbw:bb1:gen_5",
-   "boardId": "bb1",
-   "a": "a39",
-   "b": "b-58",
-   "color": "black"
-  },
-  {
-   "ref": "bbw:bb2:gen_6",
-   "boardId": "bb2",
-   "a": "b4",
-   "b": "b-4",
-   "color": "black"
-  },
-  {
    "ref": "bbw:bb1:gen_7",
    "boardId": "bb1",
    "a": "g14",
@@ -462,32 +442,11 @@
    "color": "purple"
   },
   {
-   "ref": "bbw:bb1:gen_11",
-   "boardId": "bb1",
-   "a": "g3",
-   "b": "f58",
-   "color": "green"
-  },
-  {
-   "ref": "bbw:bb1:gen_12",
-   "boardId": "bb1",
-   "a": "g4",
-   "b": "b45",
-   "color": "blue"
-  },
-  {
    "ref": "bbw:bb1:gen_13",
    "boardId": "bb1",
    "a": "g22",
    "b": "b-22",
    "color": "black"
-  },
-  {
-   "ref": "bbw:bb1:gen_14",
-   "boardId": "bb1",
-   "a": "h22",
-   "b": "a39",
-   "color": "yellow"
   },
   {
    "ref": "bbw:bb1:gen_15",

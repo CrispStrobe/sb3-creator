@@ -2,7 +2,7 @@
   "note": "Vendored VERDICT for the flat circuit twins. CI cannot recompute the net partition (that needs bw-circuit-ui + bw-board), but it can prove neither file of a pair changed since a run that did. Regenerate with scripts/vendor-flat-partitions.mjs --write.",
   "engine": {
     "repo": "bw-circuit-ui",
-    "sha": "659431ce46a7b6d4ae472182b069ec301aee0df3"
+    "sha": "8ac251f6974554cdd3f474e1f2a602fb2e3aefb4"
   },
   "pairs": 901,
   "entries": [
@@ -4474,25 +4474,25 @@
       "dir": "arduino-05-while-statement",
       "flat": "circuit-flat.arduino-mega.json",
       "twin": "circuit.arduino-mega.json",
-      "flatSha": "a1c3abe8b6c1009db2ac28c6e921096e2ed9a4cbf3f96809e65200ac2a301a8b",
-      "twinSha": "03fd79456eb47183a74c4e1d2735ebc05214f4fd2baf1ee0948834ca5be54adb",
-      "partitionSha": "435b85c542fb926e450af186c00a68a3602c8d911e2cb5b63a0a6688fa1f04a1"
+      "flatSha": "bee0e0cd018baa83da75ae90de26a4ba080dbb3db99cf3d9165a56c7e8fc7502",
+      "twinSha": "c6dc7931e0ab901e75663e8a78251ddcaee772ff54deea8a09447710dc9600c8",
+      "partitionSha": "e4aa1e214bb36992f0447661f4422f7e0674798ef89d1cdf84150b075e72468a"
     },
     {
       "dir": "arduino-05-while-statement",
       "flat": "circuit-flat.arduino-nano.json",
       "twin": "circuit.arduino-nano.json",
-      "flatSha": "94dbaebd30ed4d92b168289121b911b6db3e3726c78a581438c3ab377f0565d1",
-      "twinSha": "cb2be48a33633729908a51376e6bb3a57c781d95e4a435010b97a29bdbc58b63",
-      "partitionSha": "67dbec927785bc1d039d6b21c051347c6e1438282b251077928037273bd10bef"
+      "flatSha": "00c4befcfa983ec291adca748b52f8242bb1e6fda5b25d5dcf876eead77ba7dd",
+      "twinSha": "7af8d258ecba701ecf5c112d58a24bf228215c31309f2923933ba177015f13a3",
+      "partitionSha": "5f033c4b2ccebeaa0e21b64be3b9881a3cc94f56cf96b62bb4e8358212b5f961"
     },
     {
       "dir": "arduino-05-while-statement",
       "flat": "circuit-flat.atmega168p.json",
       "twin": "circuit.atmega168p.json",
-      "flatSha": "f4000afc71ca2d10853413e42db8cbcddc1d95df87be0ae57e08f524fd268c99",
-      "twinSha": "28cc85fb9e860c8cd6b7e8e8f80c01d63bcbe6d1045b468b331c1ef6c6236765",
-      "partitionSha": "67dbec927785bc1d039d6b21c051347c6e1438282b251077928037273bd10bef"
+      "flatSha": "de8eba1349359702e0dce979c28a90ee6d390dd36229f83e4fd6779de65c8c59",
+      "twinSha": "0fd38036c976414d8a0b965c361e1ee7d572f62ff04d8188ab2ed5b1e2051258",
+      "partitionSha": "5f033c4b2ccebeaa0e21b64be3b9881a3cc94f56cf96b62bb4e8358212b5f961"
     },
     {
       "dir": "arduino-05-while-statement",
@@ -4506,17 +4506,17 @@
       "dir": "arduino-05-while-statement",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
-      "flatSha": "393c1ad0dabbdb90d7c6b206829be059ca18bee8e1202e47b7bf11dfa1583837",
-      "twinSha": "1e30a550a2d8b2816917fa58019b6b975be9f205c0993193cb49ab9006f58363",
-      "partitionSha": "86af6c3c19af17f72f6d072e2a118698a8c02528bc1eae9e2e6c954e56a3ce2b"
+      "flatSha": "c2282c4828d2a1872a492801b61c6f0483f03d84998d273a6e9bddf18a398161",
+      "twinSha": "eb3bfd73dff4737646b4caaacaf3048bf174eea16785532a09ad040073dabab6",
+      "partitionSha": "5206bc06c67a7fad8823c556514c8ec0e3c15b7bb360fac57996ea9399928978"
     },
     {
       "dir": "arduino-05-while-statement",
       "flat": "circuit-flat.stc12c5a60s2.json",
       "twin": "circuit.stc12c5a60s2.json",
-      "flatSha": "b54cbc2cc7be65f569df2aa703cee527f09fc63e773c7b709e2270e8d4d4c87e",
-      "twinSha": "f7ef640540a5b5ca6febcdd6a2ef1f235a4037455063f31ff5175d84f8d8a040",
-      "partitionSha": "01a67cf680a94f6eb5fffdecea9e9be6974a974b50002ef249e088da31d5eb5b"
+      "flatSha": "8e5d53970baf3e688228abc6771abdb6e55532da9fac4f24407739234ad8e7af",
+      "twinSha": "f03faf11ea5f966d8d265ab8916a4be5ce46f4ceee65b19e5749b8538f3a307e",
+      "partitionSha": "3cc20ea3beb822b73b6e522eee1ce68b9daf77964c55b23c0449607a6ca4acaa"
     },
     {
       "dir": "arduino-05-while-statement",
@@ -6603,7 +6603,7 @@
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "d10d7b35dc2a93ae3e05248c5a1ed8b4982274a31176d31fb2e5143bea9cc72f",
-      "twinSha": "2137d25d99f17d747b6226240dd9adabe7715793ceff3b6402552e60b67773bb",
+      "twinSha": "e4f1870cd9a69fb8b832c2936b56ebd97288dc814657726bc128de9c68677930",
       "partitionSha": "6c27741633c7451615896836c100219aea850d1e30bfa9fc60deb988615d1baf"
     },
     {
@@ -7211,7 +7211,7 @@
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "56dad6fac1572d355ea570176f19c018ba6fc95d677ed2497dcd37caf5a781f5",
-      "twinSha": "bf816fd1ed8e811c2617ecb24409c9fdd4a3128e66e7cf621237f28f459e86ed",
+      "twinSha": "6f5034f0cc655823016dd8ce9b5e67c69e4fec61a6e9cc70d288485a6284057a",
       "partitionSha": "6d3fe6c425d1b89f476bf675ed35e9fb03cb89250c3d67d2b80eb426a83d8fe8"
     }
   ]

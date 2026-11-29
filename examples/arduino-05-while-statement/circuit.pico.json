@@ -292,13 +292,13 @@
   },
   {
    "from": "board",
-   "fromTerminal": "gp25",
+   "fromTerminal": "gp15",
    "to": "r_led",
    "toTerminal": "a"
   },
   {
    "from": "board",
-   "fromTerminal": "gp15",
+   "fromTerminal": "gp25",
    "to": "r_status",
    "toTerminal": "a"
   },
@@ -458,13 +458,6 @@
    "a": "h12",
    "b": "b33",
    "color": "purple"
-  },
-  {
-   "ref": "bbw:bb1:gen_11",
-   "boardId": "bb1",
-   "a": "b22",
-   "b": "b45",
-   "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_12",
