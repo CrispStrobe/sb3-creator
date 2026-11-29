@@ -13,17 +13,17 @@ Measured on the engine (`--set charge=1`, then at t = 2.9 s
 | 0.1 s | 0.48 V | 0.00 mA |
 | 1.0 s | 3.16 V | 0.00 mA |
 | 2.9 s | 4.72 V | 0.00 mA |
-| 3.0 s | 4.47 V | 2.44 mA |
-| 3.5 s | 3.50 V | 1.49 mA |
-| 4.0 s | 2.92 V | 0.91 mA |
-| 5.0 s | 2.34 V | 0.34 mA |
-| 7.0 s | 2.05 V | 0.05 mA |
+| 3.0 s | 4.44 V | 2.71 mA |
+| 3.5 s | 3.37 V | 1.67 mA |
+| 4.0 s | 2.71 V | 1.03 mA |
+| 5.0 s | 2.03 V | 0.41 mA |
+| 7.0 s | 1.63 V | 0.09 mA |
 
 Charging time constant is 1 kΩ × 1000 µF = **1 s**, which the 0.1 s / 1.0 s rows
-follow (63 % of 5 V after one τ). The discharge is *not* a clean exponential: the
-LED stops conducting near its 2 V forward voltage, so the curve flattens against
-that floor instead of reaching 0 V — visible in the last two rows, where the
-voltage has almost stopped falling and the current has all but gone.
+follow (63 % of 5 V after one τ). During discharge, both the capacitor voltage and the LED
+current fall. The LED's current drops sharply as the capacitor approaches its
+nominal forward voltage. The diode model still carries a small current below
+that voltage, so the final part of the discharge is slower.
 
 ```assert
 # Charge/discharge circuit: supply 5V, tau = 1k * 1000uF = 1s
@@ -34,7 +34,7 @@ net src.pos V 5.00 +-0.01
 > **Engine provenance.** The measured numbers on this page were last held against
 > `bw-board@027bf7b` and `bw-circuit-ui@659431c` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
-> **4 of this page's 37** numeric claims against that engine
+> **3 of this page's 35** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;
 > `node scripts/expected-claim-census.mjs pc29-capacitor-discharge` prints them one by one.
 <!-- engine-provenance -->

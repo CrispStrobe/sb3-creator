@@ -40,6 +40,6 @@ The input is at 100 Hz, well above the cutoff of 15.9 Hz (ratio f/fc = 6.3).
 5. The scope reveals the difference between input and output waveforms
 
 ```assert
-# Function generator DC offset (5Vpp sine midpoint at t=1ms)
-net fg1.vcc V 2.50 +-2.60
+# 100 Hz sine evaluated at t = 1 ms
+net fg1.pos V 3.97 +-0.05
 ```
