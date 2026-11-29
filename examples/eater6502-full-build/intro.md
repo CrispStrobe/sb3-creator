@@ -9,6 +9,8 @@ The complete Ben Eater 6502 breadboard computer with the BeebEater peripheral wi
 
 This is the same circuit that runs BeebEater (chelsea6502, MIT) — and later, the shippable MIT MS-BASIC ROM.
 
+Open this example from Circuit and click Run. The LCD displays `HI BRICKWRIGHT`. The editable Code example sends a counter to the ACIA serial console.
+
 ## Try this
 1. Run the smoke program — the ACIA serial console counts from 0 to 255.
 2. Press reset — the counter restarts from 0.

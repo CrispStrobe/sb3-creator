@@ -5882,6 +5882,7 @@
     "difficulty": 2,
     "files": {
       "program": "i8086-blink/program.bw",
+      "rom": "i8086-blink/rom.bin",
       "circuit": "i8086-blink/circuit.json",
       "expected": "i8086-blink/EXPECTED.md",
       "intro": "i8086-blink/intro.md",

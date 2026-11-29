@@ -299,7 +299,27 @@ const VDP_HELLO = asm(0x8000, (a) => {
     a.abs(0x4C, 'spin');                    // JMP spin — the VDP scans by itself
 });
 
+// 8255 at $60; mode 0, port B output. Blink PB0 in both the
+// editable Blocks program and the ROM used by the hardware debugger.
+function i8086BlinkRom() {
+    const rom = new Uint8Array(0x8000);
+    rom.set([
+        0xfa,                         // CLI
+        0xb0, 0x99, 0xe6, 0x63,       // MOV AL,99h; OUT 63h,AL
+        0x30, 0xc0,                   // XOR AL,AL
+        0x34, 0x01, 0xe6, 0x61,       // blink: XOR AL,1; OUT 61h,AL
+        0xba, 0x03, 0x00,             // MOV DX,3
+        0xb9, 0xc0, 0xb6,             // delay: MOV CX,46784
+        0xe2, 0xfe,                   // spin: LOOP spin (~500 ms at 4.77 MHz)
+        0x4a, 0x75, 0xf8,             // DEC DX; JNZ delay
+        0xeb, 0xef,                   // JMP blink
+    ]);
+    rom.set([0xea, 0, 0, 0, 0xf8], 0x7ff0); // Reset jumps to F800:0000.
+    return rom;
+}
+
 export const IMAGES = [
+    { example: 'i8086-blink', file: 'rom.bin', bytes: i8086BlinkRom },
     { example: 'eater6502-blink', file: 'rom.bin', bytes: () => eaterRom(EATER_BLINK) },
     { example: 'eater6502-vdp-hello', file: 'rom.bin', bytes: () => eaterRom(VDP_HELLO) },
     { example: 'z80-pd-bench', file: 'rom.bin', bytes: () => z80Rom(Z80_PD_WALK) },

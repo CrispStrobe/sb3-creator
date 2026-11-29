@@ -37,6 +37,28 @@ const index = JSON.parse(readFileSync(join(EXAMPLES, 'index.json'), 'utf8'));
 const entryFor = (id) => (Array.isArray(index) ? index : index.examples).find((e) => e.id === id);
 
 describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
+    test('the seated 8086 bench boots and toggles only port B bit 0', async () => {
+        const { extract8086Machine } = await import(join(BOARD, 'src', 'i8086-extract.js'));
+        const { I8086Machine } = await import(join(BOARD, 'src', 'i8086-machine.js'));
+        const { files } = entryFor('i8086-blink');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, files.circuit), 'utf8'));
+        for (const part of circuit.parts.filter(p => !['breadboard', 'vcc', 'gnd'].includes(p.kind))) {
+            assert.ok(part.seat, `${part.id} belongs on a breadboard`);
+        }
+        const config = extract8086Machine(circuit);
+        assert.ok(config.ok, config.reasons.join(', '));
+        const machine = new I8086Machine({clockHz: 4_772_727, ...config});
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, files.rom)));
+        machine.loadRom(rom, 0x100000 - rom.length);
+        machine.reset();
+        for (const [ms, value] of [[250, 1], [750, 0], [1250, 1], [1750, 0]]) {
+            machine.advanceToMs(ms);
+            const port = machine.outputPoints().find(point => point.chip === 'ppi86' && point.port === 'b');
+            assert.equal(port.dir, 255);
+            assert.equal(port.value, value, `PB0 at ${ms} ms`);
+        }
+    });
+
     test('eater6502-blink ships a ROM, and the index declares it', () => {
         const e = entryFor('eater6502-blink');
         assert.ok(e, 'eater6502-blink is not in the catalog');
@@ -211,6 +233,9 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         // would prove nothing about either.
         const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
         const circuit = JSON.parse(readFileSync(join(EXAMPLES, 'z80-pd-bench', 'circuit.json'), 'utf8'));
+        for (const part of circuit.parts.filter(p => !['breadboard', 'vcc', 'gnd'].includes(p.kind))) {
+            assert.ok(part.seat, `${part.id} belongs on a breadboard`);
+        }
         const machine = extractZ80Machine(circuit);
         assert.ok(machine.ok, `extraction failed: ${machine.reasons.join('; ')}`);
         const latch = machine.ports.find((p) => p.kind === 'latch');

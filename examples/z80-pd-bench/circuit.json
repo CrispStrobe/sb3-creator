@@ -20,6 +20,24 @@
    "rotation": 0
   },
   {
+   "id": "bb3",
+   "kind": "breadboard",
+   "params": {},
+   "terminals": [],
+   "x": 470,
+   "y": 1050,
+   "rotation": 0
+  },
+  {
+   "id": "bb4",
+   "kind": "breadboard",
+   "params": {},
+   "terminals": [],
+   "x": 470,
+   "y": 1410,
+   "rotation": 0
+  },
+  {
    "id": "cpu",
    "kind": "z80",
    "x": 64,
@@ -335,25 +353,94 @@
    "id": "ior1",
    "kind": "74hc32",
    "params": {},
-   "x": 900,
-   "y": 950,
-   "rotation": 0
+   "x": 456,
+   "y": 1069,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb3",
+    "leadMap": {
+     "1a": "f31",
+     "1b": "f32",
+     "1y": "f33",
+     "2a": "f34",
+     "2b": "f35",
+     "2y": "f36",
+     "gnd": "f37",
+     "3y": "e37",
+     "3a": "e36",
+     "3b": "e35",
+     "4y": "e34",
+     "4a": "e33",
+     "4b": "e32",
+     "vcc": "e31"
+    }
+   }
   },
   {
    "id": "latch1",
    "kind": "74hc374",
    "params": {},
-   "x": 1050,
-   "y": 950,
-   "rotation": 0
+   "x": 64,
+   "y": 1069,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb3",
+    "leadMap": {
+     "oeb": "f3",
+     "q0": "f4",
+     "d0": "f5",
+     "d1": "f6",
+     "q1": "f7",
+     "q2": "f8",
+     "d2": "f9",
+     "d3": "f10",
+     "q3": "f11",
+     "gnd": "f12",
+     "clk": "e12",
+     "q4": "e11",
+     "d4": "e10",
+     "d5": "e9",
+     "q5": "e8",
+     "q6": "e7",
+     "d6": "e6",
+     "d7": "e5",
+     "q7": "e4",
+     "vcc": "e3"
+    }
+   }
   },
   {
    "id": "in1",
    "kind": "74hc244",
    "params": {},
-   "x": 900,
-   "y": 1120,
-   "rotation": 0
+   "x": 260,
+   "y": 1069,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb3",
+    "leadMap": {
+     "1oeb": "f17",
+     "1a0": "f18",
+     "2y3": "f19",
+     "1a1": "f20",
+     "2y2": "f21",
+     "1a2": "f22",
+     "2y1": "f23",
+     "1a3": "f24",
+     "2y0": "f25",
+     "gnd": "f26",
+     "2a0": "e26",
+     "1y3": "e25",
+     "2a1": "e24",
+     "1y2": "e23",
+     "2a2": "e22",
+     "1y1": "e21",
+     "2a3": "e20",
+     "1y0": "e19",
+     "2oeb": "e18",
+     "vcc": "e17"
+    }
+   }
   },
   {
    "id": "dip1",
@@ -361,9 +448,22 @@
    "params": {
     "switches": 5
    },
-   "x": 740,
-   "y": 1120,
-   "rotation": 0
+   "x": 610,
+   "y": 1069,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb3",
+    "leadMap": {
+     "s0_a": "f42",
+     "s1_a": "f43",
+     "s2_a": "f44",
+     "s3_a": "f45",
+     "s0_b": "e42",
+     "s1_b": "e43",
+     "s2_b": "e44",
+     "s3_b": "e45"
+    }
+   }
   },
   {
    "id": "lr0",
@@ -371,17 +471,31 @@
    "params": {
     "ohms": 220
    },
-   "x": 1050,
-   "y": 1050,
-   "rotation": 0
+   "x": 722,
+   "y": 975,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb3",
+    "leadMap": {
+     "a": "a50",
+     "b": "a54"
+    }
+   }
   },
   {
    "id": "led0",
    "kind": "led",
    "params": {},
-   "x": 1050,
-   "y": 1120,
-   "rotation": 0
+   "x": 736,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "anode": "a51",
+     "cathode": "a52"
+    }
+   }
   },
   {
    "id": "lr1",
@@ -389,17 +503,31 @@
    "params": {
     "ohms": 220
    },
-   "x": 1105,
-   "y": 1050,
-   "rotation": 0
+   "x": 806,
+   "y": 975,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb3",
+    "leadMap": {
+     "a": "a56",
+     "b": "a60"
+    }
+   }
   },
   {
    "id": "led1",
    "kind": "led",
    "params": {},
-   "x": 1105,
-   "y": 1120,
-   "rotation": 0
+   "x": 792,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "anode": "a55",
+     "cathode": "a56"
+    }
+   }
   },
   {
    "id": "lr2",
@@ -407,17 +535,31 @@
    "params": {
     "ohms": 220
    },
-   "x": 1160,
-   "y": 1050,
-   "rotation": 0
+   "x": 722,
+   "y": 1069,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb3",
+    "leadMap": {
+     "a": "f50",
+     "b": "f54"
+    }
+   }
   },
   {
    "id": "led2",
    "kind": "led",
    "params": {},
-   "x": 1160,
-   "y": 1120,
-   "rotation": 0
+   "x": 848,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "anode": "a59",
+     "cathode": "a60"
+    }
+   }
   },
   {
    "id": "lr3",
@@ -425,17 +567,31 @@
    "params": {
     "ohms": 220
    },
-   "x": 1215,
-   "y": 1050,
-   "rotation": 0
+   "x": 806,
+   "y": 1069,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb3",
+    "leadMap": {
+     "a": "f56",
+     "b": "f60"
+    }
+   }
   },
   {
    "id": "led3",
    "kind": "led",
    "params": {},
-   "x": 1215,
-   "y": 1120,
-   "rotation": 0
+   "x": 64,
+   "y": 1429,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "anode": "f3",
+     "cathode": "f4"
+    }
+   }
   },
   {
    "id": "lr4",
@@ -443,17 +599,31 @@
    "params": {
     "ohms": 220
    },
-   "x": 1270,
-   "y": 1050,
-   "rotation": 0
+   "x": 64,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "a": "a3",
+     "b": "a7"
+    }
+   }
   },
   {
    "id": "led4",
    "kind": "led",
    "params": {},
-   "x": 1270,
-   "y": 1120,
-   "rotation": 0
+   "x": 120,
+   "y": 1429,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "anode": "f7",
+     "cathode": "f8"
+    }
+   }
   },
   {
    "id": "lr5",
@@ -461,17 +631,31 @@
    "params": {
     "ohms": 220
    },
-   "x": 1325,
-   "y": 1050,
-   "rotation": 0
+   "x": 148,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "a": "a9",
+     "b": "a13"
+    }
+   }
   },
   {
    "id": "led5",
    "kind": "led",
    "params": {},
-   "x": 1325,
-   "y": 1120,
-   "rotation": 0
+   "x": 176,
+   "y": 1429,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "anode": "f11",
+     "cathode": "f12"
+    }
+   }
   },
   {
    "id": "lr6",
@@ -479,17 +663,31 @@
    "params": {
     "ohms": 220
    },
-   "x": 1380,
-   "y": 1050,
-   "rotation": 0
+   "x": 232,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "a": "a15",
+     "b": "a19"
+    }
+   }
   },
   {
    "id": "led6",
    "kind": "led",
    "params": {},
-   "x": 1380,
-   "y": 1120,
-   "rotation": 0
+   "x": 232,
+   "y": 1429,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "anode": "f15",
+     "cathode": "f16"
+    }
+   }
   },
   {
    "id": "lr7",
@@ -497,17 +695,31 @@
    "params": {
     "ohms": 220
    },
-   "x": 1435,
-   "y": 1050,
-   "rotation": 0
+   "x": 316,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "a": "a21",
+     "b": "a25"
+    }
+   }
   },
   {
    "id": "led7",
    "kind": "led",
    "params": {},
-   "x": 1435,
-   "y": 1120,
-   "rotation": 0
+   "x": 288,
+   "y": 1429,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "anode": "f19",
+     "cathode": "f20"
+    }
+   }
   },
   {
    "id": "pd0",
@@ -515,9 +727,16 @@
    "params": {
     "ohms": 10000
    },
-   "x": 740,
-   "y": 1220,
-   "rotation": 0
+   "x": 400,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "a": "a27",
+     "b": "a31"
+    }
+   }
   },
   {
    "id": "pd1",
@@ -525,9 +744,16 @@
    "params": {
     "ohms": 10000
    },
-   "x": 795,
-   "y": 1220,
-   "rotation": 0
+   "x": 484,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "a": "a33",
+     "b": "a37"
+    }
+   }
   },
   {
    "id": "pd2",
@@ -535,9 +761,16 @@
    "params": {
     "ohms": 10000
    },
-   "x": 850,
-   "y": 1220,
-   "rotation": 0
+   "x": 568,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "a": "a39",
+     "b": "a43"
+    }
+   }
   },
   {
    "id": "pd3",
@@ -545,9 +778,16 @@
    "params": {
     "ohms": 10000
    },
-   "x": 905,
-   "y": 1220,
-   "rotation": 0
+   "x": 652,
+   "y": 1335,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb4",
+    "leadMap": {
+     "a": "a45",
+     "b": "a49"
+    }
+   }
   }
  ],
  "wires": [
@@ -1604,6 +1844,36 @@
    "fromTerminal": "2a3",
    "to": "gnd1",
    "toTerminal": "gnd"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": {
+    "board": "bb3",
+    "hole": "t+2"
+   },
+   "color": "red",
+   "genPower": true
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb3",
+    "hole": "b-2"
+   },
+   "color": "black",
+   "genPower": true
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb4",
+    "hole": "b-3"
+   },
+   "color": "black",
+   "genPower": true
   }
  ],
  "holeWires": [
@@ -2236,6 +2506,300 @@
    "a": "a33",
    "b": "t+33",
    "color": "red"
+  },
+  {
+   "ref": "bbw:bb3:gen_0",
+   "boardId": "bb3",
+   "a": "g33",
+   "b": "a12",
+   "color": "green"
+  },
+  {
+   "ref": "bbw:bb3:gen_1",
+   "boardId": "bb3",
+   "a": "g36",
+   "b": "g17",
+   "color": "blue"
+  },
+  {
+   "ref": "bbw:bb3:gen_2",
+   "boardId": "bb3",
+   "a": "h36",
+   "b": "a18",
+   "color": "yellow"
+  },
+  {
+   "ref": "bbw:bb3:gen_3",
+   "boardId": "bb3",
+   "a": "a31",
+   "b": "t+31",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb3:gen_4",
+   "boardId": "bb3",
+   "a": "g37",
+   "b": "b-37",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_5",
+   "boardId": "bb3",
+   "a": "a3",
+   "b": "t+3",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb3:gen_6",
+   "boardId": "bb3",
+   "a": "g12",
+   "b": "b-12",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_7",
+   "boardId": "bb3",
+   "a": "g3",
+   "b": "b-3",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_8",
+   "boardId": "bb3",
+   "a": "a17",
+   "b": "t+17",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb3:gen_9",
+   "boardId": "bb3",
+   "a": "g26",
+   "b": "b-26",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_10",
+   "boardId": "bb3",
+   "a": "g4",
+   "b": "b50",
+   "color": "orange"
+  },
+  {
+   "ref": "bbw:bb4:gen_11",
+   "boardId": "bb4",
+   "a": "b52",
+   "b": "b-52",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_12",
+   "boardId": "bb3",
+   "a": "g7",
+   "b": "b56",
+   "color": "purple"
+  },
+  {
+   "ref": "bbw:bb4:gen_13",
+   "boardId": "bb4",
+   "a": "b56",
+   "b": "b-56",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_14",
+   "boardId": "bb3",
+   "a": "g8",
+   "b": "g50",
+   "color": "green"
+  },
+  {
+   "ref": "bbw:bb4:gen_15",
+   "boardId": "bb4",
+   "a": "b60",
+   "b": "b-60",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_16",
+   "boardId": "bb3",
+   "a": "g11",
+   "b": "g56",
+   "color": "blue"
+  },
+  {
+   "ref": "bbw:bb4:gen_17",
+   "boardId": "bb4",
+   "a": "g4",
+   "b": "b-4",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb4:gen_18",
+   "boardId": "bb4",
+   "a": "b7",
+   "b": "g7",
+   "color": "yellow"
+  },
+  {
+   "ref": "bbw:bb4:gen_19",
+   "boardId": "bb4",
+   "a": "g8",
+   "b": "b-8",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb4:gen_20",
+   "boardId": "bb4",
+   "a": "b13",
+   "b": "g11",
+   "color": "orange"
+  },
+  {
+   "ref": "bbw:bb4:gen_21",
+   "boardId": "bb4",
+   "a": "g12",
+   "b": "b-12",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb4:gen_22",
+   "boardId": "bb4",
+   "a": "b19",
+   "b": "g15",
+   "color": "purple"
+  },
+  {
+   "ref": "bbw:bb4:gen_23",
+   "boardId": "bb4",
+   "a": "g16",
+   "b": "b-16",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb4:gen_24",
+   "boardId": "bb4",
+   "a": "b25",
+   "b": "g19",
+   "color": "green"
+  },
+  {
+   "ref": "bbw:bb4:gen_25",
+   "boardId": "bb4",
+   "a": "g20",
+   "b": "b-20",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_26",
+   "boardId": "bb3",
+   "a": "g42",
+   "b": "t+42",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb3:gen_27",
+   "boardId": "bb3",
+   "a": "a42",
+   "b": "g18",
+   "color": "blue"
+  },
+  {
+   "ref": "bbw:bb4:gen_28",
+   "boardId": "bb4",
+   "a": "b31",
+   "b": "b-31",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_29",
+   "boardId": "bb3",
+   "a": "g43",
+   "b": "t+43",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb3:gen_30",
+   "boardId": "bb3",
+   "a": "a43",
+   "b": "g20",
+   "color": "yellow"
+  },
+  {
+   "ref": "bbw:bb4:gen_31",
+   "boardId": "bb4",
+   "a": "b37",
+   "b": "b-37",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_32",
+   "boardId": "bb3",
+   "a": "g44",
+   "b": "t+44",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb3:gen_33",
+   "boardId": "bb3",
+   "a": "a44",
+   "b": "g22",
+   "color": "orange"
+  },
+  {
+   "ref": "bbw:bb4:gen_34",
+   "boardId": "bb4",
+   "a": "b43",
+   "b": "b-43",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_35",
+   "boardId": "bb3",
+   "a": "g45",
+   "b": "t+45",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb3:gen_36",
+   "boardId": "bb3",
+   "a": "a45",
+   "b": "g24",
+   "color": "purple"
+  },
+  {
+   "ref": "bbw:bb4:gen_37",
+   "boardId": "bb4",
+   "a": "b49",
+   "b": "b-49",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_38",
+   "boardId": "bb3",
+   "a": "a26",
+   "b": "b-26",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_39",
+   "boardId": "bb3",
+   "a": "a24",
+   "b": "b-24",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_40",
+   "boardId": "bb3",
+   "a": "a22",
+   "b": "b-22",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb3:gen_41",
+   "boardId": "bb3",
+   "a": "a20",
+   "b": "b-20",
+   "color": "black"
   }
  ]
 }
