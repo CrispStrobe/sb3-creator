@@ -28,7 +28,46 @@
     {
       "id": "ferrite_coil_3",
       "kind": "ferrite_coil",
-      "params": {},
+      "params": {
+        "stations": [
+          {
+            "id": "loc612",
+            "name": "Local 612 kHz",
+            "hz": 612000,
+            "fieldVPerM": 1,
+            "depth": 0.5,
+            "bearingDeg": 0,
+            "audio": {
+              "type": "tone",
+              "hz": 400
+            }
+          },
+          {
+            "id": "reg810",
+            "name": "Regional 810 kHz",
+            "hz": 810000,
+            "fieldVPerM": 0.3,
+            "depth": 0.5,
+            "bearingDeg": 0,
+            "audio": {
+              "type": "tone",
+              "hz": 1000
+            }
+          },
+          {
+            "id": "far1215",
+            "name": "Distant 1215 kHz",
+            "hz": 1215000,
+            "fieldVPerM": 0.1,
+            "depth": 0.5,
+            "bearingDeg": 0,
+            "audio": {
+              "type": "tone",
+              "hz": 1500
+            }
+          }
+        ]
+      },
       "x": 142,
       "y": 345,
       "rotation": 0,
@@ -141,7 +180,7 @@
       "id": "resistor_8",
       "kind": "resistor",
       "params": {
-        "ohms": 470000
+        "ohms": 4700
       },
       "x": 268,
       "y": 345,
@@ -162,7 +201,7 @@
       "id": "resistor_9",
       "kind": "resistor",
       "params": {
-        "ohms": 4700
+        "ohms": 1000
       },
       "x": 268,
       "y": 495,
@@ -180,20 +219,41 @@
       ]
     },
     {
-      "id": "npn_10",
-      "kind": "npn",
+      "id": "resistor_10",
+      "kind": "resistor",
       "params": {
-        "beta": 100
+        "ohms": 4700
       },
-      "x": 338,
+      "x": 352,
       "y": 345,
       "rotation": 0,
       "seat": {
         "boardId": "breadboard_1",
         "leadMap": {
-          "emitter": "a18",
-          "base": "a19",
-          "collector": "a20"
+          "a": "a18",
+          "b": "a22"
+        }
+      },
+      "terminals": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "npn_11",
+      "kind": "npn",
+      "params": {
+        "beta": 100
+      },
+      "x": 338,
+      "y": 495,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "emitter": "j18",
+          "base": "j19",
+          "collector": "j20"
         }
       },
       "terminals": [
@@ -203,19 +263,40 @@
       ]
     },
     {
-      "id": "polarized_cap_11",
-      "kind": "polarized_cap",
+      "id": "resistor_12",
+      "kind": "resistor",
       "params": {
-        "farads": 0.000001
+        "ohms": 1000
       },
-      "x": 338,
+      "x": 408,
       "y": 495,
       "rotation": 0,
       "seat": {
         "boardId": "breadboard_1",
         "leadMap": {
-          "pos": "j18",
-          "neg": "j20"
+          "a": "j22",
+          "b": "j26"
+        }
+      },
+      "terminals": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "polarized_cap_13",
+      "kind": "polarized_cap",
+      "params": {
+        "farads": 0.0001
+      },
+      "x": 422,
+      "y": 345,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "pos": "a24",
+          "neg": "a26"
         }
       },
       "terminals": [
@@ -224,21 +305,42 @@
       ]
     },
     {
-      "id": "potentiometer_12",
-      "kind": "potentiometer",
+      "id": "polarized_cap_14",
+      "kind": "polarized_cap",
       "params": {
-        "ohms": 10000,
-        "position": 1
+        "farads": 0.000001
       },
-      "x": 408,
+      "x": 478,
       "y": 345,
       "rotation": 0,
       "seat": {
         "boardId": "breadboard_1",
         "leadMap": {
-          "a": "a22",
-          "wiper": "a24",
-          "b": "a26"
+          "pos": "a28",
+          "neg": "a30"
+        }
+      },
+      "terminals": [
+        "pos",
+        "neg"
+      ]
+    },
+    {
+      "id": "potentiometer_15",
+      "kind": "potentiometer",
+      "params": {
+        "ohms": 10000,
+        "position": 1
+      },
+      "x": 548,
+      "y": 345,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "a": "a32",
+          "wiper": "a34",
+          "b": "a36"
         }
       },
       "terminals": [
@@ -248,23 +350,44 @@
       ]
     },
     {
-      "id": "lm386_13",
+      "id": "capacitor_16",
+      "kind": "capacitor",
+      "params": {
+        "farads": 1e-8
+      },
+      "x": 471,
+      "y": 495,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "a": "j28",
+          "b": "j29"
+        }
+      },
+      "terminals": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "lm386_17",
       "kind": "lm386",
       "params": {},
-      "x": 485,
+      "x": 625,
       "y": 420,
       "rotation": 0,
       "seat": {
         "boardId": "breadboard_1",
         "leadMap": {
-          "gain1": "f28",
-          "inn": "f29",
-          "inp": "f30",
-          "gnd": "f31",
-          "vout": "e31",
-          "vs": "e30",
-          "bypass": "e29",
-          "gain8": "e28"
+          "gain1": "f38",
+          "inn": "f39",
+          "inp": "f40",
+          "gnd": "f41",
+          "vout": "e41",
+          "vs": "e40",
+          "bypass": "e39",
+          "gain8": "e38"
         }
       },
       "terminals": [
@@ -279,19 +402,19 @@
       ]
     },
     {
-      "id": "polarized_cap_14",
+      "id": "polarized_cap_18",
       "kind": "polarized_cap",
       "params": {
         "farads": 0.00022
       },
-      "x": 548,
+      "x": 688,
       "y": 345,
       "rotation": 0,
       "seat": {
         "boardId": "breadboard_1",
         "leadMap": {
-          "pos": "a33",
-          "neg": "a35"
+          "pos": "a43",
+          "neg": "a45"
         }
       },
       "terminals": [
@@ -300,94 +423,10 @@
       ]
     },
     {
-      "id": "speaker_15",
+      "id": "speaker_19",
       "kind": "speaker",
       "params": {
         "ohms": 8
-      },
-      "x": 548,
-      "y": 495,
-      "rotation": 0,
-      "seat": {
-        "boardId": "breadboard_1",
-        "leadMap": {
-          "a": "j33",
-          "b": "j35"
-        }
-      },
-      "terminals": [
-        "a",
-        "b"
-      ]
-    },
-    {
-      "id": "polarized_cap_16",
-      "kind": "polarized_cap",
-      "params": {
-        "farads": 0.0001
-      },
-      "x": 604,
-      "y": 345,
-      "rotation": 0,
-      "seat": {
-        "boardId": "breadboard_1",
-        "leadMap": {
-          "pos": "a37",
-          "neg": "a39"
-        }
-      },
-      "terminals": [
-        "pos",
-        "neg"
-      ]
-    },
-    {
-      "id": "resistor_17",
-      "kind": "resistor",
-      "params": {
-        "ohms": 470
-      },
-      "x": 618,
-      "y": 495,
-      "rotation": 0,
-      "seat": {
-        "boardId": "breadboard_1",
-        "leadMap": {
-          "a": "j37",
-          "b": "j41"
-        }
-      },
-      "terminals": [
-        "a",
-        "b"
-      ]
-    },
-    {
-      "id": "led_18",
-      "kind": "led",
-      "params": {
-        "color": "red"
-      },
-      "x": 653,
-      "y": 345,
-      "rotation": 0,
-      "seat": {
-        "boardId": "breadboard_1",
-        "leadMap": {
-          "anode": "a41",
-          "cathode": "a42"
-        }
-      },
-      "terminals": [
-        "anode",
-        "cathode"
-      ]
-    },
-    {
-      "id": "diode_19",
-      "kind": "diode",
-      "params": {
-        "part": "1N4148"
       },
       "x": 688,
       "y": 495,
@@ -395,13 +434,13 @@
       "seat": {
         "boardId": "breadboard_1",
         "leadMap": {
-          "anode": "j43",
-          "cathode": "j45"
+          "a": "j43",
+          "b": "j45"
         }
       },
       "terminals": [
-        "anode",
-        "cathode"
+        "a",
+        "b"
       ]
     },
     {
@@ -410,14 +449,119 @@
       "params": {
         "farads": 0.0001
       },
-      "x": 702,
+      "x": 744,
       "y": 345,
       "rotation": 0,
       "seat": {
         "boardId": "breadboard_1",
         "leadMap": {
-          "pos": "a44",
-          "neg": "a46"
+          "pos": "a47",
+          "neg": "a49"
+        }
+      },
+      "terminals": [
+        "pos",
+        "neg"
+      ]
+    },
+    {
+      "id": "resistor_21",
+      "kind": "resistor",
+      "params": {
+        "ohms": 470
+      },
+      "x": 758,
+      "y": 495,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "a": "j47",
+          "b": "j51"
+        }
+      },
+      "terminals": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "led_22",
+      "kind": "led",
+      "params": {
+        "color": "red"
+      },
+      "x": 793,
+      "y": 345,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "anode": "a51",
+          "cathode": "a52"
+        }
+      },
+      "terminals": [
+        "anode",
+        "cathode"
+      ]
+    },
+    {
+      "id": "diode_23",
+      "kind": "diode",
+      "params": {
+        "part": "1N4148"
+      },
+      "x": 828,
+      "y": 495,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "anode": "j53",
+          "cathode": "j55"
+        }
+      },
+      "terminals": [
+        "anode",
+        "cathode"
+      ]
+    },
+    {
+      "id": "polarized_cap_24",
+      "kind": "polarized_cap",
+      "params": {
+        "farads": 0.0001
+      },
+      "x": 842,
+      "y": 345,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "pos": "a54",
+          "neg": "a56"
+        }
+      },
+      "terminals": [
+        "pos",
+        "neg"
+      ]
+    },
+    {
+      "id": "polarized_cap_25",
+      "kind": "polarized_cap",
+      "params": {
+        "farads": 0.00001
+      },
+      "x": 884,
+      "y": 495,
+      "rotation": 0,
+      "seat": {
+        "boardId": "breadboard_1",
+        "leadMap": {
+          "pos": "j57",
+          "neg": "j59"
         }
       },
       "terminals": [
@@ -428,21 +572,21 @@
   ],
   "wires": [
     {
-      "id": "w_23",
-      "netId": "net_23",
+      "id": "w_28",
+      "netId": "net_28",
       "from": {
         "part": "vsource_2",
         "terminal": "pos"
       },
       "to": {
         "board": "breadboard_1",
-        "hole": "t+2"
+        "hole": "t+1"
       },
       "color": "red"
     },
     {
-      "id": "w_34",
-      "netId": "net_34",
+      "id": "w_42",
+      "netId": "net_42",
       "from": {
         "part": "vsource_2",
         "terminal": "neg"
@@ -458,50 +602,50 @@
     {
       "ref": "bbw:breadboard_1:bbw_1",
       "boardId": "breadboard_1",
-      "a": "t+1",
-      "b": "b+1",
-      "color": "red"
-    },
-    {
-      "ref": "bbw:breadboard_1:bbw_2",
-      "boardId": "breadboard_1",
       "a": "t-2",
       "b": "b-2",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_3",
+      "ref": "bbw:breadboard_1:bbw_2",
       "boardId": "breadboard_1",
       "a": "f3",
       "b": "e5",
       "color": "blue"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_4",
+      "ref": "bbw:breadboard_1:bbw_3",
       "boardId": "breadboard_1",
       "a": "f4",
       "b": "f7",
       "color": "green"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_5",
+      "ref": "bbw:breadboard_1:bbw_4",
       "boardId": "breadboard_1",
       "a": "g7",
       "b": "f10",
       "color": "green"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_6",
+      "ref": "bbw:breadboard_1:bbw_5",
       "boardId": "breadboard_1",
       "a": "g10",
-      "b": "e12",
+      "b": "f12",
+      "color": "green"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_6",
+      "boardId": "breadboard_1",
+      "a": "g12",
+      "b": "e16",
       "color": "green"
     },
     {
       "ref": "bbw:breadboard_1:bbw_7",
       "boardId": "breadboard_1",
-      "a": "d12",
-      "b": "e19",
+      "a": "d16",
+      "b": "f19",
       "color": "green"
     },
     {
@@ -514,169 +658,225 @@
     {
       "ref": "bbw:breadboard_1:bbw_9",
       "boardId": "breadboard_1",
-      "a": "f12",
-      "b": "e16",
+      "a": "f18",
+      "b": "f22",
       "color": "orange"
     },
     {
       "ref": "bbw:breadboard_1:bbw_10",
       "boardId": "breadboard_1",
-      "a": "d16",
-      "b": "f18",
+      "a": "g22",
+      "b": "e24",
       "color": "orange"
     },
     {
       "ref": "bbw:breadboard_1:bbw_11",
       "boardId": "breadboard_1",
-      "a": "g18",
-      "b": "e20",
-      "color": "orange"
+      "a": "e18",
+      "b": "f20",
+      "color": "purple"
     },
     {
       "ref": "bbw:breadboard_1:bbw_12",
       "boardId": "breadboard_1",
-      "a": "f20",
-      "b": "e22",
+      "a": "g20",
+      "b": "e28",
       "color": "purple"
     },
     {
       "ref": "bbw:breadboard_1:bbw_13",
       "boardId": "breadboard_1",
-      "a": "e24",
-      "b": "g30",
+      "a": "e30",
+      "b": "e32",
       "color": "white"
     },
     {
       "ref": "bbw:breadboard_1:bbw_14",
       "boardId": "breadboard_1",
-      "a": "d31",
-      "b": "e33",
+      "a": "f28",
+      "b": "e34",
       "color": "blue"
     },
     {
       "ref": "bbw:breadboard_1:bbw_15",
       "boardId": "breadboard_1",
-      "a": "d33",
-      "b": "e37",
+      "a": "d34",
+      "b": "g40",
       "color": "blue"
     },
     {
       "ref": "bbw:breadboard_1:bbw_16",
       "boardId": "breadboard_1",
-      "a": "f33",
-      "b": "e35",
+      "a": "d41",
+      "b": "e43",
       "color": "green"
     },
     {
       "ref": "bbw:breadboard_1:bbw_17",
       "boardId": "breadboard_1",
-      "a": "f37",
-      "b": "e39",
-      "color": "yellow"
+      "a": "d43",
+      "b": "e47",
+      "color": "green"
     },
     {
       "ref": "bbw:breadboard_1:bbw_18",
       "boardId": "breadboard_1",
-      "a": "f41",
-      "b": "e41",
-      "color": "orange"
+      "a": "f43",
+      "b": "e45",
+      "color": "yellow"
     },
     {
       "ref": "bbw:breadboard_1:bbw_19",
       "boardId": "breadboard_1",
-      "a": "d41",
-      "b": "f45",
+      "a": "f47",
+      "b": "e49",
       "color": "orange"
     },
     {
       "ref": "bbw:breadboard_1:bbw_20",
       "boardId": "breadboard_1",
-      "a": "i16",
-      "b": "b+16",
-      "color": "red"
+      "a": "f51",
+      "b": "e51",
+      "color": "purple"
     },
     {
       "ref": "bbw:breadboard_1:bbw_21",
       "boardId": "breadboard_1",
-      "a": "b30",
-      "b": "t+30",
-      "color": "red"
+      "a": "d51",
+      "b": "f55",
+      "color": "purple"
     },
     {
       "ref": "bbw:breadboard_1:bbw_22",
       "boardId": "breadboard_1",
-      "a": "b44",
-      "b": "t+44",
-      "color": "red"
+      "a": "g38",
+      "b": "f57",
+      "color": "white"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_23",
+      "boardId": "breadboard_1",
+      "a": "d38",
+      "b": "f59",
+      "color": "blue"
     },
     {
       "ref": "bbw:breadboard_1:bbw_24",
+      "boardId": "breadboard_1",
+      "a": "b12",
+      "b": "t+12",
+      "color": "red"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_25",
+      "boardId": "breadboard_1",
+      "a": "b22",
+      "b": "t+22",
+      "color": "red"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_26",
+      "boardId": "breadboard_1",
+      "a": "b40",
+      "b": "t+40",
+      "color": "red"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_27",
+      "boardId": "breadboard_1",
+      "a": "b54",
+      "b": "t+54",
+      "color": "red"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_29",
       "boardId": "breadboard_1",
       "a": "b3",
       "b": "t-3",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_25",
+      "ref": "bbw:breadboard_1:bbw_30",
       "boardId": "breadboard_1",
       "a": "b10",
       "b": "t-10",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_26",
+      "ref": "bbw:breadboard_1:bbw_31",
       "boardId": "breadboard_1",
-      "a": "b18",
-      "b": "t-18",
+      "a": "i16",
+      "b": "b-16",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_27",
+      "ref": "bbw:breadboard_1:bbw_32",
+      "boardId": "breadboard_1",
+      "a": "i26",
+      "b": "b-26",
+      "color": "black"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_33",
       "boardId": "breadboard_1",
       "a": "b26",
       "b": "t-26",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_28",
+      "ref": "bbw:breadboard_1:bbw_34",
       "boardId": "breadboard_1",
       "a": "i29",
       "b": "b-29",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_29",
+      "ref": "bbw:breadboard_1:bbw_35",
       "boardId": "breadboard_1",
-      "a": "i31",
-      "b": "b-31",
+      "a": "b36",
+      "b": "t-36",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_30",
+      "ref": "bbw:breadboard_1:bbw_36",
       "boardId": "breadboard_1",
-      "a": "i35",
-      "b": "b-35",
+      "a": "i39",
+      "b": "b-39",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_31",
+      "ref": "bbw:breadboard_1:bbw_37",
       "boardId": "breadboard_1",
-      "a": "b42",
-      "b": "t-42",
+      "a": "i41",
+      "b": "b-41",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_32",
+      "ref": "bbw:breadboard_1:bbw_38",
       "boardId": "breadboard_1",
-      "a": "i43",
-      "b": "b-43",
+      "a": "i45",
+      "b": "b-45",
       "color": "black"
     },
     {
-      "ref": "bbw:breadboard_1:bbw_33",
+      "ref": "bbw:breadboard_1:bbw_39",
       "boardId": "breadboard_1",
-      "a": "b46",
-      "b": "t-46",
+      "a": "b52",
+      "b": "t-52",
+      "color": "black"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_40",
+      "boardId": "breadboard_1",
+      "a": "i53",
+      "b": "b-53",
+      "color": "black"
+    },
+    {
+      "ref": "bbw:breadboard_1:bbw_41",
+      "boardId": "breadboard_1",
+      "a": "b56",
+      "b": "t-56",
       "color": "black"
     }
   ]
