@@ -6,6 +6,8 @@ An Intel 8086 CPU and an 8255 PPI on the bus; eight LEDs (each through a 220 Ω 
 
 ## Program
 
+The Circuit gallery loads the ROM at reset. Run executes it on the wired CPU, and the Controller indicator mirrors PB0. The Code catalog also offers the editable Blocks program.
+
 `DEVICE i8086`, `PIN led = P2.0 OUTPUT`. A forever loop toggles `P2.0` at 1 Hz: 500 ms on, 500 ms off.
 
 ## Observable behaviour

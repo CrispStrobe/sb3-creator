@@ -9,6 +9,8 @@ Der vollständige Ben-Eater-6502-Breadboard-Computer mit der BeebEater-Peripheri
 
 Dieselbe Schaltung, auf der BeebEater (chelsea6502, MIT) läuft — und später das lieferbare MIT-MS-BASIC-ROM.
 
+Öffne das Beispiel in der Schaltungsansicht und klicke auf Start. Das LCD zeigt `HI BRICKWRIGHT` an. Das bearbeitbare Code-Beispiel gibt einen Zähler über die serielle ACIA-Konsole aus.
+
 ## Probier das
 1. Starte das Testprogramm — die serielle ACIA-Konsole zählt von 0 bis 255.
 2. Drücke Reset — der Zähler startet bei 0 neu.
