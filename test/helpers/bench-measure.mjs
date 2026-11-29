@@ -166,20 +166,22 @@ export function registerBench (dir, data) {
  * Solve one bench at one operating point.
  *
  * @param {string} dir
- * @param {{controls?: Record<string, number>, atMs?: number}} [at]
+ * @param {{controls?: Record<string, number>, atMs?: number,
+ *          changes?: Array<{atMs: number, part: string, value: number}>}} [at]
  * @returns {{error?: string, voltage?: Map, current?: Map, measurands?: Array}}
  */
 export function solveBench (dir, at = {}) {
     const controls = at.controls || {};
     const atMs = at.atMs ?? 2;
-    const key = `${dir}|${atMs}|${Object.entries(controls).sort().map(([k, v]) => k + '=' + v).join(',')}`;
+    const changes = at.changes ?? [];
+    const key = `${dir}|${JSON.stringify([atMs, Object.entries(controls).sort(), changes])}`;
     if (SOLVES.has(key)) return SOLVES.get(key);
-    const out = solveUncached(dir, controls, atMs);
+    const out = solveUncached(dir, controls, atMs, changes);
     SOLVES.set(key, out);
     return out;
 }
 
-function solveUncached (dir, controls, atMs) {
+function solveUncached (dir, controls, atMs, changes) {
     const doc = benchDoc(dir);
     if (doc.error) return { error: doc.error };
     let data = doc.data;
@@ -261,8 +263,16 @@ function solveUncached (dir, controls, atMs) {
         }
     }
 
-    try { board.advanceTo(BigInt(Math.max(1, Math.round(atMs * 1e6)))); }
-    catch (e) { return { error: `solve threw: ${e.message.slice(0, 50)}` }; }
+    const advance = (ms) => board.advanceTo(BigInt(Math.max(1, Math.round(ms * 1e6))));
+    try {
+        for (const {atMs: when, part, value} of changes) {
+            advance(when);
+            board.setControl(part, value);
+        }
+        advance(atMs);
+        const failure = changes.length && board.transientAnalysisStatus().failure;
+        if (failure) return {error: `transient solve failed: ${failure.reason}`};
+    } catch (e) { return { error: `solve threw: ${e.message.slice(0, 50)}` }; }
 
     const voltage = new Map();
     for (const net of nets) {

@@ -105,8 +105,36 @@ function component (claim) {
     return { detail: `the bench declares {${xs.join(', ')}}`, how: 'declared in circuit.json' };
 }
 
+// Each row is a different trace from power-on. A DC solve with the switch
+// already open has no stored winding current and cannot answer this table.
+function motorFlyback (claim) {
+    const time = claim.table.row[0].match(/^(\d+(?:\.\d+)?) µs$/);
+    const switchOpened = claim.table.preamble.match(/switch opened at t = (\d+(?:\.\d+)?) ms\./);
+    if (!time || !switchOpened) {
+        return {detail: 'flyback table needs a switch-off time and a time for each sample', how: 'flyback transient'};
+    }
+    const switchOpenedMs = Number(switchOpened[1]);
+    const point = solveBench(claim.dir, {
+        controls: {sw1: 1},
+        changes: [{atMs: switchOpenedMs, part: 'sw1', value: 0}],
+        atMs: switchOpenedMs + Number(time[1]) / 1000,
+    });
+    const terminal = claim.cls === 'volt' ? 'sw1.b' : 'd1.anode';
+    const [part, pin] = terminal.split('.');
+    const net = point.nets?.find(n => n.terminals.some(t => t.part === part && t.terminal === pin));
+    const observed = claim.cls === 'volt'
+        ? point.voltage?.get(net?.id)
+        : Math.abs(point.current?.get(terminal));
+    const how = `solved flyback at ${time[0]} after opening`;
+    return Number.isFinite(observed) && agrees(claim, observed, 0.025)
+        ? {ok: true, how, matched: terminal}
+        : {detail: point.error ?? `${terminal} measured ${observed}`, how};
+}
+
 /** volt / curr / power: held against a solve at the operating point the claim names. */
 function solved (claim) {
+    if (claim.dir === 'pc26-motor-clamp' && claim.table?.header[0] === 'time after opening' &&
+        ['volt', 'curr'].includes(claim.cls)) return motorFlyback(claim);
     const r = route(claim);
     if (r.decline) return { skip: r.decline };
     const points = r.point ? [r.point] : r.points;

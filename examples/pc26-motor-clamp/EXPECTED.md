@@ -9,10 +9,10 @@ opening contact.
 the engine's `dc_motor` models resistance and back-EMF only, so without an
 explicit inductor there is no field to collapse and nothing to see.
 
-Measured at the switched node (`sw1.b` / `l1.a`), switch opened at t = 10 ms.
+Measured on the engine at the switched node (`sw1.b` / `l1.a`), switch opened at t = 10 ms.
 The diode carries about 0.9 A just after the switch opens. The winding
-current then decays. The switched node stays within about 1.4 V of ground
-throughout the turn-off transient.
+current then decays. The switched node is clamped near ground during
+turn-off, as the measurements below show.
 
 | time after opening | switched-node voltage | flyback diode current |
 |---|---:|---:|
@@ -34,3 +34,12 @@ arcing at the switch limits the spike.
 # Motor running: 9V supply, steady state at switched node ~ 9V
 net src.pos V 9.00 +-0.01
 ```
+
+<!-- engine-provenance -->
+> **Engine provenance.** The measured numbers on this page were last held against
+> `bw-board@027bf7b` and `bw-circuit-ui@659431c` — the revisions pinned in
+> `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
+> **11 of this page's 18** numeric claims against that engine
+> (0 of them disagreeing) and declines the rest with a stated reason;
+> `node scripts/expected-claim-census.mjs pc26-motor-clamp` prints them one by one.
+<!-- engine-provenance -->
