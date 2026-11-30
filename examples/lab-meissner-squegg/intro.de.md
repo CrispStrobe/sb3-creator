@@ -6,7 +6,7 @@ Ein Meißner-Oszillator auf einem Ferritstab erzeugt einen Mittelwellenträger, 
 
 ## Was du tun kannst
 
-Klicke bei abgeschaltetem **großen Emitterkondensator** auf **Sim** und warte einige zehn Millisekunden. Lege dann **beide Koppelschalter** um, damit die Schwingung aufhört. Die Beschreibung des erwarteten Verhaltens erläutert die Referenzrechnung mit zugeschaltetem Kondensator.
+Die Live-Simulation kann beim Start oder beim Zuschalten des großen Emitterkondensators abbrechen. Die Beschreibung des erwarteten Verhaltens erläutert die Referenzrechnung. Im Beispiel **Meissner-Oszillator mit Komparator-Abschaltung** kannst du live ausprobieren, wie der Träger seine eigene Schwingung unterbricht und wieder startet.
 
 ## Was du beobachten kannst
 
