@@ -47,7 +47,9 @@
    "id": "R_heater",
    "kind": "resistor",
    "params": {
-    "ohms": 1000
+    "ohms": 680,
+    "rth": 800,
+    "thermalTau": 1.4
    },
    "terminals": [
     "a",
@@ -89,7 +91,14 @@
    "id": "NTC_thermistor",
    "kind": "ntc",
    "declName": "thermistor",
-   "params": {},
+   "params": {
+    "r25": 10000,
+    "beta": 3950,
+    "rth": 500,
+    "heatedBy": "R_heater",
+    "thermalCoupling": 0.85,
+    "thermalTau": 1.8
+   },
    "terminals": [
     "a",
     "b"
