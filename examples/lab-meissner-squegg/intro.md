@@ -11,7 +11,7 @@ Click **Sim** with the **big bypass** off and wait a few tens of milliseconds. T
 ## What you should see
 
 - Big bypass off: the transmitter runs steadily (its tank swings about 8.5 V); the receiver gets a steady carrier and the earphone stays quiet.
-- Big bypass on: the full-carrier reference produces about 1,057 bursts per second. The resulting receiver signal would sound like a 1 kHz tone. The Circuit simulator currently loses the RF solution in this setting.
+- Big bypass on: the full-carrier reference produces about 1,057 bursts per second. The resulting receiver signal would sound like a 1 kHz tone. The Circuit simulator currently cannot reproduce the bursts in this setting.
 - With the winding reversed nothing oscillates at all.
 
 ## Why it works

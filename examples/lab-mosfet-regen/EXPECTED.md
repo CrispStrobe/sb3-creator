@@ -13,7 +13,7 @@
 - Pot 0.72: well past the threshold; the stage oscillates hard and the tank's RF jumps to volts.
 
 ## Measured on the engine
-bw-board RF envelope front end (the MOSFET stamped into the bands by its square-law describing function, limited by its drain's headroom), `test/lab-circuits-rf.test.mjs`: 0.80 silent; 0.77 400 Hz line 4.1 mV over 6 ms; 0.75 the strongest line at 6000 Hz, 57 mV, against the programme's 3.2 mV; 0.72 tank RF more than ten times what it was (5.4 V). An oscillating MOSFET stage takes about 2.4 s per simulated ms (it took ≈ 10 s until 2026-11-24, when the band cut the stage's gain off outright as its drain ran down to the source while the rectified current only faded, and the solver chattered across that switch).
+bw-board RF envelope front end (the MOSFET stamped into the bands by its square-law describing function, limited by its drain's headroom), `test/lab-circuits-rf.test.mjs`: 0.80 silent; 0.77 400 Hz line 4.1 mV over 6 ms; 0.75 the strongest line at 6000 Hz, 57 mV, against the programme's 3.2 mV; 0.72 tank RF averages about 5 V over a 6 ms trace after a 3 ms settling interval. That mean is more than ten times the mean at 0.77. An oscillating MOSFET stage takes about 2.4 s per simulated ms (it took ≈ 10 s until 2026-11-24, when the band cut the stage's gain off outright as its drain ran down to the source while the rectified current only faded, and the solver chattered across that switch).
 
 ## What this verifies
 1. A MOSFET conducts only above its threshold voltage, and its square law detects an AM signal.
@@ -28,7 +28,7 @@ net vsource_2.pos V 9.00 +-0.01
 > **Engine provenance.** The measured numbers on this page were last held against
 > `bw-board@027bf7b` and `bw-circuit-ui@659431c` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
-> **9 of this page's 31** numeric claims against that engine
+> **9 of this page's 33** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;
 > `node scripts/expected-claim-census.mjs lab-mosfet-regen` prints them one by one.
 <!-- engine-provenance -->

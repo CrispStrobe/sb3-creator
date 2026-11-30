@@ -11,7 +11,7 @@ Klicke bei abgeschaltetem **großen Emitterkondensator** auf **Sim** und warte e
 ## Was du beobachten kannst
 
 - Großer Kondensator ab: Der Sender schwingt gleichmäßig (sein Schwingkreis schwingt mit etwa 8,5 V); der Empfänger bekommt einen gleichmäßigen Träger, der Ohrhörer bleibt still.
-- Großer Kondensator zugeschaltet: Die Referenzrechnung mit aufgelöstem Träger ergibt etwa 1.057 Schwingungspakete pro Sekunde. Das Signal im Empfänger würde als Ton um 1 kHz hörbar. Der Schaltungssimulator verliert bei dieser Einstellung derzeit die HF-Lösung.
+- Großer Kondensator zugeschaltet: Die Referenzrechnung mit aufgelöstem Träger ergibt etwa 1.057 Schwingungspakete pro Sekunde. Das Signal im Empfänger würde als Ton um 1 kHz hörbar. Der Schaltungssimulator kann diese Schwingungspakete in dieser Einstellung derzeit nicht nachbilden.
 - Mit umgepolter Wicklung schwingt gar nichts.
 
 ## Warum das so ist

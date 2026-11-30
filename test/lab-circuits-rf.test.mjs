@@ -318,22 +318,23 @@ describe('lab RF benches (set rf) behave as documented', { skip: SKIP }, () => {
         // threshold) silent, tank 0.05 V; 0.77 (gate 2.06 V) the 400 Hz
         // programme at 4.1 mV in the earphone; 0.72 oscillating, tank volts.
         const x = bench('lab-mosfet-regen');
-        const line = (ms, f) => {
-            const tr = [];
-            for (let k = 0; k < ms / 0.02; k++) { x.run(0.02); tr.push([x.t, x.v('ep', 'a') - x.v('ep', 'b')]); }
-            const m = tr.reduce((a, p) => a + p[1], 0) / tr.length;
-            for (const p of tr) p[1] -= m;
-            return amplitude(tr, f);
-        };
+        const stationTrace = [];
+        let stationRf = 0;
         x.run(15);
         assert.equal(x.tone('ep').on, false, 'below the threshold voltage: no drain current, silent');
         x.set('rv', 0.77);
         x.run(15);
-        const tone = line(6, 400);
+        for (let k = 0; k < 300; k++) {
+            x.run(0.02);
+            stationTrace.push([x.t, x.v('ep', 'a') - x.v('ep', 'b')]);
+            stationRf += x.rf('tc', 'a');
+        }
+        const dc = stationTrace.reduce((sum, row) => sum + row[1], 0) / stationTrace.length;
+        const tone = amplitude(stationTrace.map(([time, value]) => [time, value - dc]), 400);
+        const quiet = stationRf / stationTrace.length;
         // MEASURED 2026-11-24 (scripts/threshold-observe.mjs): tone > 1e-3 -> observed
         // 0.004291695903538382.
         assert.ok(tone > 1e-3, `the channel's square law detects the station: ${tone.toExponential(2)} V at 400 Hz`);
-        const quiet = x.rf('tc', 'a');
         // Just past the threshold (0.75) the stage oscillates with the
         // station's carrier in its tank, ~6 kHz from it: the whistle,
         // stronger than the programme. At build time: 6000 Hz at 57 mV, the
@@ -350,7 +351,13 @@ describe('lab RF benches (set rf) behave as documented', { skip: SKIP }, () => {
         assert.ok(best[1] > 5 * amplitude(tr, 400), `the whistle ${best[1].toExponential(2)} V over the programme ${amplitude(tr, 400).toExponential(2)} V`);
         x.set('rv', 0.72);
         x.run(3);
-        assert.ok(x.rf('tc', 'a') > 10 * quiet, `more gate voltage, more gain: it oscillates, ${quiet.toFixed(3)} -> ${x.rf('tc', 'a').toFixed(2)} V`);
+        // Measure across the build-up and modulation. The mean over 6 ms
+        // was 4.99 V on the supplier pin and 5.23 V on Brickwright's pin.
+        let tankRf = 0;
+        for (let k = 0; k < 300; k++) { x.run(0.02); tankRf += x.rf('tc', 'a'); }
+        const mean = tankRf / 300;
+        near(mean, 5, 1.5, 'mean tank swing (V)');
+        assert.ok(mean > 10 * quiet, `mean tank swing: ${quiet.toFixed(3)} -> ${mean.toFixed(2)} V`);
     });
 
     test('lab-broadcast-pickup: a bare wire on an LM386 plays a strong local station', () => {
