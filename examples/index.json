@@ -14676,6 +14676,24 @@
     "devices": []
   },
   {
+    "id": "lab-meissner-comparator-quench",
+    "title": {
+      "en": "Meissner oscillator with comparator quench",
+      "de": "Meissner-Oszillator mit Komparator-Abschaltung"
+    },
+    "kind": "circuit",
+    "category": "pure-circuit",
+    "difficulty": 4,
+    "files": {
+      "program": "lab-meissner-comparator-quench/program.bw",
+      "circuit": "lab-meissner-comparator-quench/circuit.json",
+      "expected": "lab-meissner-comparator-quench/EXPECTED.md",
+      "intro": "lab-meissner-comparator-quench/intro.md",
+      "introDE": "lab-meissner-comparator-quench/intro.de.md"
+    },
+    "devices": []
+  },
+  {
     "id": "lab-dawn-mosfet",
     "title": {
       "en": "Wake-up radio with a MOSFET detector",

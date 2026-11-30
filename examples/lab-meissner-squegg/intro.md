@@ -6,7 +6,7 @@ A Meissner oscillator on a ferrite rod makes a medium-wave carrier, and a crysta
 
 ## What to do
 
-Click **Sim** with the **big bypass** off and wait a few tens of milliseconds. Then flip **both coupling switches** to see the carrier stop. The expected-behavior notes describe what happens with the big bypass on in the full-carrier reference.
+The live simulator can fail during startup or when the large bypass is switched in. The expected-behavior notes describe the full-carrier reference. Open **Meissner oscillator with comparator quench** to try a live circuit that uses its own carrier to interrupt and restart the oscillator.
 
 ## What you should see
 

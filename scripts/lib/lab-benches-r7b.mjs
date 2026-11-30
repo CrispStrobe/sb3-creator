@@ -322,4 +322,41 @@ export const BENCHES = {
         ],
         open: ['lt.tap', 'lr.tap', 'lr.c1', 'lr.c2', 'rv.b', 'sbig.b'],
     },
+
+    // The rectified tank swing crosses the LM393's upper threshold, which
+    // clamps the tickler bias. Its lower threshold lets the oscillator restart.
+    'lab-meissner-comparator-quench': {
+        vcc: 9, supply: SUP,
+        parts: {
+            bat: BAT9, gnd: ['gnd', {}],
+            lt: ['ferrite_coil', { rodHeightM: 0, couplingRatio: 0.02 }], tct: TUNE(0.3), q: NPN,
+            rv: [...POT(1000000, 0.05), 'Quench threshold'], rb: R(10000), cb: C(4.7e-9),
+            re: R(1000), ce: C(1e-9),
+            sa: ['slide_switch', { position: 0 }, 'Feedback A'],
+            sb: ['slide_switch', { position: 0 }, 'Feedback B'],
+            lr: ['ferrite_coil', { rodHeightM: 0, linkTo: 'ferrite_coil_4', distanceM: 0.5 }],
+            tcr: TUNE(0.309), d: GE, cd: C(2.2e-9), rd: R(47000), ep: ['earphone', { type: 'crystal' }],
+            cmp: ['lm393', {}], bias: R(680000), returnR: R(100000), load: R(68000),
+            pull: R(10000), hyst: R(2200000),
+            pickup: C(7e-12), envelope: C(10e-9),
+            detect: ['diode', { vf: 0.35, is: 1e-7, n: 1.15, rs: 0.5 }],
+            clamp: ['diode', { vf: 0.35, is: 1e-7, n: 1.15, rs: 0.5 }],
+        },
+        nets: [
+            ['bat.pos', 'lt.a', 'tct.a', 'rv.a', 'bias.a', 'cmp.vcc', 'pull.a'],
+            ['q.collector', 'lt.b', 'tct.b', 'pickup.a'], ['q.base', 'sa.com'],
+            ['lt.c1', 'sa.a', 'sb.b'], ['lt.c2', 'sa.b', 'sb.a'],
+            ['bias.b', 'clamp.anode', 'rb.a'], ['rb.b', 'cb.a', 'sb.com'],
+            ['q.emitter', 're.a', 'ce.a'],
+            ['lr.b', 'tcr.a', 'd.anode'], ['d.cathode', 'cd.a', 'rd.a', 'ep.a'],
+            ['rv.wiper', 'hyst.a', 'cmp.1_pos'],
+            ['pickup.b', 'returnR.a', 'detect.anode'],
+            ['detect.cathode', 'envelope.a', 'load.a', 'cmp.1_neg'],
+            ['cmp.1_out', 'pull.b', 'hyst.b', 'clamp.cathode'],
+            ['bat.neg', 'gnd.gnd', 'cb.b', 're.b', 'ce.b', 'lr.a', 'tcr.b', 'cd.b', 'rd.b', 'ep.b',
+                'rv.b', 'cmp.gnd', 'cmp.2_neg', 'cmp.2_pos', 'returnR.b', 'envelope.b', 'load.b'],
+        ],
+        open: ['lt.tap', 'lr.tap', 'lr.c1', 'lr.c2', 'cmp.2_out'],
+    },
+
 };
