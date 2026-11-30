@@ -18,6 +18,8 @@ With a fifth of the turns on the coupling winding the base is driven hard. While
 Re-designed 2026-11-28. The earlier circuit (coupling winding 2 % of the turns, receiver 0.5 m away) never squegs at the carrier: the collector bottoming out holds its swing (bw-board PR #783). Its claimed 819 Hz squeg was an engine artefact. A 0.2 m receiver loads the transmitter enough to squeg the small-bypass control as well; from 0.25 m on, the detector swings less than 0.5 V.
 
 ## Measured on the engine
+Brickwright's live-clock check measures a steady 8.590 V at the tank and 8.481 V at the detector with the large bypass off. With the feedback winding reversed, the tank stays below 1 µV and the earphone is quiet. The large-bypass mode can still fail transient convergence.
+
 `test/lab-circuits-r7b.test.mjs`, 3 ms sampled every 20 µs. On bw-board b47e7e09, big bypass off, after 22 ms: tank 8.590 V and flat. The detector is flat too, but at 8.48 V, against the reference's 6.47 V. Reversed: below 1 µV. Big bypass on: the engine fails. Its RF band runs away at 1.89 ms (b47e7e09), or the transient solve stops converging at 4.27 ms (d21d6d8b). On d21d6d8b the small-bypass control also runs away, at 0.41 ms. Those scenarios are marked as known engine failures (`todo`) with the reference beside them. The engine's mode estimate places this strongly fed-back stage's growth far from its band's centre (bw-board PR #783).
 
 ## What this verifies
