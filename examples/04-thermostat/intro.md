@@ -5,10 +5,10 @@ prereqs: [03-night-light]
 teaches: [thermistor, hysteresis, control-loop]
 ---
 ## What you see
-A "heater" LED turns on when the temperature drops below a low threshold and turns off when it rises above a high threshold. An NTC thermistor in a voltage divider feeds the ADC, and the gap between the two thresholds prevents the heater from flickering on and off at the boundary. This example works on all supported microcontrollers — pick a different device in the toolbar to see the adapted circuit.
+Watch the heater LED cycle as the resistor warms the thermistor and the thermistor cools again. The LED indicates heater current. The series resistor supplies the heat in the simulation. An NTC thermistor in a voltage divider feeds the ADC, and the gap between the two thresholds prevents the heater from flickering on and off at the boundary. This example works on all supported microcontrollers — pick a different device in the toolbar to see the adapted circuit.
 
 ## Try this
-1. Run the program and adjust the thermistor value. The heater LED turns on when it gets cold and off when it warms up.
+1. Run the program at the default bench temperature of 25 °C. Watch the LED turn on, go dark as the thermistor warms, and turn on again as it cools. Use the meter on the junction of the thermistor and the 10 kΩ resistor to follow the sensor voltage.
 2. Notice the heater does not turn off at the same temperature it turned on — there is a gap. That is hysteresis.
 3. Widen or narrow the hysteresis band in the code and observe how it changes the switching behaviour.
 

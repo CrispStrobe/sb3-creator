@@ -5,10 +5,10 @@ prereqs: [03-night-light]
 teaches: [thermistor, hysteresis, control-loop]
 ---
 ## Was du siehst
-Eine „Heizungs"-LED schaltet ein, wenn die Temperatur unter einen unteren Schwellwert fällt, und aus, wenn sie über einen oberen Schwellwert steigt. Ein NTC-Thermistor im Spannungsteiler speist den ADC, und der Abstand zwischen den beiden Schwellwerten verhindert, dass die Heizung an der Grenze flackert. Dieses Beispiel funktioniert auf allen unterstützten Mikrocontrollern — wähle ein anderes Gerät in der Werkzeugleiste, um die angepasste Schaltung zu sehen.
+Die LED zeigt den Heizstrom an. Der Vorwiderstand erwärmt den Thermistor in der Simulation. Sobald der Thermistor warm genug ist, schaltet das Programm die Heizung aus. Beim Abkühlen schaltet sie sich wieder ein.
 
 ## Probier das
-1. Starte das Programm und verändere den Thermistor-Wert. Die Heizungs-LED geht bei Kälte an und bei Wärme aus.
+1. Starte das Programm bei der voreingestellten Umgebungstemperatur von 25 °C. Die LED schaltet sich beim Erwärmen aus und beim Abkühlen wieder ein. Miss die Spannung am Knoten zwischen Thermistor und 10-kΩ-Widerstand.
 2. Beachte: Die Heizung schaltet nicht bei derselben Temperatur aus, bei der sie eingeschaltet hat — es gibt eine Lücke. Das ist Hysterese.
 3. Vergrößere oder verkleinere das Hysterese-Band im Code und beobachte, wie sich das Schaltverhalten ändert.
 
