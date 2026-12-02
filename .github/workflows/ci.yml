@@ -248,15 +248,16 @@ jobs:
 
   pages:
     name: Publish the live editor to GitHub Pages
-    # Only from main, and only once the suite is green — a broken build must not
-    # replace a working page. The old flow was a manual `npm run deploy` to the
-    # gh-pages branch, which is why the site sat a year behind main.
+    # Publish a tested main revision or the guarded Impressum backport.
     needs: [test]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: >-
+      (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+      (github.ref == 'refs/heads/pages/impressum-current-release' && github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
+      deployments: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -278,6 +279,21 @@ jobs:
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: dist
+
+      - name: Confirm the live Pages revision has not been superseded
+        if: github.ref == 'refs/heads/pages/impressum-current-release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest_other_sha=$(
+            gh api "repos/${GITHUB_REPOSITORY}/deployments?environment=github-pages&per_page=100" |
+              jq -er --arg current "$GITHUB_SHA" 'map(select(.sha != $current)) | .[0].sha'
+          )
+          if [[ "$latest_other_sha" != 40993cb597326bcadc93564cfc8db230a0b706b0 ]]; then
+            echo "::error::Pages deployment history advanced to $latest_other_sha. The stable Impressum backport will not be published."
+            exit 1
+          fi
 
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
