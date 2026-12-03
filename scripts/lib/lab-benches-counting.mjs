@@ -83,7 +83,7 @@ export const BENCHES = resolveRefs({
     // part under test is the only active thing in each branch.
     'lab-phototransistor-or-ir-led': {
         vcc: 9, supply: SUP,
-        parts: { bat: BAT9, sw: ['slide_switch', { position: 1 }], rw: R(220), lamp: LED('white'),
+        parts: { bat: BAT9, sw: ['slide_switch', { position: 1 }], rw: R(330), lamp: LED('white'),
             pt: ['phototransistor', {}], ra: R(470), la: LED('red'),
             irs: SENSOR('ir', 10e-6), rb: R(470), lb: LED('red'),
             toA: PATH({ from: '@lamp', to: '@pt', medium: 'air', distanceCm: 2,

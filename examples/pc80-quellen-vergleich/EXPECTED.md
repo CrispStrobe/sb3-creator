@@ -34,8 +34,7 @@ as a node voltage against ground.
 net battery_1.pos V 8.99 +-0.10
 # Battery 2 carries slightly less current through the same 470R load, because
 # ten times the internal resistance drops ten times as much inside the cell.
-# Asserted as a CURRENT: battery_2's loop shares no node with the reference,
-# so its absolute node voltages are an artefact of where the solve anchored it.
+# Asserted as a CURRENT, the quantity the comparison is about.
 current battery_1 mA 15.01 +-0.30
 current battery_2 mA 14.87 +-0.30
 ```

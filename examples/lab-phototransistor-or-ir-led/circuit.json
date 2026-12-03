@@ -52,7 +52,7 @@
       "id": "resistor_4",
       "kind": "resistor",
       "params": {
-        "ohms": 220
+        "ohms": 330
       },
       "x": 142,
       "y": 495,

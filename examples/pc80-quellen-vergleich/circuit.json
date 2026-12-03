@@ -88,6 +88,17 @@
       "x": 450,
       "y": 300,
       "rotation": 0
+    },
+    {
+      "id": "gnd_18",
+      "kind": "gnd",
+      "params": {},
+      "x": 100,
+      "y": 220,
+      "rotation": 0,
+      "terminals": [
+        "gnd"
+      ]
     }
   ],
   "wires": [
@@ -153,7 +164,7 @@
     },
     {
       "id": "wire_18",
-      "netId": "net_17",
+      "netId": "net_11",
       "from": {
         "part": "led_6",
         "terminal": "cathode"
@@ -161,6 +172,30 @@
       "to": {
         "part": "battery_2",
         "terminal": "neg"
+      }
+    },
+    {
+      "id": "wire_19",
+      "netId": "net_11",
+      "from": {
+        "part": "gnd_18",
+        "terminal": "gnd"
+      },
+      "to": {
+        "part": "battery_1",
+        "terminal": "neg"
+      }
+    },
+    {
+      "id": "wire_20",
+      "netId": "net_11",
+      "from": {
+        "part": "battery_2",
+        "terminal": "neg"
+      },
+      "to": {
+        "part": "gnd_18",
+        "terminal": "gnd"
       }
     }
   ],

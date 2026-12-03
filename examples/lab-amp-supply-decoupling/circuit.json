@@ -352,6 +352,17 @@
         "a",
         "b"
       ]
+    },
+    {
+      "id": "gnd_ref",
+      "kind": "gnd",
+      "params": {},
+      "x": 43,
+      "y": 273,
+      "rotation": 0,
+      "terminals": [
+        "gnd"
+      ]
     }
   ],
   "wires": [
@@ -404,6 +415,19 @@
       "to": {
         "board": "breadboard_1",
         "hole": "t-1"
+      },
+      "color": "black"
+    },
+    {
+      "id": "w_gnd_ref",
+      "netId": "net_gnd_ref",
+      "from": {
+        "part": "gnd_ref",
+        "terminal": "gnd"
+      },
+      "to": {
+        "board": "breadboard_1",
+        "hole": "b-1"
       },
       "color": "black"
     }
