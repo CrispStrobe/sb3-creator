@@ -2,7 +2,7 @@
   "note": "Vendored VERDICT for the flat circuit twins. CI cannot recompute the net partition (that needs bw-circuit-ui + bw-board), but it can prove neither file of a pair changed since a run that did. Regenerate with scripts/vendor-flat-partitions.mjs --write.",
   "engine": {
     "repo": "bw-circuit-ui",
-    "sha": "8ac251f6974554cdd3f474e1f2a602fb2e3aefb4"
+    "sha": "03af6c1570a4e98a8cdb0985b290f3fbbaf52295"
   },
   "pairs": 901,
   "entries": [
@@ -202,56 +202,56 @@
       "dir": "04-thermostat",
       "flat": "circuit-flat.arduino-mega.json",
       "twin": "circuit.arduino-mega.json",
-      "flatSha": "1b0900031eea1fda7286e16012442011d9c084d4212629e0435b525a41768b24",
-      "twinSha": "715f583d70536680a373881e307bc9c15b00f90a7831dea9e39c81a0c6332811",
+      "flatSha": "6b861595edd41ab6b1f414441e6ca380015a25ba595e57f68bfc5fb350f1e33d",
+      "twinSha": "d29bc764fb7e784405f04c497a7e5791e5ae2a87e112504a29a96b4ddf0d924b",
       "partitionSha": "30b8e0e1b273a27033b42469132b167ea8af8149ca76c6787c3760eeb8ea94ab"
     },
     {
       "dir": "04-thermostat",
       "flat": "circuit-flat.arduino-nano.json",
       "twin": "circuit.arduino-nano.json",
-      "flatSha": "2ed4ab43dad28ec00856bf3c8fc0fb8f6bd1b245359f3ad8c21e5d8b476c7241",
-      "twinSha": "d223d3b012a1364d340fbe2139a02a523ab555461b0e77ac7ba1abc9f8ab465c",
+      "flatSha": "2ea715711906cf773a712ce2790c420ee6e75d300898ecaad46e38f5f369242c",
+      "twinSha": "73555013e604a120ff7c8e9d7bf0f2668571ab3385d43a073c7d27c934cb8148",
       "partitionSha": "d5c6bb0da1e3cf3351071095c904f6b087302e64a122df26461d50ef3be4acd9"
     },
     {
       "dir": "04-thermostat",
       "flat": "circuit-flat.arduino-uno.json",
       "twin": "circuit.arduino-uno.json",
-      "flatSha": "bad39c398ebef1994ce837e5b465ff54f8fb9b4a711c81e953821abddad85805",
-      "twinSha": "6d89b0a975e0d023a14c198859669c512873102984d6da1f7e89883d5457e1e8",
+      "flatSha": "0034e1ba86fd1a4c6889d75ec2290fe4f6bedc0ccccffd8570f05f446bdcee07",
+      "twinSha": "7ce9d0e4ff32f088852a090c3542b5db541ba822b712e586d6537f985f8f0128",
       "partitionSha": "30b8e0e1b273a27033b42469132b167ea8af8149ca76c6787c3760eeb8ea94ab"
     },
     {
       "dir": "04-thermostat",
       "flat": "circuit-flat.atmega168p.json",
       "twin": "circuit.atmega168p.json",
-      "flatSha": "bad39c398ebef1994ce837e5b465ff54f8fb9b4a711c81e953821abddad85805",
-      "twinSha": "6d89b0a975e0d023a14c198859669c512873102984d6da1f7e89883d5457e1e8",
+      "flatSha": "0034e1ba86fd1a4c6889d75ec2290fe4f6bedc0ccccffd8570f05f446bdcee07",
+      "twinSha": "7ce9d0e4ff32f088852a090c3542b5db541ba822b712e586d6537f985f8f0128",
       "partitionSha": "30b8e0e1b273a27033b42469132b167ea8af8149ca76c6787c3760eeb8ea94ab"
     },
     {
       "dir": "04-thermostat",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
-      "flatSha": "8f844e676cd3438df0dc75c745e39415a97e94156788ad5857e1de4df31b306d",
-      "twinSha": "ee2917ed311ef187d3d858d92e13965bb35343379ac49674267d94f857f68279",
+      "flatSha": "eb1b94f4b311be3260a19df0f92f5d8d51234357260307fee79f3e32cac7f935",
+      "twinSha": "4539f433bc46ba18d8cac15f0011202b81bd3231b876fae015f5448deb7b886b",
       "partitionSha": "eb65b3baa5980cd48208f43200962e871c4a091c50521ddb49fcfe8c3ad33578"
     },
     {
       "dir": "04-thermostat",
       "flat": "circuit-flat.stc12c5a60s2.json",
       "twin": "circuit.stc12c5a60s2.json",
-      "flatSha": "28ba6adbe6ec50c551b5c35dadec388e079c6a44be27506cb15d27cb545583fa",
-      "twinSha": "c2f41cfcf0087ef0db6e6df128a11199f1595b75b7443ab38d467c87e19524ef",
+      "flatSha": "6e5af966cf0d27716fb9b64f30a789fb23097a0a0561f0c4aae39ddca4062405",
+      "twinSha": "6b8f88cc4a3c53e23573982ab48e81a0dfb9662c5e1030ef0e71e8d814029097",
       "partitionSha": "00e259519b05be7c78f8b655e6265de5ef6ccf3b6a10d0cf936b189375fbac8e"
     },
     {
       "dir": "04-thermostat",
       "flat": "circuit-flat.stc15f2k60s2.json",
       "twin": "circuit.stc15f2k60s2.json",
-      "flatSha": "39b6af7723c00d0ca0ad48179080f28ea1f0282cce5ee051292fda195aca455e",
-      "twinSha": "1965795fe13283f8ab70fa3c49a3777371cf3928ee5ffce2053a5602ce9a1245",
+      "flatSha": "0a98c55ee09e9dac9c63c3d190c575e9643341385b88a79a6a90a671b5750569",
+      "twinSha": "97ad4ed93fe829e3f8372f1178a139857cbddd43aedb28a07edd364b783dd238",
       "partitionSha": "cd88161a597e5cab1b61cff1d28423a12a3a3d46ec67f14d378813088c928aca"
     },
     {
@@ -2642,57 +2642,57 @@
       "dir": "74-ammeter",
       "flat": "circuit-flat.arduino-mega.json",
       "twin": "circuit.arduino-mega.json",
-      "flatSha": "e907615e7351270b2dd0f54afb97b670e9e26937295ed63dc25efa25fdeee05f",
-      "twinSha": "d39a37c35ac2fcc2dfc5c8ff20b1981309c5b89bf9af3bca6ca36b1bdce8735b",
-      "partitionSha": "f180c207109b0fdc9cb7775889b5230dc35b7ca255e3a353b11a75241fe8e860"
+      "flatSha": "aef28831af14cfc24f3e4307ddcc3a1082d227abbd01c2d0ad1f8962b9d9d0e4",
+      "twinSha": "17ab3a94ebecc8aea62e3f9358eb5f52d9ee233b2cec4e02dfd262be03b6dd84",
+      "partitionSha": "b44ee37e1b314925c52f712c299b67496574c1b7fb7125277ec7d5c1fed03703"
     },
     {
       "dir": "74-ammeter",
       "flat": "circuit-flat.arduino-uno.json",
       "twin": "circuit.arduino-uno.json",
-      "flatSha": "b411f514e34da7dabbf45adf29c15fcd7554bcb8fe59fc73e1adcbede8a04bed",
-      "twinSha": "10430bc63f782d1105582812e73818b53d3438ffdc4a94e69f4c09ac6f9cb162",
-      "partitionSha": "e3dd9f18a4efeb157ee7b4e731b9d5201ed811e12ecd12f277426f0f98afa7f9"
+      "flatSha": "d2689c4b44e78e57d0543436cc0bfcb7fce1db38a0b147d62e6ba18a7747c9de",
+      "twinSha": "fca032454aacfba0fa30f038659eb04362d5e269388871e9ab238c9b7d5ca4dd",
+      "partitionSha": "729c1d618a6f10e1a3e26048c671b6d32da6cfd45d2443cae8e15484dc88553b"
     },
     {
       "dir": "74-ammeter",
       "flat": "circuit-flat.atmega168p.json",
       "twin": "circuit.atmega168p.json",
-      "flatSha": "b411f514e34da7dabbf45adf29c15fcd7554bcb8fe59fc73e1adcbede8a04bed",
-      "twinSha": "10430bc63f782d1105582812e73818b53d3438ffdc4a94e69f4c09ac6f9cb162",
-      "partitionSha": "e3dd9f18a4efeb157ee7b4e731b9d5201ed811e12ecd12f277426f0f98afa7f9"
+      "flatSha": "d2689c4b44e78e57d0543436cc0bfcb7fce1db38a0b147d62e6ba18a7747c9de",
+      "twinSha": "fca032454aacfba0fa30f038659eb04362d5e269388871e9ab238c9b7d5ca4dd",
+      "partitionSha": "729c1d618a6f10e1a3e26048c671b6d32da6cfd45d2443cae8e15484dc88553b"
     },
     {
       "dir": "74-ammeter",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "c26e763defda383190b989aa5b790105b6a7c1221aa79a33f370eabe839424d3",
-      "twinSha": "6d08fed1b68d4de00a6b36d9ff76f30bef147f37cce638754fd687c274be86ad",
-      "partitionSha": "4d473577eec0a16eedc608b0365688263fb85094216f03b3a1eddbe2fee0b1dd"
+      "flatSha": "02869a42174f5d47c61b574890ab6f0719193aca17c7e54098b6bd2f78e8cec6",
+      "twinSha": "3324b15f2abe3b41a8f35d2fc4266db497e8dc745e8149c684398eaf30f0dbfb",
+      "partitionSha": "729c1d618a6f10e1a3e26048c671b6d32da6cfd45d2443cae8e15484dc88553b"
     },
     {
       "dir": "74-ammeter",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
-      "flatSha": "43d4d0a6a5495f18eef4c8d25efbd7199d060ec4409820f2f0a0f92ac1316f51",
-      "twinSha": "0bfe128307cea760a175d7596c00074b4bd239d8fbd3e0d73d9c656269e4a1d6",
-      "partitionSha": "45adc324a4374956c780163cc0546370034151148072cb3f78193dab26fe1b91"
+      "flatSha": "25b4599a0e256adaccc6230d92e66d28c4f3d58657349880c1834db35fdc35a9",
+      "twinSha": "ae16d0134ce7ecb02574ff44455851a91de5107c3d2d59eefcc42796e575a65d",
+      "partitionSha": "c9117be9ff6c4be6879c03eb557a0c472269cf85b214b48913eee87e80d31c11"
     },
     {
       "dir": "74-ammeter",
       "flat": "circuit-flat.stc12c5a60s2.json",
       "twin": "circuit.stc12c5a60s2.json",
-      "flatSha": "c9e5f75b8582b4c53d79d406f9b44387aaab7f6588ee9fa1ee8f84025919a097",
-      "twinSha": "fec6c224ffc2d1cb80baaded14be405c413795c45641045d54aa3662d273cd12",
-      "partitionSha": "21317f0edd27e1c5b71b75fdba17e0e47f3680a65231a52da6d564d2deb4467f"
+      "flatSha": "295e1f82ab0a6faaf367997370d98b8918b1d14e0d1db61b2478f895e5b843cd",
+      "twinSha": "4df2d9e22045ca40f641cff49ab5d5a7edeffaede5dd91c53c2a1723f92a8947",
+      "partitionSha": "6f0ecf9029566f15ee188ffd01d474bada2c31037c51d258691ceb71cb0662b8"
     },
     {
       "dir": "74-ammeter",
       "flat": "circuit-flat.stc15f2k60s2.json",
       "twin": "circuit.stc15f2k60s2.json",
-      "flatSha": "05db2193b139a789d1eaa3d3539fabbab8696986a4136b85b57775c45367fea7",
-      "twinSha": "846c16c6851111763ef5d08a08e605aaf94651111c619abb492051684bd02bbe",
-      "partitionSha": "0309b9597097b92ac8f7b66d9fcf5d3529faca75d2ca7e6872baf4d62f3c9fb7"
+      "flatSha": "31a0046ed3940b7ab840fd914a85aeac96040c049ceaeb39be4a11e8f4230c98",
+      "twinSha": "f9a685ce7fed2c882279d9b81ad0747f63320a36524e18ae820e75a35fc58538",
+      "partitionSha": "2d1dc20618f0cc7b991b77e594b9933f510a8befbf079cd14bd1cb8379312763"
     },
     {
       "dir": "75-battery-tester",
