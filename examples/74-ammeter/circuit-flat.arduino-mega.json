@@ -2,44 +2,80 @@
   "vcc": 5,
   "parts": [
     {
-      "id": "mega1",
+      "id": "nano",
       "kind": "arduino_mega",
       "params": {},
-      "rotation": 0,
-      "x": 80,
-      "y": 60
+      "terminals": [
+        "d20",
+        "a0",
+        "5v",
+        "d21",
+        "gnd"
+      ],
+      "x": 323,
+      "y": -5,
+      "rotation": 0
     },
     {
       "id": "vcc1",
       "kind": "vcc",
       "params": {},
-      "rotation": 0,
-      "x": 460,
-      "y": 60
+      "terminals": [
+        "vcc"
+      ],
+      "x": 664,
+      "y": 115,
+      "rotation": 0
     },
     {
       "id": "gnd1",
       "kind": "gnd",
       "params": {},
-      "rotation": 0,
-      "x": 536,
-      "y": 60
+      "terminals": [
+        "gnd"
+      ],
+      "x": 740,
+      "y": 115,
+      "rotation": 0
     },
     {
       "id": "lcd1",
       "kind": "char_lcd_i2c",
       "params": {},
-      "rotation": 0,
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "gnd": "a15",
-          "vcc": "a16",
-          "sda": "a17",
-          "scl": "a18"
-        }
+      "terminals": [
+        "sda",
+        "scl",
+        "vcc",
+        "gnd"
+      ],
+      "x": 64,
+      "y": 255,
+      "rotation": 0
+    },
+    {
+      "id": "r_sda",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
       },
-      "x": 232,
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 246,
+      "y": 255
+    },
+    {
+      "id": "r_scl",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 330,
       "y": 255
     },
     {
@@ -49,17 +85,14 @@
         "ohms": 1000,
         "position": 0.5
       },
-      "rotation": 0,
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a3",
-          "wiper": "a5",
-          "b": "a7"
-        }
-      },
-      "x": 64,
-      "y": 255
+      "terminals": [
+        "a",
+        "wiper",
+        "b"
+      ],
+      "x": 414,
+      "y": 255,
+      "rotation": 0
     },
     {
       "id": "shunt1",
@@ -67,58 +100,79 @@
       "params": {
         "ohms": 10
       },
-      "rotation": 0,
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a9",
-          "b": "a13"
-        }
-      },
-      "x": 148,
-      "y": 255
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 526,
+      "y": 255,
+      "rotation": 0
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "bb1:n-col-t17",
+      "netId": "bb1:n-col-t20",
       "from": {
         "part": "lcd1",
         "terminal": "sda"
       },
       "to": {
-        "part": "mega1",
+        "part": "nano",
         "terminal": "d20"
       }
     },
     {
       "id": "w_flat_1",
-      "netId": "bb1:n-col-t18",
+      "netId": "bb1:n-col-t20",
+      "from": {
+        "part": "lcd1",
+        "terminal": "sda"
+      },
+      "to": {
+        "part": "r_sda",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_2",
+      "netId": "bb1:n-col-t26",
       "from": {
         "part": "lcd1",
         "terminal": "scl"
       },
       "to": {
-        "part": "mega1",
+        "part": "nano",
         "terminal": "d21"
       }
     },
     {
-      "id": "w_flat_2",
-      "netId": "bb1:n-col-t5",
+      "id": "w_flat_3",
+      "netId": "bb1:n-col-t26",
+      "from": {
+        "part": "lcd1",
+        "terminal": "scl"
+      },
+      "to": {
+        "part": "r_scl",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_4",
+      "netId": "bb1:n-col-t30",
       "from": {
         "part": "load1",
         "terminal": "wiper"
       },
       "to": {
-        "part": "mega1",
+        "part": "nano",
         "terminal": "a0"
       }
     },
     {
-      "id": "w_flat_3",
-      "netId": "bb1:n-col-t5",
+      "id": "w_flat_5",
+      "netId": "bb1:n-col-t30",
       "from": {
         "part": "load1",
         "terminal": "wiper"
@@ -129,7 +183,7 @@
       }
     },
     {
-      "id": "w_flat_4",
+      "id": "w_flat_6",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "gnd1",
@@ -141,19 +195,19 @@
       }
     },
     {
-      "id": "w_flat_5",
+      "id": "w_flat_7",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "gnd1",
         "terminal": "gnd"
       },
       "to": {
-        "part": "mega1",
+        "part": "nano",
         "terminal": "gnd"
       }
     },
     {
-      "id": "w_flat_6",
+      "id": "w_flat_8",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "gnd1",
@@ -165,7 +219,7 @@
       }
     },
     {
-      "id": "w_flat_7",
+      "id": "w_flat_9",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "lcd1",
@@ -177,19 +231,43 @@
       }
     },
     {
-      "id": "w_flat_8",
+      "id": "w_flat_10",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "lcd1",
         "terminal": "vcc"
       },
       "to": {
-        "part": "mega1",
+        "part": "nano",
         "terminal": "5v"
       }
     },
     {
-      "id": "w_flat_9",
+      "id": "w_flat_11",
+      "netId": "bb1:rail-t+",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "r_scl",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_12",
+      "netId": "bb1:rail-t+",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "r_sda",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_13",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "lcd1",

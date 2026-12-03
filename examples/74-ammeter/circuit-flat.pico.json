@@ -2,7 +2,7 @@
   "vcc": 5,
   "parts": [
     {
-      "id": "pico1",
+      "id": "nano",
       "kind": "pi_pico",
       "params": {},
       "terminals": [
@@ -92,6 +92,32 @@
       "rotation": 0
     },
     {
+      "id": "r_sda",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 582,
+      "y": 255
+    },
+    {
+      "id": "r_scl",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 666,
+      "y": 255
+    },
+    {
       "id": "load1",
       "kind": "potentiometer",
       "params": {
@@ -103,7 +129,7 @@
         "wiper",
         "b"
       ],
-      "x": 582,
+      "x": 750,
       "y": 255,
       "rotation": 0
     },
@@ -117,8 +143,8 @@
         "a",
         "b"
       ],
-      "x": 666,
-      "y": 255,
+      "x": 400,
+      "y": 349,
       "rotation": 0
     }
   ],
@@ -131,7 +157,7 @@
         "terminal": "wiper"
       },
       "to": {
-        "part": "pico1",
+        "part": "nano",
         "terminal": "gp26"
       }
     },
@@ -155,24 +181,48 @@
         "terminal": "sda"
       },
       "to": {
-        "part": "pico1",
+        "part": "nano",
         "terminal": "gp4"
       }
     },
     {
       "id": "w_flat_3",
+      "netId": "bb1:n-col-t29",
+      "from": {
+        "part": "lcd1",
+        "terminal": "sda"
+      },
+      "to": {
+        "part": "r_sda",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_4",
       "netId": "bb1:n-col-t30",
       "from": {
         "part": "lcd1",
         "terminal": "scl"
       },
       "to": {
-        "part": "pico1",
+        "part": "nano",
         "terminal": "gp5"
       }
     },
     {
-      "id": "w_flat_4",
+      "id": "w_flat_5",
+      "netId": "bb1:n-col-t30",
+      "from": {
+        "part": "lcd1",
+        "terminal": "scl"
+      },
+      "to": {
+        "part": "r_scl",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_6",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "gnd1",
@@ -184,19 +234,19 @@
       }
     },
     {
-      "id": "w_flat_5",
+      "id": "w_flat_7",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "gnd1",
         "terminal": "gnd"
       },
       "to": {
-        "part": "pico1",
+        "part": "nano",
         "terminal": "gnd_1"
       }
     },
     {
-      "id": "w_flat_6",
+      "id": "w_flat_8",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "gnd1",
@@ -208,7 +258,7 @@
       }
     },
     {
-      "id": "w_flat_7",
+      "id": "w_flat_9",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "lcd1",
@@ -220,31 +270,55 @@
       }
     },
     {
-      "id": "w_flat_8",
+      "id": "w_flat_10",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "lcd1",
         "terminal": "vcc"
       },
       "to": {
-        "part": "pico1",
+        "part": "nano",
         "terminal": "vbus"
       }
     },
     {
-      "id": "w_flat_9",
+      "id": "w_flat_11",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "lcd1",
         "terminal": "vcc"
       },
       "to": {
-        "part": "pico1",
+        "part": "nano",
         "terminal": "vsys"
       }
     },
     {
-      "id": "w_flat_10",
+      "id": "w_flat_12",
+      "netId": "bb1:rail-t+",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "r_scl",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_13",
+      "netId": "bb1:rail-t+",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "r_sda",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_14",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "lcd1",

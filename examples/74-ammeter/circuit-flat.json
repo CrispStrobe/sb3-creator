@@ -5,33 +5,103 @@
       "id": "nano",
       "kind": "arduino_nano",
       "params": {},
-      "rotation": 0,
-      "x": 200,
-      "y": 320
+      "terminals": [
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8",
+        "d9",
+        "d10",
+        "d11",
+        "d12",
+        "d13",
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "5v",
+        "3v3",
+        "gnd",
+        "gnd2",
+        "vin",
+        "aref",
+        "reset",
+        "reset2"
+      ],
+      "x": 64,
+      "y": 269,
+      "rotation": 0
     },
     {
       "id": "vcc1",
       "kind": "vcc",
       "params": {},
-      "rotation": 0,
+      "terminals": [
+        "vcc"
+      ],
       "x": 60,
-      "y": 120
+      "y": 120,
+      "rotation": 0
     },
     {
       "id": "gnd1",
       "kind": "gnd",
       "params": {},
-      "rotation": 0,
+      "terminals": [
+        "gnd"
+      ],
       "x": 140,
-      "y": 120
+      "y": 120,
+      "rotation": 0
     },
     {
       "id": "lcd1",
       "kind": "char_lcd_i2c",
       "params": {},
-      "rotation": 0,
+      "terminals": [
+        "sda",
+        "scl",
+        "vcc",
+        "gnd"
+      ],
       "x": 700,
-      "y": 300
+      "y": 300,
+      "rotation": 0
+    },
+    {
+      "id": "r_sda",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 640,
+      "y": 200
+    },
+    {
+      "id": "r_scl",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 700,
+      "y": 200
     },
     {
       "id": "load1",
@@ -40,9 +110,14 @@
         "ohms": 1000,
         "position": 0.5
       },
-      "rotation": 0,
+      "terminals": [
+        "a",
+        "wiper",
+        "b"
+      ],
       "x": 430,
-      "y": 640
+      "y": 640,
+      "rotation": 0
     },
     {
       "id": "shunt1",
@@ -50,87 +125,19 @@
       "params": {
         "ohms": 10
       },
-      "rotation": 0,
+      "terminals": [
+        "a",
+        "b"
+      ],
       "x": 540,
-      "y": 640
+      "y": 640,
+      "rotation": 0
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "net-lgc-1",
-      "from": {
-        "part": "lcd1",
-        "terminal": "vcc"
-      },
-      "to": {
-        "part": "load1",
-        "terminal": "a"
-      }
-    },
-    {
-      "id": "w_flat_1",
-      "netId": "net-lgc-1",
-      "from": {
-        "part": "lcd1",
-        "terminal": "vcc"
-      },
-      "to": {
-        "part": "nano",
-        "terminal": "5v"
-      }
-    },
-    {
-      "id": "w_flat_2",
-      "netId": "net-lgc-1",
-      "from": {
-        "part": "lcd1",
-        "terminal": "vcc"
-      },
-      "to": {
-        "part": "vcc1",
-        "terminal": "vcc"
-      }
-    },
-    {
-      "id": "w_flat_3",
-      "netId": "net-lgc-2",
-      "from": {
-        "part": "gnd1",
-        "terminal": "gnd"
-      },
-      "to": {
-        "part": "lcd1",
-        "terminal": "gnd"
-      }
-    },
-    {
-      "id": "w_flat_4",
-      "netId": "net-lgc-2",
-      "from": {
-        "part": "gnd1",
-        "terminal": "gnd"
-      },
-      "to": {
-        "part": "nano",
-        "terminal": "gnd"
-      }
-    },
-    {
-      "id": "w_flat_5",
-      "netId": "net-lgc-2",
-      "from": {
-        "part": "gnd1",
-        "terminal": "gnd"
-      },
-      "to": {
-        "part": "shunt1",
-        "terminal": "b"
-      }
-    },
-    {
-      "id": "w_flat_6",
-      "netId": "net-lgc-3",
+      "netId": "bb1:n-col-b10",
       "from": {
         "part": "lcd1",
         "terminal": "sda"
@@ -141,20 +148,20 @@
       }
     },
     {
-      "id": "w_flat_7",
-      "netId": "net-lgc-4",
+      "id": "w_flat_1",
+      "netId": "bb1:n-col-b10",
       "from": {
         "part": "lcd1",
-        "terminal": "scl"
+        "terminal": "sda"
       },
       "to": {
-        "part": "nano",
-        "terminal": "a5"
+        "part": "r_sda",
+        "terminal": "b"
       }
     },
     {
-      "id": "w_flat_8",
-      "netId": "net-lgc-5",
+      "id": "w_flat_2",
+      "netId": "bb1:n-col-b14",
       "from": {
         "part": "load1",
         "terminal": "wiper"
@@ -165,8 +172,8 @@
       }
     },
     {
-      "id": "w_flat_9",
-      "netId": "net-lgc-5",
+      "id": "w_flat_3",
+      "netId": "bb1:n-col-b14",
       "from": {
         "part": "load1",
         "terminal": "wiper"
@@ -174,6 +181,126 @@
       "to": {
         "part": "shunt1",
         "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_4",
+      "netId": "bb1:n-col-b6",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "load1",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_5",
+      "netId": "bb1:n-col-b6",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "nano",
+        "terminal": "5v"
+      }
+    },
+    {
+      "id": "w_flat_6",
+      "netId": "bb1:n-col-b6",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "r_scl",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_7",
+      "netId": "bb1:n-col-b6",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "r_sda",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_8",
+      "netId": "bb1:n-col-b6",
+      "from": {
+        "part": "lcd1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "vcc1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_9",
+      "netId": "bb1:n-col-b9",
+      "from": {
+        "part": "lcd1",
+        "terminal": "scl"
+      },
+      "to": {
+        "part": "nano",
+        "terminal": "a5"
+      }
+    },
+    {
+      "id": "w_flat_10",
+      "netId": "bb1:n-col-b9",
+      "from": {
+        "part": "lcd1",
+        "terminal": "scl"
+      },
+      "to": {
+        "part": "r_scl",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_11",
+      "netId": "bb1:n-col-t6",
+      "from": {
+        "part": "gnd1",
+        "terminal": "gnd"
+      },
+      "to": {
+        "part": "lcd1",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_12",
+      "netId": "bb1:n-col-t6",
+      "from": {
+        "part": "gnd1",
+        "terminal": "gnd"
+      },
+      "to": {
+        "part": "nano",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_13",
+      "netId": "bb1:n-col-t6",
+      "from": {
+        "part": "gnd1",
+        "terminal": "gnd"
+      },
+      "to": {
+        "part": "shunt1",
+        "terminal": "b"
       }
     }
   ],

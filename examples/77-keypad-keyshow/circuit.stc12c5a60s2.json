@@ -318,90 +318,6 @@
      "b": "a25"
     }
    }
-  },
-  {
-   "id": "R_PD_col0",
-   "kind": "resistor",
-   "params": {
-    "ohms": 4700
-   },
-   "terminals": [
-    "a",
-    "b"
-   ],
-   "x": 400,
-   "y": 615,
-   "rotation": 0,
-   "seat": {
-    "boardId": "bb2",
-    "leadMap": {
-     "a": "a27",
-     "b": "a31"
-    }
-   }
-  },
-  {
-   "id": "R_PD_col1",
-   "kind": "resistor",
-   "params": {
-    "ohms": 4700
-   },
-   "terminals": [
-    "a",
-    "b"
-   ],
-   "x": 484,
-   "y": 615,
-   "rotation": 0,
-   "seat": {
-    "boardId": "bb2",
-    "leadMap": {
-     "a": "a33",
-     "b": "a37"
-    }
-   }
-  },
-  {
-   "id": "R_PD_col2",
-   "kind": "resistor",
-   "params": {
-    "ohms": 4700
-   },
-   "terminals": [
-    "a",
-    "b"
-   ],
-   "x": 568,
-   "y": 615,
-   "rotation": 0,
-   "seat": {
-    "boardId": "bb2",
-    "leadMap": {
-     "a": "a39",
-     "b": "a43"
-    }
-   }
-  },
-  {
-   "id": "R_PD_col3",
-   "kind": "resistor",
-   "params": {
-    "ohms": 4700
-   },
-   "terminals": [
-    "a",
-    "b"
-   ],
-   "x": 652,
-   "y": 615,
-   "rotation": 0,
-   "seat": {
-    "boardId": "bb2",
-    "leadMap": {
-     "a": "a45",
-     "b": "a49"
-    }
-   }
   }
  ],
  "wires": [
@@ -547,7 +463,7 @@
    "from": "mcu1",
    "fromTerminal": "GND",
    "to": "dis1",
-   "toTerminal": "com"
+   "toTerminal": "common"
   },
   {
    "from": "mcu1",
@@ -670,54 +586,6 @@
    "toTerminal": "b"
   },
   {
-   "from": "mcu1",
-   "fromTerminal": "P3.2",
-   "to": "R_PD_col0",
-   "toTerminal": "a"
-  },
-  {
-   "from": "R_PD_col0",
-   "toTerminal": "gnd",
-   "to": "gnd1",
-   "fromTerminal": "b"
-  },
-  {
-   "from": "mcu1",
-   "fromTerminal": "P3.3",
-   "to": "R_PD_col1",
-   "toTerminal": "a"
-  },
-  {
-   "from": "R_PD_col1",
-   "toTerminal": "gnd",
-   "to": "gnd1",
-   "fromTerminal": "b"
-  },
-  {
-   "from": "mcu1",
-   "fromTerminal": "P3.6",
-   "to": "R_PD_col2",
-   "toTerminal": "a"
-  },
-  {
-   "from": "R_PD_col2",
-   "toTerminal": "gnd",
-   "to": "gnd1",
-   "fromTerminal": "b"
-  },
-  {
-   "from": "mcu1",
-   "fromTerminal": "P3.7",
-   "to": "R_PD_col3",
-   "toTerminal": "a"
-  },
-  {
-   "from": "R_PD_col3",
-   "toTerminal": "gnd",
-   "to": "gnd1",
-   "fromTerminal": "b"
-  },
-  {
    "from": "vcc1",
    "fromTerminal": "vcc",
    "to": {
@@ -743,16 +611,6 @@
    "to": {
     "board": "bb1",
     "hole": "b-2"
-   },
-   "color": "black",
-   "genPower": true
-  },
-  {
-   "from": "gnd1",
-   "fromTerminal": "gnd",
-   "to": {
-    "board": "bb2",
-    "hole": "b-3"
    },
    "color": "black",
    "genPower": true
@@ -870,34 +728,6 @@
    "a": "a11",
    "b": "g55",
    "color": "purple"
-  },
-  {
-   "ref": "bbw:bb2:gen_16",
-   "boardId": "bb2",
-   "a": "b31",
-   "b": "b-31",
-   "color": "black"
-  },
-  {
-   "ref": "bbw:bb2:gen_17",
-   "boardId": "bb2",
-   "a": "b37",
-   "b": "b-37",
-   "color": "black"
-  },
-  {
-   "ref": "bbw:bb2:gen_18",
-   "boardId": "bb2",
-   "a": "b43",
-   "b": "b-43",
-   "color": "black"
-  },
-  {
-   "ref": "bbw:bb2:gen_19",
-   "boardId": "bb2",
-   "a": "b49",
-   "b": "b-49",
-   "color": "black"
   }
  ],
  "generated": "benchFor+authored+seat"

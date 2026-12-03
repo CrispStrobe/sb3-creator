@@ -55,6 +55,20 @@
    "rotation": 0
   },
   {
+   "id": "r_sda",
+   "kind": "resistor",
+   "params": {"ohms": 4700},
+   "x": 640,
+   "y": 200
+  },
+  {
+   "id": "r_scl",
+   "kind": "resistor",
+   "params": {"ohms": 4700},
+   "x": 700,
+   "y": 200
+  },
+  {
    "id": "load1",
    "kind": "potentiometer",
    "params": {
@@ -136,7 +150,11 @@
    "fromTerminal": "a",
    "to": "nano",
    "toTerminal": "a0"
-  }
+  },
+  {"from": "vcc1", "fromTerminal": "vcc", "to": "r_sda", "toTerminal": "a"},
+  {"from": "r_sda", "fromTerminal": "b", "to": "lcd1", "toTerminal": "sda"},
+  {"from": "vcc1", "fromTerminal": "vcc", "to": "r_scl", "toTerminal": "a"},
+  {"from": "r_scl", "fromTerminal": "b", "to": "lcd1", "toTerminal": "scl"}
  ],
  "holeWires": []
 }

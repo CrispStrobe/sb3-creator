@@ -11,18 +11,18 @@
    "rotation": 0
   },
   {
-   "id": "mega1",
+   "id": "nano",
    "kind": "arduino_mega",
    "params": {},
    "x": 323,
    "y": -5,
    "rotation": 0,
    "terminals": [
-    "5v",
-    "gnd",
     "d20",
+    "a0",
+    "5v",
     "d21",
-    "a0"
+    "gnd"
    ]
   },
   {
@@ -59,21 +59,53 @@
    }
   },
   {
+   "id": "r_sda",
+   "kind": "resistor",
+   "params": {
+    "ohms": 4700
+   },
+   "x": 246,
+   "y": 255,
+   "seat": {
+    "boardId": "bb1",
+    "leadMap": {
+     "a": "a16",
+     "b": "a20"
+    }
+   }
+  },
+  {
+   "id": "r_scl",
+   "kind": "resistor",
+   "params": {
+    "ohms": 4700
+   },
+   "x": 330,
+   "y": 255,
+   "seat": {
+    "boardId": "bb1",
+    "leadMap": {
+     "a": "a22",
+     "b": "a26"
+    }
+   }
+  },
+  {
    "id": "load1",
    "kind": "potentiometer",
    "params": {
     "ohms": 1000,
     "position": 0.5
    },
-   "x": 246,
+   "x": 414,
    "y": 255,
    "rotation": 0,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a16",
-     "wiper": "a18",
-     "b": "a20"
+     "a": "a28",
+     "wiper": "a30",
+     "b": "a32"
     }
    }
   },
@@ -83,14 +115,14 @@
    "params": {
     "ohms": 10
    },
-   "x": 330,
+   "x": 526,
    "y": 255,
    "rotation": 0,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a22",
-     "b": "a26"
+     "a": "a36",
+     "b": "a40"
     }
    }
   }
@@ -127,64 +159,112 @@
    "toTerminal": "gnd"
   },
   {
-   "from": "mega1",
-   "fromTerminal": "5v",
-   "to": "lcd1",
-   "toTerminal": "vcc"
-  },
-  {
-   "from": "mega1",
-   "fromTerminal": "5v",
-   "to": "load1",
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "r_sda",
    "toTerminal": "a"
   },
   {
-   "from": "mega1",
-   "fromTerminal": "5v",
-   "to": "vcc1",
-   "toTerminal": "vcc"
-  },
-  {
-   "from": "mega1",
-   "fromTerminal": "gnd",
-   "to": "gnd1",
-   "toTerminal": "gnd"
-  },
-  {
-   "from": "mega1",
-   "fromTerminal": "gnd",
+   "from": "r_sda",
+   "fromTerminal": "b",
    "to": "lcd1",
-   "toTerminal": "gnd"
+   "toTerminal": "sda"
   },
   {
-   "from": "mega1",
-   "fromTerminal": "gnd",
-   "to": "shunt1",
-   "toTerminal": "b"
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "r_scl",
+   "toTerminal": "a"
   },
   {
-   "from": "mega1",
+   "from": "r_scl",
+   "fromTerminal": "b",
+   "to": "lcd1",
+   "toTerminal": "scl"
+  },
+  {
+   "from": "nano",
    "fromTerminal": "d20",
    "to": "lcd1",
    "toTerminal": "sda"
   },
   {
-   "from": "mega1",
-   "fromTerminal": "d21",
-   "to": "lcd1",
-   "toTerminal": "scl"
+   "from": "nano",
+   "fromTerminal": "d20",
+   "to": "r_sda",
+   "toTerminal": "b"
   },
   {
-   "from": "mega1",
+   "from": "nano",
    "fromTerminal": "a0",
    "to": "load1",
    "toTerminal": "wiper"
   },
   {
-   "from": "mega1",
+   "from": "nano",
    "fromTerminal": "a0",
    "to": "shunt1",
    "toTerminal": "a"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "5v",
+   "to": "lcd1",
+   "toTerminal": "vcc"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "5v",
+   "to": "load1",
+   "toTerminal": "a"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "5v",
+   "to": "r_scl",
+   "toTerminal": "a"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "5v",
+   "to": "r_sda",
+   "toTerminal": "a"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "5v",
+   "to": "vcc1",
+   "toTerminal": "vcc"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "d21",
+   "to": "lcd1",
+   "toTerminal": "scl"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "d21",
+   "to": "r_scl",
+   "toTerminal": "b"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "gnd",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "gnd",
+   "to": "lcd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "nano",
+   "fromTerminal": "gnd",
+   "to": "shunt1",
+   "toTerminal": "b"
   },
   {
    "from": "vcc1",
@@ -225,23 +305,51 @@
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "b16",
-   "b": "t+16",
+   "a": "b28",
+   "b": "t+28",
    "color": "red"
   },
   {
    "ref": "bbw:bb1:gen_3",
    "boardId": "bb1",
-   "a": "b18",
-   "b": "b22",
+   "a": "b30",
+   "b": "b36",
    "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_4",
    "boardId": "bb1",
-   "a": "b26",
-   "b": "b-26",
+   "a": "b40",
+   "b": "b-40",
    "color": "black"
+  },
+  {
+   "ref": "bbw:bb1:gen_5",
+   "boardId": "bb1",
+   "a": "b16",
+   "b": "t+16",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb1:gen_6",
+   "boardId": "bb1",
+   "a": "b20",
+   "b": "b5",
+   "color": "blue"
+  },
+  {
+   "ref": "bbw:bb1:gen_7",
+   "boardId": "bb1",
+   "a": "b22",
+   "b": "t+22",
+   "color": "red"
+  },
+  {
+   "ref": "bbw:bb1:gen_8",
+   "boardId": "bb1",
+   "a": "b26",
+   "b": "b6",
+   "color": "yellow"
   }
  ],
  "generated": "benchFor+authored+seat"
