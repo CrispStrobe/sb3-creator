@@ -69,8 +69,8 @@
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "j5",
-     "cathode": "j7"
+     "anode": "j7",
+     "cathode": "j5"
     }
    }
   },
@@ -194,8 +194,8 @@
    "ref": "bbw:bb1:bbw_7",
    "boardId": "bb1",
    "a": "i7",
-   "b": "b+7",
-   "color": "red"
+   "b": "t-7",
+   "color": "black"
   },
   {
    "ref": "bbw:bb1:bbw_8",

@@ -269,7 +269,7 @@ export const BENCHES = resolveRefs({
     // the slit across the spectrum.
     'lab-prism-spectrum': {
         vcc: 9, supply: SUP,
-        parts: { bat: BAT9, rs: R(220), led: LED('white'), pd: PD, rl: R(4700), vm: VM,
+        parts: { bat: BAT9, rs: R(330), led: LED('white'), pd: PD, rl: R(6800), vm: VM,
             prism: PATH({ from: '@led', to: '@pd', medium: 'prism', material: 'acrylic', apexDeg: 60,
                 slitAngleDeg: 37.2, knob: 'slitAngleDeg', knobMin: 36.0, knobMax: 37.6 }) },
         nets: [

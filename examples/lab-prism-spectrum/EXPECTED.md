@@ -1,7 +1,7 @@
 # lab-prism-spectrum — expected behaviour
 
 ## Circuit
-- 9 V battery. A white LED with 220 Ω sends a collimated beam through an acrylic prism (60° apex). A slit at an adjustable angle lets one direction through to a photodiode (reverse-biased into 4.7 kΩ, voltmeter across it).
+- 9 V battery. A white LED with 330 Ω (about 18 mA) sends a collimated beam through an acrylic prism (60° apex). A slit at an adjustable angle lets one direction through to a photodiode (reverse-biased into 6.8 kΩ, voltmeter across it).
 - The knob turns the slit from 36.0° to 37.6° of deviation; authored 37.2°.
 
 ## Observable behaviour

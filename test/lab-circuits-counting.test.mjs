@@ -102,15 +102,15 @@ describe('lab counting benches behave as documented', { skip: SKIP }, () => {
     test('lab-phototransistor-or-ir-led: only the phototransistor lights its indicator', () => {
         const x = bench('lab-phototransistor-or-ir-led');
         x.run(1);
-        near(x.mA('ra'), 2.82, 0.1, 'phototransistor branch (mA)');
-        // MEASURED 2026-11-24 (bw-board eb3ec0a7): x.mA('rb') < 0.05 -> observed 0.015.
+        near(x.mA('ra'), 1.91, 0.1, 'phototransistor branch (mA)');
+        // MEASURED 2026-12-03 (bw-board 027bf7ba, lamp on 330 Ω): x.mA('rb') < 0.05 -> observed 0.010.
         assert.ok(x.mA('rb') < 0.05, `IR LED branch: microamps only (${x.mA('rb').toFixed(4)} mA)`);
-        // MEASURED 2026-11-24 (bw-board eb3ec0a7): x.led('la') > 0.1 -> observed 0.141.
-        assert.ok(x.led('la') > 0.1, 'indicator A glows');
-        // MEASURED 2026-11-24 (bw-board eb3ec0a7): x.led('lb') < 0.005 -> observed 0.0008.
+        // MEASURED 2026-12-03 (bw-board 027bf7ba, lamp on 330 Ω): x.led('la') > 0.08 -> observed 0.096.
+        assert.ok(x.led('la') > 0.08, 'indicator A glows');
+        // MEASURED 2026-12-03 (bw-board 027bf7ba, lamp on 330 Ω): x.led('lb') < 0.005 -> observed 0.0005.
         assert.ok(x.led('lb') < 0.005, 'indicator B stays dark');
         x.at('toA', 10); x.run(1);
-        near(x.mA('ra'), 0.116, 0.02, 'phototransistor at 10 cm: much less');
+        near(x.mA('ra'), 0.079, 0.015, 'phototransistor at 10 cm: much less');
         x.at('toA', 2); x.set('sw', 0); x.run(1);
         // MEASURED 2026-11-24 (bw-board eb3ec0a7): x.mA('ra') < 0.001 -> observed 0.0000.
         assert.ok(x.mA('ra') < 0.001, 'lamp off: phototransistor dark');

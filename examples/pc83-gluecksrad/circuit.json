@@ -747,7 +747,7 @@
     },
     {
       "id": "wire_rest_limit",
-      "netId": "net_8",
+      "netId": "net_7",
       "from": {
         "part": "resistor_26",
         "terminal": "b"
@@ -759,7 +759,7 @@
     },
     {
       "id": "wire_rest_return",
-      "netId": "net_8",
+      "netId": "net_7",
       "from": {
         "part": "capacitor_27",
         "terminal": "b"

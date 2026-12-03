@@ -29,7 +29,7 @@
       "id": "resistor_3",
       "kind": "resistor",
       "params": {
-        "ohms": 220
+        "ohms": 330
       },
       "x": 142,
       "y": 345,
@@ -90,7 +90,7 @@
       "id": "resistor_6",
       "kind": "resistor",
       "params": {
-        "ohms": 4700
+        "ohms": 6800
       },
       "x": 226,
       "y": 345,
