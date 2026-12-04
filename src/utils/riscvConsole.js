@@ -111,7 +111,7 @@ export function generateRiscvC(creator, project = creator.project, opts = {}) {
                 break;
             }
             case 'control_if': case 'control_if_else':
-                line(`if (${condition(b.inputs.CONDITION, id)}) {`);
+                line(`if ${condition(b.inputs.CONDITION, id)} {`);
                 chain(b.inputs.SUBSTACK?.[1], depth + 1);
                 if (b.opcode === 'control_if_else') { line('} else {'); chain(b.inputs.SUBSTACK2?.[1], depth + 1); }
                 line('}'); break;

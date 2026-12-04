@@ -357,6 +357,8 @@ describe('lab r7a benches behave as documented', { skip: SKIP }, () => {
             assert.ok(attenuated < 0.1 * received, `bypassed ${hz} Hz audio: ${attenuated} vs ${received} V`);
         }
         near(withHand.hz, 50, 5, 'hand close: mains hum (Hz)');
+        // MEASURED 2026-12-04 against bw-board@027bf7b: 50 Hz with a hand 0.317 V,
+        // bypassed without one 0.0008 V. The 0.2 V floor keeps ~35% margin below the hum.
         assert.ok(withHand.amplitude(50) > 0.2 && withHand.amplitude(50) > 10 * bypassed.amplitude(50),
             `50 Hz with and without a hand: ${withHand.amplitude(50)} vs ${bypassed.amplitude(50)} V`);
     });
