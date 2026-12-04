@@ -16,19 +16,21 @@ them.
 
 1. Click **Sim** and read the voltage across the resistor and the current
    through the circuit.
-2. Change the resistor to a higher value -- double it. The current drops to
-   half. The voltage across the LED stays roughly the same.
-3. Change the resistor to a lower value -- halve the original. The current
-   doubles. This is Ohm's law in action: I = V / R.
+2. Double the resistor value. Compare the new current with half of the
+   original current and check the LED voltage.
+3. Halve the original resistor value. Compare the new current with twice the
+   original reading. In each case, divide the measured resistor voltage by
+   its resistance to check the branch current.
 
 ## What is going on
 
 Ohm's law says that current equals voltage divided by resistance (I = V / R).
-The supply provides a fixed voltage. The LED drops a roughly constant voltage
-(about 2 V for a red LED). The remaining voltage falls across the resistor, and
-that voltage divided by the resistance gives you the current. Change R and the
-current changes in exact inverse proportion. This is not an approximation -- it
-is one of the most precisely verified relationships in physics.
+The supply provides a fixed voltage. The resistor gets the supply voltage
+minus the LED's forward voltage, which varies with current. The 2.0 V rating
+is a starting estimate. In this simulation at 5 V and 1 kΩ, the LED drops
+about 1.75 V and the current is about 3.25 mA. Ohm's law gives the exact
+relationship for the resistor at each operating point. Halving or doubling
+the current is an estimate based on treating its voltage as constant.
 
 ## Why it matters
 
