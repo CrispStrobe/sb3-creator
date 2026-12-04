@@ -16,21 +16,22 @@ Quelle, eine Last und ein Draht, der sie verbindet.
 
 1. Klick auf **Sim** und lies die Spannung ueber dem Widerstand und den Strom
    durch die Schaltung ab.
-2. Aendere den Widerstand auf einen hoeheren Wert -- verdopple ihn. Der Strom
-   sinkt auf die Haelfte. Die Spannung ueber der LED bleibt ungefaehr gleich.
-3. Aendere den Widerstand auf einen niedrigeren Wert -- halbiere den
-   Ausgangswert. Der Strom verdoppelt sich. Das ist das Ohmsche Gesetz in
-   Aktion: I = V / R.
+2. Verdopple den Widerstandswert. Vergleiche den neuen Strom mit der
+   Hälfte des ursprünglichen Stroms und prüfe die Spannung an der LED.
+3. Halbiere den ursprünglichen Widerstandswert. Vergleiche den neuen Strom
+   mit dem Doppelten des ersten Messwerts. Teile jeweils die gemessene
+   Spannung am Widerstand durch seinen Wert und prüfe damit den Strom.
 
 ## Was passiert hier
 
 Das Ohmsche Gesetz sagt, dass der Strom gleich der Spannung geteilt durch den
-Widerstand ist (I = U / R). Die Versorgung liefert eine feste Spannung. Die LED
-hat einen ungefaehr konstanten Spannungsabfall (etwa 2 V bei einer roten LED).
-Die restliche Spannung faellt ueber dem Widerstand ab, und diese Spannung
-geteilt durch den Widerstandswert ergibt den Strom. Aendere R, und der Strom
-aendert sich genau umgekehrt proportional. Das ist keine Naeherung -- es ist
-eine der am praezisesten bestaetigten Beziehungen der Physik.
+Widerstand ist (I = U / R). Am Widerstand liegt die Versorgungsspannung
+abzüglich der Durchlassspannung der LED an, die vom Strom abhängt. Der
+Nennwert von 2,0 V liefert eine erste Schätzung. In dieser Simulation bei
+5 V und 1 kΩ fallen an der LED etwa 1,75 V ab und es fließen etwa 3,25 mA.
+Das Ohmsche Gesetz gilt für den Widerstand an jedem Arbeitspunkt. Die
+angenommene Halbierung oder Verdopplung des Stroms setzt eine konstante
+Spannung am Widerstand voraus.
 
 ## Warum das wichtig ist
 
