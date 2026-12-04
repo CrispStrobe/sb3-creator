@@ -27,3 +27,12 @@ net npn_13.collector V 0.09 +-0.05
 net npn_12.collector V 7.20 +-0.1
 net npn_12.base V 0.00 +-0.05
 ```
+
+<!-- engine-provenance -->
+> **Engine provenance.** The measured numbers on this page were last held against
+> `bw-board@027bf7b` and `bw-circuit-ui@659431c` — the revisions pinned in
+> `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
+> **12 of this page's 19** numeric claims against that engine
+> (0 of them disagreeing) and declines the rest with a stated reason;
+> `node scripts/expected-claim-census.mjs lab-pulse-flipflop` prints them one by one.
+<!-- engine-provenance -->

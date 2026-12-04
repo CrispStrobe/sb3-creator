@@ -27,3 +27,12 @@ net potentiometer_6.a V 0.75 +-0.02
 net potentiometer_6.wiper V 0.65 +-0.02
 net npn_13.collector V 0.03 +-0.05
 ```
+
+<!-- engine-provenance -->
+> **Engine provenance.** The measured numbers on this page were last held against
+> `bw-board@027bf7b` and `bw-circuit-ui@659431c` — the revisions pinned in
+> `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
+> **10 of this page's 21** numeric claims against that engine
+> (0 of them disagreeing) and declines the rest with a stated reason;
+> `node scripts/expected-claim-census.mjs lab-magnet-monostable` prints them one by one.
+<!-- engine-provenance -->

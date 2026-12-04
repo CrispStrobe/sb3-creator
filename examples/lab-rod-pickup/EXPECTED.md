@@ -19,3 +19,12 @@ The exact pinned `bw-board` and `bw-circuit-ui` revisions run the scenarios in `
 net vsource_2.pos V 9.00 +-0.01
 net ferrite_coil_3.b V 0.00 +-0.01
 ```
+
+<!-- engine-provenance -->
+> **Engine provenance.** The measured numbers on this page were last held against
+> `bw-board@027bf7b` and `bw-circuit-ui@659431c` — the revisions pinned in
+> `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
+> **8 of this page's 21** numeric claims against that engine
+> (0 of them disagreeing) and declines the rest with a stated reason;
+> `node scripts/expected-claim-census.mjs lab-rod-pickup` prints them one by one.
+<!-- engine-provenance -->
