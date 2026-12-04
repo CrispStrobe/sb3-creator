@@ -24,7 +24,7 @@ an external compiler is connected to Brickwright.
 | Source-to-blocks readers | Recognized source shapes with explicit warnings/refusals for unrepresentable constructs. | Successful external compilation does not establish a lossless blocks round trip. |
 
 See [CrispBASIC generation](CRISPBASIC-GENERATION.md), the
-[existing C target descriptions](../README.md#two-c-targets-deliberately), and
+[existing C target descriptions](WORKFLOWS.md#two-c-targets), and
 [upstream adoption rules](UPSTREAM-WIP.md). Those remain authoritative for
 current support.
 
