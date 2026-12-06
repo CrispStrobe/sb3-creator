@@ -1,8 +1,9 @@
 # Expected behavior: eater6502-full-build
 
-The program compiles and runs without errors. Serial output counts from 0 to
-255 and wraps around. PORTA is reserved for the keyboard interface; this smoke
-program does not pretend that the removed, unwired bar graph exists.
+In Circuit, the LCD stays blank until Run. The demonstration ROM writes
+`HI BRICKWRIGHT` to the breadboard LCD and the Controller mirrors it. Running
+the editable program from Code counts from 0 to 255 on the ACIA serial console
+and then wraps to 0.
 
 ```assert
 # Supply rail: VCC = 5.0V
