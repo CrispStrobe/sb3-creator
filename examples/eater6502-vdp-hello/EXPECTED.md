@@ -1,7 +1,8 @@
 # eater6502-vdp-hello — expected behaviour
 
-This is a retro bench circuit. It demonstrates the physical wiring
-of the machine and verifies against the bus extractor.
+The Controller video display stays blank when the circuit opens. Click Run
+to see `HELLO` after the ROM configures the TMS9918A and writes the glyphs and
+character codes to video RAM.
 
 ```assert
 # Supply rail: VCC = 5.0V
