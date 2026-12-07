@@ -1,22 +1,5 @@
 [
   {
-    "id": "eater6502-contention-bug",
-    "title": {
-      "en": "6502 Debug Lesson: Bus Contention",
-      "de": "6502 Debug-Lektion: Bus-Contention"
-    },
-    "category": "digital",
-    "difficulty": 3,
-    "files": {
-      "circuit": "eater6502-contention-bug/circuit.json",
-      "intro": "eater6502-contention-bug/intro.md",
-      "introDE": "eater6502-contention-bug/intro.de.md",
-      "expected": "eater6502-contention-bug/EXPECTED.md"
-    },
-    "kind": "circuit",
-    "devices": []
-  },
-  {
     "id": "01-blink",
     "title": {
       "en": "Blink an LED",
@@ -5982,6 +5965,23 @@
       "controller": "eater6502-vdp-hello/controller.json"
     },
     "kind": "circuit"
+  },
+  {
+    "id": "eater6502-contention-bug",
+    "title": {
+      "en": "6502 Debug Lesson: Bus Contention",
+      "de": "6502 Debug-Lektion: Bus-Contention"
+    },
+    "category": "digital",
+    "difficulty": 3,
+    "files": {
+      "circuit": "eater6502-contention-bug/circuit.json",
+      "intro": "eater6502-contention-bug/intro.md",
+      "introDE": "eater6502-contention-bug/intro.de.md",
+      "expected": "eater6502-contention-bug/EXPECTED.md"
+    },
+    "kind": "circuit",
+    "devices": []
   },
   {
     "id": "z80-bench",
