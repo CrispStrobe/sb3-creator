@@ -2,16 +2,18 @@
 
 ## Circuit
 
-9 V battery (internal resistance 0.5 Ohm) -> 1 kOhm resistor -> red LED (Vf = 2.0 V) -> battery negative.
+3 V battery, two AA cells (internal resistance 0.5 Ohm) -> 470 Ohm resistor -> red LED (Vf = 2.0 V at its rated current) -> battery negative.
 No MCU -- pure passive circuit powered by a real battery, not VCC.
 
 ## Observable behaviour
 
-- **Circuit current:** (9.0 - 2.0) / (1000 + 0.5) = 7.0 mA (approximately)
-- **Voltage across resistor:** 7.0 mA x 1000 = 7.0 V
-- **Voltage across LED:** 2.0 V (forward voltage)
-- **Voltage drop across battery internal resistance:** 7.0 mA x 0.5 = 3.5 mV (negligible)
-- **LED state:** always ON, moderate brightness
+- **Circuit current:** about 2.7 mA. With little voltage left over, the LED sits low on
+  its curve: at this current it drops about 1.73 V, not its rated 2.0 V, so
+  (3.0 - 1.73) / (470 + 0.5) = 2.7 mA rather than the 2.1 mA a fixed 2.0 V predicts.
+- **Voltage across resistor:** 2.7 mA x 470 = 1.27 V
+- **Voltage across LED:** about 1.73 V
+- **Voltage drop across battery internal resistance:** 2.7 mA x 0.5 = 1.4 mV (negligible)
+- **LED state:** always ON, dim but clearly lit
 
 ## What this verifies
 
@@ -21,7 +23,7 @@ No MCU -- pure passive circuit powered by a real battery, not VCC.
 4. Current-limiting resistor protects the LED
 
 ```assert
-# Battery: 9.0V (default for battery part)
-net bat1.pos V 9.00 +-0.01
-current led1 mA -7.0 +-0.7
+# Battery: 3.0 V, two AA cells
+net bat1.pos V 3.00 +-0.01
+current led1 mA -2.7 +-0.3
 ```

@@ -4,7 +4,7 @@
       "id": "bat1",
       "kind": "battery",
       "params": {
-        "volts": 9,
+        "volts": 3,
         "rInternal": 0.5
       },
       "seat": {
@@ -21,7 +21,7 @@
       "id": "r1",
       "kind": "resistor",
       "params": {
-        "ohms": 1000
+        "ohms": 470
       },
       "seat": {
         "boardId": "bb1",
