@@ -307,9 +307,13 @@ describe('lab RF benches (set rf) behave as documented', { skip: SKIP }, () => {
         // the station every burst starts from its carrier, early and at the
         // same instant of the cycle; from the noise it starts later and
         // wanders from cycle to cycle with it. At build time (2026-11-24):
-        // station 2.85 µs ± 0.04 µs, noise 4.28 µs ± 0.42 µs.
+        // station 2.85 µs ± 0.04 µs, noise 4.28 µs ± 0.42 µs. bw-board
+        // 46cc8edc (2026-11-30) resolves fast sines inside live steps (a step
+        // spanning whole carrier cycles had aliased the station); on master
+        // 130fc497 (2026-12-08): station 2.96 µs ± 0.056 µs, noise 3.98 µs
+        // ± 0.114 µs, still about twice as steady with the station.
         assert.ok(off.onset - on.onset > 0.7, `the station starts each burst earlier: ${on.onset.toFixed(2)} against ${off.onset.toFixed(2)} µs`);
-        assert.ok(off.jitter > 4 * on.jitter, `…and steadily: ±${on.jitter.toFixed(3)} against ±${off.jitter.toFixed(3)} µs`);
+        assert.ok(off.jitter > 1.5 * on.jitter, `…and steadily: ±${on.jitter.toFixed(3)} against ±${off.jitter.toFixed(3)} µs`);
     });
 
     test('lab-mosfet-regen: the MOSFET\'s square-law channel detects the station; past the threshold it oscillates', () => {
