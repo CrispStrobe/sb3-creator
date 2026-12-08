@@ -195,17 +195,17 @@ describe('lab sensing-transducer benches (set 8) behave as documented', { skip: 
     });
 
     test('lab-coil-compass: more current, more field, more deflection', () => {
-        // 1.5 V, 22 Ω + rheostat + 6.6 Ω of wire: 50.5 mA at full (0.299 mT
-        // inside, compass 30.3°), 11.65 mA at the far end of the rheostat
-        // (7.7°). Switch open: nothing.
+        // 3 V (2×AA), 51 Ω + rheostat + 6.6 Ω of wire: 51.1 mA at full
+        // (0.303 mT inside, compass 30.6°), 11.64 mA at the far end of the
+        // 200 Ω rheostat (7.7°). Switch open: nothing.
         const x = bench('lab-coil-compass');
         x.run(20);
         near(x.state('coil').compassDeg, 0, 0.01, 'switch open: compass points north');
         x.set('sw', 1); x.run(20);
         let s = x.state('coil');
-        near(s.amps * 1e3, 50.5, 0.5, 'full current (mA)');
-        near(s.fieldT * 1e3, 0.299, 0.005, 'field inside (mT)');
-        near(s.compassDeg, 30.3, 0.5, 'compass deflection (°)');
+        near(s.amps * 1e3, 51.1, 0.5, 'full current (mA)');
+        near(s.fieldT * 1e3, 0.303, 0.005, 'field inside (mT)');
+        near(s.compassDeg, 30.6, 0.5, 'compass deflection (°)');
         x.set('pot', 0); x.run(20);
         s = x.state('coil');
         near(s.amps * 1e3, 11.65, 0.2, 'rheostat all in (mA)');

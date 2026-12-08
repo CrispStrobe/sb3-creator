@@ -227,15 +227,15 @@ export const BENCHES = {
         ],
     },
 
-    // Two-bit DAC: slide switches put a 1.5 V reference on 15 k (bit 1) and
-    // 30 k (bit 0) into a summing amplifier (10 k feedback), then a unity
-    // inverter. LM324 on ±9 V.
+    // Two-bit DAC: slide switches put a 3 V reference (2×AA) on 30 k (bit 1)
+    // and 60 k (bit 0) into a summing amplifier (10 k feedback), then a unity
+    // inverter. LM324 on ±4.5 V (a 3×AA holder each side).
     'lab-2bit-dac': {
-        vcc: 9, supply: { pos: 'bp.pos', neg: 'gnd.gnd' },
-        parts: { gnd: ['gnd', {}], bp: ['vsource', { volts: 9 }], bn: ['vsource', { volts: 9 }],
-            ref: ['vsource', { volts: 1.5, variant: 'aa' }],
+        vcc: 4.5, supply: { pos: 'bp.pos', neg: 'gnd.gnd' },
+        parts: { gnd: ['gnd', {}], bp: ['vsource', { volts: 4.5 }], bn: ['vsource', { volts: 4.5 }],
+            ref: ['vsource', { volts: 3 }],
             s1: ['slide_switch', { position: 1 }], s0: ['slide_switch', { position: 0 }],
-            r1: R(15000), r0: R(30000), rf: R(10000), r3: R(10000), r4: R(10000),
+            r1: R(30000), r0: R(60000), rf: R(10000), r3: R(10000), r4: R(10000),
             u: ['lm324', {}], vm: ['voltmeter', {}] },
         nets: [
             ['gnd.gnd', 'bp.neg', 'bn.pos', 'ref.neg', 's1.a', 's0.a', 'u.1_pos', 'u.2_pos', 'u.3_pos', 'u.4_pos', 'vm.b'],

@@ -40,8 +40,7 @@
       "id": "vsource_4",
       "kind": "vsource",
       "params": {
-        "volts": 1.5,
-        "variant": "aa"
+        "volts": 3
       },
       "x": 215,
       "y": 209,
@@ -121,7 +120,7 @@
       "id": "resistor_7",
       "kind": "resistor",
       "params": {
-        "ohms": 1500
+        "ohms": 3000
       },
       "x": 254,
       "y": 495,
@@ -142,7 +141,7 @@
       "id": "resistor_8",
       "kind": "resistor",
       "params": {
-        "ohms": 15000
+        "ohms": 30000
       },
       "x": 310,
       "y": 345,

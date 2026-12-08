@@ -13,7 +13,7 @@ Two switches stand for a two-bit binary number. An op-amp turns that number into
 3. Which switch is "worth" more? By how much?
 
 ## What is going on
-Each switch sends a current from the 1.5 V reference into the op-amp's input. Bit 1 goes through 15 kΩ, bit 0 through 30 kΩ, so bit 1 delivers twice the current. The op-amp adds the currents and turns their sum into a voltage across its 10 kΩ feedback resistor (upside down, so a second op-amp turns it the right way up). Twice the resistor, half the weight — that is how binary numbers become voltages in every DAC.
+Each switch sends a current from the 3 V reference (a 2×AA battery holder) into the op-amp's input. Bit 1 goes through 30 kΩ, bit 0 through 60 kΩ, so bit 1 delivers twice the current. The op-amp adds the currents and turns their sum into a voltage across its 10 kΩ feedback resistor (upside down, so a second op-amp turns it the right way up). Twice the resistor, half the weight — that is how binary numbers become voltages in every DAC.
 
 ## Go further
 - [lab-2bit-adc](../lab-2bit-adc) — the way back: from voltage to bits.

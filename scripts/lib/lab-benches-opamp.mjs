@@ -225,18 +225,18 @@ export const BENCHES = {
         ],
     },
 
-    // Ohmmeter with a linear scale. The + input is at ground. A 1.5 V cell
-    // (its + on ground) is the reference: the range resistor (1.5 kΩ or
-    // 15 kΩ, slide switch) runs from the − input to the cell's − pole, so
-    // exactly 1.5 V / R_range leaves the − input, and all of it comes
+    // Ohmmeter with a linear scale. The + input is at ground. A 3 V battery
+    // (2×AA, its + on ground) is the reference: the range resistor (3 kΩ or
+    // 30 kΩ, slide switch) runs from the − input to the battery's − pole, so
+    // exactly 3 V / R_range leaves the − input, and all of it comes
     // through the resistor under test in the feedback path. The output
     // stands I × Rx above ground: the meter (6 V full scale, 1 mA movement)
     // reads 1 V per kΩ or per 10 kΩ. The resistor under test is a fixed
     // "mystery" 3.3 kΩ or a 47 kΩ rheostat.
     'lab-linear-ohmmeter': {
         vcc: 9, supply: SUP,
-        parts: { bat: BAT9, gnd: ['gnd', {}], cell: ['vsource', { volts: 1.5, variant: 'aa' }], u: QUAD,
-            range: SW(0), rk1: R(1500), rk10: R(15000),
+        parts: { bat: BAT9, gnd: ['gnd', {}], cell: ['vsource', { volts: 3 }], u: QUAD,
+            range: SW(0), rk1: R(3000), rk10: R(30000),
             pick: SW(0), mystery: R(3300), rx: POT(47000, 0.5),
             meter: ['analog_meter', { fullScale: 6, ifs: 0.001 }] },
         nets: [

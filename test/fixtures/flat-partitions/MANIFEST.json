@@ -1874,8 +1874,8 @@
       "dir": "47-battery-led",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "484bcbef8cd8ceb8a7f89639f641030928fefaada37a5e5a6d9ee39115f804e5",
-      "twinSha": "770443ecd0877c369c3e2952d037a722c5c75909f8fe141082d8e92f86589d83",
+      "flatSha": "0e9d9bc861a3c6b691fe5469a62fb0838195209e45cc5b90e9f68236f84d1d81",
+      "twinSha": "7af88d0875d58da9c8570159ec4e84489a4287f9c0faf9fe3c577fc0804f8464",
       "partitionSha": "d4ce2642f95ca0cac8a886051baa967638c14258982768779a94cde144a2ebcc"
     },
     {

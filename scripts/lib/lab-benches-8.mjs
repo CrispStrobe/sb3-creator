@@ -144,13 +144,13 @@ export const BENCHES = {
         ],
     },
 
-    // The field of a hand-wound coil: 200 turns on a 3 cm tube, a 1.5 V cell,
-    // 22 Ω and a 100 Ω rheostat to set the current, an ammeter in the loop.
+    // The field of a hand-wound coil: 200 turns on a 3 cm tube, a 3 V battery
+    // (2×AA), 51 Ω and a 200 Ω rheostat to set the current, an ammeter in the loop.
     // A compass 5 cm along the coil's axis (the coil lying east–west) turns
     // away from north as the coil's field adds to the Earth's.
     'lab-coil-compass': {
         vcc: 9, supply: { pos: 'cell.pos', neg: 'cell.neg' },
-        parts: { cell: ['vsource', { volts: 1.5 }], sw: ['switch', {}], rs: R(22), pot: POT(100, 1),
+        parts: { cell: ['vsource', { volts: 3 }], sw: ['switch', {}], rs: R(51), pot: POT(200, 1),
             am: ['ammeter', {}], coil: ['air_coil', { turns: 200, radiusM: 0.015, lengthM: 0.03, wireMm: 0.25, compassCm: 5 }] },
         nets: [
             ['cell.pos', 'sw.a'], ['sw.b', 'rs.a'], ['rs.b', 'pot.a'], ['pot.wiper', 'am.a'], ['am.b', 'coil.a'],

@@ -14,7 +14,7 @@
       "id": "vsource_2",
       "kind": "vsource",
       "params": {
-        "volts": 1.5
+        "volts": 3
       },
       "x": 83,
       "y": 209,
@@ -47,7 +47,7 @@
       "id": "resistor_4",
       "kind": "resistor",
       "params": {
-        "ohms": 22
+        "ohms": 51
       },
       "x": 142,
       "y": 495,
@@ -68,7 +68,7 @@
       "id": "potentiometer_5",
       "kind": "potentiometer",
       "params": {
-        "ohms": 100,
+        "ohms": 200,
         "position": 1
       },
       "x": 212,
