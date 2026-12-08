@@ -346,6 +346,15 @@ export function route (claim) {
     const bench = solveBench(claim.dir);
     if (bench.error) return { decline: bench.error };
 
+    // The current a forward drop is SPECIFIED at ("a 2.0 V forward drop at
+    // 20 mA") is the datasheet's test condition, not a current this bench
+    // carries; only that number is declined, the rest of the line is judged.
+    if (claim.cls === 'curr') {
+        const before = (claim.line || '').slice(0, Math.max(0, (claim.line || '').indexOf(claim.text.split(' (')[0])));
+        if (/forward\s+(?:drop|voltage)[^.;]{0,24}\bat\s*~?$/i.test(before.trimEnd()))
+            return { decline: 'the test current a forward-drop rating is specified at — a datasheet condition, not a current this bench carries' };
+    }
+
     const tctx = tableContext(claim);
     const pre = claim.table && !claim.table.isHeader ? claim.table.preamble : '';
     // A sentence that wraps carries its qualifier on the previous line, so the
