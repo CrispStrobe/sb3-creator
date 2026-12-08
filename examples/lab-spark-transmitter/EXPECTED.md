@@ -27,7 +27,7 @@ net ferrite_coil_7.b V 0.00 +-0.01
 > **Engine provenance.** The measured numbers on this page were last held against
 > `bw-board@027bf7b` and `bw-circuit-ui@659431c` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
-> **7 of this page's 16** numeric claims against that engine
+> **7 of this page's 17** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;
 > `node scripts/expected-claim-census.mjs lab-spark-transmitter` prints them one by one.
 <!-- engine-provenance -->
