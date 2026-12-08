@@ -164,15 +164,21 @@ describe('lab mixer-IC benches (set r7mix) behave as documented', { skip: SKIP }
             if (coin) x.b.setPartParam(x.ids.ls, 'metalCm', 0);
             x.run(3);
             const tr = x.trace('ep', 'a', 4, 0.01);
-            return { swing: span(tr), hz: crossings(tr) };
+            const mean = tr.reduce((sum, [, v]) => sum + v, 0) / tr.length;
+            // An audible tone needs a swing as well as crossings: count only
+            // crossings of +-5 mV about the mean (the tones here are 57-77 mV).
+            return { swing: span(tr), hz: crossings(tr), audibleHz: swingHz(tr.map(([t, v]) => [t, v - mean]), 0.005) };
         };
         // MEASURED 2026-11-25: tuning 0.5 -> 501 Hz (77 mV p-p); with the coin -> 3008 Hz (57 mV);
         // tuning 0.3 -> zero beat (the two oscillators 9 Hz apart: 15 mV of slow wobble).
+        // 2026-12-08 (bw-board RF history repair): the 4 ms window can sit on the
+        // wobble's turning point, 0.9 mV of span whose two mean crossings read as
+        // 250 Hz; over 20 ms both engines show the sub-audible wobble, no tone.
         const free = run(0.5, false), coin = run(0.5, true), zero = run(0.3, false);
         assert.ok(free.swing > 0.03, `no metal: a tone at the earphone (${free.swing} V; MEASURED 2026-11-25: 0.077 V)`);
         near1(free.hz, 500, 150, 'no metal: the beat (Hz)');
         assert.ok(coin.hz > 2000, `a coin on the search coil: the search oscillator rises, the beat with it (${coin.hz} Hz; MEASURED 2026-11-25: 3008 Hz)`);
-        assert.ok(zero.hz < 250, `tuned to zero beat: no audible tone (${zero.hz} Hz; MEASURED 2026-11-25: 125 Hz)`);
+        assert.ok(zero.audibleHz < 250, `tuned to zero beat: no audible tone (${zero.audibleHz} Hz above +-5 mV, ${zero.swing} V p-p; MEASURED 2026-11-25: 125 Hz, 15 mV)`);
     });
 
     test('lab-mixer-strobe: mixing the oscillator with the mains, the meter swings at the difference frequency', () => {
