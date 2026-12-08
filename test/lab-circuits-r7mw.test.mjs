@@ -96,19 +96,27 @@ describe('lab medium-wave benches (set r7mw) behave as documented', { skip: SKIP
         assert.ok(slid.v('d', 'cathode') > 0.08, `the 612 kHz station rectified: ${slid.v('d', 'cathode')} V`); // MEASURED 2026-11-25: 0.1515 -> observed 0.15.
     });
     test('lab-spark-transmitter: a press clicks the receiver between stations; on a station its carrier is there anyway', () => {
-        // Between stations (0.15, about 1.1 MHz).
+        // Between stations (0.15, about 1.1 MHz). Each bench starts as the app
+        // runs it: reset (the green flag), which seeds the LM386's poles from
+        // its bias point. Without the reset the old engine started those poles
+        // at 0 V, a state no run in the app has (bw-board 80b401d6 made a load
+        // match the reset); that start alone gave the 7.6 V and 8 V once
+        // recorded here.
         const x = bench('lab-spark-transmitter');
+        x.b.reset();
         x.set('tc', 0.15);
         x.run(5, 0.5);
         const quiet = x.rf('lr', 'b');
-        assert.ok(quiet < 1e-3, `between stations, before the press: ${quiet} V`); // MEASURED 2026-11-25: 5.5e-6 V -> observed 5e-6.
+        const detQuiet = x.v('d', 'cathode');
+        assert.ok(quiet < 1e-3, `between stations, before the press: ${quiet} V`); // MEASURED 2026-12-08: 4.5e-6 V.
         x.set('key', 1);
         let ring = 0, det = 0;
         for (let i = 0; i < 6; i++) { x.run(0.5, 0.5); ring = Math.max(ring, x.rf('lr', 'b')); det = Math.max(det, x.v('d', 'cathode')); }
-        assert.ok(ring > 1000 * quiet, `the press rings the tank: ${ring} V`); // MEASURED 2026-11-25: 8.0 V against 5.5e-6 -> observed 1.4e6 x.
-        assert.ok(det > 1, `the detector jumps: ${det} V`); // MEASURED 2026-11-25: 7.6 V -> observed 7.6.
+        assert.ok(ring > 1000 * quiet, `the press rings the tank: ${ring} V`); // MEASURED 2026-12-08: 0.37 V against 4.5e-6 V (8e4 x).
+        assert.ok(det > 100 * detQuiet, `the detector jumps: ${det} V against ${detQuiet} V`); // MEASURED 2026-12-08: 0.89 V against 3.4 mV (263 x).
         // On the 612 kHz station (0.50) its carrier is on the tank without any press.
         const y = bench('lab-spark-transmitter');
+        y.b.reset();
         y.run(5, 0.5);
         assert.ok(y.band('lr', 'b', 612e3) > 0.1, `the 612 kHz carrier: ${y.band('lr', 'b', 612e3)} V`); // MEASURED 2026-11-25: 0.44 V -> observed 0.44.
     });
