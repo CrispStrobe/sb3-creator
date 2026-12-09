@@ -35,6 +35,8 @@
    "kind": "mcu",
    "params": {},
    "terminals": [],
+   "x": 64,
+   "y": 349,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
@@ -79,9 +81,7 @@
      "P0.0": "e4",
      "VCC": "e3"
     }
-   },
-   "x": 64,
-   "y": 349
+   }
   },
   {
    "id": "KEYPAD_keys",

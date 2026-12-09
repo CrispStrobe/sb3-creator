@@ -52,15 +52,15 @@
     "a",
     "b"
    ],
+   "x": 64,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
      "a": "a3",
      "b": "a7"
     }
-   },
-   "x": 64,
-   "y": 255
+   }
   },
   {
    "id": "TILT_tilt",
@@ -71,15 +71,15 @@
     "a",
     "b"
    ],
+   "x": 148,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
      "a": "a9",
      "b": "a10"
     }
-   },
-   "x": 148,
-   "y": 255
+   }
   }
  ],
  "wires": [
@@ -138,7 +138,7 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
-    "hole": "b-2"
+    "hole": "t-2"
    },
    "color": "black",
    "genPower": true
@@ -163,7 +163,7 @@
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
    "a": "b10",
-   "b": "b-10",
+   "b": "t-10",
    "color": "black"
   }
  ],

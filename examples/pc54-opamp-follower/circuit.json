@@ -127,7 +127,7 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
-    "hole": "b-2"
+    "hole": "t-2"
    },
    "color": "black",
    "genPower": true
@@ -138,7 +138,7 @@
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
    "a": "b7",
-   "b": "b-7",
+   "b": "t-7",
    "color": "black"
   },
   {
@@ -166,7 +166,7 @@
    "ref": "bbw:bb1:gen_4",
    "boardId": "bb1",
    "a": "b13",
-   "b": "b-13",
+   "b": "t-13",
    "color": "black"
   }
  ]

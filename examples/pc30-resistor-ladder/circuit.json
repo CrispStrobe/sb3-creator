@@ -16,8 +16,8 @@
    "params": {
     "volts": 9
    },
-   "x": 80,
-   "y": 60
+   "x": 64,
+   "y": 107
   },
   {
    "id": "r1",
@@ -71,8 +71,8 @@
    "id": "gnd",
    "kind": "gnd",
    "params": {},
-   "x": 220,
-   "y": 60
+   "x": 146,
+   "y": 115
   }
  ],
  "wires": [
@@ -111,7 +111,7 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
-    "hole": "b-2"
+    "hole": "t-2"
    },
    "color": "black",
    "genPower": true
@@ -136,7 +136,7 @@
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
    "a": "b19",
-   "b": "b-19",
+   "b": "t-19",
    "color": "black"
   }
  ]
