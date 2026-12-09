@@ -125,7 +125,10 @@
   {
    "id": "MOTOR_motor",
    "kind": "dc_motor",
-   "params": { "J": 0.00001, "friction": 0.0002 },
+   "params": {
+    "J": 0.00001,
+    "friction": 0.0002
+   },
    "terminals": [
     "a",
     "b"
@@ -259,6 +262,18 @@
    "genPower": true
   },
   {
+   "from": "R_motorReset",
+   "fromTerminal": "a",
+   "to": "Q_motor",
+   "toTerminal": "base"
+  },
+  {
+   "from": "R_motorReset",
+   "fromTerminal": "b",
+   "to": "Q_motor",
+   "toTerminal": "emitter"
+  },
+  {
    "from": "VCC",
    "fromTerminal": "vcc",
    "to": {
@@ -273,22 +288,20 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
-    "hole": "b-2"
+    "hole": "t-2"
    },
    "color": "black",
    "genPower": true
   },
   {
-   "from": "R_motorReset",
-   "fromTerminal": "a",
-   "to": "Q_motor",
-   "toTerminal": "base"
-  },
-  {
-   "from": "R_motorReset",
-   "fromTerminal": "b",
-   "to": "Q_motor",
-   "toTerminal": "emitter"
+   "from": "GND",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
+    "hole": "b-2"
+   },
+   "color": "black",
+   "genPower": true
   }
  ],
  "holeWires": [
@@ -352,7 +365,7 @@
    "ref": "bbw:bb1:gen_8",
    "boardId": "bb1",
    "a": "b21",
-   "b": "b-21",
+   "b": "t-21",
    "color": "black"
   }
  ],

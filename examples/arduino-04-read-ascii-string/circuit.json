@@ -53,14 +53,14 @@
    "params": {
     "ohms": 10000
    },
-   "x": 148,
+   "x": 204,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a9",
-     "wiper": "a11",
-     "b": "a13"
+     "a": "a13",
+     "wiper": "a15",
+     "b": "a17"
     }
    }
   },
@@ -71,14 +71,14 @@
    "params": {
     "ohms": 10000
    },
-   "x": 232,
+   "x": 344,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a15",
-     "wiper": "a17",
-     "b": "a19"
+     "a": "a23",
+     "wiper": "a25",
+     "b": "a27"
     }
    }
   },
@@ -87,15 +87,15 @@
    "kind": "rgb_led",
    "declName": "rgb",
    "params": {},
-   "x": 568,
+   "x": 456,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "r_anode": "a39",
-     "cathode": "a40",
-     "g_anode": "a41",
-     "b_anode": "a42"
+     "r_anode": "a31",
+     "cathode": "a32",
+     "g_anode": "a33",
+     "b_anode": "a34"
     }
    }
   },
@@ -105,13 +105,13 @@
    "params": {
     "ohms": 220
    },
-   "x": 316,
+   "x": 526,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a21",
-     "b": "a25"
+     "a": "a36",
+     "b": "a40"
     }
    }
   },
@@ -121,13 +121,13 @@
    "params": {
     "ohms": 220
    },
-   "x": 400,
+   "x": 610,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a27",
-     "b": "a31"
+     "a": "a42",
+     "b": "a46"
     }
    }
   },
@@ -137,13 +137,13 @@
    "params": {
     "ohms": 220
    },
-   "x": 484,
+   "x": 694,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a33",
-     "b": "a37"
+     "a": "a48",
+     "b": "a52"
     }
    }
   },
@@ -288,7 +288,7 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
-    "hole": "b-2"
+    "hole": "t-2"
    },
    "color": "black",
    "genPower": true
@@ -306,42 +306,42 @@
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
    "a": "b7",
-   "b": "b-7",
+   "b": "t-7",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "b9",
-   "b": "t+9",
+   "a": "b13",
+   "b": "t+13",
    "color": "red"
   },
   {
    "ref": "bbw:bb1:gen_3",
    "boardId": "bb1",
-   "a": "b13",
-   "b": "b-13",
+   "a": "b17",
+   "b": "t-17",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_4",
    "boardId": "bb1",
-   "a": "b15",
-   "b": "t+15",
+   "a": "b23",
+   "b": "t+23",
    "color": "red"
   },
   {
    "ref": "bbw:bb1:gen_5",
    "boardId": "bb1",
-   "a": "b19",
-   "b": "b-19",
+   "a": "b27",
+   "b": "t-27",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_6",
    "boardId": "bb1",
-   "a": "b40",
-   "b": "b-40",
+   "a": "b32",
+   "b": "t-32",
    "color": "black"
   }
  ]

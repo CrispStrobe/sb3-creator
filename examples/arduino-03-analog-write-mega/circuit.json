@@ -14,9 +14,16 @@
    "id": "board",
    "kind": "arduino_mega",
    "declName": "board",
-   "x": 470,
+   "x": 323,
    "y": -5,
-   "params": {}
+   "params": {},
+   "terminals": [
+    "d2",
+    "d3",
+    "d4",
+    "5v",
+    "gnd"
+   ]
   },
   {
    "id": "led1",
@@ -25,13 +32,13 @@
    "params": {
     "color": "red"
    },
-   "x": 316,
+   "x": 64,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "a21",
-     "cathode": "a22"
+     "anode": "a3",
+     "cathode": "a4"
     }
    }
   },
@@ -42,13 +49,13 @@
    "params": {
     "color": "green"
    },
-   "x": 358,
+   "x": 204,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "a24",
-     "cathode": "a25"
+     "anode": "a13",
+     "cathode": "a14"
     }
    }
   },
@@ -59,13 +66,13 @@
    "params": {
     "color": "blue"
    },
-   "x": 400,
+   "x": 344,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "a27",
-     "cathode": "a28"
+     "anode": "a23",
+     "cathode": "a24"
     }
    }
   },
@@ -75,13 +82,13 @@
    "params": {
     "ohms": 220
    },
-   "x": 64,
+   "x": 120,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a3",
-     "b": "a7"
+     "a": "a7",
+     "b": "a11"
     }
    }
   },
@@ -91,13 +98,13 @@
    "params": {
     "ohms": 220
    },
-   "x": 148,
+   "x": 260,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a9",
-     "b": "a13"
+     "a": "a17",
+     "b": "a21"
     }
    }
   },
@@ -107,13 +114,13 @@
    "params": {
     "ohms": 220
    },
-   "x": 232,
+   "x": 400,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a15",
-     "b": "a19"
+     "a": "a27",
+     "b": "a31"
     }
    }
   },
@@ -123,15 +130,15 @@
    "params": {
     "volts": 5
    },
-   "x": 220,
-   "y": 60
+   "x": 664,
+   "y": 115
   },
   {
    "id": "gnd1",
    "kind": "gnd",
    "params": {},
-   "x": 360,
-   "y": 60
+   "x": 740,
+   "y": 115
   }
  ],
  "wires": [
@@ -206,7 +213,7 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
-    "hole": "b-2"
+    "hole": "t-2"
    },
    "color": "black",
    "genPower": true
@@ -216,43 +223,43 @@
   {
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
-   "a": "b7",
-   "b": "b21",
+   "a": "b11",
+   "b": "b3",
    "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
-   "a": "b22",
-   "b": "b-22",
+   "a": "b4",
+   "b": "t-4",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "b13",
-   "b": "b24",
+   "a": "b21",
+   "b": "b13",
    "color": "blue"
   },
   {
    "ref": "bbw:bb1:gen_3",
    "boardId": "bb1",
-   "a": "b25",
-   "b": "b-25",
+   "a": "b14",
+   "b": "t-14",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_4",
    "boardId": "bb1",
-   "a": "b19",
-   "b": "b27",
+   "a": "b31",
+   "b": "b23",
    "color": "yellow"
   },
   {
    "ref": "bbw:bb1:gen_5",
    "boardId": "bb1",
-   "a": "b28",
-   "b": "b-28",
+   "a": "b24",
+   "b": "t-24",
    "color": "black"
   }
  ]
