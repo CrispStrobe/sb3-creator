@@ -47,9 +47,27 @@ const CTRL_D = '\x04';
  */
 export function webSerialTransport(port, {throwOnEof = false} = {}) {
   const writer = port.writable.getWriter();
-  const reader = port.readable.getReader();
+  let reader;
+  try {
+    reader = port.readable.getReader();
+  } catch (error) {
+    writer.releaseLock();
+    throw error;
+  }
+  let closing;
   const enc = new TextEncoder();
   const dec = new TextDecoder();
+  async function closePort() {
+    writer.releaseLock();
+    try {
+      await reader.cancel();
+    } catch {
+      // A disconnected device can reject cancellation with a read outstanding.
+    } finally {
+      reader.releaseLock();
+      await port.close();
+    }
+  }
   return {
     async write(text) { await writer.write(enc.encode(text)); },
     async read() {
@@ -57,11 +75,9 @@ export function webSerialTransport(port, {throwOnEof = false} = {}) {
       if (done && throwOnEof) throw new Error('The serial adapter disconnected.');
       return done ? '' : dec.decode(value, {stream: true});
     },
-    async close() {
-      writer.releaseLock();
-      await reader.cancel().catch(() => {});
-      reader.releaseLock();
-      await port.close();
+    close() {
+      if (!closing) closing = closePort();
+      return closing;
     },
   };
 }
