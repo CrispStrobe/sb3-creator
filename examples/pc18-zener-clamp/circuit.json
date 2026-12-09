@@ -21,8 +21,8 @@
     "pos",
     "neg"
    ],
-   "x": 80,
-   "y": 60,
+   "x": 64,
+   "y": 107,
    "rotation": 0
   },
   {
@@ -58,13 +58,13 @@
     "cathode"
    ],
    "rotation": 0,
-   "x": 232,
+   "x": 148,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "a15",
-     "cathode": "a17"
+     "anode": "a9",
+     "cathode": "a11"
     }
    }
   },
@@ -79,13 +79,13 @@
     "b"
    ],
    "rotation": 0,
-   "x": 148,
+   "x": 218,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a9",
-     "b": "a13"
+     "a": "a14",
+     "b": "a18"
     }
    }
   },
@@ -101,13 +101,13 @@
     "cathode"
    ],
    "rotation": 0,
-   "x": 288,
+   "x": 302,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "a19",
-     "cathode": "a20"
+     "anode": "a20",
+     "cathode": "a21"
     }
    }
   }
@@ -167,21 +167,21 @@
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
    "a": "b7",
-   "b": "b17",
+   "b": "b11",
    "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
    "a": "c7",
-   "b": "b9",
+   "b": "b14",
    "color": "blue"
   },
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "b13",
-   "b": "b19",
+   "a": "b18",
+   "b": "b20",
    "color": "yellow"
   }
  ]

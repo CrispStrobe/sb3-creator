@@ -54,15 +54,15 @@
     "a",
     "b"
    ],
+   "x": 64,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a27",
-     "b": "a28"
+     "a": "a3",
+     "b": "a4"
     }
-   },
-   "x": 400,
-   "y": 255
+   }
   },
   {
    "id": "R_DIV_thermistor",
@@ -74,15 +74,15 @@
     "a",
     "b"
    ],
+   "x": 120,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a3",
-     "b": "a7"
+     "a": "a7",
+     "b": "a11"
     }
-   },
-   "x": 64,
-   "y": 255
+   }
   },
   {
    "id": "R_led1",
@@ -94,15 +94,15 @@
     "a",
     "b"
    ],
+   "x": 204,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a9",
-     "b": "a13"
+     "a": "a13",
+     "b": "a17"
     }
-   },
-   "x": 148,
-   "y": 255
+   }
   },
   {
    "id": "LED_led1",
@@ -116,15 +116,15 @@
     "anode",
     "cathode"
    ],
+   "x": 288,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "a31",
-     "cathode": "a32"
+     "anode": "a19",
+     "cathode": "a20"
     }
-   },
-   "x": 456,
-   "y": 255
+   }
   },
   {
    "id": "R_led2",
@@ -136,15 +136,15 @@
     "a",
     "b"
    ],
+   "x": 344,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a15",
-     "b": "a19"
+     "a": "a23",
+     "b": "a27"
     }
-   },
-   "x": 232,
-   "y": 255
+   }
   },
   {
    "id": "LED_led2",
@@ -158,15 +158,15 @@
     "anode",
     "cathode"
    ],
+   "x": 428,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "a35",
-     "cathode": "a36"
+     "anode": "a29",
+     "cathode": "a30"
     }
-   },
-   "x": 512,
-   "y": 255
+   }
   },
   {
    "id": "R_led3",
@@ -178,15 +178,15 @@
     "a",
     "b"
    ],
+   "x": 484,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a21",
-     "b": "a25"
+     "a": "a33",
+     "b": "a37"
     }
-   },
-   "x": 316,
-   "y": 255
+   }
   },
   {
    "id": "LED_led3",
@@ -200,15 +200,15 @@
     "anode",
     "cathode"
    ],
+   "x": 568,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
      "anode": "a39",
      "cathode": "a40"
     }
-   },
-   "x": 568,
-   "y": 255
+   }
   }
  ],
  "wires": [
@@ -321,7 +321,7 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
-    "hole": "b-2"
+    "hole": "t-2"
    },
    "color": "black",
    "genPower": true
@@ -331,64 +331,64 @@
   {
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
-   "a": "b28",
-   "b": "b3",
+   "a": "b4",
+   "b": "b7",
    "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
-   "a": "b13",
-   "b": "b31",
+   "a": "b17",
+   "b": "b19",
    "color": "blue"
   },
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "b19",
-   "b": "b35",
+   "a": "b27",
+   "b": "b29",
    "color": "yellow"
   },
   {
    "ref": "bbw:bb1:gen_3",
    "boardId": "bb1",
-   "a": "b25",
+   "a": "b37",
    "b": "b39",
    "color": "orange"
   },
   {
    "ref": "bbw:bb1:gen_4",
    "boardId": "bb1",
-   "a": "b27",
-   "b": "t+27",
+   "a": "b3",
+   "b": "t+3",
    "color": "red"
   },
   {
    "ref": "bbw:bb1:gen_5",
    "boardId": "bb1",
-   "a": "b7",
-   "b": "b-7",
+   "a": "b11",
+   "b": "t-11",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_6",
    "boardId": "bb1",
-   "a": "b32",
-   "b": "b-32",
+   "a": "b20",
+   "b": "t-20",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_7",
    "boardId": "bb1",
-   "a": "b36",
-   "b": "b-36",
+   "a": "b30",
+   "b": "t-30",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_8",
    "boardId": "bb1",
    "a": "b40",
-   "b": "b-40",
+   "b": "t-40",
    "color": "black"
   }
  ],

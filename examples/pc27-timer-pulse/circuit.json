@@ -244,6 +244,26 @@
    "genPower": true
   },
   {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": {
+    "board": "bb1",
+    "hole": "b+2"
+   },
+   "color": "red",
+   "genPower": true
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
+   "genPower": true
+  },
+  {
    "from": "gnd1",
    "fromTerminal": "gnd",
    "to": {
@@ -273,7 +293,7 @@
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
    "a": "j24",
-   "b": "t+24",
+   "b": "b+24",
    "color": "red"
   },
   {
@@ -322,7 +342,7 @@
    "ref": "bbw:bb1:gen_9",
    "boardId": "bb1",
    "a": "b29",
-   "b": "b-29",
+   "b": "t-29",
    "color": "black"
   },
   {
@@ -336,7 +356,7 @@
    "ref": "bbw:bb1:gen_11",
    "boardId": "bb1",
    "a": "b32",
-   "b": "b-32",
+   "b": "t-32",
    "color": "black"
   },
   {
@@ -357,7 +377,7 @@
    "ref": "bbw:bb1:gen_14",
    "boardId": "bb1",
    "a": "b35",
-   "b": "b-35",
+   "b": "t-35",
    "color": "black"
   },
   {

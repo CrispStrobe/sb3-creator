@@ -31,13 +31,13 @@
    "params": {
     "color": "red"
    },
-   "x": 148,
+   "x": 232,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "anode": "a9",
-     "cathode": "a10"
+     "anode": "a15",
+     "cathode": "a16"
     }
    }
   },
@@ -48,13 +48,13 @@
    "params": {
     "ohms": 220
    },
-   "x": 64,
+   "x": 148,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a3",
-     "b": "a7"
+     "a": "a9",
+     "b": "a13"
     }
    }
   },
@@ -63,13 +63,13 @@
    "kind": "button",
    "declName": "btn",
    "params": {},
-   "x": 204,
+   "x": 64,
    "y": 311,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "e13",
-     "b": "f13"
+     "a": "e3",
+     "b": "f3"
     }
    }
   },
@@ -138,6 +138,16 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
+   "genPower": true
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
     "hole": "b-2"
    },
    "color": "black",
@@ -148,22 +158,22 @@
   {
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
-   "a": "b7",
-   "b": "b9",
+   "a": "b13",
+   "b": "b15",
    "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
-   "a": "b10",
-   "b": "b-10",
+   "a": "b16",
+   "b": "t-16",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "g13",
-   "b": "b-13",
+   "a": "g3",
+   "b": "b-3",
    "color": "black"
   }
  ]

@@ -14,8 +14,8 @@
    "id": "gnd1",
    "kind": "gnd",
    "params": {},
-   "x": 80,
-   "y": 60
+   "x": 58,
+   "y": 115
   },
   {
    "id": "r1",
@@ -58,8 +58,11 @@
      "D13"
     ]
    },
-   "x": 470,
-   "y": -5
+   "x": 399,
+   "y": -5,
+   "terminals": [
+    "gnd2"
+   ]
   }
  ],
  "wires": [
@@ -84,18 +87,18 @@
   {
    "from": "gnd1",
    "fromTerminal": "gnd",
-   "to": {
-    "board": "bb1",
-    "hole": "b-2"
-   },
-   "color": "black",
-   "genPower": true
+   "to": "mega1",
+   "toTerminal": "gnd2"
   },
   {
    "from": "gnd1",
    "fromTerminal": "gnd",
-   "to": "mega1",
-   "toTerminal": "gnd2"
+   "to": {
+    "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
+   "genPower": true
   }
  ],
  "holeWires": [
@@ -110,7 +113,7 @@
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
    "a": "b7",
-   "b": "b-7",
+   "b": "t-7",
    "color": "black"
   }
  ]

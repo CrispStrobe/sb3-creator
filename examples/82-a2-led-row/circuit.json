@@ -35,6 +35,8 @@
    "kind": "mcu",
    "params": {},
    "terminals": [],
+   "x": 64,
+   "y": 349,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
@@ -79,9 +81,7 @@
      "P0.0": "e4",
      "VCC": "e3"
     }
-   },
-   "x": 64,
-   "y": 349
+   }
   },
   {
    "id": "LEDS_leds",
@@ -102,6 +102,8 @@
     "d6",
     "d7"
    ],
+   "x": 400,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
@@ -116,9 +118,7 @@
      "vcc": "a35",
      "gnd": "a36"
     }
-   },
-   "x": 400,
-   "y": 255
+   }
   }
  ],
  "wires": [
@@ -190,6 +190,16 @@
     "hole": "t+2"
    },
    "color": "red",
+   "genPower": true
+  },
+  {
+   "from": "GND",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
    "genPower": true
   },
   {
@@ -271,7 +281,7 @@
    "ref": "bbw:bb1:gen_9",
    "boardId": "bb1",
    "a": "b36",
-   "b": "b-36",
+   "b": "t-36",
    "color": "black"
   },
   {

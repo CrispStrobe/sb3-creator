@@ -53,15 +53,15 @@
     "a",
     "b"
    ],
+   "x": 148,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a3",
-     "b": "a7"
+     "a": "a9",
+     "b": "a13"
     }
-   },
-   "x": 64,
-   "y": 255
+   }
   },
   {
    "id": "BTN_touch",
@@ -72,15 +72,15 @@
     "a",
     "b"
    ],
+   "x": 64,
+   "y": 311,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "e15",
-     "b": "f15"
+     "a": "e3",
+     "b": "f3"
     }
-   },
-   "x": 232,
-   "y": 311
+   }
   },
   {
    "id": "R_led",
@@ -92,15 +92,15 @@
     "a",
     "b"
    ],
+   "x": 232,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a9",
-     "b": "a13"
+     "a": "a15",
+     "b": "a19"
     }
-   },
-   "x": 148,
-   "y": 255
+   }
   },
   {
    "id": "LED_led",
@@ -114,15 +114,15 @@
     "anode",
     "cathode"
    ],
+   "x": 316,
+   "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
      "anode": "a21",
      "cathode": "a22"
     }
-   },
-   "x": 316,
-   "y": 255
+   }
   }
  ],
  "wires": [
@@ -199,6 +199,16 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
+   "genPower": true
+  },
+  {
+   "from": "GND",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
     "hole": "b-2"
    },
    "color": "black",
@@ -209,36 +219,36 @@
   {
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
-   "a": "b7",
-   "b": "a15",
+   "a": "b13",
+   "b": "a3",
    "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
-   "a": "b13",
+   "a": "b19",
    "b": "b21",
    "color": "blue"
   },
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "b3",
-   "b": "t+3",
+   "a": "b9",
+   "b": "t+9",
    "color": "red"
   },
   {
    "ref": "bbw:bb1:gen_3",
    "boardId": "bb1",
-   "a": "g15",
-   "b": "b-15",
+   "a": "g3",
+   "b": "b-3",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_4",
    "boardId": "bb1",
    "a": "b22",
-   "b": "b-22",
+   "b": "t-22",
    "color": "black"
   }
  ],
