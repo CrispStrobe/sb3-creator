@@ -22,6 +22,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLayoutEngine, layoutBench, netlistOf, netPartition, partitionDiff } from './lib/bench-layout.mjs';
 import { GENERATED_LAB_BENCHES, LAYOUT_PENDING } from './lib/lab-bench-owners.mjs';
+import { assertDeclaredTerminals } from './lib/circuit-terminal-audit.mjs';
 
 const EXAMPLES = join(dirname(fileURLToPath(import.meta.url)), '..', 'examples');
 const E = await loadLayoutEngine();
@@ -57,6 +58,7 @@ for (const id of ids) {
         const after = layoutBench(E, specOf(before));
         const diff = partitionDiff(netPartition(E, before), netPartition(E, after));
         if (diff.length) throw new Error(`nets changed:\n    ${diff.join('\n    ')}`);
+        assertDeclaredTerminals(id, after);
         if (!dry) writeFileSync(file, JSON.stringify(after, null, 1) + '\n');
         const seated = after.parts.filter(p => p.seat).length;
         const off = after.parts.filter(p => !p.seat && p.kind !== 'breadboard').map(p => p.kind);

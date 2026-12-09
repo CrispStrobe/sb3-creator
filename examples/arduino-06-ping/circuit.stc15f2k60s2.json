@@ -18,6 +18,7 @@
    "y": 302,
    "rotation": 0,
    "terminals": [
+    "P1.1",
     "VCC",
     "GND",
     "P1.0",

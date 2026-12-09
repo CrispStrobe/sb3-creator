@@ -11,6 +11,7 @@ import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {assertDeclaredTerminals} from './lib/circuit-terminal-audit.mjs';
 
 const cui = process.env.BW_CUI || path.join(os.homedir(), 'code', 'bw-circuit-ui');
 const seatgen = path.join(cui, 'scripts', 'seat-examples.mjs');
@@ -53,7 +54,7 @@ for (const file of files) {
       touched = true;
     }
   }
-  if (touched) { fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`); stripped++; }
+  if (touched) { assertDeclaredTerminals(file, data); fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`); stripped++; }
 }
 
 const invalid = [];

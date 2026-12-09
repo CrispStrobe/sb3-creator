@@ -52,6 +52,7 @@
    "x": 475,
    "y": -5,
    "terminals": [
+    "a9",
     "5v",
     "gnd2"
    ]
@@ -68,7 +69,7 @@
    "from": "pot1",
    "fromTerminal": "wiper",
    "to": "mega1",
-   "toTerminal": "A9"
+   "toTerminal": "a9"
   },
   {
    "from": "pot1",

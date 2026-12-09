@@ -41,6 +41,7 @@ import { execFileSync } from 'node:child_process';
 import { injectEngine, registerSidecars } from './lib/engine-surface.mjs';
 import { netPartition, partitionDiff } from './lib/bench-layout.mjs';
 import { loadSeatedArt } from './lib/seated-art.mjs';
+import { assertDeclaredTerminals } from './lib/circuit-terminal-audit.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -264,6 +265,7 @@ for (const rel of keys) {
         fail++;
         continue;
     }
+    try { assertDeclaredTerminals(rel, json); } catch (error) { console.log(`  FAIL ${error.message}`); fail++; continue; }
     if (!dry) writeFileSync(join(ROOT, rel), sameFormat(readFileSync(join(ROOT, rel), 'utf8'), json));
     if (!quiet) console.log(`  ok ${rel}: re-seated ${moved.join(' ')}${carried.length ? `; carried ${carried.join(' ')}` : ''}`);
     ok++; parts += moved.length; carriedN += carried.length;

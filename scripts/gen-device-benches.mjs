@@ -46,6 +46,7 @@ const globSync = fs.globSync
 const BW_BOARD = locateSibling('bw-board');
 const CUI = locateSibling('bw-circuit-ui');
 import { DEVPART } from './lib/devpart.mjs';
+import { assertDeclaredTerminals } from './lib/circuit-terminal-audit.mjs';
 import { injectEngine, registerSidecars, locateSibling } from './lib/engine-surface.mjs';
 
 const cmd = process.argv[2];
@@ -117,6 +118,7 @@ async function batch() {
           console.log(`${e.id} x ${device}: authored transform refused — ${t.reason}`);
           refused++; continue;
         }
+        assertDeclaredTerminals(`${e.id} x ${device} (authored transform)`, t.out);
         fs.writeFileSync(out, JSON.stringify(t.out, null, 1));
         transformed++; continue;
       }
@@ -198,6 +200,7 @@ function seat() {
     if (seatedD.parts.some((p) => p.seat)) {
       seatedD.generated = String(d.generated || '').includes('authored')
         ? 'benchFor+authored+seat' : 'benchFor+seat';
+      assertDeclaredTerminals(`${exid} x ${device} (seat)`, seatedD);
       fs.writeFileSync(f, JSON.stringify(seatedD, null, 1));
       seated++;
     } else if (/skipped/.test(outText)) {
