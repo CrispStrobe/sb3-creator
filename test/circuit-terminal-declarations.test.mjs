@@ -10,7 +10,10 @@ const load = rel => JSON.parse(readFileSync(path.join(examples, rel), 'utf8'));
 
 test('no shipped bench wires a signal pin its part does not declare', () => {
     const report = auditCircuits(readCircuitTree(examples));
-    assert.ok(report.files > 2000, `only ${report.files} circuit files found`);
+    // The instrument before the subject: a scanner that reads nothing reports a
+    // clean tree. MEASURED 2026-12-09: 2,903 circuit files; the floor leaves room
+    // for deliberate removals, not for a silent parse failure.
+    assert.ok(report.files > 2000, `only ${report.files} circuit files found (counted 2,903 on 2026-12-09)`);
     assert.deepEqual(report.signal, []);
     assert.deepEqual(auditFailures(report), []);
     // Ratchet: the flat exports' omitted supply declarations may only shrink.
