@@ -4620,7 +4620,7 @@
     },
     "authored": "arduino-uno",
     "transformRefused": {
-      "stm32f030": "MCU terminal d9 is wired but has no mapping on stm32f030 — refusing rather than dropping the connection"
+      "stm32f030": "MCU terminal d11 is wired but has no mapping on stm32f030 — refusing rather than dropping the connection"
     }
   },
   {
