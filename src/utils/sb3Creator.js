@@ -4717,6 +4717,20 @@ class SB3Creator {
                 dataDrive: {set: '*dp |= (uint8_t)(1 << db)', clr: '*dp &= (uint8_t)~(1 << db)'},
             };
         }
+        if (core === 'arm' && this._cEsp8266) {
+            // ESP8266: the esp8266js runtime owns the GPIO registers, so the bus
+            // is its Arduino-style digitalWrite on the same three GPIO numbers.
+            return {
+                signature: ['static void shift_out(uint8_t data_gpio, uint8_t clock_gpio, uint8_t latch_gpio,',
+                    '                      uint8_t activeLow, uint8_t value)'],
+                ctr: 'uint8_t', commentCol: 51,
+                latchLow:  '    digitalWrite(latch_gpio, LOW);',
+                clockLow:  '        digitalWrite(clock_gpio, LOW);',
+                clockHigh: '        digitalWrite(clock_gpio, HIGH);',
+                latchHigh: '    digitalWrite(latch_gpio, HIGH);',
+                dataDrive: {set: 'digitalWrite(data_gpio, HIGH)', clr: 'digitalWrite(data_gpio, LOW)'},
+            };
+        }
         if (core === 'arm') {
             return {
                 signature: ['static void shift_out(uint8_t data_gpio, uint8_t clock_gpio, uint8_t latch_gpio,',
@@ -21325,6 +21339,19 @@ class SB3Creator {
                     out.push(`    pinMode(${hw.gpio}, ${mode});   /* ${p.name} = ${p.where} */`);
                 }
             }
+            // 74HC595 PART pins: all three (data, clock, latch) are outputs,
+            // driven LOW before they turn into outputs, as on the other cores.
+            if (this._cUses.shiftOut) {
+                for (const p of (project.stc.parts || [])) {
+                    if (p.type !== '74hc595') continue;
+                    for (const role of ['data', 'clock', 'latch']) {
+                        const hw = this.armHw(p[role]);
+                        if (!hw) continue;
+                        out.push(`    ${this.armClr(hw)}      /* ${p.name} ${role} = ${p[role].where}: LOW */`,
+                            `    pinMode(${hw.gpio}, OUTPUT);`);
+                    }
+                }
+            }
             if (this._cUses.print) {
                 // UART0 is GPIO1 (TX) / GPIO3 (RX): a program that prints
                 // cannot also use them as pins.
@@ -22075,7 +22102,7 @@ class SB3Creator {
         if (this._cEsp8266) {
             const ESP8266_IMPLEMENTED = new Set([
                 'delay', 'blockDelay', 'blockingDelay', 'now', 'print', 'printText', 'printNumber',
-                'printPieces', 'pwm', 'tone', 'random', 'numericLists', 'table'
+                'printPieces', 'pwm', 'tone', 'random', 'numericLists', 'table', 'shiftOut'
             ]);
             const named = {
                 adc: 'analog input (the runtime has no analogRead)',
@@ -22654,6 +22681,16 @@ SB3Creator.RETARGET_POOLS = (() => {
             input: ['GP2', 'GP3', 'GP4', 'GP5', ...seq('GP%', 6, 15), ...seq('GP%', 18, 22), 'GP0', 'GP1'],
             // GP16/GP17 stay out: they are the servo pins (slice 0, 50 Hz).
             pwm: ['GP15', 'GP14', 'GP13', 'GP12'], ledActiveLow: false },
+        // ESP8266 on the esp8266js runtime: GPIO0-5 and 12-15 only (6-11 are
+        // the flash bus, 16 is unsupported). GPIO1/3 are UART0, which print
+        // uses, so they stay out of every pool; GPIO0/2/15 are boot straps and
+        // come last. analogWrite and tone work on any pin, so the PWM pool is
+        // the plain pins that close the digital pool. No analogRead: no
+        // analog pool.
+        esp8266: { digital: ['GP5', 'GP4', 'GP14', 'GP12', 'GP13', 'GP2', 'GP0', 'GP15'],
+            analog: [],
+            input: ['GP4', 'GP5', 'GP12', 'GP13', 'GP14', 'GP0', 'GP2'],
+            pwm: ['GP12', 'GP13', 'GP14', 'GP15'], ledActiveLow: false },
         // The uncomplicated edge pins come first. Pins shared with the LED
         // matrix remain available, but only after the dedicated pads.
         microbit: { digital: ['P0', 'P1', 'P2', 'P8', 'P12', 'P13', 'P14', 'P15', 'P16', 'P3', 'P4', 'P6', 'P7', 'P9', 'P10'],
@@ -23165,6 +23202,14 @@ SB3Creator.retargetPseudocode = function retargetPseudocode(src, device) {
     }
     if ((check.warnings || []).length) {
         return { ok: false, reasons: [`retargeted text does not re-parse clean: ${check.warnings[0]}`], warnings };
+    }
+    // The ESP8266 C back end emits only what the esp8266js runtime API has
+    // and refuses the rest by name. Its refusal is the retarget's reason, so
+    // the two lists cannot drift apart.
+    if (device === 'esp8266') {
+        check.generateC(check.project, {});
+        const refused = (check._cWarnings || []).find((w) => /no C is emitted/.test(w));
+        if (refused) return { ok: false, reasons: [refused], warnings };
     }
     return { ok: true, pseudocode: out, reasons: [], warnings, pinMap };
 };

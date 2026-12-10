@@ -45,7 +45,7 @@ const globSync = fs.globSync
 // — this script could not run anywhere, including here.
 const BW_BOARD = locateSibling('bw-board');
 const CUI = locateSibling('bw-circuit-ui');
-import { DEVPART } from './lib/devpart.mjs';
+import { DEVPART, DEVICE_PARAMS } from './lib/devpart.mjs';
 import { assertDeclaredTerminals } from './lib/circuit-terminal-audit.mjs';
 import { injectEngine, registerSidecars, locateSibling } from './lib/engine-surface.mjs';
 
@@ -134,12 +134,15 @@ async function batch() {
       const usesLcd = /^\s*lcd /m.test(src);
       const nl = eng.inferNetlist(c.project.stc, { display: usesLcd ? 'lcd' : 'oled' });
       const kind = DEVPART[device];
+      const devParams = DEVICE_PARAMS[device];
+      const lower = kind !== 'mcu' || Boolean(devParams);
       const ids = new Set();
       for (const p of nl.parts) if (p.kind === 'mcu') {
         p.kind = kind; ids.add(p.id);
-        if (kind !== 'mcu') p.terminals = p.terminals.map(t => String(t).toLowerCase());
+        if (devParams) p.params = { ...(p.params || {}), ...devParams };
+        if (lower) p.terminals = p.terminals.map(t => String(t).toLowerCase());
       }
-      if (kind !== 'mcu') for (const n of nl.nets) for (const t of n.terminals)
+      if (lower) for (const n of nl.nets) for (const t of n.terminals)
         if (ids.has(t.part)) t.terminal = String(t.terminal).toLowerCase();
       const circ = cmod.Circuit.fromJSON({ vcc: 5, parts: nl.parts, wires: [], holeWires: [] });
       circ.syncWithExternalNets(nl.nets);

@@ -40,7 +40,13 @@ const TASKS = 'DEVICE ESP8266\nPIN led1 = GP4 OUTPUT\nPIN led2 = GP12 OUTPUT\n'
     + 'WHEN flag clicked:\n  forever:\n    toggle led1\n    wait 0.25 seconds\n\n'
     + 'WHEN btn1 pressed:\n  toggle led2\n';
 
-const ALL = { BLINK, BUTTON, PRINT, PWM_TONE, TASKS };
+// The 08-led-chaser-595 lesson on the ESP8266: a 74HC595 on three GPIOs.
+const SHIFT = 'DEVICE ESP8266\nPART leds = 74HC595 data GP5 clock GP4 latch GP14\n\n'
+    + 'WHEN flag clicked:\n  set pattern to 1\n  forever:\n    set leds to pattern\n'
+    + '    wait 0.1 seconds\n    set pattern to pattern * 2\n    IF pattern > 128 THEN:\n'
+    + '      set pattern to 1\n';
+
+const ALL = { BLINK, BUTTON, PRINT, PWM_TONE, TASKS, SHIFT };
 
 /** Shape every ESP8266 build shares: runtime header, setup/loop, no main. */
 function assertRuntimeShape(code) {
@@ -105,6 +111,19 @@ test('ESP8266 when-pressed hat + flag script: two tasks dispatched from loop()',
     assert.match(code, /void loop\(void\)\n\{\n {4}uint32_t pass_ms = bw_now\(\);\n {4}bw_task0\(\);\n {4}bw_task1\(\);/);
     assert.match(code, /digitalWrite\(4, !digitalRead\(4\)\);/);
     assert.match(code, /digitalWrite\(12, !digitalRead\(12\)\);/);
+});
+
+test('ESP8266 74HC595: the shared shift-out protocol over digitalWrite, pins set up as outputs', () => {
+    const { code, warnings } = gen(SHIFT);
+    assert.deepEqual(warnings, []);
+    assertRuntimeShape(code);
+    assert.match(code, /^static void shift_out\(uint8_t data_gpio, uint8_t clock_gpio, uint8_t latch_gpio,$/m);
+    assert.match(code, /digitalWrite\(latch_gpio, LOW\);[^\n]*latch low/);
+    assert.match(code, /digitalWrite\(clock_gpio, HIGH\);[^\n]*clock high/);
+    assert.match(code, /shift_out\(5, 4, 14, 0, \(unsigned char\)\(/);
+    for (const gpio of [5, 4, 14]) {
+        assert.match(code, new RegExp(`digitalWrite\\(${gpio}, LOW\\);[^\\n]*\\n\\s+pinMode\\(${gpio}, OUTPUT\\);`));
+    }
 });
 
 test('ESP8266 refuses an ANALOG pin: the runtime has no analogRead', () => {

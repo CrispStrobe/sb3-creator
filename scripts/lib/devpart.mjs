@@ -5,7 +5,14 @@ export const DEVPART = {
   'arduino-uno': 'arduino_uno', 'arduino-nano': 'arduino_nano',
   'arduino-mega': 'arduino_mega', 'atmega168p': 'arduino_uno',
   'attiny88': 'attiny88', 'attiny85': 'attiny85',
-  'stm32f030': 'stm32f030',
+  'stm32f030': 'stm32f030', 'esp8266': 'mcu',
+};
+
+// A device whose package is the generic `mcu` part but not the STC DIP-40
+// names itself in the part's params, which is how the designer picks its
+// face (bw-circuit-ui getMcuSidecar). Its terminals are lowercase GPIO names.
+export const DEVICE_PARAMS = {
+  'esp8266': { device: 'esp8266' },
 };
 
 // A device can have more than one electrically equivalent package in the

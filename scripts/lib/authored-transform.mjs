@@ -2,7 +2,7 @@
 // the transformed benches) and update-example-devices (to GATE the
 // devices list on transformability: offering a device whose transform
 // refuses would send the app to a bench that does not exist).
-import { DEVPART } from './devpart.mjs';
+import { DEVPART, DEVICE_PARAMS } from './devpart.mjs';
 
 /** Whether a gallery entry authorizes cross-device bench generation. */
 export function isRetargetableExample(entry) {
@@ -301,7 +301,7 @@ export function transformAuthored(data, targetKind, pinMap, Circuit, pools, devi
   const norm = (t) => String(t).toLowerCase();
   const map = new Map(pinMap.map((m) => [norm(m.from), m.to]));
   const equiv = POWER_EQUIV[targetKind];
-  const caseTo = (t) => (isBoardTarget ? String(t).toLowerCase() : String(t));
+  const caseTo = (t) => (isBoardTarget || DEVICE_PARAMS[device] ? String(t).toLowerCase() : String(t));
 
   // Connectivity truth: rows, jumpers and wires unioned.
   const circ = Circuit.fromJSON(data);
@@ -410,7 +410,7 @@ export function transformAuthored(data, targetKind, pinMap, Circuit, pools, devi
 
   const parts = d.parts.map((p) => {
     if (p.id !== mcu.id) return p;
-    const q = { id: p.id, kind: targetKind, params: {}, x: 80, y: -60, rotation: 0 };
+    const q = { id: p.id, kind: targetKind, params: { ...(DEVICE_PARAMS[device] || {}) }, x: 80, y: -60, rotation: 0 };
     if (targetKind === 'mcu' || targetKind === 'stc_mcu' || targetKind === 'stc15_mcu') {
       const terms = new Set([equiv.power, equiv.ground]);
       for (const w of netWires) if (w.from === mcu.id) terms.add(w.fromTerminal);
