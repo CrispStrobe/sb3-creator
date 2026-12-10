@@ -2,7 +2,7 @@
   "note": "Vendored VERDICT for the flat circuit twins. CI cannot recompute the net partition (that needs bw-circuit-ui + bw-board), but it can prove neither file of a pair changed since a run that did. Regenerate with scripts/vendor-flat-partitions.mjs --write.",
   "engine": {
     "repo": "bw-circuit-ui",
-    "sha": "03af6c1570a4e98a8cdb0985b290f3fbbaf52295"
+    "sha": "0e837dd71c574e7d76a78bc7a1f39d8c1ad6e2b1"
   },
   "pairs": 932,
   "entries": [
@@ -59,7 +59,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "7548973b0c6c3b537dbb6aca67497b9412b978449acb435125bd3ca1ac365d61",
-      "twinSha": "c99b9928080b0fa7145a5bf3dd0c6e37d91198898211213244c28664f8f3d9ef",
+      "twinSha": "b6b99a3030e4000e9992380bbd3af2d752e0da4a9f95f16004bc7b3094067a40",
       "partitionSha": "c8b1c21bf8344cd318fc71e5b746142da74032037d73774e023ab93c99fcb269"
     },
     {
@@ -315,7 +315,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "69a773699fb0897cae4694cc850d0d0c63a08e17bf2692d8fd8fc5bfee2bba16",
-      "twinSha": "12fc730c6ccec4811ca3d998428d388f4a0ed18733a01ff927a613bf3b217099",
+      "twinSha": "b57378ebc6f23c9706480c24fc748f395f5dc23943a48e5a18ebe9e9b71a4b91",
       "partitionSha": "8689171616222db3020075c13776da20ac9f1273e5e807f2fefbc6cd2fdd7cf9"
     },
     {
@@ -419,7 +419,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "531cb86bcca715641eb03a5be7d6a00bbfbdf04d80f411083df905307f3ee482",
-      "twinSha": "624335dd6fd91c2d7f0481d1631a92996ab7a18909a50597205fe69ecb0a4688",
+      "twinSha": "48533333492323ddfa90a41357833823f0d77a298215486f0ac1e69fd656beca",
       "partitionSha": "8cc944124c1f46806f7ddfb63cef1588148190ad95869f629177ccef3208cd0c"
     },
     {
@@ -507,7 +507,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "a093f38e59907bcc74c75b31cf6549d4b6ee99247d2f7d03ea77318422f462dd",
-      "twinSha": "3f9e3841aab9765ae66c1b814fb23791c57b4f6ae9eeed63c78d0d633caf49db",
+      "twinSha": "9fda85f0875613a1f4d20eadfc0943fda8c32a543da2812336578a333d7d01ae",
       "partitionSha": "356a0ee19dc6324aed6387b51d1e79c92480ebcb84b9d79bff0e3601ddf48301"
     },
     {
@@ -651,7 +651,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "27c012127a900b5461310de3883adbb5c746dc21a279833190e53d3f42ed8f3c",
-      "twinSha": "4b4cf961921801bfc23ae996ade99ec470b051d24269a3275ddcf22ed6fb6f3b",
+      "twinSha": "3b036f510a68a46033aca0c92d58fa3869e42512ac63bd79246973ff7dc5c5c0",
       "partitionSha": "6b0b213775be2c3624304ae3913434b87f75fd5172cecb220233e6e462182c1a"
     },
     {
@@ -739,7 +739,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "8e0f86646666eba3658d7009e356081126ad909a4e84ba3bee7dae0d0e333081",
-      "twinSha": "177c136bbdf31f0ca306ad17edade783225a382e121cd12a091b79ad710f97ec",
+      "twinSha": "9d670a6c30e64e5913e095aab5a9eeb0f12c530575f7e2d1ba5c085cccf75b7c",
       "partitionSha": "de493097434a83e549f8fd644a7e9372a10a397650da2521119d5b82cda6e7b4"
     },
     {
@@ -827,7 +827,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "7548973b0c6c3b537dbb6aca67497b9412b978449acb435125bd3ca1ac365d61",
-      "twinSha": "c99b9928080b0fa7145a5bf3dd0c6e37d91198898211213244c28664f8f3d9ef",
+      "twinSha": "b6b99a3030e4000e9992380bbd3af2d752e0da4a9f95f16004bc7b3094067a40",
       "partitionSha": "c8b1c21bf8344cd318fc71e5b746142da74032037d73774e023ab93c99fcb269"
     },
     {
@@ -915,7 +915,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "7cd1837b1f0cbd51c21549609fe06dda2d4021048007d0dd65db1f6f0c9d0e6d",
-      "twinSha": "c2b12c52a286b617eb6c2bfffc1c35d1d1fbd44c27b31dc1cb4e764f68e547a4",
+      "twinSha": "fe0ea2806b6f92f3dc1a89bc004a3ad67b98c14b35f5ea2beabd30e67eacad38",
       "partitionSha": "0a99c1e8d808eab7f4245239501a8750a1b205fbd2733c9a106c485ff86bc569"
     },
     {
@@ -1179,7 +1179,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "55f14f38227a6e8961af8fc120452ae9e612647376b542aacecb1f77f66680b9",
-      "twinSha": "cbbfb8c12f377d73ecf6b3acf7a39bd8aebe96952db031f651bea2ffa433f69f",
+      "twinSha": "6e5b182ec9bf8101b9057c7348db13fb02855161f3ae48660f2f99f7fa490849",
       "partitionSha": "13ffbeadf361169ed6bc86f6f321d39437febde77df259e24d97729acec3d999"
     },
     {
@@ -1267,7 +1267,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "55f14f38227a6e8961af8fc120452ae9e612647376b542aacecb1f77f66680b9",
-      "twinSha": "cbbfb8c12f377d73ecf6b3acf7a39bd8aebe96952db031f651bea2ffa433f69f",
+      "twinSha": "6e5b182ec9bf8101b9057c7348db13fb02855161f3ae48660f2f99f7fa490849",
       "partitionSha": "13ffbeadf361169ed6bc86f6f321d39437febde77df259e24d97729acec3d999"
     },
     {
@@ -1355,7 +1355,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "0a2a22f2aa9d05291699172717e78636a2ce9050ad9397607081e1c94bf20fd6",
-      "twinSha": "864043d4a9130f0e0ce91b4b423fed3907f032ecd5ff4992b54eccc33a3368d4",
+      "twinSha": "cfcf766fe01573220c24d46efdd3b5f218a5603084e2c77c6846fe1f2dff1868",
       "partitionSha": "d47978255489ea395abd114363ebb3bd8118d0c3dbabc15d496cd2843f7550c8"
     },
     {
@@ -1467,7 +1467,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "7548973b0c6c3b537dbb6aca67497b9412b978449acb435125bd3ca1ac365d61",
-      "twinSha": "c99b9928080b0fa7145a5bf3dd0c6e37d91198898211213244c28664f8f3d9ef",
+      "twinSha": "b6b99a3030e4000e9992380bbd3af2d752e0da4a9f95f16004bc7b3094067a40",
       "partitionSha": "c8b1c21bf8344cd318fc71e5b746142da74032037d73774e023ab93c99fcb269"
     },
     {
@@ -1555,7 +1555,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "21aa7a9eb132330a091b725354aab47bb86e6515fd894c2f233c180bde027a78",
-      "twinSha": "302f49822f757cb3d41937e8974fec3f761b2c396f164f741f8b1a5667da5093",
+      "twinSha": "94b0f209eed9908e9f5453231400dfa2167b1626a74784365f56a9114dc4b96e",
       "partitionSha": "6b0b213775be2c3624304ae3913434b87f75fd5172cecb220233e6e462182c1a"
     },
     {
@@ -1643,7 +1643,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "27c012127a900b5461310de3883adbb5c746dc21a279833190e53d3f42ed8f3c",
-      "twinSha": "4b4cf961921801bfc23ae996ade99ec470b051d24269a3275ddcf22ed6fb6f3b",
+      "twinSha": "3b036f510a68a46033aca0c92d58fa3869e42512ac63bd79246973ff7dc5c5c0",
       "partitionSha": "6b0b213775be2c3624304ae3913434b87f75fd5172cecb220233e6e462182c1a"
     },
     {
@@ -1731,7 +1731,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "27c012127a900b5461310de3883adbb5c746dc21a279833190e53d3f42ed8f3c",
-      "twinSha": "4b4cf961921801bfc23ae996ade99ec470b051d24269a3275ddcf22ed6fb6f3b",
+      "twinSha": "3b036f510a68a46033aca0c92d58fa3869e42512ac63bd79246973ff7dc5c5c0",
       "partitionSha": "6b0b213775be2c3624304ae3913434b87f75fd5172cecb220233e6e462182c1a"
     },
     {
@@ -1835,7 +1835,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "cc0512159089342c029ef5566b0fc3671d3eaf54bfdc45990ba017b862a83e18",
-      "twinSha": "68b70469627c1a6b6831f98e42de6a5841b309ad9473ba9f9c5d120e408bca1c",
+      "twinSha": "2748d5e74b101b7a6ba6c6c05d6547cd7c83a12940f0a0f5dd2616a496b7f394",
       "partitionSha": "804bdeafffe67523bd3bc6b55893e261a67dc0ef547aa91aaf6d93012fa571a7"
     },
     {
@@ -2147,7 +2147,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "e5cacb1ad33e225aa1dac5fc25972e65010f72410782340760e9d74c1339deeb",
-      "twinSha": "c69c4aa54c0f1de3437bbf3310442a9ff5d1152c8f2faf10967cd97c74ddf302",
+      "twinSha": "05f32fc37ec17544808452b94ee442c1b4f1ed0da1e81b5366bd0a375a0ff741",
       "partitionSha": "f7bd168fa4776961caeb8bf5130215963c837ccb1fd2273c56aee851afd22eb5"
     },
     {
@@ -2459,7 +2459,7 @@
       "flat": "circuit-flat.esp8266.json",
       "twin": "circuit.esp8266.json",
       "flatSha": "f46ee00b1f5ca31f2189fb0a19f0ec42e28b52d6e5c965912b17cedc65a2dc66",
-      "twinSha": "60208222a04e8009b2b3d89313ab8c1aa2105fdd5e781183dbd45bf4384259e6",
+      "twinSha": "0163311a2396ec161881014d5fa55315deec234a3b31f2bccabc937f0044169c",
       "partitionSha": "53e5130f5da310a943728252ec6d630f512e574048ef6fae450b5af16bac9042"
     },
     {
