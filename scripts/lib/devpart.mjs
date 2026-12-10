@@ -15,6 +15,13 @@ export const DEVICE_PARAMS = {
   'esp8266': { device: 'esp8266' },
 };
 
+// The bench supply for a device whose GPIO is not 5 V. The ESP8266 is a 3.3 V
+// part with no on-board regulator in the designer's GPIO interface, which is
+// also what bw-circuit-ui's own inference gives it (infer-seated benchVolts).
+export const DEVICE_VCC = {
+  'esp8266': 3.3,
+};
+
 // A device can have more than one electrically equivalent package in the
 // designer. DEVPART remains the default generated-bench package; authored
 // circuits may deliberately use one of these real package variants.

@@ -2,7 +2,7 @@
 // the transformed benches) and update-example-devices (to GATE the
 // devices list on transformability: offering a device whose transform
 // refuses would send the app to a bench that does not exist).
-import { DEVPART, DEVICE_PARAMS } from './devpart.mjs';
+import { DEVPART, DEVICE_PARAMS, DEVICE_VCC } from './devpart.mjs';
 
 /** Whether a gallery entry authorizes cross-device bench generation. */
 export function isRetargetableExample(entry) {
@@ -434,7 +434,7 @@ export function transformAuthored(data, targetKind, pinMap, Circuit, pools, devi
 
   parts.push(...pdParts);
   wires.push(...pdWires);
-  const out = { vcc: d.vcc ?? 5, parts, wires, holeWires, generated: 'benchFor+authored' };
+  const out = { vcc: DEVICE_VCC[device] ?? d.vcc ?? 5, parts, wires, holeWires, generated: 'benchFor+authored' };
   const check = Circuit.fromJSON(out);
   if (check.netlistError) return { ok: false, reason: `transformed circuit rejected: ${check.netlistError}` };
   return alignAuthoredBenchPolarity(out, Circuit, retargetedPins);

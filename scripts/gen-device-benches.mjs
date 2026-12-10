@@ -45,7 +45,7 @@ const globSync = fs.globSync
 // — this script could not run anywhere, including here.
 const BW_BOARD = locateSibling('bw-board');
 const CUI = locateSibling('bw-circuit-ui');
-import { DEVPART, DEVICE_PARAMS } from './lib/devpart.mjs';
+import { DEVPART, DEVICE_PARAMS, DEVICE_VCC } from './lib/devpart.mjs';
 import { assertDeclaredTerminals } from './lib/circuit-terminal-audit.mjs';
 import { injectEngine, registerSidecars, locateSibling } from './lib/engine-surface.mjs';
 
@@ -144,12 +144,13 @@ async function batch() {
       }
       if (lower) for (const n of nl.nets) for (const t of n.terminals)
         if (ids.has(t.part)) t.terminal = String(t.terminal).toLowerCase();
-      const circ = cmod.Circuit.fromJSON({ vcc: 5, parts: nl.parts, wires: [], holeWires: [] });
+      const vcc = DEVICE_VCC[device] ?? 5;
+      const circ = cmod.Circuit.fromJSON({ vcc, parts: nl.parts, wires: [], holeWires: [] });
       circ.syncWithExternalNets(nl.nets);
       if (circ.netlistError != null) {
         throw new Error(`${e.id} x ${device}: engine rejected — ${String(circ.netlistError).split('\n')[1]}`);
       }
-      fs.writeFileSync(out, JSON.stringify({ vcc: 5, parts: nl.parts, nets: nl.nets,
+      fs.writeFileSync(out, JSON.stringify({ vcc, parts: nl.parts, nets: nl.nets,
         generated: 'benchFor' }, null, 1));
       gen++;
     }
