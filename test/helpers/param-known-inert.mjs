@@ -18,13 +18,6 @@
  * May only SHRINK.
  */
 export const KNOWN_INERT = new Map([
-    ['mcu.device',
-        'DESIGNER: params.device names which package the designer draws for a generic mcu part '
-        + '(bw-circuit-ui getMcuSidecar: the ESP8266 GPIO interface, the ATmega328P DIP) and so '
-        + 'which terminals it offers. bw-board has no mcu model to read it: its mcu surface drives '
-        + 'the pins the program declares, by name, on any package. The bench supply follows the '
-        + 'device through vcc instead (DEVICE_VCC).'],
-
     ['ldr.ohms',
         'ENGINE: the reviewed PRECHIN A2 source declares ohms: 10000, but bw-board computes '
         + 'LDR resistance only from rDark/rLight and the light control. The exact source is retained '
