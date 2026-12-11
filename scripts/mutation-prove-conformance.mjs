@@ -329,7 +329,11 @@ const MUTATIONS = [
             const f = join(ROOT, '.github', 'workflows', 'ci.yml');
             save(f);
             const text = readFileSync(f, 'utf8')
-                .replace(/      - name: Check out bw-circuit-ui \(pinned\)\n(?:.*\n)*?          path: siblings\/bw-circuit-ui\n/, '');
+                // The step may carry a YAML anchor (`- &checkout-circuit-ui` with
+                // `name:` on the next line, since #299 reuses it in a second job).
+                // gate-integrity reads ci.yml as text, so the dangling alias left
+                // behind does not matter to the gate this mutation exercises.
+                .replace(/      - (?:&checkout-circuit-ui\n        )?name: Check out bw-circuit-ui \(pinned\)\n(?:.*\n)*?          path: siblings\/bw-circuit-ui\n/, '');
             if (text === readFileSync(f, 'utf8')) throw new Error('mutation was a no-op');
             writeFileSync(f, text);
         },

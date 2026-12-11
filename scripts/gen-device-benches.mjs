@@ -13,6 +13,9 @@
 //     scratch dirs under /tmp/wore-batch).
 //   node scripts/gen-device-benches.mjs seat --reseat — deliberately rebuild
 //     every generated bench after a geometry/power seating migration.
+//   node scripts/gen-device-benches.mjs unseat-unhonoured — drop every stored
+//     seat the designer cannot honour (see dropUnhonouredSeats); `seat` applies
+//     the same rule to what it writes.
 //   node scripts/gen-device-benches.mjs polarity — align existing authored
 //     transforms with each target program's declared output polarity without
 //     disturbing seats or internal branch wiring.
@@ -45,7 +48,7 @@ const globSync = fs.globSync
 // — this script could not run anywhere, including here.
 const BW_BOARD = locateSibling('bw-board');
 const CUI = locateSibling('bw-circuit-ui');
-import { DEVPART } from './lib/devpart.mjs';
+import { DEVPART, DEVICE_PARAMS, DEVICE_VCC } from './lib/devpart.mjs';
 import { assertDeclaredTerminals } from './lib/circuit-terminal-audit.mjs';
 import { injectEngine, registerSidecars, locateSibling } from './lib/engine-surface.mjs';
 
@@ -134,19 +137,23 @@ async function batch() {
       const usesLcd = /^\s*lcd /m.test(src);
       const nl = eng.inferNetlist(c.project.stc, { display: usesLcd ? 'lcd' : 'oled' });
       const kind = DEVPART[device];
+      const devParams = DEVICE_PARAMS[device];
+      const lower = kind !== 'mcu' || Boolean(devParams);
       const ids = new Set();
       for (const p of nl.parts) if (p.kind === 'mcu') {
         p.kind = kind; ids.add(p.id);
-        if (kind !== 'mcu') p.terminals = p.terminals.map(t => String(t).toLowerCase());
+        if (devParams) p.params = { ...(p.params || {}), ...devParams };
+        if (lower) p.terminals = p.terminals.map(t => String(t).toLowerCase());
       }
-      if (kind !== 'mcu') for (const n of nl.nets) for (const t of n.terminals)
+      if (lower) for (const n of nl.nets) for (const t of n.terminals)
         if (ids.has(t.part)) t.terminal = String(t.terminal).toLowerCase();
-      const circ = cmod.Circuit.fromJSON({ vcc: 5, parts: nl.parts, wires: [], holeWires: [] });
+      const vcc = DEVICE_VCC[device] ?? 5;
+      const circ = cmod.Circuit.fromJSON({ vcc, parts: nl.parts, wires: [], holeWires: [] });
       circ.syncWithExternalNets(nl.nets);
       if (circ.netlistError != null) {
         throw new Error(`${e.id} x ${device}: engine rejected — ${String(circ.netlistError).split('\n')[1]}`);
       }
-      fs.writeFileSync(out, JSON.stringify({ vcc: 5, parts: nl.parts, nets: nl.nets,
+      fs.writeFileSync(out, JSON.stringify({ vcc, parts: nl.parts, nets: nl.nets,
         generated: 'benchFor' }, null, 1));
       gen++;
     }
@@ -154,7 +161,41 @@ async function batch() {
   console.log(`batch: generated ${gen}, transformed ${transformed}, retarget-refused ${refused}`);
 }
 
-function seat() {
+// The seat generator picks a package by part kind (FOOTPRINTS[kind]); the
+// designer picks it by the part (breadboardFootprintForPart), and a device
+// param can say there is none: an `mcu` with device esp8266 is a module, not
+// a DIP. The generator then seats it as the generic 8051 DIP-40 and every load
+// drops that seat again (Brickwright's B17 census flagged all 47 ESP8266
+// benches of #301). A stored seat must survive load, so the designer's rule
+// decides here too.
+let footprintRule = null;
+async function dropUnhonouredSeats(d) {
+  if (!footprintRule) {
+    await registerSidecars(CUI);
+    const { FOOTPRINTS } = await import(path.join(CUI, 'src/model/footprints.js'));
+    const { breadboardFootprintForPart } = await import(path.join(CUI, 'src/model/carriers.js'));
+    footprintRule = p => !FOOTPRINTS[p.kind] || Boolean(breadboardFootprintForPart(p, FOOTPRINTS));
+  }
+  let dropped = 0;
+  for (const p of d.parts ?? []) {
+    if (p.seat && !footprintRule(p)) { delete p.seat; dropped++; }
+  }
+  return dropped;
+}
+
+async function unseatUnhonoured() {
+  let files = 0, seats = 0;
+  for (const f of globSync('examples/*/circuit*.json')) {
+    const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const n = await dropUnhonouredSeats(d);
+    if (!n) continue;
+    fs.writeFileSync(f, JSON.stringify(d, null, 1));
+    files++; seats += n;
+  }
+  console.log(`unseat-unhonoured: ${seats} seats the designer cannot honour dropped from ${files} files`);
+}
+
+async function seat() {
   const seatgen = path.join(CUI, 'scripts/seat-examples.mjs');
   const reseatExisting = process.argv.includes('--reseat');
   const onlyAt = process.argv.indexOf('--only');
@@ -197,6 +238,7 @@ function seat() {
     // skip, restamped the unchanged file as benchFor+seat, and shipped
     // it unseated.
     const seatedD = JSON.parse(fs.readFileSync(path.join(scratch, 'circuit.json'), 'utf8'));
+    await dropUnhonouredSeats(seatedD);
     if (seatedD.parts.some((p) => p.seat)) {
       seatedD.generated = String(d.generated || '').includes('authored')
         ? 'benchFor+authored+seat' : 'benchFor+seat';
@@ -270,7 +312,8 @@ function index() {
 }
 
 if (cmd === 'batch') await batch();
-else if (cmd === 'seat') seat();
+else if (cmd === 'seat') await seat();
+else if (cmd === 'unseat-unhonoured') await unseatUnhonoured();
 else if (cmd === 'polarity') await polarity();
 else if (cmd === 'index') index();
-else { console.error('usage: gen-device-benches.mjs batch [--regenerate] [--only id]|seat [--reseat] [--only id]|polarity [--only id]|index'); process.exit(1); }
+else { console.error('usage: gen-device-benches.mjs batch [--regenerate] [--only id]|seat [--reseat] [--only id]|unseat-unhonoured|polarity [--only id]|index'); process.exit(1); }
