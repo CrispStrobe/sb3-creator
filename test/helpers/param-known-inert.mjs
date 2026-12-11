@@ -18,6 +18,16 @@
  * May only SHRINK.
  */
 export const KNOWN_INERT = new Map([
+    ['mcu.device',
+        'ENGINE: bw-board has no mcu model that reads params.device, by design rather than as a '
+        + 'defect: it is a designer param naming which package the designer draws for a generic mcu '
+        + 'part (bw-circuit-ui getMcuSidecar: the ESP8266 GPIO interface, the ATmega328P DIP) and so '
+        + 'which terminals it offers. The engine\'s mcu surface drives the pins the program declares, '
+        + 'by name, on any package. The bench supply follows the '
+        + 'device through vcc instead (DEVICE_VCC). Dropped at 1b9e02e6 because perturbing it '
+        + 'moved the ESP8266 benches; that move was their stale 8051 seat surviving load once the '
+        + 'device no longer said esp8266, and 5f8c08d9 removed those seats, so the entry returns.'],
+
     ['ldr.ohms',
         'ENGINE: the reviewed PRECHIN A2 source declares ohms: 10000, but bw-board computes '
         + 'LDR resistance only from rDark/rLight and the light control. The exact source is retained '

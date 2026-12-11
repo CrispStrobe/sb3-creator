@@ -2,9 +2,9 @@
   "note": "Vendored VERDICT for the flat circuit twins. CI cannot recompute the net partition (that needs bw-circuit-ui + bw-board), but it can prove neither file of a pair changed since a run that did. Regenerate with scripts/vendor-flat-partitions.mjs --write.",
   "engine": {
     "repo": "bw-circuit-ui",
-    "sha": "03af6c1570a4e98a8cdb0985b290f3fbbaf52295"
+    "sha": "0e837dd71c574e7d76a78bc7a1f39d8c1ad6e2b1"
   },
-  "pairs": 901,
+  "pairs": 932,
   "entries": [
     {
       "dir": "01-blink",
@@ -53,6 +53,14 @@
       "flatSha": "7dc14f57c910bcefa7fe820db32b794fabf3a92bf33e4a218b639cd3993451c7",
       "twinSha": "ec565002b4386e0dc4ac85de1f28cad65dee1c327d196fb817a9587dbc3be8ff",
       "partitionSha": "16ff499fe5b30474ad5a83f158b2c0bea67f8b9267b90223b25bbf9ec6ac3be2"
+    },
+    {
+      "dir": "01-blink",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "7548973b0c6c3b537dbb6aca67497b9412b978449acb435125bd3ca1ac365d61",
+      "twinSha": "b6b99a3030e4000e9992380bbd3af2d752e0da4a9f95f16004bc7b3094067a40",
+      "partitionSha": "c8b1c21bf8344cd318fc71e5b746142da74032037d73774e023ab93c99fcb269"
     },
     {
       "dir": "01-blink",
@@ -304,6 +312,14 @@
     },
     {
       "dir": "05-counter",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "69a773699fb0897cae4694cc850d0d0c63a08e17bf2692d8fd8fc5bfee2bba16",
+      "twinSha": "b57378ebc6f23c9706480c24fc748f395f5dc23943a48e5a18ebe9e9b71a4b91",
+      "partitionSha": "8689171616222db3020075c13776da20ac9f1273e5e807f2fefbc6cd2fdd7cf9"
+    },
+    {
+      "dir": "05-counter",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "d410d6ad35d90c8ac1b4edf6ec3ad8de63569b13f70284531c21bb7d2c93cda0",
@@ -400,6 +416,14 @@
     },
     {
       "dir": "08-led-chaser-595",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "531cb86bcca715641eb03a5be7d6a00bbfbdf04d80f411083df905307f3ee482",
+      "twinSha": "48533333492323ddfa90a41357833823f0d77a298215486f0ac1e69fd656beca",
+      "partitionSha": "8cc944124c1f46806f7ddfb63cef1588148190ad95869f629177ccef3208cd0c"
+    },
+    {
+      "dir": "08-led-chaser-595",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "adfd597e097745fbb613310784948d27eacb0abc3139504f24186845e3413224",
@@ -477,6 +501,14 @@
       "flatSha": "88f2f69da68b6d2c49344756e80268bff56992e964735e7e4cf426ea44defaa3",
       "twinSha": "ba3237cdbf11e636a562d40c2fd812085d1a5698ba86691211bf06b2cb1a7883",
       "partitionSha": "6cda3b4581b0047a169e44199c63857b63c3f5374e3671a5cee2de8e44189098"
+    },
+    {
+      "dir": "09-relay-clicker",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "a093f38e59907bcc74c75b31cf6549d4b6ee99247d2f7d03ea77318422f462dd",
+      "twinSha": "9fda85f0875613a1f4d20eadfc0943fda8c32a543da2812336578a333d7d01ae",
+      "partitionSha": "356a0ee19dc6324aed6387b51d1e79c92480ebcb84b9d79bff0e3601ddf48301"
     },
     {
       "dir": "09-relay-clicker",
@@ -616,6 +648,14 @@
     },
     {
       "dir": "11-toggle-button",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "27c012127a900b5461310de3883adbb5c746dc21a279833190e53d3f42ed8f3c",
+      "twinSha": "3b036f510a68a46033aca0c92d58fa3869e42512ac63bd79246973ff7dc5c5c0",
+      "partitionSha": "6b0b213775be2c3624304ae3913434b87f75fd5172cecb220233e6e462182c1a"
+    },
+    {
+      "dir": "11-toggle-button",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "fc3fe037295919a54edc2e95e27dbf6f3ce61f1b16383e0fdaf5f1a26f4a5309",
@@ -693,6 +733,14 @@
       "flatSha": "ceb8892b5d32ac1e024661a6604f1b373e9f791823251ac9f5169243624c01a2",
       "twinSha": "76965dc8a53e67925ee12db2c863a28c2ba8aae9b518384d37e206b2d5309256",
       "partitionSha": "6a7ae12122690c8805baf90dc79549474dba169afd8d1c1693e9240f4666efc8"
+    },
+    {
+      "dir": "12-dual-blink",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "8e0f86646666eba3658d7009e356081126ad909a4e84ba3bee7dae0d0e333081",
+      "twinSha": "9d670a6c30e64e5913e095aab5a9eeb0f12c530575f7e2d1ba5c085cccf75b7c",
+      "partitionSha": "de493097434a83e549f8fd644a7e9372a10a397650da2521119d5b82cda6e7b4"
     },
     {
       "dir": "12-dual-blink",
@@ -776,6 +824,14 @@
     },
     {
       "dir": "13-sos-morse",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "7548973b0c6c3b537dbb6aca67497b9412b978449acb435125bd3ca1ac365d61",
+      "twinSha": "b6b99a3030e4000e9992380bbd3af2d752e0da4a9f95f16004bc7b3094067a40",
+      "partitionSha": "c8b1c21bf8344cd318fc71e5b746142da74032037d73774e023ab93c99fcb269"
+    },
+    {
+      "dir": "13-sos-morse",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "1b375afd3b1fe859c6eda98f044c1d366a356643afb1aee58ce2f29367bf471f",
@@ -853,6 +909,14 @@
       "flatSha": "03d652dc7198ab627119070e07cac25bc17dff80351b4e18d3f5cb1e5e3c7ee4",
       "twinSha": "eeb8cbd0ce2df826d5f33d85a4581a01902d91760ff47b53d1651e502168e8a5",
       "partitionSha": "6feb047ae731a0c9711a4d1418b80742f3ec21e5c509ba62e662398931e539f0"
+    },
+    {
+      "dir": "14-traffic-light",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "7cd1837b1f0cbd51c21549609fe06dda2d4021048007d0dd65db1f6f0c9d0e6d",
+      "twinSha": "fe0ea2806b6f92f3dc1a89bc004a3ad67b98c14b35f5ea2beabd30e67eacad38",
+      "partitionSha": "0a99c1e8d808eab7f4245239501a8750a1b205fbd2733c9a106c485ff86bc569"
     },
     {
       "dir": "14-traffic-light",
@@ -1112,6 +1176,14 @@
     },
     {
       "dir": "18-logic-and-gate",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "55f14f38227a6e8961af8fc120452ae9e612647376b542aacecb1f77f66680b9",
+      "twinSha": "6e5b182ec9bf8101b9057c7348db13fb02855161f3ae48660f2f99f7fa490849",
+      "partitionSha": "13ffbeadf361169ed6bc86f6f321d39437febde77df259e24d97729acec3d999"
+    },
+    {
+      "dir": "18-logic-and-gate",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "97a4cffee85a5f1ccf28b3c31fb252bba26a682e2ec65679624a2f5c99fb672f",
@@ -1192,6 +1264,14 @@
     },
     {
       "dir": "19-logic-or-gate",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "55f14f38227a6e8961af8fc120452ae9e612647376b542aacecb1f77f66680b9",
+      "twinSha": "6e5b182ec9bf8101b9057c7348db13fb02855161f3ae48660f2f99f7fa490849",
+      "partitionSha": "13ffbeadf361169ed6bc86f6f321d39437febde77df259e24d97729acec3d999"
+    },
+    {
+      "dir": "19-logic-or-gate",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "97a4cffee85a5f1ccf28b3c31fb252bba26a682e2ec65679624a2f5c99fb672f",
@@ -1269,6 +1349,14 @@
       "flatSha": "2cde4b8419f40f519363ac5fdd5baab79c6f4fe2ed52dc869c5fc708de753a4e",
       "twinSha": "1fc44dcb051cbf440df1c3e6934df1a4272eed728c8b140df948bf16ac9b048c",
       "partitionSha": "6739183e57c1cb49de11918fc8cb8d18da328fe3292c86ded91f1c00fa439fdc"
+    },
+    {
+      "dir": "20-shift-register-binary",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "0a2a22f2aa9d05291699172717e78636a2ce9050ad9397607081e1c94bf20fd6",
+      "twinSha": "cfcf766fe01573220c24d46efdd3b5f218a5603084e2c77c6846fe1f2dff1868",
+      "partitionSha": "d47978255489ea395abd114363ebb3bd8118d0c3dbabc15d496cd2843f7550c8"
     },
     {
       "dir": "20-shift-register-binary",
@@ -1376,6 +1464,14 @@
     },
     {
       "dir": "24-pwm-fade",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "7548973b0c6c3b537dbb6aca67497b9412b978449acb435125bd3ca1ac365d61",
+      "twinSha": "b6b99a3030e4000e9992380bbd3af2d752e0da4a9f95f16004bc7b3094067a40",
+      "partitionSha": "c8b1c21bf8344cd318fc71e5b746142da74032037d73774e023ab93c99fcb269"
+    },
+    {
+      "dir": "24-pwm-fade",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "1b375afd3b1fe859c6eda98f044c1d366a356643afb1aee58ce2f29367bf471f",
@@ -1453,6 +1549,14 @@
       "flatSha": "4aeed3f49344797dabfafa2cf2eb305ff085f56ad31b94c288e926a9ef111300",
       "twinSha": "94c09b622a4238f38f50bce51124f958da7f1b826d1497477aad035299968647",
       "partitionSha": "8f2a313cf8f1c016e467c7053e7b31bf35da16280df827e8f99d6544f3f6fab7"
+    },
+    {
+      "dir": "25-reaction-timer",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "21aa7a9eb132330a091b725354aab47bb86e6515fd894c2f233c180bde027a78",
+      "twinSha": "94b0f209eed9908e9f5453231400dfa2167b1626a74784365f56a9114dc4b96e",
+      "partitionSha": "6b0b213775be2c3624304ae3913434b87f75fd5172cecb220233e6e462182c1a"
     },
     {
       "dir": "25-reaction-timer",
@@ -1536,6 +1640,14 @@
     },
     {
       "dir": "26-debounce",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "27c012127a900b5461310de3883adbb5c746dc21a279833190e53d3f42ed8f3c",
+      "twinSha": "3b036f510a68a46033aca0c92d58fa3869e42512ac63bd79246973ff7dc5c5c0",
+      "partitionSha": "6b0b213775be2c3624304ae3913434b87f75fd5172cecb220233e6e462182c1a"
+    },
+    {
+      "dir": "26-debounce",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "fc3fe037295919a54edc2e95e27dbf6f3ce61f1b16383e0fdaf5f1a26f4a5309",
@@ -1613,6 +1725,14 @@
       "flatSha": "46f580dad8e9b00d605e75dc00fe4f8fdcfea03bda217f72fe1a40c2ca51c0d1",
       "twinSha": "9b3be936d4f56a48613f623e6471f9d72120cd358abcd76e101bbf31ee9340ec",
       "partitionSha": "8f2a313cf8f1c016e467c7053e7b31bf35da16280df827e8f99d6544f3f6fab7"
+    },
+    {
+      "dir": "27-led-dice",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "27c012127a900b5461310de3883adbb5c746dc21a279833190e53d3f42ed8f3c",
+      "twinSha": "3b036f510a68a46033aca0c92d58fa3869e42512ac63bd79246973ff7dc5c5c0",
+      "partitionSha": "6b0b213775be2c3624304ae3913434b87f75fd5172cecb220233e6e462182c1a"
     },
     {
       "dir": "27-led-dice",
@@ -1709,6 +1829,14 @@
       "flatSha": "294950c3c1247d6b9ef165deeb5f10f26ee51481482753616e43c666da9fa0e0",
       "twinSha": "9a00ac97cfc8487defde97fc3918d86962c7d85bfb4928bc6d342cc16eeba47f",
       "partitionSha": "7a2a8a22f6639dc8b428e6dc8c5d6d792b045aa2325fb52d89b88168b9a154cf"
+    },
+    {
+      "dir": "30-multi-led-pattern",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "cc0512159089342c029ef5566b0fc3671d3eaf54bfdc45990ba017b862a83e18",
+      "twinSha": "2748d5e74b101b7a6ba6c6c05d6547cd7c83a12940f0a0f5dd2616a496b7f394",
+      "partitionSha": "804bdeafffe67523bd3bc6b55893e261a67dc0ef547aa91aaf6d93012fa571a7"
     },
     {
       "dir": "30-multi-led-pattern",
@@ -2016,6 +2144,14 @@
     },
     {
       "dir": "50-7seg-chase",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "e5cacb1ad33e225aa1dac5fc25972e65010f72410782340760e9d74c1339deeb",
+      "twinSha": "05f32fc37ec17544808452b94ee442c1b4f1ed0da1e81b5366bd0a375a0ff741",
+      "partitionSha": "f7bd168fa4776961caeb8bf5130215963c837ccb1fd2273c56aee851afd22eb5"
+    },
+    {
+      "dir": "50-7seg-chase",
       "flat": "circuit-flat.pico.json",
       "twin": "circuit.pico.json",
       "flatSha": "f51722437c462bdfadc007859189403512002a18e299c056eab229f0618cbf72",
@@ -2317,6 +2453,14 @@
       "flatSha": "07cb468c2df03f26caa165aa5e6c0f4ff1652b8ee8211144c8c5b0d56ba89e36",
       "twinSha": "e48dfdb184b05f0cedd25d2e88b1f1336dfdb4c7ae726e3a8ffb2291226273b7",
       "partitionSha": "72f9425c5d9e99b1230daaf6c37702b35d0f9e77e5672dccb4549b9d8c343fc9"
+    },
+    {
+      "dir": "56-logical-on-pin-level",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "f46ee00b1f5ca31f2189fb0a19f0ec42e28b52d6e5c965912b17cedc65a2dc66",
+      "twinSha": "0163311a2396ec161881014d5fa55315deec234a3b31f2bccabc937f0044169c",
+      "partitionSha": "53e5130f5da310a943728252ec6d630f512e574048ef6fae450b5af16bac9042"
     },
     {
       "dir": "56-logical-on-pin-level",
@@ -2856,6 +3000,14 @@
     },
     {
       "dir": "arduino-01-blink",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "237524c6949512da1c4aa47f62332c6f11813d935a6a1c743e77f610422764bf",
+      "twinSha": "e0702a22060a7f53cfb376e697cbb4e044aad20acdf4b12360485fabe34e6b54",
+      "partitionSha": "632059ad65ea168327568cfdd20fc0671c18c635fcb4e1c66718937d470f306e"
+    },
+    {
+      "dir": "arduino-01-blink",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "b9beaaab3545fed086aed07aa90100af82c988f526ed6574fcfc41aa381c9ff5",
@@ -2992,6 +3144,14 @@
     },
     {
       "dir": "arduino-01-fade",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "14e38be05d2218d260a10b7ea253a6d09d378e0dea94cc6817f155c1648c9729",
+      "twinSha": "ce1355e460ebd6deaa5c27cff9cbd5b4bbcc017b066080ee3d4d9d2f0b440f26",
+      "partitionSha": "f59c1b76bae3e52a3e3c863cd6f916625fa50a4f606f327a216c3bbf2862c362"
+    },
+    {
+      "dir": "arduino-01-fade",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "71b09003103780b92d2baf7223b935be31b24a396325467725a6b5570b1f0980",
@@ -3120,6 +3280,14 @@
     },
     {
       "dir": "arduino-02-blink-without-delay",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "f285a353493114bba8c2780e5fe34db611b605084a6a7275b09af23888733cf0",
+      "twinSha": "e4fe4c70b513722c38beb1b813605200eec0cdec5a4c26515920912e79ec6f91",
+      "partitionSha": "055161e6c3f5ada6f5bb97fa1ae90b888d41fd2a81c342a3d9f58b63d4014609"
+    },
+    {
+      "dir": "arduino-02-blink-without-delay",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "48e662ec183587d9690bde2af42e6df939c527f446eafa316928ddf907eeff45",
@@ -3200,6 +3368,14 @@
     },
     {
       "dir": "arduino-02-button",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "a5223ddd8072251a406638c430f0dfd6049f2faab43bda459731eef1bbb23f70",
+      "twinSha": "e4a3c39120ec0ea32a646e5a932769ae01865f8d8840fbaf89f3af2996c9d145",
+      "partitionSha": "c1a0bb3c5763bb3823b922ed78a30caf89c517bfe6d195cacc0f9c6e978335f7"
+    },
+    {
+      "dir": "arduino-02-button",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "48e662ec183587d9690bde2af42e6df939c527f446eafa316928ddf907eeff45",
@@ -3277,6 +3453,14 @@
       "flatSha": "70026cb51c9a93be991db61800d2d554c2a459cf121b9d692ea0afd6236c5bad",
       "twinSha": "070b91a89495118b065781b77e3450fa7297f96180914bc6f8f213963e0a5b73",
       "partitionSha": "797a052c0dc0e3c375d1e0c9b793d358cb5a722f5c949972ee395b1629f890f8"
+    },
+    {
+      "dir": "arduino-02-debounce",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "a5223ddd8072251a406638c430f0dfd6049f2faab43bda459731eef1bbb23f70",
+      "twinSha": "e4a3c39120ec0ea32a646e5a932769ae01865f8d8840fbaf89f3af2996c9d145",
+      "partitionSha": "c1a0bb3c5763bb3823b922ed78a30caf89c517bfe6d195cacc0f9c6e978335f7"
     },
     {
       "dir": "arduino-02-debounce",
@@ -3680,6 +3864,14 @@
     },
     {
       "dir": "arduino-03-analog-write-mega",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "b644e73fe1d8d8369384a1f6b3be7008c7ec49dec2b994a56f0def9b6cfdbede",
+      "twinSha": "f1925619d5b2b36f8dff37b88f837d85d8bff0a5d7c38c1b139f4afa9e303def",
+      "partitionSha": "cdf1b3ccb43fd1f161433eac6cf1b150ba9137c1df2badd54cfef63d18c23f70"
+    },
+    {
+      "dir": "arduino-03-analog-write-mega",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "1590b808b9a35378f93bf18c3fdceb141f7dd5cbb64ddee32d9827a37402f533",
@@ -3781,6 +3973,14 @@
       "flatSha": "722fec378498547a363d3555df8b6eb5ec3416d95414a8a37ee250f8dc3d2c82",
       "twinSha": "939e4053ca50b52cbb5dc6662a7f0868c7298124a789614aa6760b8e31057f39",
       "partitionSha": "8a6a6e864eb62041bb54aae214f2a0aac252ebd5f05f408b59abf3b7a5ec80b0"
+    },
+    {
+      "dir": "arduino-03-fading",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "edddc7969d3dc59db05ebad6c4f5862b3a2c7b7ea26e6477558fe129985e53c9",
+      "twinSha": "5bbf0fd784d67099d2e81402cd72314669043ad26697dab8d6802350f27138d6",
+      "partitionSha": "f59c1b76bae3e52a3e3c863cd6f916625fa50a4f606f327a216c3bbf2862c362"
     },
     {
       "dir": "arduino-03-fading",
@@ -4176,6 +4376,14 @@
     },
     {
       "dir": "arduino-05-arrays",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "ed11ca7bbe16e93b622bf4c92a7d4f2a28c3057d599147e6d690357dd6e77034",
+      "twinSha": "6d1552e06077ca942bfec11050f798b9b9df6fce01a591824d6053daf942109a",
+      "partitionSha": "4e21e4086952120073c395b546032c7ead020ae4df3ca945770ae9ea72302685"
+    },
+    {
+      "dir": "arduino-05-arrays",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "4c3f09ecb3f243c525e8fb6d4882ddf3df43192368d40b562598b1e01fdd596f",
@@ -4245,6 +4453,14 @@
       "flatSha": "de28aa4a0cb62226da114c67003b3b6e98e61172ea295c9a4ca5e06bf5545763",
       "twinSha": "86cee7b01afa9d6987128a91a9d4dc2bd562da3051d1d670663ba89903f1cf0c",
       "partitionSha": "40d8ebf038c5df2bd1a754f350f24190927158260b0b926614dae4fca622a36b"
+    },
+    {
+      "dir": "arduino-05-for-loop",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "ed11ca7bbe16e93b622bf4c92a7d4f2a28c3057d599147e6d690357dd6e77034",
+      "twinSha": "6d1552e06077ca942bfec11050f798b9b9df6fce01a591824d6053daf942109a",
+      "partitionSha": "4e21e4086952120073c395b546032c7ead020ae4df3ca945770ae9ea72302685"
     },
     {
       "dir": "arduino-05-for-loop",
@@ -4373,6 +4589,14 @@
       "flatSha": "de28aa4a0cb62226da114c67003b3b6e98e61172ea295c9a4ca5e06bf5545763",
       "twinSha": "86cee7b01afa9d6987128a91a9d4dc2bd562da3051d1d670663ba89903f1cf0c",
       "partitionSha": "40d8ebf038c5df2bd1a754f350f24190927158260b0b926614dae4fca622a36b"
+    },
+    {
+      "dir": "arduino-05-switch-case-2",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "ed11ca7bbe16e93b622bf4c92a7d4f2a28c3057d599147e6d690357dd6e77034",
+      "twinSha": "6d1552e06077ca942bfec11050f798b9b9df6fce01a591824d6053daf942109a",
+      "partitionSha": "4e21e4086952120073c395b546032c7ead020ae4df3ca945770ae9ea72302685"
     },
     {
       "dir": "arduino-05-switch-case-2",
@@ -5688,6 +5912,14 @@
     },
     {
       "dir": "arduino-sk-p02-spaceship",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "0be044b66add9cf454d06148830b0287b111ca9c12d0c216a91ef7cea64db91b",
+      "twinSha": "645b693f4956252204b754af28947596bcd6f6314aebc1dea25ac75382403545",
+      "partitionSha": "36fe5f321fbae52b14fd5e031559d9b2fac4c5206f8d3ee70b99ccbddad6e40c"
+    },
+    {
+      "dir": "arduino-sk-p02-spaceship",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
       "flatSha": "b246f1096e55eb1ba263d8cc6f719d182dd8715df7ea3a4e12e1fc6452d6da01",
@@ -5965,6 +6197,14 @@
       "flatSha": "faef6c62c9f2a57e77f6a6b8e2a7ddbfefb87278d176f67a700a9436acc6ccb1",
       "twinSha": "0b66593377009768405a635240a2ae5666394ad8f433625244216f72c1c1d67f",
       "partitionSha": "40b4654feaf54febf3d7b88932da28bf0d0e0a54c6a42a662045bc5d236b149a"
+    },
+    {
+      "dir": "arduino-sk-p08-hourglass",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "9075a76ac5c8aa7891a669448df4f6052450cc1117810ed9f7620b4438b748dd",
+      "twinSha": "e325df0bfb162f4418c6aab683ee325b0b75c5e0615fdc687c99b48e5d7d22ef",
+      "partitionSha": "d9e20be8bcf0fda3ad298ed1ebaefd702c1ace83a3c15c56bdbc8e13160c4c93"
     },
     {
       "dir": "arduino-sk-p08-hourglass",
@@ -6437,6 +6677,14 @@
       "flatSha": "946caf68e2a82e07bca7445234804e36d6d37817a541b5a0db738ac362537cf0",
       "twinSha": "87436704678b37c25f976720dd92782f08dd9a7a4ba1cd1d6309ddd09bc0e538",
       "partitionSha": "5f61102a49cbbe5bddb1927f927133add4772b4858535d43b0d6085ed8caee50"
+    },
+    {
+      "dir": "arduino-sk-p15-hacking-buttons",
+      "flat": "circuit-flat.esp8266.json",
+      "twin": "circuit.esp8266.json",
+      "flatSha": "d883ef8b1ca25091c96bb2416831277403377af950d0a43837d5d6f7389928f1",
+      "twinSha": "2dd7f0d2502e10e3f15b88fe9876838d1841150363883e691415f5f370c331ba",
+      "partitionSha": "a6c61138d033c7db9993feada481d958267a00d1516850ca4c4167aca60510d2"
     },
     {
       "dir": "arduino-sk-p15-hacking-buttons",

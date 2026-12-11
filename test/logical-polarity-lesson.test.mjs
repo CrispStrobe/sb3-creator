@@ -63,7 +63,7 @@ const body = text => text.slice(text.indexOf('WHEN'))
 describe('56-logical-on-pin-level keeps intent while changing electrical polarity', () => {
     test('every offered target preserves the program body and pairs its declaration with its bench', () => {
         assert.ok(lesson, 'portable polarity lesson is indexed');
-        assert.equal(lesson.devices.length, 11, 'all eleven benchable MCU targets are offered');
+        assert.equal(lesson.devices.length, 12, 'all twelve benchable MCU targets are offered');
         const sourceBody = body(source);
 
         for (const device of lesson.devices) {
