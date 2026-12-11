@@ -26,13 +26,16 @@ bw-board f4aaec43 / bw-circuit-ui 141b2cc, `test/lab-circuits-r6f.test.mjs`.
 
 ```assert
 # t = 1 ms: VCO_IN tied to the supply; the pump is still charging
+# lm386_3.inp is the green-flag value: 0.616 V after load+reset on bw-board
+# 027bf7ba and d52c2607 alike; 0.466 was a load that left the LM386 poles at 0 V
+# (bw-board 80b401d6 seeds them on restore too).
 net cd4046_21.r1 V 9.00 +-0.01
-net lm386_3.inp V 0.466 +-0.01
+net lm386_3.inp V 0.616 +-0.01
 ```
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@027bf7b` and `bw-circuit-ui@659431c` — the revisions pinned in
+> `bw-board@d52c260` and `bw-circuit-ui@0e837dd` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **18 of this page's 28** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;

@@ -2,7 +2,7 @@ DEVICE ARDUINO-MEGA
 CLOCK 16000000
 PIN led1 = D13 OUTPUT
 
-# Blink the built-in LED at 1 Hz
+# Blink the wired LED at 1 Hz
 WHEN flag clicked:
   FOREVER:
     turn on led1

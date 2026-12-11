@@ -81,20 +81,25 @@ describe('lab r7a benches behave as documented', { skip: SKIP }, () => {
         const x = bench('lab-speaker-click');
         x.run(20);
         near(x.state('am').reading, 0, 1e-6, 'button open: no current (A)');
+        // A click is a transient, not a pitch, so it is read as loudness: the cone
+        // current's rms. tone().level only reports while the tracker holds a pitch,
+        // and since bw-board a233ca5a (fresh pitch after silence) a lone break
+        // click no longer borrows the make click's crossings to form one.
         x.set('btn', 1);
-        let click = 0;
-        for (let i = 0; i < 40; i++) { x.run(1); click = Math.max(click, x.tone('spk').level); }
-        // MEASURED 2026-11-24: click > 0.1 -> observed 0.171.
-        assert.ok(click > 0.1, `press: a click (level ${click})`);
+        let make = 0;
+        for (let i = 0; i < 40; i++) { x.run(1); make = Math.max(make, x.state('spk').rms); }
+        // MEASURED 2026-12-10 (bw-board 027bf7ba and d52c2607): make -> 0.0429 A rms.
+        assert.ok(make > 0.025, `press: a click (${make} A rms)`);
         x.run(400);
         near(x.state('am').reading, 0.1485, 0.002, 'held: 4.5 V / 30 ohm (A)');
         // MEASURED 2026-11-24: level < 0.01 -> observed 0 (400 ms after the press).
         assert.ok(x.tone('spk').level < 0.01, 'held: silent');
         x.set('btn', 0);
-        click = 0;
-        for (let i = 0; i < 40; i++) { x.run(1); click = Math.max(click, x.tone('spk').level); }
-        // MEASURED 2026-11-24: click > 0.1 -> observed 0.172.
-        assert.ok(click > 0.1, `release: a second click (level ${click})`);
+        let brk = 0;
+        for (let i = 0; i < 40; i++) { x.run(1); brk = Math.max(brk, x.state('spk').rms); }
+        // MEASURED 2026-12-10 (bw-board 027bf7ba and d52c2607): break -> 0.0430 A rms,
+        // the make click's own size: the same step, the other way.
+        near(brk, make, 0.1 * make, 'release: a second click as loud as the first (A rms)');
         x.set('swa', 1); x.set('swb', 1); x.set('btn', 1);
         x.run(30);
         near(x.state('am').reading, -0.1485, 0.002, 'reversed: the same current the other way (A)');

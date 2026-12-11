@@ -61,6 +61,7 @@
    "x": 399,
    "y": -5,
    "terminals": [
+    "d13",
     "gnd2"
    ]
   }
@@ -68,7 +69,7 @@
  "wires": [
   {
    "from": "mega1",
-   "fromTerminal": "D13",
+   "fromTerminal": "d13",
    "to": "led1",
    "toTerminal": "anode"
   },

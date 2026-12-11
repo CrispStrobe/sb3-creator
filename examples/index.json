@@ -25,6 +25,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -35,6 +36,7 @@
       "atmega168p": "01-blink/circuit.atmega168p.json",
       "attiny85": "01-blink/circuit.attiny85.json",
       "attiny88": "01-blink/circuit.attiny88.json",
+      "esp8266": "01-blink/circuit.esp8266.json",
       "pico": "01-blink/circuit.pico.json",
       "stc12c5a60s2": "01-blink/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "01-blink/circuit.stc15f2k60s2.json",
@@ -238,6 +240,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -248,6 +251,7 @@
       "atmega168p": "05-counter/circuit.atmega168p.json",
       "attiny85": "05-counter/circuit.attiny85.json",
       "attiny88": "05-counter/circuit.attiny88.json",
+      "esp8266": "05-counter/circuit.esp8266.json",
       "pico": "05-counter/circuit.pico.json",
       "stc12c5a60s2": "05-counter/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "05-counter/circuit.stc15f2k60s2.json",
@@ -306,6 +310,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -316,6 +321,7 @@
       "atmega168p": "07-buzzer-siren/circuit.atmega168p.json",
       "attiny85": "07-buzzer-siren/circuit.attiny85.json",
       "attiny88": "07-buzzer-siren/circuit.attiny88.json",
+      "esp8266": "07-buzzer-siren/circuit.esp8266.json",
       "pico": "07-buzzer-siren/circuit.pico.json",
       "stc12c5a60s2": "07-buzzer-siren/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "07-buzzer-siren/circuit.stc15f2k60s2.json",
@@ -350,6 +356,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -360,6 +367,7 @@
       "atmega168p": "08-led-chaser-595/circuit.atmega168p.json",
       "attiny85": "08-led-chaser-595/circuit.attiny85.json",
       "attiny88": "08-led-chaser-595/circuit.attiny88.json",
+      "esp8266": "08-led-chaser-595/circuit.esp8266.json",
       "pico": "08-led-chaser-595/circuit.pico.json",
       "stc12c5a60s2": "08-led-chaser-595/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "08-led-chaser-595/circuit.stc15f2k60s2.json",
@@ -394,6 +402,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -404,6 +413,7 @@
       "atmega168p": "09-relay-clicker/circuit.atmega168p.json",
       "attiny85": "09-relay-clicker/circuit.attiny85.json",
       "attiny88": "09-relay-clicker/circuit.attiny88.json",
+      "esp8266": "09-relay-clicker/circuit.esp8266.json",
       "pico": "09-relay-clicker/circuit.pico.json",
       "stc12c5a60s2": "09-relay-clicker/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "09-relay-clicker/circuit.stc15f2k60s2.json",
@@ -483,6 +493,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -493,6 +504,7 @@
       "atmega168p": "11-toggle-button/circuit.atmega168p.json",
       "attiny85": "11-toggle-button/circuit.attiny85.json",
       "attiny88": "11-toggle-button/circuit.attiny88.json",
+      "esp8266": "11-toggle-button/circuit.esp8266.json",
       "pico": "11-toggle-button/circuit.pico.json",
       "stc12c5a60s2": "11-toggle-button/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "11-toggle-button/circuit.stc15f2k60s2.json",
@@ -527,6 +539,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -537,6 +550,7 @@
       "atmega168p": "12-dual-blink/circuit.atmega168p.json",
       "attiny85": "12-dual-blink/circuit.attiny85.json",
       "attiny88": "12-dual-blink/circuit.attiny88.json",
+      "esp8266": "12-dual-blink/circuit.esp8266.json",
       "pico": "12-dual-blink/circuit.pico.json",
       "stc12c5a60s2": "12-dual-blink/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "12-dual-blink/circuit.stc15f2k60s2.json",
@@ -571,6 +585,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -581,6 +596,7 @@
       "atmega168p": "13-sos-morse/circuit.atmega168p.json",
       "attiny85": "13-sos-morse/circuit.attiny85.json",
       "attiny88": "13-sos-morse/circuit.attiny88.json",
+      "esp8266": "13-sos-morse/circuit.esp8266.json",
       "pico": "13-sos-morse/circuit.pico.json",
       "stc12c5a60s2": "13-sos-morse/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "13-sos-morse/circuit.stc15f2k60s2.json",
@@ -615,6 +631,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -625,6 +642,7 @@
       "atmega168p": "14-traffic-light/circuit.atmega168p.json",
       "attiny85": "14-traffic-light/circuit.attiny85.json",
       "attiny88": "14-traffic-light/circuit.attiny88.json",
+      "esp8266": "14-traffic-light/circuit.esp8266.json",
       "pico": "14-traffic-light/circuit.pico.json",
       "stc12c5a60s2": "14-traffic-light/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "14-traffic-light/circuit.stc15f2k60s2.json",
@@ -794,6 +812,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -804,6 +823,7 @@
       "atmega168p": "18-logic-and-gate/circuit.atmega168p.json",
       "attiny85": "18-logic-and-gate/circuit.attiny85.json",
       "attiny88": "18-logic-and-gate/circuit.attiny88.json",
+      "esp8266": "18-logic-and-gate/circuit.esp8266.json",
       "pico": "18-logic-and-gate/circuit.pico.json",
       "stc12c5a60s2": "18-logic-and-gate/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "18-logic-and-gate/circuit.stc15f2k60s2.json",
@@ -838,6 +858,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -848,6 +869,7 @@
       "atmega168p": "19-logic-or-gate/circuit.atmega168p.json",
       "attiny85": "19-logic-or-gate/circuit.attiny85.json",
       "attiny88": "19-logic-or-gate/circuit.attiny88.json",
+      "esp8266": "19-logic-or-gate/circuit.esp8266.json",
       "pico": "19-logic-or-gate/circuit.pico.json",
       "stc12c5a60s2": "19-logic-or-gate/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "19-logic-or-gate/circuit.stc15f2k60s2.json",
@@ -882,6 +904,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -892,6 +915,7 @@
       "atmega168p": "20-shift-register-binary/circuit.atmega168p.json",
       "attiny85": "20-shift-register-binary/circuit.attiny85.json",
       "attiny88": "20-shift-register-binary/circuit.attiny88.json",
+      "esp8266": "20-shift-register-binary/circuit.esp8266.json",
       "pico": "20-shift-register-binary/circuit.pico.json",
       "stc12c5a60s2": "20-shift-register-binary/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "20-shift-register-binary/circuit.stc15f2k60s2.json",
@@ -977,6 +1001,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -987,6 +1012,7 @@
       "atmega168p": "24-pwm-fade/circuit.atmega168p.json",
       "attiny85": "24-pwm-fade/circuit.attiny85.json",
       "attiny88": "24-pwm-fade/circuit.attiny88.json",
+      "esp8266": "24-pwm-fade/circuit.esp8266.json",
       "pico": "24-pwm-fade/circuit.pico.json",
       "stc12c5a60s2": "24-pwm-fade/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "24-pwm-fade/circuit.stc15f2k60s2.json",
@@ -1021,6 +1047,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -1031,6 +1058,7 @@
       "atmega168p": "25-reaction-timer/circuit.atmega168p.json",
       "attiny85": "25-reaction-timer/circuit.attiny85.json",
       "attiny88": "25-reaction-timer/circuit.attiny88.json",
+      "esp8266": "25-reaction-timer/circuit.esp8266.json",
       "pico": "25-reaction-timer/circuit.pico.json",
       "stc12c5a60s2": "25-reaction-timer/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "25-reaction-timer/circuit.stc15f2k60s2.json",
@@ -1065,6 +1093,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -1075,6 +1104,7 @@
       "atmega168p": "26-debounce/circuit.atmega168p.json",
       "attiny85": "26-debounce/circuit.attiny85.json",
       "attiny88": "26-debounce/circuit.attiny88.json",
+      "esp8266": "26-debounce/circuit.esp8266.json",
       "pico": "26-debounce/circuit.pico.json",
       "stc12c5a60s2": "26-debounce/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "26-debounce/circuit.stc15f2k60s2.json",
@@ -1109,6 +1139,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -1119,6 +1150,7 @@
       "atmega168p": "27-led-dice/circuit.atmega168p.json",
       "attiny85": "27-led-dice/circuit.attiny85.json",
       "attiny88": "27-led-dice/circuit.attiny88.json",
+      "esp8266": "27-led-dice/circuit.esp8266.json",
       "pico": "27-led-dice/circuit.pico.json",
       "stc12c5a60s2": "27-led-dice/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "27-led-dice/circuit.stc15f2k60s2.json",
@@ -1187,6 +1219,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -1197,6 +1230,7 @@
       "atmega168p": "30-multi-led-pattern/circuit.atmega168p.json",
       "attiny85": "30-multi-led-pattern/circuit.attiny85.json",
       "attiny88": "30-multi-led-pattern/circuit.attiny88.json",
+      "esp8266": "30-multi-led-pattern/circuit.esp8266.json",
       "pico": "30-multi-led-pattern/circuit.pico.json",
       "stc12c5a60s2": "30-multi-led-pattern/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "30-multi-led-pattern/circuit.stc15f2k60s2.json",
@@ -1272,6 +1306,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -1282,6 +1317,7 @@
       "atmega168p": "33-inductive-no-flyback/circuit.atmega168p.json",
       "attiny85": "33-inductive-no-flyback/circuit.attiny85.json",
       "attiny88": "33-inductive-no-flyback/circuit.attiny88.json",
+      "esp8266": "33-inductive-no-flyback/circuit.esp8266.json",
       "pico": "33-inductive-no-flyback/circuit.pico.json",
       "stc12c5a60s2": "33-inductive-no-flyback/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "33-inductive-no-flyback/circuit.stc15f2k60s2.json",
@@ -1661,6 +1697,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -1672,6 +1709,7 @@
       "atmega168p": "56-logical-on-pin-level/circuit.atmega168p.json",
       "attiny85": "56-logical-on-pin-level/circuit.attiny85.json",
       "attiny88": "56-logical-on-pin-level/circuit.attiny88.json",
+      "esp8266": "56-logical-on-pin-level/circuit.esp8266.json",
       "pico": "56-logical-on-pin-level/circuit.pico.json",
       "stc12c5a60s2": "56-logical-on-pin-level/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "56-logical-on-pin-level/circuit.stc15f2k60s2.json",
@@ -1705,6 +1743,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "benches": {
@@ -1713,6 +1752,7 @@
       "arduino-uno": "50-7seg-chase/circuit.arduino-uno.json",
       "atmega168p": "50-7seg-chase/circuit.atmega168p.json",
       "attiny88": "50-7seg-chase/circuit.attiny88.json",
+      "esp8266": "50-7seg-chase/circuit.esp8266.json",
       "pico": "50-7seg-chase/circuit.pico.json",
       "stc12c5a60s2": "50-7seg-chase/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "50-7seg-chase/circuit.stc15f2k60s2.json",
@@ -3292,6 +3332,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3301,6 +3342,7 @@
       "atmega168p": "arduino-01-blink/circuit.atmega168p.json",
       "attiny85": "arduino-01-blink/circuit.attiny85.json",
       "attiny88": "arduino-01-blink/circuit.attiny88.json",
+      "esp8266": "arduino-01-blink/circuit.esp8266.json",
       "pico": "arduino-01-blink/circuit.pico.json",
       "stc12c5a60s2": "arduino-01-blink/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-01-blink/circuit.stc15f2k60s2.json",
@@ -3333,6 +3375,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny85"
     ],
     "benches": {
@@ -3340,6 +3383,7 @@
       "arduino-nano": "arduino-01-fade/circuit.arduino-nano.json",
       "atmega168p": "arduino-01-fade/circuit.atmega168p.json",
       "attiny85": "arduino-01-fade/circuit.attiny85.json",
+      "esp8266": "arduino-01-fade/circuit.esp8266.json",
       "pico": "arduino-01-fade/circuit.pico.json",
       "stc12c5a60s2": "arduino-01-fade/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-01-fade/circuit.stc15f2k60s2.json",
@@ -3412,6 +3456,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3421,6 +3466,7 @@
       "atmega168p": "arduino-01-digital-read-serial/circuit.atmega168p.json",
       "attiny85": "arduino-01-digital-read-serial/circuit.attiny85.json",
       "attiny88": "arduino-01-digital-read-serial/circuit.attiny88.json",
+      "esp8266": "arduino-01-digital-read-serial/circuit.esp8266.json",
       "pico": "arduino-01-digital-read-serial/circuit.pico.json",
       "stc12c5a60s2": "arduino-01-digital-read-serial/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-01-digital-read-serial/circuit.stc15f2k60s2.json",
@@ -3494,6 +3540,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3503,6 +3550,7 @@
       "atmega168p": "arduino-02-blink-without-delay/circuit.atmega168p.json",
       "attiny85": "arduino-02-blink-without-delay/circuit.attiny85.json",
       "attiny88": "arduino-02-blink-without-delay/circuit.attiny88.json",
+      "esp8266": "arduino-02-blink-without-delay/circuit.esp8266.json",
       "pico": "arduino-02-blink-without-delay/circuit.pico.json",
       "stc12c5a60s2": "arduino-02-blink-without-delay/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-02-blink-without-delay/circuit.stc15f2k60s2.json",
@@ -3536,6 +3584,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3545,6 +3594,7 @@
       "atmega168p": "arduino-02-button/circuit.atmega168p.json",
       "attiny85": "arduino-02-button/circuit.attiny85.json",
       "attiny88": "arduino-02-button/circuit.attiny88.json",
+      "esp8266": "arduino-02-button/circuit.esp8266.json",
       "pico": "arduino-02-button/circuit.pico.json",
       "stc12c5a60s2": "arduino-02-button/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-02-button/circuit.stc15f2k60s2.json",
@@ -3578,6 +3628,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3587,6 +3638,7 @@
       "atmega168p": "arduino-02-debounce/circuit.atmega168p.json",
       "attiny85": "arduino-02-debounce/circuit.attiny85.json",
       "attiny88": "arduino-02-debounce/circuit.attiny88.json",
+      "esp8266": "arduino-02-debounce/circuit.esp8266.json",
       "pico": "arduino-02-debounce/circuit.pico.json",
       "stc12c5a60s2": "arduino-02-debounce/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-02-debounce/circuit.stc15f2k60s2.json",
@@ -3620,6 +3672,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3629,6 +3682,7 @@
       "atmega168p": "arduino-02-digital-input-pullup/circuit.atmega168p.json",
       "attiny85": "arduino-02-digital-input-pullup/circuit.attiny85.json",
       "attiny88": "arduino-02-digital-input-pullup/circuit.attiny88.json",
+      "esp8266": "arduino-02-digital-input-pullup/circuit.esp8266.json",
       "pico": "arduino-02-digital-input-pullup/circuit.pico.json",
       "stc12c5a60s2": "arduino-02-digital-input-pullup/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-02-digital-input-pullup/circuit.stc15f2k60s2.json",
@@ -3662,6 +3716,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3671,6 +3726,7 @@
       "atmega168p": "arduino-02-state-change/circuit.atmega168p.json",
       "attiny85": "arduino-02-state-change/circuit.attiny85.json",
       "attiny88": "arduino-02-state-change/circuit.attiny88.json",
+      "esp8266": "arduino-02-state-change/circuit.esp8266.json",
       "pico": "arduino-02-state-change/circuit.pico.json",
       "stc12c5a60s2": "arduino-02-state-change/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-02-state-change/circuit.stc15f2k60s2.json",
@@ -3704,6 +3760,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3713,6 +3770,7 @@
       "atmega168p": "arduino-02-tone-melody/circuit.atmega168p.json",
       "attiny85": "arduino-02-tone-melody/circuit.attiny85.json",
       "attiny88": "arduino-02-tone-melody/circuit.attiny88.json",
+      "esp8266": "arduino-02-tone-melody/circuit.esp8266.json",
       "pico": "arduino-02-tone-melody/circuit.pico.json",
       "stc12c5a60s2": "arduino-02-tone-melody/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-02-tone-melody/circuit.stc15f2k60s2.json",
@@ -3786,6 +3844,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -3795,6 +3854,7 @@
       "atmega168p": "arduino-02-tone-multiple/circuit.atmega168p.json",
       "attiny85": "arduino-02-tone-multiple/circuit.attiny85.json",
       "attiny88": "arduino-02-tone-multiple/circuit.attiny88.json",
+      "esp8266": "arduino-02-tone-multiple/circuit.esp8266.json",
       "pico": "arduino-02-tone-multiple/circuit.pico.json",
       "stc12c5a60s2": "arduino-02-tone-multiple/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-02-tone-multiple/circuit.stc15f2k60s2.json",
@@ -3942,12 +4002,14 @@
       "atmega168p",
       "arduino-nano",
       "stm32f030",
-      "pico"
+      "pico",
+      "esp8266"
     ],
     "benches": {
       "arduino-nano": "arduino-03-analog-write-mega/circuit.arduino-nano.json",
       "arduino-uno": "arduino-03-analog-write-mega/circuit.arduino-uno.json",
       "atmega168p": "arduino-03-analog-write-mega/circuit.atmega168p.json",
+      "esp8266": "arduino-03-analog-write-mega/circuit.esp8266.json",
       "pico": "arduino-03-analog-write-mega/circuit.pico.json",
       "stm32f030": "arduino-03-analog-write-mega/circuit.stm32f030.json"
     },
@@ -4015,6 +4077,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny85"
     ],
     "benches": {
@@ -4022,6 +4085,7 @@
       "arduino-nano": "arduino-03-fading/circuit.arduino-nano.json",
       "atmega168p": "arduino-03-fading/circuit.atmega168p.json",
       "attiny85": "arduino-03-fading/circuit.attiny85.json",
+      "esp8266": "arduino-03-fading/circuit.esp8266.json",
       "pico": "arduino-03-fading/circuit.pico.json",
       "stc12c5a60s2": "arduino-03-fading/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-03-fading/circuit.stc15f2k60s2.json",
@@ -4094,6 +4158,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "benches": {
@@ -4101,6 +4166,7 @@
       "arduino-nano": "arduino-05-arrays/circuit.arduino-nano.json",
       "atmega168p": "arduino-05-arrays/circuit.atmega168p.json",
       "attiny88": "arduino-05-arrays/circuit.attiny88.json",
+      "esp8266": "arduino-05-arrays/circuit.esp8266.json",
       "pico": "arduino-05-arrays/circuit.pico.json",
       "stc12c5a60s2": "arduino-05-arrays/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-05-arrays/circuit.stc15f2k60s2.json",
@@ -4134,6 +4200,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "benches": {
@@ -4141,6 +4208,7 @@
       "arduino-nano": "arduino-05-for-loop/circuit.arduino-nano.json",
       "atmega168p": "arduino-05-for-loop/circuit.atmega168p.json",
       "attiny88": "arduino-05-for-loop/circuit.attiny88.json",
+      "esp8266": "arduino-05-for-loop/circuit.esp8266.json",
       "pico": "arduino-05-for-loop/circuit.pico.json",
       "stc12c5a60s2": "arduino-05-for-loop/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-05-for-loop/circuit.stc15f2k60s2.json",
@@ -4254,6 +4322,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "benches": {
@@ -4261,6 +4330,7 @@
       "arduino-nano": "arduino-05-switch-case-2/circuit.arduino-nano.json",
       "atmega168p": "arduino-05-switch-case-2/circuit.atmega168p.json",
       "attiny88": "arduino-05-switch-case-2/circuit.attiny88.json",
+      "esp8266": "arduino-05-switch-case-2/circuit.esp8266.json",
       "pico": "arduino-05-switch-case-2/circuit.pico.json",
       "stc12c5a60s2": "arduino-05-switch-case-2/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-05-switch-case-2/circuit.stc15f2k60s2.json",
@@ -4335,6 +4405,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -4345,6 +4416,7 @@
       "atmega168p": "arduino-04-ascii-table/circuit.atmega168p.json",
       "attiny85": "arduino-04-ascii-table/circuit.attiny85.json",
       "attiny88": "arduino-04-ascii-table/circuit.attiny88.json",
+      "esp8266": "arduino-04-ascii-table/circuit.esp8266.json",
       "pico": "arduino-04-ascii-table/circuit.pico.json",
       "stc12c5a60s2": "arduino-04-ascii-table/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-04-ascii-table/circuit.stc15f2k60s2.json",
@@ -4620,7 +4692,7 @@
     },
     "authored": "arduino-uno",
     "transformRefused": {
-      "stm32f030": "MCU terminal d9 is wired but has no mapping on stm32f030 — refusing rather than dropping the connection"
+      "stm32f030": "MCU terminal d11 is wired but has no mapping on stm32f030 — refusing rather than dropping the connection"
     }
   },
   {
@@ -4728,6 +4800,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -4738,6 +4811,7 @@
       "atmega168p": "arduino-08-char-analysis/circuit.atmega168p.json",
       "attiny85": "arduino-08-char-analysis/circuit.attiny85.json",
       "attiny88": "arduino-08-char-analysis/circuit.attiny88.json",
+      "esp8266": "arduino-08-char-analysis/circuit.esp8266.json",
       "pico": "arduino-08-char-analysis/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-char-analysis/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-char-analysis/circuit.stc15f2k60s2.json",
@@ -4770,6 +4844,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -4780,6 +4855,7 @@
       "atmega168p": "arduino-08-string-append/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-append/circuit.attiny85.json",
       "attiny88": "arduino-08-string-append/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-append/circuit.esp8266.json",
       "pico": "arduino-08-string-append/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-append/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-append/circuit.stc15f2k60s2.json",
@@ -4812,6 +4888,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -4822,6 +4899,7 @@
       "atmega168p": "arduino-08-string-case/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-case/circuit.attiny85.json",
       "attiny88": "arduino-08-string-case/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-case/circuit.esp8266.json",
       "pico": "arduino-08-string-case/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-case/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-case/circuit.stc15f2k60s2.json",
@@ -4854,6 +4932,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -4864,6 +4943,7 @@
       "atmega168p": "arduino-08-string-chars/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-chars/circuit.attiny85.json",
       "attiny88": "arduino-08-string-chars/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-chars/circuit.esp8266.json",
       "pico": "arduino-08-string-chars/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-chars/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-chars/circuit.stc15f2k60s2.json",
@@ -4896,6 +4976,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -4906,6 +4987,7 @@
       "atmega168p": "arduino-08-string-compare/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-compare/circuit.attiny85.json",
       "attiny88": "arduino-08-string-compare/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-compare/circuit.esp8266.json",
       "pico": "arduino-08-string-compare/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-compare/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-compare/circuit.stc15f2k60s2.json",
@@ -4938,6 +5020,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -4948,6 +5031,7 @@
       "atmega168p": "arduino-08-string-constructors/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-constructors/circuit.attiny85.json",
       "attiny88": "arduino-08-string-constructors/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-constructors/circuit.esp8266.json",
       "pico": "arduino-08-string-constructors/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-constructors/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-constructors/circuit.stc15f2k60s2.json",
@@ -4980,6 +5064,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -4990,6 +5075,7 @@
       "atmega168p": "arduino-08-string-indexof/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-indexof/circuit.attiny85.json",
       "attiny88": "arduino-08-string-indexof/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-indexof/circuit.esp8266.json",
       "pico": "arduino-08-string-indexof/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-indexof/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-indexof/circuit.stc15f2k60s2.json",
@@ -5022,6 +5108,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5032,6 +5119,7 @@
       "atmega168p": "arduino-08-string-length/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-length/circuit.attiny85.json",
       "attiny88": "arduino-08-string-length/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-length/circuit.esp8266.json",
       "pico": "arduino-08-string-length/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-length/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-length/circuit.stc15f2k60s2.json",
@@ -5064,6 +5152,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5074,6 +5163,7 @@
       "atmega168p": "arduino-08-string-length-trim/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-length-trim/circuit.attiny85.json",
       "attiny88": "arduino-08-string-length-trim/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-length-trim/circuit.esp8266.json",
       "pico": "arduino-08-string-length-trim/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-length-trim/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-length-trim/circuit.stc15f2k60s2.json",
@@ -5106,6 +5196,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5116,6 +5207,7 @@
       "atmega168p": "arduino-08-string-replace/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-replace/circuit.attiny85.json",
       "attiny88": "arduino-08-string-replace/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-replace/circuit.esp8266.json",
       "pico": "arduino-08-string-replace/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-replace/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-replace/circuit.stc15f2k60s2.json",
@@ -5148,6 +5240,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5158,6 +5251,7 @@
       "atmega168p": "arduino-08-string-startswith/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-startswith/circuit.attiny85.json",
       "attiny88": "arduino-08-string-startswith/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-startswith/circuit.esp8266.json",
       "pico": "arduino-08-string-startswith/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-startswith/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-startswith/circuit.stc15f2k60s2.json",
@@ -5190,6 +5284,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5200,6 +5295,7 @@
       "atmega168p": "arduino-08-string-substring/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-substring/circuit.attiny85.json",
       "attiny88": "arduino-08-string-substring/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-substring/circuit.esp8266.json",
       "pico": "arduino-08-string-substring/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-substring/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-substring/circuit.stc15f2k60s2.json",
@@ -5232,6 +5328,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5242,6 +5339,7 @@
       "atmega168p": "arduino-08-string-toint/circuit.atmega168p.json",
       "attiny85": "arduino-08-string-toint/circuit.attiny85.json",
       "attiny88": "arduino-08-string-toint/circuit.attiny88.json",
+      "esp8266": "arduino-08-string-toint/circuit.esp8266.json",
       "pico": "arduino-08-string-toint/circuit.pico.json",
       "stc12c5a60s2": "arduino-08-string-toint/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-08-string-toint/circuit.stc15f2k60s2.json",
@@ -5274,6 +5372,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5283,6 +5382,7 @@
       "atmega168p": "arduino-sk-p02-spaceship/circuit.atmega168p.json",
       "attiny85": "arduino-sk-p02-spaceship/circuit.attiny85.json",
       "attiny88": "arduino-sk-p02-spaceship/circuit.attiny88.json",
+      "esp8266": "arduino-sk-p02-spaceship/circuit.esp8266.json",
       "pico": "arduino-sk-p02-spaceship/circuit.pico.json",
       "stc12c5a60s2": "arduino-sk-p02-spaceship/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-sk-p02-spaceship/circuit.stc15f2k60s2.json",
@@ -5498,6 +5598,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5508,6 +5609,7 @@
       "atmega168p": "arduino-sk-p07-keyboard/circuit.atmega168p.json",
       "attiny85": "arduino-sk-p07-keyboard/circuit.attiny85.json",
       "attiny88": "arduino-sk-p07-keyboard/circuit.attiny88.json",
+      "esp8266": "arduino-sk-p07-keyboard/circuit.esp8266.json",
       "pico": "arduino-sk-p07-keyboard/circuit.pico.json",
       "stc12c5a60s2": "arduino-sk-p07-keyboard/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-sk-p07-keyboard/circuit.stc15f2k60s2.json",
@@ -5541,6 +5643,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "benches": {
@@ -5548,6 +5651,7 @@
       "arduino-nano": "arduino-sk-p08-hourglass/circuit.arduino-nano.json",
       "atmega168p": "arduino-sk-p08-hourglass/circuit.atmega168p.json",
       "attiny88": "arduino-sk-p08-hourglass/circuit.attiny88.json",
+      "esp8266": "arduino-sk-p08-hourglass/circuit.esp8266.json",
       "pico": "arduino-sk-p08-hourglass/circuit.pico.json",
       "stc12c5a60s2": "arduino-sk-p08-hourglass/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-sk-p08-hourglass/circuit.stc15f2k60s2.json",
@@ -5581,6 +5685,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5591,6 +5696,7 @@
       "atmega168p": "arduino-sk-p09-motorized-pinwheel/circuit.atmega168p.json",
       "attiny85": "arduino-sk-p09-motorized-pinwheel/circuit.attiny85.json",
       "attiny88": "arduino-sk-p09-motorized-pinwheel/circuit.attiny88.json",
+      "esp8266": "arduino-sk-p09-motorized-pinwheel/circuit.esp8266.json",
       "pico": "arduino-sk-p09-motorized-pinwheel/circuit.pico.json",
       "stc12c5a60s2": "arduino-sk-p09-motorized-pinwheel/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-sk-p09-motorized-pinwheel/circuit.stc15f2k60s2.json",
@@ -5661,6 +5767,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5670,6 +5777,7 @@
       "atmega168p": "arduino-sk-p11-crystal-ball/circuit.atmega168p.json",
       "attiny85": "arduino-sk-p11-crystal-ball/circuit.attiny85.json",
       "attiny88": "arduino-sk-p11-crystal-ball/circuit.attiny88.json",
+      "esp8266": "arduino-sk-p11-crystal-ball/circuit.esp8266.json",
       "pico": "arduino-sk-p11-crystal-ball/circuit.pico.json",
       "stc12c5a60s2": "arduino-sk-p11-crystal-ball/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-sk-p11-crystal-ball/circuit.stc15f2k60s2.json",
@@ -5737,6 +5845,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5747,6 +5856,7 @@
       "atmega168p": "arduino-sk-p13-touch-lamp/circuit.atmega168p.json",
       "attiny85": "arduino-sk-p13-touch-lamp/circuit.attiny85.json",
       "attiny88": "arduino-sk-p13-touch-lamp/circuit.attiny88.json",
+      "esp8266": "arduino-sk-p13-touch-lamp/circuit.esp8266.json",
       "pico": "arduino-sk-p13-touch-lamp/circuit.pico.json",
       "stc12c5a60s2": "arduino-sk-p13-touch-lamp/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-sk-p13-touch-lamp/circuit.stc15f2k60s2.json",
@@ -5821,6 +5931,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -5830,6 +5941,7 @@
       "atmega168p": "arduino-sk-p15-hacking-buttons/circuit.atmega168p.json",
       "attiny85": "arduino-sk-p15-hacking-buttons/circuit.attiny85.json",
       "attiny88": "arduino-sk-p15-hacking-buttons/circuit.attiny88.json",
+      "esp8266": "arduino-sk-p15-hacking-buttons/circuit.esp8266.json",
       "pico": "arduino-sk-p15-hacking-buttons/circuit.pico.json",
       "stc12c5a60s2": "arduino-sk-p15-hacking-buttons/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "arduino-sk-p15-hacking-buttons/circuit.stc15f2k60s2.json",
@@ -6914,6 +7026,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -6943,6 +7056,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -6972,6 +7086,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7001,6 +7116,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7142,6 +7258,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7167,6 +7284,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7303,6 +7421,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7404,6 +7523,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7435,6 +7555,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7466,6 +7587,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7646,6 +7768,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -7656,6 +7779,7 @@
       "atmega168p": "disp-led-matrix/circuit.atmega168p.json",
       "attiny85": "disp-led-matrix/circuit.attiny85.json",
       "attiny88": "disp-led-matrix/circuit.attiny88.json",
+      "esp8266": "disp-led-matrix/circuit.esp8266.json",
       "pico": "disp-led-matrix/circuit.pico.json",
       "stc15f2k60s2": "disp-led-matrix/circuit.stc15f2k60s2.json",
       "stc89c52rc": "disp-led-matrix/circuit.stc89c52rc.json",
@@ -7716,6 +7840,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "benches": {
@@ -7724,6 +7849,7 @@
       "arduino-uno": "disp-sevenseg/circuit.arduino-uno.json",
       "atmega168p": "disp-sevenseg/circuit.atmega168p.json",
       "attiny88": "disp-sevenseg/circuit.attiny88.json",
+      "esp8266": "disp-sevenseg/circuit.esp8266.json",
       "pico": "disp-sevenseg/circuit.pico.json",
       "stc15f2k60s2": "disp-sevenseg/circuit.stc15f2k60s2.json",
       "stc89c52rc": "disp-sevenseg/circuit.stc89c52rc.json",
@@ -8258,6 +8384,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -8269,6 +8396,7 @@
       "atmega168p": "sense-pir-alarm/circuit.atmega168p.json",
       "attiny85": "sense-pir-alarm/circuit.attiny85.json",
       "attiny88": "sense-pir-alarm/circuit.attiny88.json",
+      "esp8266": "sense-pir-alarm/circuit.esp8266.json",
       "pico": "sense-pir-alarm/circuit.pico.json",
       "stc12c5a60s2": "sense-pir-alarm/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "sense-pir-alarm/circuit.stc15f2k60s2.json",
@@ -8302,6 +8430,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -8313,6 +8442,7 @@
       "atmega168p": "sense-clap-switch/circuit.atmega168p.json",
       "attiny85": "sense-clap-switch/circuit.attiny85.json",
       "attiny88": "sense-clap-switch/circuit.attiny88.json",
+      "esp8266": "sense-clap-switch/circuit.esp8266.json",
       "pico": "sense-clap-switch/circuit.pico.json",
       "stc12c5a60s2": "sense-clap-switch/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "sense-clap-switch/circuit.stc15f2k60s2.json",
@@ -8346,6 +8476,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -8357,6 +8488,7 @@
       "atmega168p": "sense-noise-counter/circuit.atmega168p.json",
       "attiny85": "sense-noise-counter/circuit.attiny85.json",
       "attiny88": "sense-noise-counter/circuit.attiny88.json",
+      "esp8266": "sense-noise-counter/circuit.esp8266.json",
       "pico": "sense-noise-counter/circuit.pico.json",
       "stc12c5a60s2": "sense-noise-counter/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "sense-noise-counter/circuit.stc15f2k60s2.json",
@@ -8569,6 +8701,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -8580,6 +8713,7 @@
       "atmega168p": "morse-buzzer-message/circuit.atmega168p.json",
       "attiny85": "morse-buzzer-message/circuit.attiny85.json",
       "attiny88": "morse-buzzer-message/circuit.attiny88.json",
+      "esp8266": "morse-buzzer-message/circuit.esp8266.json",
       "pico": "morse-buzzer-message/circuit.pico.json",
       "stc12c5a60s2": "morse-buzzer-message/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "morse-buzzer-message/circuit.stc15f2k60s2.json",
@@ -8613,6 +8747,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "authored": "stc12c5a60s2",
@@ -8625,6 +8760,7 @@
       "arduino-uno": "binary-counter-buttons/circuit.arduino-uno.json",
       "atmega168p": "binary-counter-buttons/circuit.atmega168p.json",
       "attiny88": "binary-counter-buttons/circuit.attiny88.json",
+      "esp8266": "binary-counter-buttons/circuit.esp8266.json",
       "pico": "binary-counter-buttons/circuit.pico.json",
       "stc12c5a60s2": "binary-counter-buttons/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "binary-counter-buttons/circuit.stc15f2k60s2.json",
@@ -8658,6 +8794,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "authored": "stc12c5a60s2",
@@ -8670,6 +8807,7 @@
       "arduino-uno": "dice-pips/circuit.arduino-uno.json",
       "atmega168p": "dice-pips/circuit.atmega168p.json",
       "attiny88": "dice-pips/circuit.attiny88.json",
+      "esp8266": "dice-pips/circuit.esp8266.json",
       "pico": "dice-pips/circuit.pico.json",
       "stc12c5a60s2": "dice-pips/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "dice-pips/circuit.stc15f2k60s2.json",
@@ -8703,6 +8841,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88"
     ],
     "authored": "stc12c5a60s2",
@@ -8712,6 +8851,7 @@
       "arduino-uno": "reaction-duel/circuit.arduino-uno.json",
       "atmega168p": "reaction-duel/circuit.atmega168p.json",
       "attiny88": "reaction-duel/circuit.attiny88.json",
+      "esp8266": "reaction-duel/circuit.esp8266.json",
       "pico": "reaction-duel/circuit.pico.json",
       "stc12c5a60s2": "reaction-duel/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "reaction-duel/circuit.stc15f2k60s2.json",
@@ -8745,6 +8885,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -8756,6 +8897,7 @@
       "atmega168p": "two-toggle-keys/circuit.atmega168p.json",
       "attiny85": "two-toggle-keys/circuit.attiny85.json",
       "attiny88": "two-toggle-keys/circuit.attiny88.json",
+      "esp8266": "two-toggle-keys/circuit.esp8266.json",
       "pico": "two-toggle-keys/circuit.pico.json",
       "stc12c5a60s2": "two-toggle-keys/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "two-toggle-keys/circuit.stc15f2k60s2.json",
@@ -8789,6 +8931,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -8800,6 +8943,7 @@
       "atmega168p": "idea-generator/circuit.atmega168p.json",
       "attiny85": "idea-generator/circuit.attiny85.json",
       "attiny88": "idea-generator/circuit.attiny88.json",
+      "esp8266": "idea-generator/circuit.esp8266.json",
       "pico": "idea-generator/circuit.pico.json",
       "stc12c5a60s2": "idea-generator/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "idea-generator/circuit.stc15f2k60s2.json",
@@ -8955,6 +9099,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -8966,6 +9111,7 @@
       "atmega168p": "melody-lists/circuit.atmega168p.json",
       "attiny85": "melody-lists/circuit.attiny85.json",
       "attiny88": "melody-lists/circuit.attiny88.json",
+      "esp8266": "melody-lists/circuit.esp8266.json",
       "pico": "melody-lists/circuit.pico.json",
       "stc12c5a60s2": "melody-lists/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "melody-lists/circuit.stc15f2k60s2.json",
@@ -8999,6 +9145,7 @@
       "arduino-nano",
       "stm32f030",
       "pico",
+      "esp8266",
       "attiny88",
       "attiny85"
     ],
@@ -9010,6 +9157,7 @@
       "atmega168p": "random-lucky-light/circuit.atmega168p.json",
       "attiny85": "random-lucky-light/circuit.attiny85.json",
       "attiny88": "random-lucky-light/circuit.attiny88.json",
+      "esp8266": "random-lucky-light/circuit.esp8266.json",
       "pico": "random-lucky-light/circuit.pico.json",
       "stc12c5a60s2": "random-lucky-light/circuit.stc12c5a60s2.json",
       "stc15f2k60s2": "random-lucky-light/circuit.stc15f2k60s2.json",

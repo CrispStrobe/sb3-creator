@@ -15,7 +15,7 @@
     "assert-physics": 677,
     "debug-micropython": 10,
     "debug-trace-audit": 18,
-    "circuit-params-are-read": 789,
+    "circuit-params-are-read": 790,
     "program-reads-what-it-writes": 742,
     "vm-and-c-agree-on-arithmetic": 168,
     "documented-tables-are-derived": 4,
@@ -25,12 +25,6 @@
     "gallery-e2e": 27
   },
   "map": {
-    "eater6502-contention-bug": [
-      "assert-physics",
-      "example-corpus-contract",
-      "example-kind-matches-content",
-      "index-metadata-matches-disk"
-    ],
     "01-blink": [
       "assert-physics",
       "circuit-params-are-read",
@@ -2351,6 +2345,12 @@
       "vm",
       "vm-and-c-agree-on-arithmetic"
     ],
+    "eater6502-contention-bug": [
+      "assert-physics",
+      "example-corpus-contract",
+      "example-kind-matches-content",
+      "index-metadata-matches-disk"
+    ],
     "z80-bench": [
       "assert-physics",
       "example-kind-matches-content",
@@ -3045,6 +3045,7 @@
     ],
     "disp-led-matrix": [
       "assert-physics",
+      "circuit-params-are-read",
       "example-corpus-contract",
       "example-kind-matches-content",
       "gallery",

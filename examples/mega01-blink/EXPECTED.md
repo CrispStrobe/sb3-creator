@@ -4,8 +4,8 @@
 
 MCU D13 → green LED (Vf = 2.1 V) → 220 Ω resistor → GND.
 
-Active-high: D13 high drives current through the LED. Same D13 pin as
-Uno/Nano — the ATmega2560's PB7 is mapped to Arduino digital pin 13.
+Active-high: D13 high drives current through the wired LED. The Mega's
+built-in LED also lights because both LEDs share D13 (PB7 on the ATmega2560).
 
 ## Program
 
@@ -33,6 +33,6 @@ Toggles D13 at 1 Hz: 500 ms on, 500 ms off, forever.
 
 ## Difference from Uno/Nano blink
 
-Electrically identical — D13 is PB7 on all three boards. The Mega has 54
-digital pins (D0–D53) and 16 analog channels (A0–A15), exercised in the
-other Mega examples.
+The blink program uses Arduino D13 on all three boards. D13 maps to PB7 on
+the Mega and PB5 on the Uno and Nano. The Mega has 54 digital pins (D0–D53)
+and 16 analog channels (A0–A15), exercised in the other Mega examples.

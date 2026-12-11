@@ -1,0 +1,132 @@
+{
+  "vcc": 3.3,
+  "parts": [
+    {
+      "id": "board",
+      "kind": "mcu",
+      "params": {
+        "device": "esp8266"
+      },
+      "terminals": [
+        "VCC",
+        "GND",
+        "gp12"
+      ],
+      "x": 80,
+      "y": -60,
+      "rotation": 0
+    },
+    {
+      "id": "led1",
+      "kind": "led",
+      "params": {
+        "color": "green"
+      },
+      "terminals": [
+        "anode",
+        "cathode"
+      ],
+      "x": 148,
+      "y": 255
+    },
+    {
+      "id": "r1",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 64,
+      "y": 255
+    },
+    {
+      "id": "vcc1",
+      "kind": "vcc",
+      "params": {
+        "volts": 5
+      },
+      "terminals": [
+        "vcc"
+      ],
+      "x": 498,
+      "y": 115
+    },
+    {
+      "id": "gnd1",
+      "kind": "gnd",
+      "params": {},
+      "terminals": [
+        "gnd"
+      ],
+      "x": 574,
+      "y": 115
+    }
+  ],
+  "wires": [
+    {
+      "id": "w_flat_0",
+      "netId": "bb1:n-col-t3",
+      "from": {
+        "part": "board",
+        "terminal": "gp12"
+      },
+      "to": {
+        "part": "r1",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_1",
+      "netId": "bb1:n-col-t7",
+      "from": {
+        "part": "led1",
+        "terminal": "anode"
+      },
+      "to": {
+        "part": "r1",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_2",
+      "netId": "bb1:rail-t-",
+      "from": {
+        "part": "board",
+        "terminal": "GND"
+      },
+      "to": {
+        "part": "gnd1",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_3",
+      "netId": "bb1:rail-t-",
+      "from": {
+        "part": "board",
+        "terminal": "GND"
+      },
+      "to": {
+        "part": "led1",
+        "terminal": "cathode"
+      }
+    },
+    {
+      "id": "w_flat_4",
+      "netId": "net-lgc-4",
+      "from": {
+        "part": "board",
+        "terminal": "VCC"
+      },
+      "to": {
+        "part": "vcc1",
+        "terminal": "vcc"
+      }
+    }
+  ],
+  "holeWires": [],
+  "generated": "benchFor+authored"
+}

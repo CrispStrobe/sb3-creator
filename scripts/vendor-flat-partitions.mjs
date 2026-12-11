@@ -29,6 +29,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { injectEngine, registerSidecars } from './lib/engine-surface.mjs';
+import { undeclaredEndpoints } from './lib/circuit-terminal-audit.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const SB3 = join(here, '..');
 const EXAMPLES = join(SB3, 'examples');
@@ -159,6 +160,10 @@ for (const { dir, flat, twin } of pairs) {
     }
     if (gen.parts.some((p) => /^breadboard/.test(p.kind))) {
       failures.push(`${dir}/${flat}: board survived derivation`); continue;
+    }
+    const lost = undeclaredEndpoints(gen).filter((item) => !item.supply);
+    if (lost.length) {
+      failures.push(`${dir}/${flat}: derived twin wires undeclared ${lost.map((item) => `${item.part}.${item.terminal}`).join(', ')}`); continue;
     }
     if (WRITE) writeFileSync(fp, text);
     regenerated++;

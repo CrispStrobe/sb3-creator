@@ -99,9 +99,15 @@ describe('lab field and noise benches behave as documented', { skip: SKIP }, () 
         // MEASURED 2026-11-24 (scripts/threshold-observe.mjs): x.v('qb', 'collector') > 8 ->
         // observed 8.934167672008005.
         assert.ok(x.v('qb', 'collector') > 8, `then the feed is high: ${x.v('qb', 'collector')} V`);
-        const burst = x.tone('ep');
-        assert.ok(burst.on && burst.noise, `and the earphone hisses: ${JSON.stringify(burst)}`);
-        x.run(240);   // t = 470 ms
+        // The earphone hisses through the burst. Noise is classified over the
+        // pitch window (bw-board f2afb7e3: the last four periods), so one instant
+        // can read tonal: judge the burst, not a sample.
+        let heard = 0; let hissed = 0;
+        for (const [, t] of x.trace(70, 2, () => x.tone('ep'))) if (t.on) { heard++; if (t.noise) hissed++; }   // t = 300 ms
+        // MEASURED 2026-12-10 (sampled every 2 ms over 180-330 ms): bw-board 027bf7ba
+        // 76 of 76 audible samples noise, d52c2607 47 of 66 (median irregularity 0.33).
+        assert.ok(heard >= 30 && hissed > heard / 2, `and the earphone hisses: ${hissed} of ${heard} audible samples are noise`);
+        x.run(170);   // t = 470 ms
         // MEASURED 2026-11-24 (scripts/threshold-observe.mjs): x.v('qb', 'collector') < 0.5 ->
         // observed 0.10936326610909841.
         assert.ok(x.v('qb', 'collector') < 0.5, `low again: ${x.v('qb', 'collector')} V`);

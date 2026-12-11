@@ -154,7 +154,13 @@ describe('lab benches (set r6h) behave as documented', { skip: SKIP }, () => {
         const m = {
             sirenFast: run('siren', 1, 8, 0.01), sirenSlow: run('siren', 0, 20, 0.02),
             engineFast: run('engine', 1, 60, 0.1), engineSlow: run('engine', 0, 300, 0.5),
-            tickFast: run('tick', 1, 1500, 2), tickSlow: run('tick', 0, 6000, 5),
+            // tickSlow runs 9 s, three periods: period() drops the first crossing
+            // as start-up, and a bench that loads at its operating point (bw-board
+            // 80b401d6 seeds the LM386 poles on restore) has no t = 0 jump to drop,
+            // so 6 s left two crossings and period() = 0. MEASURED 2026-12-10 on
+            // bw-board 027bf7ba and d52c2607 alike: crossings at 2350, 3570, 5275,
+            // 6495, 8205 ms, i.e. 2925 ms either way.
+            tickFast: run('tick', 1, 1500, 2), tickSlow: run('tick', 0, 9000, 5),
         };
         report('lab-amp-metronome', m);
         near(m.sirenFast, 0.37, 0.03, '100 nF, knob up: period (ms), about 2.7 kHz');
