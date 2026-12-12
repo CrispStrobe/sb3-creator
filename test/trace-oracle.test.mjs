@@ -284,24 +284,39 @@ WHEN flag clicked:
     assert.equal(t.devices[0].speed, 255);
 });
 
-test('referee: shift_out records device event + pin edges', () => {
-    const t = interpretTrace(parse(`DEVICE STC12C5A60S2
-CLOCK 11059200
-PART leds = 74HC595 data P1.0 clock P1.1 latch P1.2
+for (const activeLow of [false, true]) {
+    test(`referee: shift_out clocks two MSB-first bytes and holds latch high (activeLow=${activeLow})`, () => {
+        const t = interpretTrace(parse(`DEVICE PICO
+PART leds = 74HC595 data GP10 clock GP11 latch GP12${activeLow ? ' ACTIVE LOW' : ''}
 
 WHEN flag clicked:
   set leds to 170
-`), { horizonMs: 1000 });
-    assert.deepEqual(t.unsupported, []);
-    // Device event
-    assert.equal(t.devices.length, 1);
-    assert.equal(t.devices[0].kind, 'shift_out');
-    assert.equal(t.devices[0].name, 'leds');
-    assert.equal(t.devices[0].value, 170); // 0b10101010
-    // Pin events: data, clock edges for each bit, then latch
-    // 170 = 0b10101010 → bits MSB first: 1,0,1,0,1,0,1,0
-    assert.ok(t.events.length > 0, 'should have pin events');
-});
+  wait 0.1 seconds
+  set leds to 129
+`), {horizonMs: 200});
+        assert.deepEqual(t.unsupported, []);
+        assert.deepEqual(t.devices, [170, 129].map((value, i) => ({
+            tMs: i * 100, kind: 'shift_out', name: 'leds', value
+        })));
+        const high = activeLow ? 0 : 1;
+        const low = 1 - high;
+        for (const [tMs, value] of [[0, 170], [100, 129]]) {
+            const events = t.events.filter(event => event.tMs === tMs);
+            assert.deepEqual(events[0], {tMs, pin: 'leds.latch', level: low});
+            assert.deepEqual(events[1], {tMs, pin: 'leds.clock', level: low});
+            assert.deepEqual(events.at(-1), {tMs, pin: 'leds.latch', level: high});
+            const clock = events.filter(event => event.pin === 'leds.clock');
+            assert.deepEqual(clock.map(event => event.level), Array.from({length: 16}, (_, i) => i % 2 ? high : low));
+            let data;
+            const bits = [];
+            for (const event of events) {
+                if (event.pin === 'leds.data') data = event.level;
+                if (event.pin === 'leds.clock' && event.level === high) bits.push(data);
+            }
+            assert.deepEqual(bits, Array.from({length: 8}, (_, bit) => (value >> (7 - bit)) & 1));
+        }
+    });
+}
 
 test('referee: shift_out value is masked to 8 bits', () => {
     const t = interpretTrace(parse(`DEVICE STC12C5A60S2
