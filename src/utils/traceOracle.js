@@ -577,9 +577,10 @@ export function interpretTrace(project, opts = {}) {
                 }
                 case 'stc12_setpart': {
                     // 74HC595 shift register: shift_out(data, clock, latch, activeLow, value).
-                    // Observable: 8 data+clock bit-bangs then a latch pulse.
-                    // The referee records the part-level event; the emulator's
-                    // shift_out() helper produces the same pin sequence.
+                    // Match the emitted driver: lower latch, then lower the clock,
+                    // present each MSB-first bit and raise the clock. The final
+                    // latch edge commits the byte. Both lines stay high until
+                    // the next call.
                     const partName = fld('PART');
                     const value = num(inp('VALUE')) & 0xFF;
                     const partCfg = partsByName.get(String(partName).toLowerCase());
@@ -595,17 +596,17 @@ export function interpretTrace(project, opts = {}) {
                         const dataKey = `${pfx}.data`;
                         const clockKey = `${pfx}.clock`;
                         const latchKey = `${pfx}.latch`;
-                        // Latch low to start
-                        emitPin(latchKey, al ? 1 : 0);
+                        const low = al ? 1 : 0;
+                        const high = 1 - low;
+                        emitPin(latchKey, low);
                         for (let bit = 7; bit >= 0; bit--) {
-                            const bitVal = (value >> bit) & 1;
-                            emitPin(dataKey, al ? (bitVal ? 0 : 1) : bitVal);
-                            emitPin(clockKey, al ? 0 : 1);  // clock high
-                            emitPin(clockKey, al ? 1 : 0);  // clock low
+                            emitPin(clockKey, low);
+                            // The driver inverts active-low data and the trace
+                            // converts it back to logical intent.
+                            emitPin(dataKey, (value >> bit) & 1);
+                            emitPin(clockKey, high);
                         }
-                        // Latch pulse
-                        emitPin(latchKey, al ? 0 : 1);
-                        emitPin(latchKey, al ? 1 : 0);
+                        emitPin(latchKey, high);
                     }
                     trace.devices.push({ tMs: now, kind: 'shift_out', name: String(partName).toLowerCase(), value });
                     frame.block = b.next; continue;
