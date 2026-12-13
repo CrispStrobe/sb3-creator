@@ -26,7 +26,9 @@
       "kind": "mcu",
       "params": {},
       "terminals": [
-        "P1.0"
+        "P1.0",
+        "GND",
+        "VCC"
       ],
       "seat": {
         "boardId": "bb1",

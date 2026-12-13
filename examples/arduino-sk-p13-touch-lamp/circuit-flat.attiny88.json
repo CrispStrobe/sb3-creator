@@ -27,7 +27,11 @@
       "params": {},
       "terminals": [
         "pc3",
-        "pb0"
+        "pb0",
+        "gnd",
+        "gnd2",
+        "avcc",
+        "vcc"
       ],
       "x": 64,
       "y": 349

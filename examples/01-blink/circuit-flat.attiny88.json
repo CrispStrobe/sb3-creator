@@ -26,7 +26,10 @@
       "kind": "attiny88",
       "params": {},
       "terminals": [
-        "pb0"
+        "pb0",
+        "gnd",
+        "avcc",
+        "vcc"
       ],
       "seat": {
         "boardId": "bb1",

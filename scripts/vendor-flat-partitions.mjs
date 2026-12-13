@@ -29,7 +29,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { injectEngine, registerSidecars } from './lib/engine-surface.mjs';
-import { undeclaredEndpoints } from './lib/circuit-terminal-audit.mjs';
+import { declareFlatSupplyTerminals, undeclaredEndpoints } from './lib/circuit-terminal-audit.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const SB3 = join(here, '..');
 const EXAMPLES = join(SB3, 'examples');
@@ -134,7 +134,8 @@ const engineSha = (() => {
 })();
 
 const entries = [];
-let regenerated = 0, alreadyFaithful = 0;
+const updates = [];
+let regenerated = 0, alreadyFaithful = 0, restoredSupplies = 0;
 const failures = [];
 for (const { dir, flat, twin } of pairs) {
   const fp = join(EXAMPLES, dir, flat), tp = join(EXAMPLES, dir, twin);
@@ -149,25 +150,30 @@ for (const { dir, flat, twin } of pairs) {
     try { resetIds(); faithful = partition(Circuit.fromJSON(JSON.parse(text).circuit ?? JSON.parse(text))) === want; }
     catch { faithful = false; }
   }
-  if (faithful) alreadyFaithful++;
-  else {
-    const gen = derive(rawTwin);
-    text = JSON.stringify(gen, null, 2) + '\n';
-    // Verified from the TEXT ACTUALLY WRITTEN, not the object in hand.
-    resetIds();
-    if (partition(Circuit.fromJSON(JSON.parse(text))) !== want) {
-      failures.push(`${dir}/${flat}: derived twin STILL differs`); continue;
-    }
-    if (gen.parts.some((p) => /^breadboard/.test(p.kind))) {
-      failures.push(`${dir}/${flat}: board survived derivation`); continue;
-    }
-    const lost = undeclaredEndpoints(gen).filter((item) => !item.supply);
-    if (lost.length) {
-      failures.push(`${dir}/${flat}: derived twin wires undeclared ${lost.map((item) => `${item.part}.${item.terminal}`).join(', ')}`); continue;
-    }
-    if (WRITE) writeFileSync(fp, text);
-    regenerated++;
+  const doc = faithful ? JSON.parse(text) : derive(rawTwin);
+  const flatData = doc.circuit ?? doc;
+  const restored = declareFlatSupplyTerminals(flatData);
+  const lost = undeclaredEndpoints(flatData);
+  if (lost.length) {
+    failures.push(`${dir}/${flat}: wires undeclared ${lost.map((item) => `${item.part}.${item.terminal}`).join(', ')}`);
+    continue;
   }
+  if (!faithful || restored) {
+    text = JSON.stringify(doc, null, 2) + '\n';
+    // Verify the exact text that will be written, including the restored pins.
+    const parsed = JSON.parse(text);
+    resetIds();
+    if (partition(Circuit.fromJSON(parsed.circuit ?? parsed)) !== want) {
+      failures.push(`${dir}/${flat}: exported twin differs`); continue;
+    }
+    if (flatData.parts.some((p) => /^breadboard/.test(p.kind))) {
+      failures.push(`${dir}/${flat}: board survived export`); continue;
+    }
+    if (WRITE) updates.push({file: fp, text});
+    restoredSupplies += restored;
+  }
+  if (faithful) alreadyFaithful++;
+  else regenerated++;
   entries.push({
     dir, flat, twin,
     flatSha: sha256(text),
@@ -191,6 +197,9 @@ const manifest = {
   pairs: entries.length,
   entries,
 };
-console.log(`pairs=${pairs.length} regenerated=${regenerated} alreadyFaithful=${alreadyFaithful} manifestEntries=${entries.length} engine=${engineSha.slice(0, 7)}`);
-if (WRITE) { writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n'); console.log(`wrote ${MANIFEST}`); }
-else console.log('(dry run — pass --write to update files and manifest)');
+console.log(`pairs=${pairs.length} regenerated=${regenerated} alreadyFaithful=${alreadyFaithful} restoredSupplies=${restoredSupplies} manifestEntries=${entries.length} engine=${engineSha.slice(0, 7)}`);
+if (WRITE) {
+  for (const {file, text} of updates) writeFileSync(file, text);
+  writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`wrote ${updates.length} flat files and ${MANIFEST}`);
+} else console.log('(dry run — pass --write to update files and manifest)');

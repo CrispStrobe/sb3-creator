@@ -26,7 +26,9 @@
       "kind": "arduino_nano",
       "params": {},
       "terminals": [
-        "a0"
+        "a0",
+        "gnd",
+        "5v"
       ],
       "x": 64,
       "y": 269

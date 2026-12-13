@@ -29,7 +29,10 @@
         "pb0",
         "pb1",
         "pb2",
-        "pb3"
+        "pb3",
+        "gnd",
+        "avcc",
+        "vcc"
       ],
       "seat": {
         "boardId": "bb1",

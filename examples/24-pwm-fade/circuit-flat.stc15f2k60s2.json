@@ -26,7 +26,9 @@
       "kind": "stc15_mcu",
       "params": {},
       "terminals": [
-        "p1.0"
+        "p1.0",
+        "GND",
+        "VCC"
       ],
       "seat": {
         "boardId": "bb1",

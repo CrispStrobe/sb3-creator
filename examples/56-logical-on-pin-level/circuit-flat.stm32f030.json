@@ -26,7 +26,9 @@
       "kind": "stm32f030",
       "params": {},
       "terminals": [
-        "pa0"
+        "pa0",
+        "gnd",
+        "vcc"
       ],
       "x": 64,
       "y": 349

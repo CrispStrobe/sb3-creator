@@ -27,7 +27,9 @@
       "params": {},
       "terminals": [
         "gp25",
-        "gp26"
+        "gp26",
+        "gnd_1",
+        "vbus"
       ],
       "x": 64,
       "y": 255

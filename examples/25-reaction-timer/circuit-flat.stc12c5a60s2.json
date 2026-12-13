@@ -27,7 +27,9 @@
       "params": {},
       "terminals": [
         "P1.0",
-        "P3.2"
+        "P3.2",
+        "GND",
+        "VCC"
       ],
       "seat": {
         "boardId": "bb1",

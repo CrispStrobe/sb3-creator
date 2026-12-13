@@ -27,7 +27,10 @@
       "params": {},
       "terminals": [
         "pc3",
-        "pb0"
+        "pb0",
+        "gnd",
+        "avcc",
+        "vcc"
       ],
       "seat": {
         "boardId": "bb1",

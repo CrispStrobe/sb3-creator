@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {auditCircuits, auditFailures, readCircuitTree, SUPPLY_BASELINE, undeclaredEndpoints}
+import {auditCircuits, auditFailures, declareFlatSupplyTerminals, readCircuitTree, SUPPLY_BASELINE, undeclaredEndpoints}
     from '../scripts/lib/circuit-terminal-audit.mjs';
 
 const examples = path.resolve(import.meta.dirname, '../examples');
@@ -16,10 +16,7 @@ test('no shipped bench wires a signal pin its part does not declare', () => {
     assert.ok(report.files > 2000, `only ${report.files} circuit files found (counted 2,903 on 2026-12-09)`);
     assert.deepEqual(report.signal, []);
     assert.deepEqual(auditFailures(report), []);
-    // Ratchet: the flat exports' omitted supply declarations may only shrink.
-    // When this fails because the count fell, lower SUPPLY_BASELINE to match.
-    assert.deepEqual(report.supply, SUPPLY_BASELINE,
-        'undeclared supply count changed; lower SUPPLY_BASELINE if it fell');
+    assert.deepEqual(report.supply, {endpoints: 0, files: 0});
 });
 
 // Each row is a confirmed regression: the pin that the generator dropped from the
@@ -75,8 +72,24 @@ test('both endpoint spellings are audited and breadboard holes are not', () => {
     assert.deepEqual(found, ['P1.4:false', 'GND:true', 'P3.7:false']);
 });
 
-test('supply debt beyond the baseline fails like a signal loss', () => {
+test('an undeclared supply fails like a signal loss', () => {
     const grown = {files: 1, signal: [], supply: {endpoints: SUPPLY_BASELINE.endpoints + 1, files: 1}};
     assert.equal(auditFailures(grown).length, 1);
     assert.deepEqual(auditFailures({files: 1, signal: [], supply: {endpoints: 0, files: 0}}), []);
+});
+
+test('flat export declares each wired supply once and refuses to infer signal pins', () => {
+    const mcu = {id: 'board', kind: 'arduino_nano', terminals: ['d13']};
+    const wire = (terminal, to) => ({
+        from: {part: 'board', terminal}, to: {part: to, terminal: 'a'}
+    });
+    const data = {parts: [mcu], wires: [
+        wire('5v', 'power'), wire('5V', 'sensor'), wire('gnd', 'ground'), wire('d12', 'load')
+    ]};
+    const wires = structuredClone(data.wires);
+    assert.equal(declareFlatSupplyTerminals(data), 2);
+    assert.deepEqual(mcu.terminals, ['d13', '5v', 'gnd']);
+    assert.deepEqual(data.wires, wires);
+    assert.equal(declareFlatSupplyTerminals(data), 0);
+    assert.deepEqual(undeclaredEndpoints(data).map(item => item.terminal), ['d12']);
 });

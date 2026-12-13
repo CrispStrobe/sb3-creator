@@ -28,7 +28,9 @@
       "terminals": [
         "pb0",
         "pb1",
-        "pb2"
+        "pb2",
+        "gnd",
+        "vcc"
       ],
       "seat": {
         "boardId": "bb1",

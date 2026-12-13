@@ -11,19 +11,16 @@
 // The audit is purely declarative, so it runs before anything is written: in
 // sync-examples (the import point), in the corpus test and from the CLI.
 //
-// Undeclared SIGNAL pins are always a failure. Flat exports also omit supply pins
-// (VCC, GND, 5V, VBUS, ...). Those nets resolve and their simulated rail voltages
-// were measured equal to an explicitly declared copy, so they are carried as a
-// ratcheted debt (SUPPLY_BASELINE): the count may fall, never rise.
+// Flat export wires can expose supply connections made implicitly by a
+// breadboard seat. The exporter declares those pins before validating the
+// resulting net partition. The shipped corpus requires every wired terminal.
 
 import {readFileSync, readdirSync} from 'node:fs';
 import path from 'node:path';
 
 export const SUPPLY_TERMINAL = /^(?:v(?:cc|dd|bus|sys|in|ss)|avcc|agnd|[35]v3?|3\.3v|3v3(?:_out|_en)?|gnd(?:_?\d+)?|ioref|aref)$/i;
 
-// Measured on the integration tree of 2026-12-09 (sb3-creator 980de9f plus the
-// STC/Mega repairs): 780 supply endpoints in 219 flat files, all resolving.
-export const SUPPLY_BASELINE = Object.freeze({endpoints: 780, files: 219});
+export const SUPPLY_BASELINE = Object.freeze({endpoints: 0, files: 0});
 
 export const isCircuitFile = name => /^circuit(?:-flat)?(?:\.[\w-]+)?\.json$/.test(name);
 
@@ -57,6 +54,20 @@ export function undeclaredEndpoints (data) {
         }
     });
     return found;
+}
+
+/** Restore only wired supply terminals omitted by the original flat exporter. */
+export function declareFlatSupplyTerminals (data) {
+    const parts = new Map((data.parts || []).map(part => [part.id, part]));
+    const supplies = undeclaredEndpoints(data).filter(item => item.supply);
+    let restored = 0;
+    for (const {part, terminal} of supplies) {
+        const list = parts.get(part).terminals;
+        if (list.some(name => String(name).toLowerCase() === terminal.toLowerCase())) continue;
+        list.push(terminal);
+        restored++;
+    }
+    return restored;
 }
 
 /**
@@ -112,8 +123,8 @@ export function readCircuitTree (examplesDir) {
  * Supply omissions are left to the corpus ratchet.
  */
 export function assertDeclaredTerminals (label, data) {
-    const signal = undeclaredEndpoints(data).filter(item => !item.supply);
-    if (!signal.length) return;
-    throw new Error(`${label}: wires undeclared signal pins ` +
-        signal.map(item => `${item.part}.${item.terminal} (declares ${item.declared.join(', ')})`).join('; '));
+    const missing = undeclaredEndpoints(data);
+    if (!missing.length) return;
+    throw new Error(`${label}: wires undeclared pins ` +
+        missing.map(item => `${item.part}.${item.terminal} (declares ${item.declared.join(', ')})`).join('; '));
 }
