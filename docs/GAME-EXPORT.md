@@ -1,5 +1,9 @@
 # Game export (bwgame-v1)
 
+## Planned native and retro game output
+
+Continue the existing [Brickwright NA-03d C backend](https://github.com/CrispStrobe/brickwright/blob/main/docs/NATIVE-APP-COMPILATION-ROADMAP.md#na-03d--add-c-output-to-the-scratch-game-export-model) from bwgame, not a second parser or MakeCode backend. [RETRO-03 in PLAN](../PLAN.md#nes-and-amiga-native-compilation--14-december-2026) and the [shared NES/Amiga roadmap](https://github.com/CrispStrobe/brickwright/blob/main/docs/NES-AMIGA-ROADMAP.md) scope a later admitted guest subset after the headless C and desktop host gates. Preserve exact authored source/block IDs, assets, capability refusals and Scratch event semantics. Each .nes or Amiga image requires actual guest execution and memory/timing/debug acceptance; JS and Python routes are unchanged. No current C game or retro target claim.
+
 Turns the **current SB3 graph and its assets** into an editable game that runs
 outside the editor: a JavaScript web game or a Python + pygame project. Any
 language the workshop reads can reach it, because everything first becomes blocks:

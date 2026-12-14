@@ -1,5 +1,15 @@
 # SB3 Creator — Improvement Plan
 
+## NES and Amiga native compilation — 14 December 2026
+
+**RETRO-03** is a follow-on to existing Brickwright NA-03d; see the [shared NES/Amiga roadmap](https://github.com/CrispStrobe/brickwright/blob/main/docs/NES-AMIGA-ROADMAP.md) and [game export model](docs/GAME-EXPORT.md). It is not a new parser, Arcade TS-to-C compiler or replacement for existing device C generators.
+
+- [ ] **RETRO-03a — Preserve the authoritative source (P1 under NA-03d).** Reuse saved SB3/current Blocks graph or exact authored Stage Pseudocode, bwgame model and capability report, assets and stable IDs. Extend the existing game opcode lowering with resumable C functions, explicit state and bounded step interface; retain original line/block mapping and authored unsupported-opcode diagnostics. Compare headless scheduling, events, waits, state, asset and clone behavior with pinned Scratch VM plus existing JS/Python exports; use the existing NA-03d desktop SDL gate before broader compatibility.
+- [ ] **RETRO-03b — Guest admission (P2; NA-03d, RETRO-00/01 and NES-03 or AMIGA-04).** Evaluate only a compact deterministic subset, declare numeric/string/list, clone, scheduler, palette/dimension, resource and timing limits per machine. Map generated C to the shared low-level guest provider, keep Scratch semantics separate from PXT/Arcade and BBC BASIC. Standard NES cannot carry the desktop runtime/framebuffer; explicit constraints, no dropped blocks or hidden interpreter.
+- [ ] **RETRO-03c — Actual guest and consumer replay.** One current Blocks and equivalent authored Stage Pseudocode fixture with input, sprite/tile movement and event state; original asset edit changes compiled bytes and observed frame. NES cartridge or Amiga bare/HUNK artifact (only admitted OS), exact source and image/asset IDs, source breakpoint/step, size/RAM/stack/timing evidence, explicit refusal of unsupported opcode or oversized asset. Compare admitted trace against Scratch oracle, preserve JS/Python behavior and native AOT gates. Publish immutable supplier pin; Brickwright verifies actual target and editor/CLI export separately.
+
+Do not gate the initial C/assembly, Arcade, BASIC or Logo guest routes on Scratch coverage.
+
 Overcoming the limits of the pseudocode → Scratch 3.0 compiler (`src/utils/sb3Creator.js`).
 
 Each item was reproduced by running code through the real parser. Status legend:
