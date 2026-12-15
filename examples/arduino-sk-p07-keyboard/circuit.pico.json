@@ -196,7 +196,7 @@
   },
   {
    "id": "BUZZ_speaker",
-   "kind": "buzzer",
+   "kind": "speaker",
    "declName": "speaker",
    "params": {},
    "terminals": [
@@ -212,6 +212,20 @@
    },
    "x": 400,
    "y": 255
+  },
+  {
+   "id": "R_SER_BUZZ_speaker",
+   "kind": "resistor",
+   "params": {
+    "ohms": 220
+   },
+   "terminals": [
+    "a",
+    "b"
+   ],
+   "x": 400,
+   "y": 315,
+   "rotation": 0
   }
  ],
  "wires": [
@@ -308,10 +322,26 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
+   "genPower": true
+  },
+  {
+   "from": "GND",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
     "hole": "b-2"
    },
    "color": "black",
    "genPower": true
+  },
+  {
+   "from": "R_SER_BUZZ_speaker",
+   "fromTerminal": "b",
+   "to": "BUZZ_speaker",
+   "toTerminal": "a"
   },
   {
    "from": "MCU",
@@ -348,12 +378,6 @@
    "fromTerminal": "gp5",
    "to": "R_PU_btn4",
    "toTerminal": "b"
-  },
-  {
-   "from": "MCU",
-   "fromTerminal": "gp25",
-   "to": "BUZZ_speaker",
-   "toTerminal": "a"
   },
   {
    "from": "MCU",
@@ -432,6 +456,12 @@
    "fromTerminal": "vsys",
    "to": "VCC",
    "toTerminal": "vcc"
+  },
+  {
+   "from": "MCU",
+   "fromTerminal": "gp25",
+   "to": "R_SER_BUZZ_speaker",
+   "toTerminal": "a"
   }
  ],
  "holeWires": [
@@ -523,7 +553,7 @@
    "ref": "bbw:bb1:gen_12",
    "boardId": "bb1",
    "a": "b29",
-   "b": "b-29",
+   "b": "t-29",
    "color": "black"
   }
  ],

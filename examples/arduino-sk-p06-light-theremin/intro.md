@@ -5,7 +5,7 @@ prereqs: [arduino-03-calibration]
 teaches: [theremin, ldr, tone, auto-calibration, sensor-mapping]
 ---
 ## What you see
-Light Theremin: during the first few seconds the program auto-calibrates the LDR range. Then it maps the light level to pitch on a buzzer — wave your hand over the sensor to play music.
+Light Theremin: during the first few seconds the program auto-calibrates the LDR range. Then it maps the light level to pitch on a speaker — wave your hand over the sensor to play music.
 
 ## Try this
 1. During calibration, expose the LDR to the full range of light you want to use.

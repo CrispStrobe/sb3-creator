@@ -84,7 +84,7 @@
   },
   {
    "id": "BUZZ_speaker",
-   "kind": "buzzer",
+   "kind": "speaker",
    "declName": "speaker",
    "params": {},
    "terminals": [
@@ -100,6 +100,20 @@
      "b": "a15"
     }
    }
+  },
+  {
+   "id": "R_SER_BUZZ_speaker",
+   "kind": "resistor",
+   "params": {
+    "ohms": 220
+   },
+   "terminals": [
+    "a",
+    "b"
+   ],
+   "x": 204,
+   "y": 315,
+   "rotation": 0
   }
  ],
  "wires": [
@@ -118,7 +132,7 @@
   {
    "from": "MCU",
    "fromTerminal": "d8",
-   "to": "BUZZ_speaker",
+   "to": "R_SER_BUZZ_speaker",
    "toTerminal": "a"
   },
   {
@@ -174,6 +188,12 @@
    },
    "color": "black",
    "genPower": true
+  },
+  {
+   "from": "R_SER_BUZZ_speaker",
+   "fromTerminal": "b",
+   "to": "BUZZ_speaker",
+   "toTerminal": "a"
   }
  ],
  "holeWires": [

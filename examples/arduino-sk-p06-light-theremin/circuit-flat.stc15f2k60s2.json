@@ -26,23 +26,25 @@
       "kind": "stc15_mcu",
       "params": {},
       "terminals": [
-        "p1.0",
-        "p1.1",
+        "VCC",
         "GND",
-        "VCC"
+        "P1.0",
+        "P1.1"
       ],
       "x": 64,
-      "y": 311
+      "y": 349,
+      "rotation": 0
     },
     {
       "id": "LDR_ldr",
       "kind": "ldr",
       "params": {},
+      "declName": "ldr",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 554,
+      "x": 400,
       "y": 255
     },
     {
@@ -55,37 +57,52 @@
         "a",
         "b"
       ],
-      "x": 400,
+      "x": 456,
       "y": 255
     },
     {
       "id": "BUZZ_speaker",
-      "kind": "buzzer",
+      "kind": "speaker",
       "params": {},
+      "declName": "speaker",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 484,
+      "x": 540,
       "y": 255
+    },
+    {
+      "id": "R_SER_BUZZ_speaker",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 610,
+      "y": 255,
+      "rotation": 0
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "bb1:n-col-t11",
+      "netId": "bb1:n-col-b11",
       "from": {
         "part": "LDR_ldr",
         "terminal": "b"
       },
       "to": {
         "part": "MCU",
-        "terminal": "p1.0"
+        "terminal": "P1.0"
       }
     },
     {
       "id": "w_flat_1",
-      "netId": "bb1:n-col-t11",
+      "netId": "bb1:n-col-b11",
       "from": {
         "part": "LDR_ldr",
         "terminal": "b"
@@ -97,18 +114,30 @@
     },
     {
       "id": "w_flat_2",
-      "netId": "bb1:n-col-t12",
+      "netId": "bb1:n-col-b12",
+      "from": {
+        "part": "MCU",
+        "terminal": "P1.1"
+      },
+      "to": {
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_3",
+      "netId": "bb1:n-col-t37",
       "from": {
         "part": "BUZZ_speaker",
         "terminal": "a"
       },
       "to": {
-        "part": "MCU",
-        "terminal": "p1.1"
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "b"
       }
     },
     {
-      "id": "w_flat_3",
+      "id": "w_flat_4",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BUZZ_speaker",
@@ -120,7 +149,7 @@
       }
     },
     {
-      "id": "w_flat_4",
+      "id": "w_flat_5",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BUZZ_speaker",
@@ -132,7 +161,7 @@
       }
     },
     {
-      "id": "w_flat_5",
+      "id": "w_flat_6",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BUZZ_speaker",
@@ -144,8 +173,8 @@
       }
     },
     {
-      "id": "w_flat_6",
-      "netId": "bb1:rail-t+",
+      "id": "w_flat_7",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "LDR_ldr",
         "terminal": "a"
@@ -156,8 +185,8 @@
       }
     },
     {
-      "id": "w_flat_7",
-      "netId": "bb1:rail-t+",
+      "id": "w_flat_8",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "LDR_ldr",
         "terminal": "a"
@@ -169,5 +198,5 @@
     }
   ],
   "holeWires": [],
-  "generated": "benchFor+seat"
+  "generated": "benchFor+authored+seat"
 }

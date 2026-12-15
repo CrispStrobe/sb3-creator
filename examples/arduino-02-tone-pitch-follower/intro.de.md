@@ -5,7 +5,7 @@ prereqs: [arduino-02-tone-melody]
 teaches: [tone, ldr, sensor-mapping]
 ---
 ## Was du siehst
-Ein Lichtsensor (LDR) an A0 steuert die Tonhöhe eines Buzzers an D9 — mehr Licht bedeutet höherer Ton.
+Ein Lichtsensor (LDR) an A0 steuert die Tonhöhe eines Lautsprechers an D9 — mehr Licht bedeutet höherer Ton.
 
 ## Probier das
 1. Starte das Programm und beobachte das Verhalten.

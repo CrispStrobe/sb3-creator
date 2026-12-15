@@ -38,11 +38,12 @@
       "id": "LDR_ldr",
       "kind": "ldr",
       "params": {},
+      "declName": "ldr",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 218,
+      "x": 64,
       "y": 255
     },
     {
@@ -55,25 +56,52 @@
         "a",
         "b"
       ],
-      "x": 64,
+      "x": 120,
       "y": 255
     },
     {
       "id": "BUZZ_speaker",
-      "kind": "buzzer",
+      "kind": "speaker",
       "params": {},
+      "declName": "speaker",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 148,
+      "x": 204,
       "y": 255
+    },
+    {
+      "id": "R_SER_BUZZ_speaker",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 204,
+      "y": 315,
+      "rotation": 0
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "bb1:n-col-t16",
+      "netId": "bb1:n-col-t13",
+      "from": {
+        "part": "BUZZ_speaker",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_1",
+      "netId": "bb1:n-col-t5",
       "from": {
         "part": "LDR_ldr",
         "terminal": "b"
@@ -84,8 +112,8 @@
       }
     },
     {
-      "id": "w_flat_1",
-      "netId": "bb1:n-col-t16",
+      "id": "w_flat_2",
+      "netId": "bb1:n-col-t5",
       "from": {
         "part": "LDR_ldr",
         "terminal": "b"
@@ -96,20 +124,8 @@
       }
     },
     {
-      "id": "w_flat_2",
-      "netId": "bb1:n-col-t9",
-      "from": {
-        "part": "BUZZ_speaker",
-        "terminal": "a"
-      },
-      "to": {
-        "part": "MCU",
-        "terminal": "d8"
-      }
-    },
-    {
       "id": "w_flat_3",
-      "netId": "bb1:rail-b-",
+      "netId": "bb1:rail-t-",
       "from": {
         "part": "BUZZ_speaker",
         "terminal": "b"
@@ -121,7 +137,7 @@
     },
     {
       "id": "w_flat_4",
-      "netId": "bb1:rail-b-",
+      "netId": "bb1:rail-t-",
       "from": {
         "part": "BUZZ_speaker",
         "terminal": "b"
@@ -133,7 +149,7 @@
     },
     {
       "id": "w_flat_5",
-      "netId": "bb1:rail-b-",
+      "netId": "bb1:rail-t-",
       "from": {
         "part": "BUZZ_speaker",
         "terminal": "b"
@@ -165,6 +181,18 @@
       "to": {
         "part": "VCC",
         "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_8",
+      "netId": "net-lgc-2",
+      "from": {
+        "part": "MCU",
+        "terminal": "d8"
+      },
+      "to": {
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "a"
       }
     }
   ],

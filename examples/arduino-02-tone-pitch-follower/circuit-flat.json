@@ -4,57 +4,68 @@
     {
       "id": "board",
       "kind": "arduino_uno",
-      "declName": "board",
       "params": {},
-      "x": 64,
-      "y": 255
+      "declName": "board",
+      "terminals": [
+        "a0",
+        "d9",
+        "5v",
+        "gnd"
+      ],
+      "x": 240,
+      "y": -12
     },
     {
       "id": "ldr",
       "kind": "ldr",
-      "declName": "ldr",
       "params": {},
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a26",
-          "b": "a28"
-        }
-      },
-      "x": 386,
+      "declName": "ldr",
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 64,
       "y": 255
     },
     {
       "id": "r1",
       "kind": "resistor",
-      "declName": "r1",
       "params": {
         "ohms": 4700
       },
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a20",
-          "b": "a24"
-        }
-      },
-      "x": 302,
+      "declName": "r1",
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 120,
       "y": 255
     },
     {
       "id": "buz",
-      "kind": "buzzer",
-      "declName": "speaker",
+      "kind": "speaker",
       "params": {},
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a30",
-          "b": "a32"
-        }
-      },
-      "x": 442,
+      "declName": "speaker",
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 204,
       "y": 255
+    },
+    {
+      "id": "R_SER_buz",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 204,
+      "y": 315,
+      "rotation": 0
     },
     {
       "id": "vcc1",
@@ -62,57 +73,39 @@
       "params": {
         "volts": 5
       },
-      "x": 80,
-      "y": 60
+      "terminals": [
+        "vcc"
+      ],
+      "x": 498,
+      "y": 115
     },
     {
       "id": "gnd1",
       "kind": "gnd",
       "params": {},
-      "x": 220,
-      "y": 60
+      "terminals": [
+        "gnd"
+      ],
+      "x": 574,
+      "y": 115
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "bb1:n-col-t20",
+      "netId": "bb1:n-col-t13",
       "from": {
-        "part": "board",
-        "terminal": "a0"
+        "part": "buz",
+        "terminal": "a"
       },
       "to": {
-        "part": "ldr",
+        "part": "R_SER_buz",
         "terminal": "b"
       }
     },
     {
       "id": "w_flat_1",
-      "netId": "bb1:n-col-t20",
-      "from": {
-        "part": "board",
-        "terminal": "a0"
-      },
-      "to": {
-        "part": "r1",
-        "terminal": "a"
-      }
-    },
-    {
-      "id": "w_flat_2",
-      "netId": "bb1:n-col-t30",
-      "from": {
-        "part": "board",
-        "terminal": "d9"
-      },
-      "to": {
-        "part": "buz",
-        "terminal": "a"
-      }
-    },
-    {
-      "id": "w_flat_3",
-      "netId": "bb1:n-col-t32",
+      "netId": "bb1:n-col-t15",
       "from": {
         "part": "board",
         "terminal": "gnd"
@@ -123,8 +116,8 @@
       }
     },
     {
-      "id": "w_flat_4",
-      "netId": "bb1:n-col-t32",
+      "id": "w_flat_2",
+      "netId": "bb1:n-col-t15",
       "from": {
         "part": "board",
         "terminal": "gnd"
@@ -135,8 +128,8 @@
       }
     },
     {
-      "id": "w_flat_5",
-      "netId": "bb1:n-col-t32",
+      "id": "w_flat_3",
+      "netId": "bb1:n-col-t15",
       "from": {
         "part": "board",
         "terminal": "gnd"
@@ -144,6 +137,30 @@
       "to": {
         "part": "r1",
         "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_4",
+      "netId": "bb1:n-col-t5",
+      "from": {
+        "part": "board",
+        "terminal": "a0"
+      },
+      "to": {
+        "part": "ldr",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_5",
+      "netId": "bb1:n-col-t5",
+      "from": {
+        "part": "board",
+        "terminal": "a0"
+      },
+      "to": {
+        "part": "r1",
+        "terminal": "a"
       }
     },
     {
@@ -168,6 +185,18 @@
       "to": {
         "part": "vcc1",
         "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_8",
+      "netId": "net-lgc-4",
+      "from": {
+        "part": "board",
+        "terminal": "d9"
+      },
+      "to": {
+        "part": "R_SER_buz",
+        "terminal": "a"
       }
     }
   ],

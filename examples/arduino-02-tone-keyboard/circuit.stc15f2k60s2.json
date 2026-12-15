@@ -14,14 +14,14 @@
    "id": "board",
    "kind": "stc15_mcu",
    "params": {},
-   "x": 197,
-   "y": 302,
+   "x": 64,
+   "y": 349,
    "rotation": 0,
    "terminals": [
     "VCC",
     "GND",
-    "P1.0",
     "P1.1",
+    "P1.0",
     "P1.2"
    ],
    "seat": {
@@ -47,26 +47,26 @@
      "VCC": "f20",
      "P5.5": "f21",
      "GND": "f22",
-     "P4.5": "a3",
-     "P2.7": "a4",
-     "P2.6": "a5",
-     "P2.5": "a6",
-     "P2.4": "a7",
-     "P2.3": "a8",
-     "P2.2": "a9",
-     "P2.1": "a10",
-     "P2.0": "a11",
-     "P4.4": "a12",
-     "P4.2": "a13",
-     "P4.1": "a14",
-     "P3.7": "a15",
-     "P3.6": "a16",
-     "P3.5": "a17",
-     "P3.4": "a18",
-     "P3.3": "a19",
-     "P3.2": "a20",
-     "P3.1": "a21",
-     "P3.0": "a22"
+     "P4.5": "e3",
+     "P2.7": "e4",
+     "P2.6": "e5",
+     "P2.5": "e6",
+     "P2.4": "e7",
+     "P2.3": "e8",
+     "P2.2": "e9",
+     "P2.1": "e10",
+     "P2.0": "e11",
+     "P4.4": "e12",
+     "P4.2": "e13",
+     "P4.1": "e14",
+     "P3.7": "e15",
+     "P3.6": "e16",
+     "P3.5": "e17",
+     "P3.4": "e18",
+     "P3.3": "e19",
+     "P3.2": "e20",
+     "P3.1": "e21",
+     "P3.0": "e22"
     }
    }
   },
@@ -77,14 +77,14 @@
    "params": {
     "ohms": 10000
    },
-   "x": 400,
+   "x": 428,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
-     "a": "a27",
-     "wiper": "a29",
-     "b": "a31"
+     "a": "a29",
+     "wiper": "a31",
+     "b": "a33"
     }
    }
   },
@@ -95,29 +95,46 @@
    "params": {
     "ohms": 10000
    },
-   "x": 484,
-   "y": 255,
-   "seat": {
-    "boardId": "bb1",
-    "leadMap": {
-     "a": "a33",
-     "wiper": "a35",
-     "b": "a37"
-    }
-   }
-  },
-  {
-   "id": "buz",
-   "kind": "buzzer",
-   "declName": "speaker",
-   "params": {},
    "x": 568,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
      "a": "a39",
-     "b": "a41"
+     "wiper": "a41",
+     "b": "a43"
+    }
+   }
+  },
+  {
+   "id": "buz",
+   "kind": "speaker",
+   "declName": "speaker",
+   "params": {},
+   "x": 764,
+   "y": 255,
+   "seat": {
+    "boardId": "bb1",
+    "leadMap": {
+     "a": "a53",
+     "b": "a55"
+    }
+   }
+  },
+  {
+   "id": "R_SER_buz",
+   "kind": "resistor",
+   "params": {
+    "ohms": 220
+   },
+   "x": 680,
+   "y": 255,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb1",
+    "leadMap": {
+     "a": "a47",
+     "b": "a51"
     }
    }
   },
@@ -165,15 +182,15 @@
   },
   {
    "from": "buz",
-   "fromTerminal": "neg",
+   "fromTerminal": "b",
    "to": "gnd1",
    "toTerminal": "gnd"
   },
   {
-   "from": "board",
-   "fromTerminal": "P1.0",
-   "to": "pot1",
-   "toTerminal": "wiper"
+   "from": "R_SER_buz",
+   "fromTerminal": "b",
+   "to": "buz",
+   "toTerminal": "a"
   },
   {
    "from": "board",
@@ -183,12 +200,6 @@
   },
   {
    "from": "board",
-   "fromTerminal": "P1.2",
-   "to": "buz",
-   "toTerminal": "a"
-  },
-  {
-   "from": "board",
    "fromTerminal": "GND",
    "to": "buz",
    "toTerminal": "b"
@@ -210,6 +221,12 @@
    "fromTerminal": "GND",
    "to": "pot2",
    "toTerminal": "b"
+  },
+  {
+   "from": "board",
+   "fromTerminal": "P1.0",
+   "to": "pot1",
+   "toTerminal": "wiper"
   },
   {
    "from": "board",
@@ -230,6 +247,12 @@
    "toTerminal": "vcc"
   },
   {
+   "from": "board",
+   "fromTerminal": "P1.2",
+   "to": "R_SER_buz",
+   "toTerminal": "a"
+  },
+  {
    "from": "vcc1",
    "fromTerminal": "vcc",
    "to": {
@@ -237,6 +260,26 @@
     "hole": "t+2"
    },
    "color": "red",
+   "genPower": true
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": {
+    "board": "bb1",
+    "hole": "b+2"
+   },
+   "color": "red",
+   "genPower": true
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
    "genPower": true
   },
   {
@@ -254,100 +297,114 @@
   {
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
-   "a": "b27",
-   "b": "t+27",
+   "a": "b29",
+   "b": "t+29",
    "color": "red"
   },
   {
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
-   "a": "b31",
-   "b": "b-31",
+   "a": "b33",
+   "b": "t-33",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "b33",
-   "b": "t+33",
+   "a": "b39",
+   "b": "t+39",
    "color": "red"
   },
   {
    "ref": "bbw:bb1:gen_3",
    "boardId": "bb1",
-   "a": "b37",
-   "b": "b-37",
+   "a": "b43",
+   "b": "t-43",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_4",
    "boardId": "bb1",
-   "a": "j11",
-   "b": "b29",
-   "color": "green"
+   "a": "b55",
+   "b": "t-55",
+   "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_5",
    "boardId": "bb1",
-   "a": "j12",
-   "b": "b35",
-   "color": "blue"
+   "a": "b51",
+   "b": "b53",
+   "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_6",
    "boardId": "bb1",
-   "a": "j13",
-   "b": "b39",
-   "color": "yellow"
+   "a": "g12",
+   "b": "b41",
+   "color": "blue"
   },
   {
    "ref": "bbw:bb1:gen_7",
    "boardId": "bb1",
-   "a": "j22",
-   "b": "b41",
-   "color": "orange"
+   "a": "g22",
+   "b": "c55",
+   "color": "yellow"
   },
   {
    "ref": "bbw:bb1:gen_8",
    "boardId": "bb1",
-   "a": "i22",
+   "a": "h22",
    "b": "b-22",
    "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_9",
    "boardId": "bb1",
-   "a": "h22",
-   "b": "c31",
-   "color": "purple"
+   "a": "i22",
+   "b": "c33",
+   "color": "orange"
   },
   {
    "ref": "bbw:bb1:gen_10",
    "boardId": "bb1",
-   "a": "g22",
-   "b": "c37",
-   "color": "green"
+   "a": "j22",
+   "b": "c43",
+   "color": "purple"
   },
   {
    "ref": "bbw:bb1:gen_11",
    "boardId": "bb1",
-   "a": "j20",
-   "b": "c27",
-   "color": "blue"
+   "a": "g11",
+   "b": "b31",
+   "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_12",
    "boardId": "bb1",
-   "a": "i20",
-   "b": "c33",
-   "color": "yellow"
+   "a": "g20",
+   "b": "c29",
+   "color": "blue"
   },
   {
    "ref": "bbw:bb1:gen_13",
    "boardId": "bb1",
    "a": "h20",
-   "b": "t+20",
+   "b": "c39",
+   "color": "yellow"
+  },
+  {
+   "ref": "bbw:bb1:gen_14",
+   "boardId": "bb1",
+   "a": "i20",
+   "b": "b+20",
    "color": "red"
+  },
+  {
+   "ref": "bbw:bb1:gen_15",
+   "boardId": "bb1",
+   "a": "g13",
+   "b": "b47",
+   "color": "orange"
   }
  ],
  "generated": "benchFor+authored+seat"

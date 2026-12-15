@@ -26,16 +26,17 @@
       "kind": "mcu",
       "params": {},
       "terminals": [
-        "P3.2",
+        "VCC",
+        "GND",
         "P3.3",
         "P3.6",
         "P3.7",
-        "P1.0",
-        "GND",
-        "VCC"
+        "P3.2",
+        "P1.0"
       ],
       "x": 64,
-      "y": 349
+      "y": 349,
+      "rotation": 0
     },
     {
       "id": "R_PU_btn1",
@@ -47,18 +48,19 @@
         "a",
         "b"
       ],
-      "x": 400,
+      "x": 736,
       "y": 255
     },
     {
       "id": "BTN_btn1",
       "kind": "button",
       "params": {},
+      "declName": "btn1",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 806,
+      "x": 400,
       "y": 311
     },
     {
@@ -71,19 +73,20 @@
         "a",
         "b"
       ],
-      "x": 484,
+      "x": 820,
       "y": 255
     },
     {
       "id": "BTN_btn2",
       "kind": "button",
       "params": {},
+      "declName": "btn2",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 64,
-      "y": 671
+      "x": 484,
+      "y": 311
     },
     {
       "id": "R_PU_btn3",
@@ -95,19 +98,20 @@
         "a",
         "b"
       ],
-      "x": 568,
-      "y": 255
+      "x": 736,
+      "y": 349
     },
     {
       "id": "BTN_btn3",
       "kind": "button",
       "params": {},
+      "declName": "btn3",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 148,
-      "y": 671
+      "x": 568,
+      "y": 311
     },
     {
       "id": "R_PU_btn4",
@@ -119,30 +123,102 @@
         "a",
         "b"
       ],
-      "x": 652,
-      "y": 255
+      "x": 820,
+      "y": 349
     },
     {
       "id": "BTN_btn4",
       "kind": "button",
       "params": {},
+      "declName": "btn4",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 232,
-      "y": 671
+      "x": 652,
+      "y": 311
     },
     {
       "id": "BUZZ_speaker",
-      "kind": "buzzer",
+      "kind": "speaker",
       "params": {},
+      "declName": "speaker",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 736,
-      "y": 255
+      "x": 64,
+      "y": 615
+    },
+    {
+      "id": "R_SER_BUZZ_speaker",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 134,
+      "y": 615,
+      "rotation": 0
+    },
+    {
+      "id": "R_PD_btn1",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 218,
+      "y": 615,
+      "rotation": 0
+    },
+    {
+      "id": "R_PD_btn2",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 302,
+      "y": 615,
+      "rotation": 0
+    },
+    {
+      "id": "R_PD_btn3",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 386,
+      "y": 615,
+      "rotation": 0
+    },
+    {
+      "id": "R_PD_btn4",
+      "kind": "resistor",
+      "params": {
+        "ohms": 4700
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 470,
+      "y": 615,
+      "rotation": 0
     }
   ],
   "wires": [
@@ -166,12 +242,24 @@
         "terminal": "a"
       },
       "to": {
+        "part": "R_PD_btn1",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_2",
+      "netId": "bb1:n-col-b14",
+      "from": {
+        "part": "BTN_btn1",
+        "terminal": "a"
+      },
+      "to": {
         "part": "R_PU_btn1",
         "terminal": "b"
       }
     },
     {
-      "id": "w_flat_2",
+      "id": "w_flat_3",
       "netId": "bb1:n-col-b15",
       "from": {
         "part": "BTN_btn2",
@@ -183,7 +271,19 @@
       }
     },
     {
-      "id": "w_flat_3",
+      "id": "w_flat_4",
+      "netId": "bb1:n-col-b15",
+      "from": {
+        "part": "BTN_btn2",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_PD_btn2",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_5",
       "netId": "bb1:n-col-b15",
       "from": {
         "part": "BTN_btn2",
@@ -195,7 +295,7 @@
       }
     },
     {
-      "id": "w_flat_4",
+      "id": "w_flat_6",
       "netId": "bb1:n-col-b18",
       "from": {
         "part": "BTN_btn3",
@@ -207,7 +307,19 @@
       }
     },
     {
-      "id": "w_flat_5",
+      "id": "w_flat_7",
+      "netId": "bb1:n-col-b18",
+      "from": {
+        "part": "BTN_btn3",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_PD_btn3",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_8",
       "netId": "bb1:n-col-b18",
       "from": {
         "part": "BTN_btn3",
@@ -219,7 +331,7 @@
       }
     },
     {
-      "id": "w_flat_6",
+      "id": "w_flat_9",
       "netId": "bb1:n-col-b19",
       "from": {
         "part": "BTN_btn4",
@@ -231,7 +343,19 @@
       }
     },
     {
-      "id": "w_flat_7",
+      "id": "w_flat_10",
+      "netId": "bb1:n-col-b19",
+      "from": {
+        "part": "BTN_btn4",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_PD_btn4",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_11",
       "netId": "bb1:n-col-b19",
       "from": {
         "part": "BTN_btn4",
@@ -243,19 +367,19 @@
       }
     },
     {
-      "id": "w_flat_8",
+      "id": "w_flat_12",
       "netId": "bb1:n-col-b3",
       "from": {
-        "part": "BUZZ_speaker",
-        "terminal": "a"
-      },
-      "to": {
         "part": "MCU",
         "terminal": "P1.0"
+      },
+      "to": {
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "a"
       }
     },
     {
-      "id": "w_flat_9",
+      "id": "w_flat_13",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BTN_btn1",
@@ -267,7 +391,7 @@
       }
     },
     {
-      "id": "w_flat_10",
+      "id": "w_flat_14",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BTN_btn1",
@@ -279,7 +403,7 @@
       }
     },
     {
-      "id": "w_flat_11",
+      "id": "w_flat_15",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BTN_btn1",
@@ -291,7 +415,7 @@
       }
     },
     {
-      "id": "w_flat_12",
+      "id": "w_flat_16",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BTN_btn1",
@@ -303,7 +427,7 @@
       }
     },
     {
-      "id": "w_flat_13",
+      "id": "w_flat_17",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BTN_btn1",
@@ -315,7 +439,7 @@
       }
     },
     {
-      "id": "w_flat_14",
+      "id": "w_flat_18",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BTN_btn1",
@@ -327,8 +451,56 @@
       }
     },
     {
-      "id": "w_flat_15",
-      "netId": "bb1:rail-t+",
+      "id": "w_flat_19",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "BTN_btn1",
+        "terminal": "b"
+      },
+      "to": {
+        "part": "R_PD_btn1",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_20",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "BTN_btn1",
+        "terminal": "b"
+      },
+      "to": {
+        "part": "R_PD_btn2",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_21",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "BTN_btn1",
+        "terminal": "b"
+      },
+      "to": {
+        "part": "R_PD_btn3",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_22",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "BTN_btn1",
+        "terminal": "b"
+      },
+      "to": {
+        "part": "R_PD_btn4",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_23",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "MCU",
         "terminal": "VCC"
@@ -339,8 +511,8 @@
       }
     },
     {
-      "id": "w_flat_16",
-      "netId": "bb1:rail-t+",
+      "id": "w_flat_24",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "MCU",
         "terminal": "VCC"
@@ -351,8 +523,8 @@
       }
     },
     {
-      "id": "w_flat_17",
-      "netId": "bb1:rail-t+",
+      "id": "w_flat_25",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "MCU",
         "terminal": "VCC"
@@ -363,8 +535,8 @@
       }
     },
     {
-      "id": "w_flat_18",
-      "netId": "bb1:rail-t+",
+      "id": "w_flat_26",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "MCU",
         "terminal": "VCC"
@@ -375,8 +547,8 @@
       }
     },
     {
-      "id": "w_flat_19",
-      "netId": "bb1:rail-t+",
+      "id": "w_flat_27",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "MCU",
         "terminal": "VCC"
@@ -385,8 +557,20 @@
         "part": "VCC",
         "terminal": "vcc"
       }
+    },
+    {
+      "id": "w_flat_28",
+      "netId": "bb2:n-col-t12",
+      "from": {
+        "part": "BUZZ_speaker",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "b"
+      }
     }
   ],
   "holeWires": [],
-  "generated": "benchFor+seat"
+  "generated": "benchFor+authored+seat"
 }

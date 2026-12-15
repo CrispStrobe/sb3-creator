@@ -5,29 +5,40 @@
       "id": "board",
       "kind": "stc15_mcu",
       "params": {},
-      "rotation": 0,
       "terminals": [
         "VCC",
         "GND",
         "P1.0"
       ],
-      "x": 80,
-      "y": -60
+      "x": 64,
+      "y": 349,
+      "rotation": 0
     },
     {
       "id": "buz",
-      "kind": "buzzer",
-      "declName": "speaker",
+      "kind": "speaker",
       "params": {},
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a20",
-          "b": "a22"
-        }
-      },
-      "x": 302,
+      "declName": "speaker",
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 484,
       "y": 255
+    },
+    {
+      "id": "R_SER_buz",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 400,
+      "y": 255,
+      "rotation": 0
     },
     {
       "id": "vcc1",
@@ -35,33 +46,51 @@
       "params": {
         "volts": 5
       },
-      "x": 80,
-      "y": 60
+      "terminals": [
+        "vcc"
+      ],
+      "x": 58,
+      "y": 115
     },
     {
       "id": "gnd1",
       "kind": "gnd",
       "params": {},
-      "x": 220,
-      "y": 60
+      "terminals": [
+        "gnd"
+      ],
+      "x": 134,
+      "y": 115
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "bb1:n-col-t20",
+      "netId": "bb1:n-col-b11",
       "from": {
         "part": "board",
         "terminal": "P1.0"
       },
       "to": {
-        "part": "buz",
+        "part": "R_SER_buz",
         "terminal": "a"
       }
     },
     {
       "id": "w_flat_1",
-      "netId": "bb1:n-col-t22",
+      "netId": "bb1:n-col-t31",
+      "from": {
+        "part": "buz",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_buz",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_2",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -72,8 +101,8 @@
       }
     },
     {
-      "id": "w_flat_2",
-      "netId": "bb1:n-col-t22",
+      "id": "w_flat_3",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -84,8 +113,8 @@
       }
     },
     {
-      "id": "w_flat_3",
-      "netId": "net-lgc-3",
+      "id": "w_flat_4",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "board",
         "terminal": "VCC"
@@ -97,5 +126,5 @@
     }
   ],
   "holeWires": [],
-  "generated": "benchFor+authored"
+  "generated": "benchFor+authored+seat"
 }

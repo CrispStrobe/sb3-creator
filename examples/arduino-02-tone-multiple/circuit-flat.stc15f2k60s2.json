@@ -5,7 +5,6 @@
       "id": "board",
       "kind": "stc15_mcu",
       "params": {},
-      "rotation": 0,
       "terminals": [
         "VCC",
         "GND",
@@ -13,53 +12,87 @@
         "P1.1",
         "P1.2"
       ],
-      "x": 80,
-      "y": -60
+      "x": 64,
+      "y": 349,
+      "rotation": 0
     },
     {
       "id": "buz1",
-      "kind": "buzzer",
-      "declName": "spk1",
+      "kind": "speaker",
       "params": {},
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a20",
-          "b": "a22"
-        }
-      },
-      "x": 302,
+      "declName": "spk1",
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 400,
       "y": 255
+    },
+    {
+      "id": "R_SER_buz1",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 470,
+      "y": 255,
+      "rotation": 0
     },
     {
       "id": "buz2",
-      "kind": "buzzer",
-      "declName": "spk2",
+      "kind": "speaker",
       "params": {},
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a24",
-          "b": "a26"
-        }
-      },
-      "x": 358,
+      "declName": "spk2",
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 554,
       "y": 255
     },
     {
-      "id": "buz3",
-      "kind": "buzzer",
-      "declName": "spk3",
-      "params": {},
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a28",
-          "b": "a30"
-        }
+      "id": "R_SER_buz2",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
       },
-      "x": 414,
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 624,
+      "y": 255,
+      "rotation": 0
+    },
+    {
+      "id": "buz3",
+      "kind": "speaker",
+      "params": {},
+      "declName": "spk3",
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 708,
       "y": 255
+    },
+    {
+      "id": "R_SER_buz3",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 778,
+      "y": 255,
+      "rotation": 0
     },
     {
       "id": "vcc1",
@@ -67,33 +100,99 @@
       "params": {
         "volts": 5
       },
-      "x": 80,
-      "y": 60
+      "terminals": [
+        "vcc"
+      ],
+      "x": 58,
+      "y": 115
     },
     {
       "id": "gnd1",
       "kind": "gnd",
       "params": {},
-      "x": 220,
-      "y": 60
+      "terminals": [
+        "gnd"
+      ],
+      "x": 134,
+      "y": 115
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "bb1:n-col-t20",
+      "netId": "bb1:n-col-b11",
       "from": {
         "part": "board",
         "terminal": "P1.0"
       },
       "to": {
-        "part": "buz1",
+        "part": "R_SER_buz1",
         "terminal": "a"
       }
     },
     {
       "id": "w_flat_1",
-      "netId": "bb1:n-col-t22",
+      "netId": "bb1:n-col-b12",
+      "from": {
+        "part": "board",
+        "terminal": "P1.1"
+      },
+      "to": {
+        "part": "R_SER_buz2",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_2",
+      "netId": "bb1:n-col-b13",
+      "from": {
+        "part": "board",
+        "terminal": "P1.2"
+      },
+      "to": {
+        "part": "R_SER_buz3",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_3",
+      "netId": "bb1:n-col-t27",
+      "from": {
+        "part": "buz1",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_buz1",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_4",
+      "netId": "bb1:n-col-t38",
+      "from": {
+        "part": "buz2",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_buz2",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_5",
+      "netId": "bb1:n-col-t49",
+      "from": {
+        "part": "buz3",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_buz3",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_6",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -104,8 +203,8 @@
       }
     },
     {
-      "id": "w_flat_2",
-      "netId": "bb1:n-col-t22",
+      "id": "w_flat_7",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -116,8 +215,8 @@
       }
     },
     {
-      "id": "w_flat_3",
-      "netId": "bb1:n-col-t22",
+      "id": "w_flat_8",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -128,8 +227,8 @@
       }
     },
     {
-      "id": "w_flat_4",
-      "netId": "bb1:n-col-t22",
+      "id": "w_flat_9",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -140,32 +239,8 @@
       }
     },
     {
-      "id": "w_flat_5",
-      "netId": "bb1:n-col-t24",
-      "from": {
-        "part": "board",
-        "terminal": "P1.1"
-      },
-      "to": {
-        "part": "buz2",
-        "terminal": "a"
-      }
-    },
-    {
-      "id": "w_flat_6",
-      "netId": "bb1:n-col-t28",
-      "from": {
-        "part": "board",
-        "terminal": "P1.2"
-      },
-      "to": {
-        "part": "buz3",
-        "terminal": "a"
-      }
-    },
-    {
-      "id": "w_flat_7",
-      "netId": "net-lgc-5",
+      "id": "w_flat_10",
+      "netId": "bb1:rail-b+",
       "from": {
         "part": "board",
         "terminal": "VCC"
@@ -177,5 +252,5 @@
     }
   ],
   "holeWires": [],
-  "generated": "benchFor+authored"
+  "generated": "benchFor+authored+seat"
 }

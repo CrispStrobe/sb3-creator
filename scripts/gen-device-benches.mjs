@@ -19,6 +19,9 @@
 //   node scripts/gen-device-benches.mjs polarity — align existing authored
 //     transforms with each target program's declared output polarity without
 //     disturbing seats or internal branch wiring.
+//   node scripts/gen-device-benches.mjs speakers — draw each authored
+//     circuit's declared speaker as a voice coil behind a series resistor
+//     (scripts/lib/speaker-seat.mjs); `batch` applies the same rule.
 //   node scripts/gen-device-benches.mjs index   — regenerate the benches
 //     map in examples/index.json from the filesystem (the picker's
 //     contract; never hand-maintained).
@@ -51,6 +54,7 @@ const CUI = locateSibling('bw-circuit-ui');
 import { DEVPART, DEVICE_PARAMS, DEVICE_VCC } from './lib/devpart.mjs';
 import { assertDeclaredTerminals } from './lib/circuit-terminal-audit.mjs';
 import { injectEngine, registerSidecars, locateSibling } from './lib/engine-surface.mjs';
+import { speakerSeatNetlist, speakerSeatWired } from './lib/speaker-seat.mjs';
 
 const cmd = process.argv[2];
 
@@ -121,6 +125,10 @@ async function batch() {
           console.log(`${e.id} x ${device}: authored transform refused — ${t.reason}`);
           refused++; continue;
         }
+        // The authored circuit already draws a declared speaker with its
+        // series resistor (`speakers` subcommand); applied again here so an
+        // authored file that regresses cannot ship a coil on a bare pin.
+        speakerSeatWired(t.out);
         assertDeclaredTerminals(`${e.id} x ${device} (authored transform)`, t.out);
         fs.writeFileSync(out, JSON.stringify(t.out, null, 1));
         transformed++; continue;
@@ -136,6 +144,9 @@ async function batch() {
       if (!c.project?.stc?.pins?.length && !c.project?.stc?.parts?.length) { refused++; continue; }
       const usesLcd = /^\s*lcd /m.test(src);
       const nl = eng.inferNetlist(c.project.stc, { display: usesLcd ? 'lcd' : 'oled' });
+      // inferNetlist hangs a buzzer on every TONE pin. A pin DECLARED a
+      // speaker gets a voice coil behind a series resistor instead.
+      speakerSeatNetlist(nl);
       const kind = DEVPART[device];
       const devParams = DEVICE_PARAMS[device];
       const lower = kind !== 'mcu' || Boolean(devParams);
@@ -296,6 +307,27 @@ async function polarity() {
   console.log(`polarity: aligned ${branches} LED branches across ${files} authored benches`);
 }
 
+// Draw every declared speaker in the AUTHORED circuits as a voice coil
+// behind its series resistor (scripts/lib/speaker-seat.mjs). The generated
+// benches inherit it through `batch --regenerate`. Wired benches `batch`
+// never rewrites (the authored device's own circuit.<device>.json, a copy of
+// circuit.json) are swept too; flat twins follow from vendor-flat-partitions.
+function speakers() {
+  let files = 0, parts = 0;
+  const wired = globSync('examples/*/circuit.*.json').filter((f) => !/circuit-flat/.test(f));
+  for (const f of [...globSync('examples/*/circuit.json'), ...wired].sort()) {
+    const text = fs.readFileSync(f, 'utf8');
+    const d = JSON.parse(text);
+    if (d.nets) continue; // netlist-form benches are batch's (speakerSeatNetlist)
+    const n = speakerSeatWired(d);
+    if (!n) continue;
+    fs.writeFileSync(f, JSON.stringify(d, null, 1) + (text.endsWith('\n') ? '\n' : ''));
+    files++; parts += n;
+    console.log(`speakers: ${f}: ${n}`);
+  }
+  console.log(`speakers: ${parts} speaker(s) given a series resistor across ${files} authored circuits`);
+}
+
 function index() {
   const p = 'examples/index.json';
   const d = JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -316,4 +348,5 @@ else if (cmd === 'seat') await seat();
 else if (cmd === 'unseat-unhonoured') await unseatUnhonoured();
 else if (cmd === 'polarity') await polarity();
 else if (cmd === 'index') index();
-else { console.error('usage: gen-device-benches.mjs batch [--regenerate] [--only id]|seat [--reseat] [--only id]|unseat-unhonoured|polarity [--only id]|index'); process.exit(1); }
+else if (cmd === 'speakers') speakers();
+else { console.error('usage: gen-device-benches.mjs batch [--regenerate] [--only id]|seat [--reseat] [--only id]|unseat-unhonoured|polarity [--only id]|speakers|index'); process.exit(1); }
