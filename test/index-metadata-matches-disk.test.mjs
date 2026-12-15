@@ -69,6 +69,8 @@ const deviceOnly = (entry) =>
  *   device              — free-text prose on 17 entries, read by nothing.
  *   retarget            — generator eligibility, checked below against the
  *                         device-specific electrical lessons that require it.
+ *   openInstruments     — a UI hint for the gallery loader, not a file claim;
+ *                         shape held by Brickwright's example-instruments-manifest test.
  */
 const UNCHECKED_HERE = new Set([
     // pcbExpectedFindings: the DRC-verdict pin for a shipped teaching
@@ -76,6 +78,12 @@ const UNCHECKED_HERE = new Set([
     // test/board-corpus.test.js gallery sweep, which imports the board
     // and compares runPcbDrc's verdict against this declaration.
     'pcbExpectedFindings',
+    // openInstruments: a UI hint (open the Instruments panel when the
+    // gallery loads this example), not a claim about a file or about the
+    // compiler. Brickwright's test/example-instruments-manifest.test.mjs
+    // holds its shape (boolean, opt-in only) and circuit-rendering-
+    // regressions.test.mjs holds the panel behaviour it drives.
+    'openInstruments',
     'id', 'title', 'category', 'difficulty', 'kind', 'devices',
     'expectedWarnings', 'deviceOnly', 'device',
 ]);
