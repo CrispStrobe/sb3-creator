@@ -30,7 +30,7 @@ net dual_gate_mosfet_5.drain V 4.29 +-0.05
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@d52c260` and `bw-circuit-ui@0e837dd` — the revisions pinned in
+> `bw-board@0d5c4eb` and `bw-circuit-ui@e615444` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **6 of this page's 6** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;
