@@ -75,9 +75,11 @@ describe('the speaker seating rule', () => {
         assert.equal(speakerSeatWired(d), 1);
         const r = d.parts.find(p => p.kind === 'resistor');
         assert.equal(d.parts.find(p => p.id === 'buz').kind, 'speaker');
-        const ends = d.wires.map(w => `${w.from}.${w.fromTerminal}>${w.to}.${w.toTerminal}`).sort();
-        assert.deepEqual(ends, [
-            `board.d7>${r.id}.a`, `buz.b>gnd1.gnd`, `${r.id}.b>buz.a`].sort());
+        assert.deepEqual(d.wires, [
+            {from: 'board', fromTerminal: 'd7', to: r.id, toTerminal: 'a'},
+            {from: 'buz', fromTerminal: 'b', to: 'gnd1', toTerminal: 'gnd'},
+            {from: r.id, fromTerminal: 'b', to: 'buz', toTerminal: 'a'}
+        ]);
         assert.equal(speakerSeatWired(d), 0, 'idempotent');
     });
 
@@ -91,7 +93,7 @@ describe('the speaker seating rule', () => {
 
     test('MUTATION: a speaker whose pin wire cannot be found is refused, not drawn bare', () => {
         const d = authored();
-        d.wires = d.wires.filter(w => w.toTerminal !== 'pos');
+        d.wires.shift(); // Remove the authored fixture's drive wire.
         assert.throws(() => speakerSeatWired(d), /no wire reaches its driven lead/);
     });
 });
