@@ -26,23 +26,25 @@
       "kind": "mcu",
       "params": {},
       "terminals": [
-        "P1.3",
-        "P1.0",
+        "VCC",
         "GND",
-        "VCC"
+        "P1.3",
+        "P1.0"
       ],
       "x": 64,
-      "y": 349
+      "y": 349,
+      "rotation": 0
     },
     {
       "id": "LDR_ldr",
       "kind": "ldr",
       "params": {},
+      "declName": "ldr",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 554,
+      "x": 400,
       "y": 255
     },
     {
@@ -55,19 +57,34 @@
         "a",
         "b"
       ],
-      "x": 400,
+      "x": 456,
       "y": 255
     },
     {
       "id": "BUZZ_speaker",
-      "kind": "buzzer",
+      "kind": "speaker",
       "params": {},
+      "declName": "speaker",
       "terminals": [
         "a",
         "b"
       ],
-      "x": 484,
+      "x": 540,
       "y": 255
+    },
+    {
+      "id": "R_SER_BUZZ_speaker",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 610,
+      "y": 255,
+      "rotation": 0
     }
   ],
   "wires": [
@@ -75,12 +92,12 @@
       "id": "w_flat_0",
       "netId": "bb1:n-col-b3",
       "from": {
-        "part": "BUZZ_speaker",
-        "terminal": "a"
-      },
-      "to": {
         "part": "MCU",
         "terminal": "P1.0"
+      },
+      "to": {
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "a"
       }
     },
     {
@@ -109,6 +126,18 @@
     },
     {
       "id": "w_flat_3",
+      "netId": "bb1:n-col-t37",
+      "from": {
+        "part": "BUZZ_speaker",
+        "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "b"
+      }
+    },
+    {
+      "id": "w_flat_4",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BUZZ_speaker",
@@ -120,7 +149,7 @@
       }
     },
     {
-      "id": "w_flat_4",
+      "id": "w_flat_5",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BUZZ_speaker",
@@ -132,7 +161,7 @@
       }
     },
     {
-      "id": "w_flat_5",
+      "id": "w_flat_6",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "BUZZ_speaker",
@@ -144,7 +173,7 @@
       }
     },
     {
-      "id": "w_flat_6",
+      "id": "w_flat_7",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "LDR_ldr",
@@ -156,7 +185,7 @@
       }
     },
     {
-      "id": "w_flat_7",
+      "id": "w_flat_8",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "LDR_ldr",
@@ -169,5 +198,5 @@
     }
   ],
   "holeWires": [],
-  "generated": "benchFor+seat"
+  "generated": "benchFor+authored+seat"
 }

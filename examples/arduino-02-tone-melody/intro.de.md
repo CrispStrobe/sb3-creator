@@ -5,7 +5,7 @@ prereqs: []
 teaches: [tone, buzzer, melody]
 ---
 ## Was du siehst
-Ein Buzzer an D8 spielt eine 8-Noten-Melodie (C4 G3 G3 A3 G3 Pause B3 C4) mit tone().
+Ein Lautsprecher an D8 (über 220 Ω) spielt eine 8-Noten-Melodie (C4 G3 G3 A3 G3 Pause B3 C4) mit tone().
 
 ## Probier das
 1. Starte das Programm und beobachte das Verhalten.

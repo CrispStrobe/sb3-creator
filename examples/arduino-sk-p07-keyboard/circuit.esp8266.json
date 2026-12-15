@@ -45,8 +45,8 @@
     "gp5",
     "gp12",
     "gp13",
-    "gp14",
-    "gp4"
+    "gp4",
+    "gp14"
    ]
   },
   {
@@ -207,7 +207,7 @@
   },
   {
    "id": "BUZZ_speaker",
-   "kind": "buzzer",
+   "kind": "speaker",
    "declName": "speaker",
    "params": {},
    "terminals": [
@@ -223,6 +223,20 @@
    },
    "x": 400,
    "y": 255
+  },
+  {
+   "id": "R_SER_BUZZ_speaker",
+   "kind": "resistor",
+   "params": {
+    "ohms": 220
+   },
+   "terminals": [
+    "a",
+    "b"
+   ],
+   "x": 400,
+   "y": 315,
+   "rotation": 0
   },
   {
    "id": "R_PD_btn1",
@@ -391,6 +405,12 @@
    "genPower": true
   },
   {
+   "from": "R_SER_BUZZ_speaker",
+   "fromTerminal": "b",
+   "to": "BUZZ_speaker",
+   "toTerminal": "a"
+  },
+  {
    "from": "MCU",
    "fromTerminal": "gp5",
    "to": "BTN_btn2",
@@ -425,12 +445,6 @@
    "fromTerminal": "gp13",
    "to": "R_PU_btn4",
    "toTerminal": "b"
-  },
-  {
-   "from": "MCU",
-   "fromTerminal": "gp14",
-   "to": "BUZZ_speaker",
-   "toTerminal": "a"
   },
   {
    "from": "MCU",
@@ -509,6 +523,12 @@
    "fromTerminal": "VCC",
    "to": "VCC",
    "toTerminal": "vcc"
+  },
+  {
+   "from": "MCU",
+   "fromTerminal": "gp14",
+   "to": "R_SER_BUZZ_speaker",
+   "toTerminal": "a"
   },
   {
    "from": "MCU",

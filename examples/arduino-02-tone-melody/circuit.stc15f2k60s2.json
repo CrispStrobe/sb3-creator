@@ -14,8 +14,8 @@
    "id": "board",
    "kind": "stc15_mcu",
    "params": {},
-   "x": 197,
-   "y": 302,
+   "x": 64,
+   "y": 349,
    "rotation": 0,
    "terminals": [
     "VCC",
@@ -45,41 +45,58 @@
      "VCC": "f20",
      "P5.5": "f21",
      "GND": "f22",
-     "P4.5": "a3",
-     "P2.7": "a4",
-     "P2.6": "a5",
-     "P2.5": "a6",
-     "P2.4": "a7",
-     "P2.3": "a8",
-     "P2.2": "a9",
-     "P2.1": "a10",
-     "P2.0": "a11",
-     "P4.4": "a12",
-     "P4.2": "a13",
-     "P4.1": "a14",
-     "P3.7": "a15",
-     "P3.6": "a16",
-     "P3.5": "a17",
-     "P3.4": "a18",
-     "P3.3": "a19",
-     "P3.2": "a20",
-     "P3.1": "a21",
-     "P3.0": "a22"
+     "P4.5": "e3",
+     "P2.7": "e4",
+     "P2.6": "e5",
+     "P2.5": "e6",
+     "P2.4": "e7",
+     "P2.3": "e8",
+     "P2.2": "e9",
+     "P2.1": "e10",
+     "P2.0": "e11",
+     "P4.4": "e12",
+     "P4.2": "e13",
+     "P4.1": "e14",
+     "P3.7": "e15",
+     "P3.6": "e16",
+     "P3.5": "e17",
+     "P3.4": "e18",
+     "P3.3": "e19",
+     "P3.2": "e20",
+     "P3.1": "e21",
+     "P3.0": "e22"
     }
    }
   },
   {
    "id": "buz",
-   "kind": "buzzer",
+   "kind": "speaker",
    "declName": "speaker",
    "params": {},
-   "x": 400,
+   "x": 484,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
+     "a": "a33",
+     "b": "a35"
+    }
+   }
+  },
+  {
+   "id": "R_SER_buz",
+   "kind": "resistor",
+   "params": {
+    "ohms": 220
+   },
+   "x": 400,
+   "y": 255,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb1",
+    "leadMap": {
      "a": "a27",
-     "b": "a29"
+     "b": "a31"
     }
    }
   },
@@ -103,13 +120,13 @@
  "wires": [
   {
    "from": "buz",
-   "fromTerminal": "neg",
+   "fromTerminal": "b",
    "to": "gnd1",
    "toTerminal": "gnd"
   },
   {
-   "from": "board",
-   "fromTerminal": "P1.0",
+   "from": "R_SER_buz",
+   "fromTerminal": "b",
    "to": "buz",
    "toTerminal": "a"
   },
@@ -127,6 +144,12 @@
   },
   {
    "from": "board",
+   "fromTerminal": "P1.0",
+   "to": "R_SER_buz",
+   "toTerminal": "a"
+  },
+  {
+   "from": "board",
    "fromTerminal": "VCC",
    "to": "vcc1",
    "toTerminal": "vcc"
@@ -136,9 +159,19 @@
    "fromTerminal": "vcc",
    "to": {
     "board": "bb1",
-    "hole": "t+2"
+    "hole": "b+2"
    },
    "color": "red",
+   "genPower": true
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
    "genPower": true
   },
   {
@@ -156,29 +189,43 @@
   {
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
-   "a": "j11",
-   "b": "b27",
-   "color": "green"
+   "a": "b35",
+   "b": "t-35",
+   "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
-   "a": "j22",
-   "b": "b29",
-   "color": "blue"
+   "a": "b31",
+   "b": "b33",
+   "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_2",
    "boardId": "bb1",
-   "a": "i22",
-   "b": "b-22",
-   "color": "black"
+   "a": "g22",
+   "b": "c35",
+   "color": "blue"
   },
   {
    "ref": "bbw:bb1:gen_3",
    "boardId": "bb1",
-   "a": "j20",
-   "b": "t+20",
+   "a": "h22",
+   "b": "b-22",
+   "color": "black"
+  },
+  {
+   "ref": "bbw:bb1:gen_4",
+   "boardId": "bb1",
+   "a": "g11",
+   "b": "b27",
+   "color": "yellow"
+  },
+  {
+   "ref": "bbw:bb1:gen_5",
+   "boardId": "bb1",
+   "a": "g20",
+   "b": "b+20",
    "color": "red"
   }
  ],

@@ -84,6 +84,9 @@ function derive(rawTwin) {
   const parts = rawTwin.parts.filter((p) => !boards.has(p.id)).map((p) => {
     const resolved = byId.get(p.id);
     const q = { id: p.id, kind: p.kind, params: p.params ?? {} };
+    // The pin's declared name is what the part MEANS (Brickwright's
+    // seated-part-matches-declared-name gate reads it); a twin must keep it.
+    if (p.declName !== undefined) q.declName = p.declName;
     q.terminals = p.terminals ?? (resolved ? [...resolved.terminals] : []);
     q.x = p.x; q.y = p.y;
     if (p.rotation !== undefined) q.rotation = p.rotation;

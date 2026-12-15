@@ -5,7 +5,7 @@ prereqs: [arduino-02-tone-melody]
 teaches: [tone, ldr, sensor-mapping, analog-to-frequency]
 ---
 ## What you see
-A light sensor (LDR) on A0 controls the pitch of a buzzer on D9 — more light means a higher tone. The serial monitor prints the raw sensor value.
+A light sensor (LDR) on A0 controls the pitch of a speaker on D9 — more light means a higher tone. The serial monitor prints the raw sensor value.
 
 ## Try this
 1. Change the LDR stimulus and hear the pitch rise and fall.

@@ -5,7 +5,7 @@ prereqs: [arduino-03-calibration]
 teaches: [theremin, ldr, tone, auto-calibration]
 ---
 ## Was du siehst
-Licht-Theremin: kalibriert einen LDR-Sensor automatisch und bildet Licht auf die Tonhöhe eines Buzzers ab.
+Licht-Theremin: kalibriert einen LDR-Sensor automatisch und bildet Licht auf die Tonhöhe eines Lautsprechers ab.
 
 ## Probier das
 1. Starte das Programm und interagiere mit dem Eingang.

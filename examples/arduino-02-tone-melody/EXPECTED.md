@@ -2,7 +2,7 @@
 
 ## Circuit
 
-Arduino Uno D8 → buzzer → GND.
+Arduino Uno D8 → 220 Ω → speaker → GND (the resistor keeps the 8 Ω coil from overloading the pin).
 
 ## Program
 
@@ -21,7 +21,7 @@ Plays an 8-note melody once: C4, G3, G3, A3, G3, rest, B3, C4. Each note has a s
 | 7 | B3 | 247 Hz | 250 ms |
 | 8 | C4 | 262 Hz | 250 ms |
 
-Total duration: ~1.75 seconds. The melody plays once and the buzzer goes silent.
+Total duration: ~1.75 seconds. The melody plays once and the speaker goes silent.
 
 ## What this verifies
 

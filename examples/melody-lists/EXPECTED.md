@@ -2,7 +2,7 @@
 
 ## Circuit
 
-- A passive buzzer on the TONE pin `speaker` (P1.5 on the STC12; on other
+- A speaker behind a 220 Ω series resistor on the TONE pin `speaker` (P1.5 on the STC12; on other
   boards the pin the retarget assigns).
 - Button `btn` on P3.2 with a pull-up; pressing connects the pin to GND
   (active-low).
