@@ -65,7 +65,9 @@
    "id": "buz",
    "kind": "speaker",
    "declName": "speaker",
-   "params": {},
+   "params": {
+     "ohms": 8
+   },
    "x": 316,
    "y": 255,
    "seat": {

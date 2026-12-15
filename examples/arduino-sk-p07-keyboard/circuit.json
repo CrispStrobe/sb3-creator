@@ -206,7 +206,9 @@
    "id": "BUZZ_speaker",
    "kind": "speaker",
    "declName": "speaker",
-   "params": {},
+   "params": {
+     "ohms": 8
+   },
    "terminals": [
     "a",
     "b"
