@@ -27,6 +27,6 @@
     { "name": "keyDel", "type": "button", "config": { "toggle": false, "label": "DEL" }, "layout": { "hideLabel": true, "compact": true, "borderless": true, "x": 138, "y": 301, "w": 56, "h": 44 }, "binding": { "target": "part", "partId": "k_bclr" } },
     { "name": "keyAdd", "type": "button", "config": { "toggle": false, "label": "+" }, "layout": { "hideLabel": true, "compact": true, "borderless": true, "x": 202, "y": 301, "w": 56, "h": 44 }, "binding": { "target": "part", "partId": "k_bplus" } },
 
-    { "name": "keyAC", "type": "button", "config": { "toggle": false, "label": "AC" }, "layout": { "hideLabel": true, "compact": true, "borderless": true, "x": 10, "y": 353, "w": 120, "h": 36 }, "binding": { "target": "part", "partId": "k_bac" } }
+    { "name": "keyAC", "type": "button", "config": { "toggle": false, "label": "AC" }, "layout": { "hideLabel": true, "compact": true, "borderless": true, "x": 10, "y": 353, "w": 56, "h": 44 }, "binding": { "target": "part", "partId": "k_bac" } }
   ]
 }
