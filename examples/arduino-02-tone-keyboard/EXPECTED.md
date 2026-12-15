@@ -2,7 +2,7 @@
 
 ## Circuit
 
-Arduino Uno A0, A1 <- wipers of two 10 kohm pots (VCC to GND). D8 → 220 Ω → speaker → GND (the resistor keeps the 8 Ω coil from overloading the pin).
+Arduino Uno A0, A1 <- wipers of two 10 kohm pots (VCC to GND). D8 → 220 Ω → speaker → GND (the resistor keeps the speaker's low-resistance voice coil from overloading the pin).
 
 ## Program
 

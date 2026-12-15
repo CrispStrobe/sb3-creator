@@ -2,7 +2,7 @@
 
 ## Circuit
 
-Arduino Uno A0 <- LDR and 4.7 kohm resistor voltage divider (VCC -> LDR -> A0 -> 4.7k -> GND). D9 → 220 Ω → speaker → GND (the resistor keeps the 8 Ω coil from overloading the pin).
+Arduino Uno A0 <- LDR and 4.7 kohm resistor voltage divider (VCC -> LDR -> A0 -> 4.7k -> GND). D9 → 220 Ω → speaker → GND (the resistor keeps the speaker's low-resistance voice coil from overloading the pin).
 
 ## Program
 
