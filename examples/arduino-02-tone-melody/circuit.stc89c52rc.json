@@ -70,16 +70,33 @@
   },
   {
    "id": "buz",
-   "kind": "buzzer",
+   "kind": "speaker",
    "declName": "speaker",
    "params": {},
-   "x": 400,
+   "x": 484,
    "y": 255,
    "seat": {
     "boardId": "bb1",
     "leadMap": {
+     "a": "a33",
+     "b": "a35"
+    }
+   }
+  },
+  {
+   "id": "R_SER_buz",
+   "kind": "resistor",
+   "params": {
+    "ohms": 220
+   },
+   "x": 400,
+   "y": 255,
+   "rotation": 0,
+   "seat": {
+    "boardId": "bb1",
+    "leadMap": {
      "a": "a27",
-     "b": "a29"
+     "b": "a31"
     }
    }
   },
@@ -103,13 +120,13 @@
  "wires": [
   {
    "from": "buz",
-   "fromTerminal": "neg",
+   "fromTerminal": "b",
    "to": "gnd1",
    "toTerminal": "gnd"
   },
   {
-   "from": "board",
-   "fromTerminal": "P1.0",
+   "from": "R_SER_buz",
+   "fromTerminal": "b",
    "to": "buz",
    "toTerminal": "a"
   },
@@ -124,6 +141,12 @@
    "fromTerminal": "GND",
    "to": "gnd1",
    "toTerminal": "gnd"
+  },
+  {
+   "from": "board",
+   "fromTerminal": "P1.0",
+   "to": "R_SER_buz",
+   "toTerminal": "a"
   },
   {
    "from": "board",
@@ -146,6 +169,16 @@
    "fromTerminal": "gnd",
    "to": {
     "board": "bb1",
+    "hole": "t-2"
+   },
+   "color": "black",
+   "genPower": true
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": {
+    "board": "bb1",
     "hole": "b-2"
    },
    "color": "black",
@@ -156,26 +189,40 @@
   {
    "ref": "bbw:bb1:gen_0",
    "boardId": "bb1",
-   "a": "g3",
-   "b": "b27",
-   "color": "green"
+   "a": "b35",
+   "b": "t-35",
+   "color": "black"
   },
   {
    "ref": "bbw:bb1:gen_1",
    "boardId": "bb1",
-   "a": "g22",
-   "b": "b29",
-   "color": "blue"
+   "a": "b31",
+   "b": "b33",
+   "color": "green"
   },
   {
    "ref": "bbw:bb1:gen_2",
+   "boardId": "bb1",
+   "a": "g22",
+   "b": "c35",
+   "color": "blue"
+  },
+  {
+   "ref": "bbw:bb1:gen_3",
    "boardId": "bb1",
    "a": "h22",
    "b": "b-22",
    "color": "black"
   },
   {
-   "ref": "bbw:bb1:gen_3",
+   "ref": "bbw:bb1:gen_4",
+   "boardId": "bb1",
+   "a": "g3",
+   "b": "b27",
+   "color": "yellow"
+  },
+  {
+   "ref": "bbw:bb1:gen_5",
    "boardId": "bb1",
    "a": "a3",
    "b": "t+3",

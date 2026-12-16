@@ -20,7 +20,7 @@
   },
   {
    "id": "buz",
-   "kind": "buzzer",
+   "kind": "speaker",
    "declName": "speaker",
    "params": {},
    "x": 64,
@@ -32,6 +32,16 @@
      "b": "a5"
     }
    }
+  },
+  {
+   "id": "R_SER_buz",
+   "kind": "resistor",
+   "params": {
+    "ohms": 220
+   },
+   "x": 64,
+   "y": 315,
+   "rotation": 0
   },
   {
    "id": "vcc1",
@@ -53,13 +63,13 @@
  "wires": [
   {
    "from": "buz",
-   "fromTerminal": "neg",
+   "fromTerminal": "b",
    "to": "gnd1",
    "toTerminal": "gnd"
   },
   {
-   "from": "board",
-   "fromTerminal": "pb0",
+   "from": "R_SER_buz",
+   "fromTerminal": "b",
    "to": "buz",
    "toTerminal": "a"
   },
@@ -74,6 +84,12 @@
    "fromTerminal": "gnd",
    "to": "gnd1",
    "toTerminal": "gnd"
+  },
+  {
+   "from": "board",
+   "fromTerminal": "pb0",
+   "to": "R_SER_buz",
+   "toTerminal": "a"
   },
   {
    "from": "board",

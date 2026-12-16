@@ -51,7 +51,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: CrispStrobe/bw-board
-          ref: 0d5c4eb6443fa4dfaaa5a69c18fad2b627ec18f7
+          ref: 5eb4ee43c910c81588604a068745077c8a340d9d
           path: siblings/bw-board
 
       - &checkout-circuit-ui

@@ -5,7 +5,7 @@ prereqs: []
 teaches: [tone, buzzer, melody, note-frequencies]
 ---
 ## What you see
-A buzzer on pin D8 plays an 8-note melody: C4 G3 G3 A3 G3 rest B3 C4. Each note sounds for a fraction of a second before the next begins.
+A speaker on pin D8 (through a 220 Ω resistor) plays an 8-note melody: C4 G3 G3 A3 G3 rest B3 C4. Each note sounds for a fraction of a second before the next begins.
 
 ## Try this
 1. Run the program and listen to the tune.

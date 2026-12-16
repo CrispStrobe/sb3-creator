@@ -4,25 +4,41 @@
     {
       "id": "board",
       "kind": "arduino_uno",
-      "declName": "board",
       "params": {},
+      "declName": "board",
+      "terminals": [
+        "d8",
+        "5v",
+        "gnd"
+      ],
+      "x": 240,
+      "y": -12
+    },
+    {
+      "id": "buz",
+      "kind": "speaker",
+      "params": {},
+      "declName": "speaker",
+      "terminals": [
+        "a",
+        "b"
+      ],
       "x": 64,
       "y": 255
     },
     {
-      "id": "buz",
-      "kind": "buzzer",
-      "declName": "speaker",
-      "params": {},
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a20",
-          "b": "a22"
-        }
+      "id": "R_SER_buz",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
       },
-      "x": 302,
-      "y": 255
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 64,
+      "y": 315,
+      "rotation": 0
     },
     {
       "id": "vcc1",
@@ -30,33 +46,39 @@
       "params": {
         "volts": 5
       },
-      "x": 80,
-      "y": 60
+      "terminals": [
+        "vcc"
+      ],
+      "x": 498,
+      "y": 115
     },
     {
       "id": "gnd1",
       "kind": "gnd",
       "params": {},
-      "x": 220,
-      "y": 60
+      "terminals": [
+        "gnd"
+      ],
+      "x": 574,
+      "y": 115
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "bb1:n-col-t20",
+      "netId": "bb1:n-col-t3",
       "from": {
-        "part": "board",
-        "terminal": "d8"
-      },
-      "to": {
         "part": "buz",
         "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_buz",
+        "terminal": "b"
       }
     },
     {
       "id": "w_flat_1",
-      "netId": "bb1:n-col-t22",
+      "netId": "bb1:n-col-t5",
       "from": {
         "part": "board",
         "terminal": "gnd"
@@ -68,7 +90,7 @@
     },
     {
       "id": "w_flat_2",
-      "netId": "bb1:n-col-t22",
+      "netId": "bb1:n-col-t5",
       "from": {
         "part": "board",
         "terminal": "gnd"
@@ -80,6 +102,18 @@
     },
     {
       "id": "w_flat_3",
+      "netId": "net-lgc-1",
+      "from": {
+        "part": "board",
+        "terminal": "d8"
+      },
+      "to": {
+        "part": "R_SER_buz",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_4",
       "netId": "net-lgc-3",
       "from": {
         "part": "board",

@@ -63,9 +63,11 @@
   },
   {
    "id": "buz",
-   "kind": "buzzer",
+   "kind": "speaker",
    "declName": "speaker",
-   "params": {},
+   "params": {
+     "ohms": 8
+   },
    "x": 316,
    "y": 255,
    "seat": {
@@ -75,6 +77,16 @@
      "b": "a23"
     }
    }
+  },
+  {
+   "id": "R_SER_buz",
+   "kind": "resistor",
+   "params": {
+    "ohms": 220
+   },
+   "x": 316,
+   "y": 315,
+   "rotation": 0
   },
   {
    "id": "vcc1",
@@ -133,12 +145,12 @@
   {
    "from": "board",
    "fromTerminal": "d8",
-   "to": "buz",
-   "toTerminal": "pos"
+   "to": "R_SER_buz",
+   "toTerminal": "a"
   },
   {
    "from": "buz",
-   "fromTerminal": "neg",
+   "fromTerminal": "b",
    "to": "gnd1",
    "toTerminal": "gnd"
   },
@@ -173,6 +185,12 @@
    },
    "color": "black",
    "genPower": true
+  },
+  {
+   "from": "R_SER_buz",
+   "fromTerminal": "b",
+   "to": "buz",
+   "toTerminal": "a"
   }
  ],
  "holeWires": [

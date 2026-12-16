@@ -2,7 +2,7 @@
   "note": "Vendored VERDICT for the flat circuit twins. CI cannot recompute the net partition (that needs bw-circuit-ui + bw-board), but it can prove neither file of a pair changed since a run that did. Regenerate with scripts/vendor-flat-partitions.mjs --write.",
   "engine": {
     "repo": "bw-circuit-ui",
-    "sha": "14e9d6f58dbefdb288bfe47c0e594d951babe004"
+    "sha": "e6154446793b9c1770284544bae64f8e0347c258"
   },
   "pairs": 932,
   "entries": [
@@ -3634,97 +3634,97 @@
       "dir": "arduino-02-tone-keyboard",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "40f00c5955f74d638422f527797bcf865cb28cba9d109fbe07a612c2c1a4d0de",
-      "twinSha": "59bcd7a7ba801abd3453e21b45cb4c523516c2a9b1fb839c8a99d8983d95f266",
-      "partitionSha": "6ea044e7596e0556f1f7c7c991ecb3479759915a7ae7c7da9a6b54b65da69ce9"
+      "flatSha": "af2f30cc080860b1afeae6d9fc59337fc082406b3930c8eac7d5db1ce05a1690",
+      "twinSha": "727e7fc4223147fb40f116a4f9787be7c5b4bd3730e5f911f42dae6337c578c9",
+      "partitionSha": "348050b75ff36c9b9a9e1ba232db960db81101f95c3d71b71b71271358d83630"
     },
     {
       "dir": "arduino-02-tone-keyboard",
       "flat": "circuit-flat.stc12c5a60s2.json",
       "twin": "circuit.stc12c5a60s2.json",
-      "flatSha": "fef59d44d235ce326a3e3288713bd97e1a12d2e7c76efd1437641f8d20873e47",
-      "twinSha": "05931092050ca4da1ef7d218395a45de60cc0aa3bfb98778d9ce17c8d26f0460",
-      "partitionSha": "f5412a694993b22d0144d21e4e350f49c5f307b599d2557fc76e70bc1c6ec90d"
+      "flatSha": "e45ebf8529a0e5ca79d59aeece9db82ab4555e7162894fb2e08ea4164bd5dec6",
+      "twinSha": "59b6c0fc6b11c106217055947f1441c101105314b3e0fdb3ff3b086bb9bb41d9",
+      "partitionSha": "fa0d48ac1e3ae79daa7748db397521527e99213a1968a3b3752c4dc248d1a1de"
     },
     {
       "dir": "arduino-02-tone-keyboard",
       "flat": "circuit-flat.stc15f2k60s2.json",
       "twin": "circuit.stc15f2k60s2.json",
-      "flatSha": "3fd868f1f9632f18191609e9153dd765dca0279f5a93142dcfe5bbe079d0d66a",
-      "twinSha": "51c4b855e1bf67c5478f51c7bff94d74af33b115e0084ff61f4d90c8c4b94900",
-      "partitionSha": "3af6010c9226820382c1210dfb57c039aaed0c44dd0bb54e36d6f15064925bcf"
+      "flatSha": "8750e4f59fa8c3a88c31f1fc5af1de9e1342c852359f2598d1cd070324b64e51",
+      "twinSha": "eebf0f8364d14862ed176de6af592f9f0d75b2f5287d95c3960e1fdebd102b3c",
+      "partitionSha": "a2ca561a9f2152e274b8b00a6d95df226fed96128c67ab819a65935e74b279bf"
     },
     {
       "dir": "arduino-02-tone-melody",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "38ab07f7212a75c6d04d16f24438ff8fefb438f452fe42bc9fd1958e5a4bdacf",
-      "twinSha": "7e4094633a395279b623ea3e79e80a448405ba4391e93c97d28984217d64b637",
-      "partitionSha": "138ed8f15f6f7ab464b74ecd8290c1901c23f5f6421a7352ecf0115fa1c0601c"
+      "flatSha": "ebc5212d445d751c9a140ee1cd43874cffe7fa5e64cbd2bc47962d99faee2f1e",
+      "twinSha": "ba909aa9726bead4b70f8441f952b0e81ebf16660380f54eeaa2c1011a91dba1",
+      "partitionSha": "c9f9c7daefc10691988c8c4f36dcccd65bc42ab97a9154ed433221e7cb00bdc9"
     },
     {
       "dir": "arduino-02-tone-melody",
       "flat": "circuit-flat.stc12c5a60s2.json",
       "twin": "circuit.stc12c5a60s2.json",
-      "flatSha": "5449d04c89b222931ef7edf71b73981858b8d34f6513b329908d199ad34aac4c",
-      "twinSha": "f67361857946ac45b108b9047e77fc64b2d7b24d143385b45a5567a48f6f2ee1",
-      "partitionSha": "7e471ef18fdb97fd05b9647d2691aac5f6d0403c957b4e03096713cb3bdd88f4"
+      "flatSha": "0211815ba9e4eeae2d0542b7149fd528b3666e62cc7778d73bfd20de16da1159",
+      "twinSha": "4a87c08fd86da6c0ced475a3e20ce518df7e561e0d2f10b1153063423234fbfe",
+      "partitionSha": "11fb9346bc724b73a616abf5217fa6baa7343f55dc59f2563afea0aa7a21cb14"
     },
     {
       "dir": "arduino-02-tone-melody",
       "flat": "circuit-flat.stc15f2k60s2.json",
       "twin": "circuit.stc15f2k60s2.json",
-      "flatSha": "c145fa308f26a7f18d578474185722b140b2af1efc53f18552cdbfaa5804c77c",
-      "twinSha": "07f8fb5355b593f9236196be6cdeecc4eaa79b9ed6bfe8db2a9d918c9fa9e3aa",
-      "partitionSha": "7e471ef18fdb97fd05b9647d2691aac5f6d0403c957b4e03096713cb3bdd88f4"
+      "flatSha": "fc96b446d272aa9fd24e9363a93e0507491ae0631c3f7e28fcd01c0d9879266a",
+      "twinSha": "581d89f6894e313156ba0111a45699b50148fbb6e6d4b443275cd02af44b3756",
+      "partitionSha": "11fb9346bc724b73a616abf5217fa6baa7343f55dc59f2563afea0aa7a21cb14"
     },
     {
       "dir": "arduino-02-tone-melody",
       "flat": "circuit-flat.stc89c52rc.json",
       "twin": "circuit.stc89c52rc.json",
-      "flatSha": "5449d04c89b222931ef7edf71b73981858b8d34f6513b329908d199ad34aac4c",
-      "twinSha": "f67361857946ac45b108b9047e77fc64b2d7b24d143385b45a5567a48f6f2ee1",
-      "partitionSha": "7e471ef18fdb97fd05b9647d2691aac5f6d0403c957b4e03096713cb3bdd88f4"
+      "flatSha": "0211815ba9e4eeae2d0542b7149fd528b3666e62cc7778d73bfd20de16da1159",
+      "twinSha": "4a87c08fd86da6c0ced475a3e20ce518df7e561e0d2f10b1153063423234fbfe",
+      "partitionSha": "11fb9346bc724b73a616abf5217fa6baa7343f55dc59f2563afea0aa7a21cb14"
     },
     {
       "dir": "arduino-02-tone-multiple",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "b1aaaff4f4c877c097be70b96abd4a5bdd41dc9e1ed5a70d27c66b4a34db5863",
-      "twinSha": "30510a83f794c81a1a5c3636bca1b5fda7331bc803131e3801567ba457955bb4",
-      "partitionSha": "1752ea677cfca254994240cd5372e6e3669ef56b43012db56bd5d3418596a781"
+      "flatSha": "18e49110050125b89341481377a97592c5c9ccc7fd5071c5225c3b929b2ba4b3",
+      "twinSha": "11b40f1b0e778af8ba48113b99dcbbd8fe68f55669b60b5b95a2d4a54d0cf522",
+      "partitionSha": "52d13347a0a12a4689dc7659c7d4b61b082f9d7c934c662a3b4583ec21e92d28"
     },
     {
       "dir": "arduino-02-tone-multiple",
       "flat": "circuit-flat.stc12c5a60s2.json",
       "twin": "circuit.stc12c5a60s2.json",
-      "flatSha": "726fdf54f428691fd563ad25ae6e42314a1389c9c3b51e5cc168a21f9a16b9f8",
-      "twinSha": "3687a7a3ec4f29e7b943631d20d893c2bcf981b90f53cae1f10bef89013013d8",
-      "partitionSha": "96bfa70ef8d91fd10ae411437ad08e283e89c30814b54b4d67336301e12d43a3"
+      "flatSha": "7f5551575914d346b82ca82794ed1978218fb218cc01f2566ff159072f4c26cf",
+      "twinSha": "c6e952bd839facf17dab11ea8d3699deceeeb8fd7910c68913f1ca1e740ea5bd",
+      "partitionSha": "37b7d3db72740053466be3c0d0b6e7afe9b8ae6136334d646da65ae05015c107"
     },
     {
       "dir": "arduino-02-tone-multiple",
       "flat": "circuit-flat.stc15f2k60s2.json",
       "twin": "circuit.stc15f2k60s2.json",
-      "flatSha": "e0b4cb3500b50ab00c834a75b9d453113722351416b7db0d2bc07dcab1c535cf",
-      "twinSha": "696826075a7e2d02b9309f84642e43e295c047413678ef9e3c5180a4a160a40e",
-      "partitionSha": "96bfa70ef8d91fd10ae411437ad08e283e89c30814b54b4d67336301e12d43a3"
+      "flatSha": "8427f18910abd68067e10dd2baa8709f0e3d0eae822f49d7f7167995722e5a8c",
+      "twinSha": "83922ebb7900e9fc6933d8bdd43fb9c52ef8dd36776a001d091f21794c76fb95",
+      "partitionSha": "37b7d3db72740053466be3c0d0b6e7afe9b8ae6136334d646da65ae05015c107"
     },
     {
       "dir": "arduino-02-tone-multiple",
       "flat": "circuit-flat.stc89c52rc.json",
       "twin": "circuit.stc89c52rc.json",
-      "flatSha": "726fdf54f428691fd563ad25ae6e42314a1389c9c3b51e5cc168a21f9a16b9f8",
-      "twinSha": "3687a7a3ec4f29e7b943631d20d893c2bcf981b90f53cae1f10bef89013013d8",
-      "partitionSha": "96bfa70ef8d91fd10ae411437ad08e283e89c30814b54b4d67336301e12d43a3"
+      "flatSha": "7f5551575914d346b82ca82794ed1978218fb218cc01f2566ff159072f4c26cf",
+      "twinSha": "c6e952bd839facf17dab11ea8d3699deceeeb8fd7910c68913f1ca1e740ea5bd",
+      "partitionSha": "37b7d3db72740053466be3c0d0b6e7afe9b8ae6136334d646da65ae05015c107"
     },
     {
       "dir": "arduino-02-tone-pitch-follower",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "8d60330f8ffd6a6e79c98daaf4d89740f8cc3f41e862271b855c94dea10c2d81",
-      "twinSha": "dcf30b202fdc933c8d12c42f4ce3b950c8196902682072a72c7f303f59e3a421",
-      "partitionSha": "dc552da827d520d2f0336f82a68554b1fca4c640639834317672d11de83814b3"
+      "flatSha": "6c22a0ccd0a0fd3e9824725e540c5405928fe880ba424c1cbb2be142f466c3f7",
+      "twinSha": "08c79c88e01ed6adc030bf10166d2d646028191a5b19c407808852805ca725a5",
+      "partitionSha": "8b9688af0f580b9c7f9c498c4710aad5ec98d2060dd28cde3927594fd0fc8b3e"
     },
     {
       "dir": "arduino-03-analog-in-out-serial",
@@ -6114,57 +6114,57 @@
       "dir": "arduino-sk-p06-light-theremin",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "fa4a4ecad79c4e3f9e6ec0d89ad1016b5977f5ed6e3c6b4d8c55ff206a61ee64",
-      "twinSha": "80ba4dfc5f2e66df17e9923f553c4886573ab27f96686384552d955362e3b9c7",
-      "partitionSha": "dfdf9408b870a4212c1c1dc2973d47f371f4b73da6e8c1b804b29c6c41af08f1"
+      "flatSha": "d582ba2592dfc8b31a31aeb3dd0761c1971d7a3ebd70992aa048f6e7488555fa",
+      "twinSha": "f68b37fb5c9a5db7758bc2074a95b6de76cc4e961c5a958aa964aa58d32f7ccb",
+      "partitionSha": "fee78d793425f070a149197d09c1a6045db572e9f054a2c027d0eb6d4aec755b"
     },
     {
       "dir": "arduino-sk-p06-light-theremin",
       "flat": "circuit-flat.stc12c5a60s2.json",
       "twin": "circuit.stc12c5a60s2.json",
-      "flatSha": "9348c205abe3e9880d3c49d3b9b757147f3ff4f4933fc0194ed3e7a1c617ae99",
-      "twinSha": "c842534e4f9ae5d317ba60614403f4932467adc241fdcb1718f8280dd4792dca",
-      "partitionSha": "63bd0261f5451de48e7b69b8d0b0cde556b55d6c66a162e32559c08b68f591d3"
+      "flatSha": "18586c571a5f6335c96ca0403fcdaa195898d8ed27c7a3d2ca82e13cf5586a0d",
+      "twinSha": "0febac2bbec7cfe93a9e934477e7146a38b9860bdb4665d8d58dada7881da2f5",
+      "partitionSha": "e99c917702a1f76c67f09c9123acd8bfef9e9ffef4179d7c00e665915561e6a6"
     },
     {
       "dir": "arduino-sk-p06-light-theremin",
       "flat": "circuit-flat.stc15f2k60s2.json",
       "twin": "circuit.stc15f2k60s2.json",
-      "flatSha": "2694c3e3227a377a11d9a4261fac2bb88ed28761f074ecf7884b9e03d6d84c54",
-      "twinSha": "3238e8b595d7cd3c86fc2c843b887119c349e2baa667afe811aa54a94f0c8263",
-      "partitionSha": "84fb23b6996b45374d1c85f7eb0b6e486806f272334c06b20bb8e5e1ac3620b4"
+      "flatSha": "e988c55b73b886618c3364ec523ca5fedc8f83c2f907b10729f7324169ff6ffb",
+      "twinSha": "4a1518fb4adbc2a56666b1c6073ac2e422547cc49ed8a3f6b12ffce667e34a85",
+      "partitionSha": "ee2a8b0dda0a754449fd63139c707ee57a1e3a405eb313270ce21fffe69af5f6"
     },
     {
       "dir": "arduino-sk-p07-keyboard",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "9750aaecff449a0a692fe356810741f730386b60559145a55482fe32fd4d367e",
-      "twinSha": "795ce0e1a4d274dba8d293565a718ace474b34c814c68e12610da5ad1820cb3a",
-      "partitionSha": "b224f3e5548aa5dbc59b40bbadaabea302be0cdaac24fa9f3e3e3abea3ec05fb"
+      "flatSha": "1a413b112942bf15db23893c8072added11df9d7a1a3663b0a6724b8bb0694f2",
+      "twinSha": "519862dd8badfeca8abb38d02e5936ddae97221e26a9609cb58fa3cc1d73a973",
+      "partitionSha": "2ce63b1136acb6d032ce3d15caf99d8e4140683dfe4d25230c08d5fb20faa8b3"
     },
     {
       "dir": "arduino-sk-p07-keyboard",
       "flat": "circuit-flat.stc12c5a60s2.json",
       "twin": "circuit.stc12c5a60s2.json",
-      "flatSha": "8b618a9a1bef41f21d1243004d4d067055a67ded485e955abb9f75c5c31cbc4c",
-      "twinSha": "879728b713ed54d9fb30ba35d00b124334cde36f69d5b1cfba6c51c5c636710d",
-      "partitionSha": "73746cae8705aad1f3c73a7d587b394a9be431808dc9bdd54440456bf4a6397c"
+      "flatSha": "c1b51ff19efacf5e149a15ae0982c5c41b6637a5cb26a7ccaf97c4181518be4a",
+      "twinSha": "17243437adb64a5c82da6c47104deadcddf421fcaedda69c6b19d29503a2616e",
+      "partitionSha": "30c6630f3d65ea069a91b68cc5206d75ead9175fb1ba40fc10049f5284271262"
     },
     {
       "dir": "arduino-sk-p07-keyboard",
       "flat": "circuit-flat.stc15f2k60s2.json",
       "twin": "circuit.stc15f2k60s2.json",
-      "flatSha": "184c153ac6d368d9ceb60b6fd366c6297adb9b9346e7b9fcf1f27da1b77d6b2d",
-      "twinSha": "d9ad2eec536bba08f60e07924db6823e579d2e09ad91b51b6daef01118bab43d",
-      "partitionSha": "73746cae8705aad1f3c73a7d587b394a9be431808dc9bdd54440456bf4a6397c"
+      "flatSha": "06c1c5629701b9e28b53587279ba3dc9284a32ff3878171acf86cfc8db2dc3da",
+      "twinSha": "c1288fdd6b57e8d3a407a547787283f4f75dde51c661fbe41c11a8da135c3cdd",
+      "partitionSha": "30c6630f3d65ea069a91b68cc5206d75ead9175fb1ba40fc10049f5284271262"
     },
     {
       "dir": "arduino-sk-p07-keyboard",
       "flat": "circuit-flat.stc89c52rc.json",
       "twin": "circuit.stc89c52rc.json",
-      "flatSha": "8b618a9a1bef41f21d1243004d4d067055a67ded485e955abb9f75c5c31cbc4c",
-      "twinSha": "879728b713ed54d9fb30ba35d00b124334cde36f69d5b1cfba6c51c5c636710d",
-      "partitionSha": "73746cae8705aad1f3c73a7d587b394a9be431808dc9bdd54440456bf4a6397c"
+      "flatSha": "c1b51ff19efacf5e149a15ae0982c5c41b6637a5cb26a7ccaf97c4181518be4a",
+      "twinSha": "17243437adb64a5c82da6c47104deadcddf421fcaedda69c6b19d29503a2616e",
+      "partitionSha": "30c6630f3d65ea069a91b68cc5206d75ead9175fb1ba40fc10049f5284271262"
     },
     {
       "dir": "arduino-sk-p08-hourglass",

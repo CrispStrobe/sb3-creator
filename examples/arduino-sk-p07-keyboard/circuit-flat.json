@@ -54,6 +54,7 @@
       "id": "BTN_btn1",
       "kind": "button",
       "params": {},
+      "declName": "btn1",
       "terminals": [
         "a",
         "b"
@@ -78,6 +79,7 @@
       "id": "BTN_btn2",
       "kind": "button",
       "params": {},
+      "declName": "btn2",
       "terminals": [
         "a",
         "b"
@@ -102,6 +104,7 @@
       "id": "BTN_btn3",
       "kind": "button",
       "params": {},
+      "declName": "btn3",
       "terminals": [
         "a",
         "b"
@@ -126,6 +129,7 @@
       "id": "BTN_btn4",
       "kind": "button",
       "params": {},
+      "declName": "btn4",
       "terminals": [
         "a",
         "b"
@@ -135,14 +139,29 @@
     },
     {
       "id": "BUZZ_speaker",
-      "kind": "buzzer",
+      "kind": "speaker",
       "params": {},
+      "declName": "speaker",
       "terminals": [
         "a",
         "b"
       ],
       "x": 400,
       "y": 255
+    },
+    {
+      "id": "R_SER_BUZZ_speaker",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 400,
+      "y": 315,
+      "rotation": 0
     }
   ],
   "wires": [
@@ -226,8 +245,8 @@
         "terminal": "a"
       },
       "to": {
-        "part": "MCU",
-        "terminal": "d8"
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "b"
       }
     },
     {
@@ -384,6 +403,18 @@
       "to": {
         "part": "VCC",
         "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_20",
+      "netId": "net-lgc-5",
+      "from": {
+        "part": "MCU",
+        "terminal": "d8"
+      },
+      "to": {
+        "part": "R_SER_BUZZ_speaker",
+        "terminal": "a"
       }
     }
   ],

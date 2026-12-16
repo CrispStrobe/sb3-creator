@@ -5,67 +5,72 @@
       "id": "board",
       "kind": "mcu",
       "params": {},
-      "rotation": 0,
       "terminals": [
         "VCC",
         "GND",
-        "P1.3",
         "P1.4",
+        "P1.3",
         "P1.0"
       ],
-      "x": 80,
-      "y": -60
+      "x": 64,
+      "y": 349,
+      "rotation": 0
     },
     {
       "id": "pot1",
       "kind": "potentiometer",
-      "declName": "sensor1",
       "params": {
         "ohms": 10000
       },
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a20",
-          "wiper": "a22",
-          "b": "a24"
-        }
-      },
-      "x": 302,
+      "declName": "sensor1",
+      "terminals": [
+        "a",
+        "wiper",
+        "b"
+      ],
+      "x": 428,
       "y": 255
     },
     {
       "id": "pot2",
       "kind": "potentiometer",
-      "declName": "sensor2",
       "params": {
         "ohms": 10000
       },
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a26",
-          "wiper": "a28",
-          "b": "a30"
-        }
-      },
-      "x": 386,
+      "declName": "sensor2",
+      "terminals": [
+        "a",
+        "wiper",
+        "b"
+      ],
+      "x": 568,
       "y": 255
     },
     {
       "id": "buz",
-      "kind": "buzzer",
-      "declName": "speaker",
+      "kind": "speaker",
       "params": {},
-      "seat": {
-        "boardId": "bb1",
-        "leadMap": {
-          "a": "a32",
-          "b": "a34"
-        }
-      },
-      "x": 470,
+      "declName": "speaker",
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 764,
       "y": 255
+    },
+    {
+      "id": "R_SER_buz",
+      "kind": "resistor",
+      "params": {
+        "ohms": 220
+      },
+      "terminals": [
+        "a",
+        "b"
+      ],
+      "x": 680,
+      "y": 255,
+      "rotation": 0
     },
     {
       "id": "vcc1",
@@ -73,21 +78,39 @@
       "params": {
         "volts": 5
       },
-      "x": 80,
-      "y": 60
+      "terminals": [
+        "vcc"
+      ],
+      "x": 58,
+      "y": 115
     },
     {
       "id": "gnd1",
       "kind": "gnd",
       "params": {},
-      "x": 220,
-      "y": 60
+      "terminals": [
+        "gnd"
+      ],
+      "x": 134,
+      "y": 115
     }
   ],
   "wires": [
     {
       "id": "w_flat_0",
-      "netId": "bb1:n-col-t22",
+      "netId": "bb1:n-col-b3",
+      "from": {
+        "part": "board",
+        "terminal": "P1.0"
+      },
+      "to": {
+        "part": "R_SER_buz",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_1",
+      "netId": "bb1:n-col-b6",
       "from": {
         "part": "board",
         "terminal": "P1.3"
@@ -98,8 +121,8 @@
       }
     },
     {
-      "id": "w_flat_1",
-      "netId": "bb1:n-col-t28",
+      "id": "w_flat_2",
+      "netId": "bb1:n-col-b7",
       "from": {
         "part": "board",
         "terminal": "P1.4"
@@ -110,20 +133,20 @@
       }
     },
     {
-      "id": "w_flat_2",
-      "netId": "bb1:n-col-t32",
+      "id": "w_flat_3",
+      "netId": "bb1:n-col-t51",
       "from": {
-        "part": "board",
-        "terminal": "P1.0"
-      },
-      "to": {
         "part": "buz",
         "terminal": "a"
+      },
+      "to": {
+        "part": "R_SER_buz",
+        "terminal": "b"
       }
     },
     {
-      "id": "w_flat_3",
-      "netId": "bb1:n-col-t34",
+      "id": "w_flat_4",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -134,8 +157,8 @@
       }
     },
     {
-      "id": "w_flat_4",
-      "netId": "bb1:n-col-t34",
+      "id": "w_flat_5",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -146,8 +169,8 @@
       }
     },
     {
-      "id": "w_flat_5",
-      "netId": "bb1:n-col-t34",
+      "id": "w_flat_6",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -158,8 +181,8 @@
       }
     },
     {
-      "id": "w_flat_6",
-      "netId": "bb1:n-col-t34",
+      "id": "w_flat_7",
+      "netId": "bb1:rail-b-",
       "from": {
         "part": "board",
         "terminal": "GND"
@@ -167,18 +190,6 @@
       "to": {
         "part": "pot2",
         "terminal": "b"
-      }
-    },
-    {
-      "id": "w_flat_7",
-      "netId": "bb1:rail-t+",
-      "from": {
-        "part": "board",
-        "terminal": "VCC"
-      },
-      "to": {
-        "part": "pot1",
-        "terminal": "a"
       }
     },
     {
@@ -189,12 +200,24 @@
         "terminal": "VCC"
       },
       "to": {
-        "part": "pot2",
+        "part": "pot1",
         "terminal": "a"
       }
     },
     {
       "id": "w_flat_9",
+      "netId": "bb1:rail-t+",
+      "from": {
+        "part": "board",
+        "terminal": "VCC"
+      },
+      "to": {
+        "part": "pot2",
+        "terminal": "a"
+      }
+    },
+    {
+      "id": "w_flat_10",
       "netId": "bb1:rail-t+",
       "from": {
         "part": "board",
@@ -207,5 +230,5 @@
     }
   ],
   "holeWires": [],
-  "generated": "benchFor+authored"
+  "generated": "benchFor+authored+seat"
 }
