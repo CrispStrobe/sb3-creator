@@ -19,11 +19,14 @@ assert.deepEqual(mapLines, [
     'MAP ROM $0000-$7FFF',
 ], `memory map does not match PainfulDiodes:\n  got: ${mapLines.join(', ')}`);
 
-// The OUT latch and the IN buffer share port 0 by direction.
-assert.deepEqual(result.ports, [
+// The OUT latch and the IN buffer share port 0 by direction. The extractor
+// also carries each device's complete 256-bit select mask for runtime dispatch.
+assert.deepEqual(result.ports.map(({kind, name, at}) => ({kind, name, at})), [
     { kind: 'latch', name: 'latch1', at: 0 },
     { kind: 'buffer', name: 'in1', at: 0 },
 ], 'port 0 must write the latch and read the buffer');
+assert.ok(result.ports.every((p) => p.selectMask === 'f'.repeat(64)),
+    'both port-0 devices answer every A0..A7 alias');
 
 console.log('z80-pd-bench: memory map and port 0 — PASS');
 console.log('  lines:', result.lines);
