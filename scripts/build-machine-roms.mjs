@@ -345,12 +345,91 @@ const Z80_TEXT_TERMINAL = asm(0, (a) => {
     a.b(0x76);                           // HALT
 });
 
+
+/* ── W65C02 music workstation: AY tone A keyboard + TMS9918 note glyph.
+ * Port map: AY select/write $4000/$4001, TMS9918 data/control $6000/$6001,
+ * W65C22 VIA $7000..$700F. VIA port A bits 0-3 scan four active-low keys;
+ * port B reports $55 at rest or $10|key while held. The VDP shows the
+ * 13-pixel note glyph; AY tone A retunes to the held key's period.
+ */
+const MUSIC_WORKSTATION = asm(0x8000, (a) => {
+    const lda = (v) => a.b(0xA9, v);
+    const sta = (addr) => a.b(0x8D, addr & 0xff, addr >> 8);
+    const ldaAbs = (addr) => a.b(0xAD, addr & 0xff, addr >> 8);
+    const ldx = (v) => a.b(0xA2, v);
+    const cmpImm = (v) => a.b(0xC9, v);
+    const andImm = (v) => a.b(0x29, v);
+    const oraImm = (v) => a.b(0x09, v);
+    const tax = () => a.b(0xAA);
+    const txa = () => a.b(0x8A);
+    const staZp = (z) => a.b(0x85, z);
+    const ldaZp = (z) => a.b(0xA5, z);
+    const ay = (reg, val) => { lda(reg); sta(0x4000); lda(val); sta(0x4001); };
+
+    // VIA: port B output with reset marker $55, port A input (keys).
+    lda(0xff); sta(0x7002);
+    lda(0x55); sta(0x7000);
+    lda(0x00); sta(0x7003);
+    // AY: tone A enabled, silent until a key is pressed.
+    ay(1, 0); ay(7, 0x3e); ay(8, 0); ay(0, 71);
+
+    // TMS9918 text mode + 13-pixel note glyph in character 1.
+    for (const [reg, val] of [[1, 0xd0], [2, 0x00], [4, 0x01], [7, 0xf1]]) {
+        lda(val); sta(0x6001);
+        lda(0x80 | reg); sta(0x6001);
+    }
+    lda(0x00); sta(0x6001);
+    lda(0x40); sta(0x6001);
+    lda(0x01); sta(0x6000);
+    lda(0x08); sta(0x6001);
+    lda(0x48); sta(0x6001);
+    for (const b of [0x10, 0x18, 0x14, 0x10, 0x10, 0x70, 0x70, 0x00]) {
+        lda(b); sta(0x6000);
+    }
+
+    // $00 = last key ($FF = none), $01 = scratch period.
+    lda(0xff); staZp(0x00);
+    a.label('loop');
+    ldaAbs(0x7001); andImm(0x08); a.rel(0xf0, 'key3');
+    ldaAbs(0x7001); andImm(0x04); a.rel(0xf0, 'key2');
+    ldaAbs(0x7001); andImm(0x02); a.rel(0xf0, 'key1');
+    ldaAbs(0x7001); andImm(0x01); a.rel(0xf0, 'key0');
+    a.abs(0x4c, 'release');
+    a.label('key3'); ldx(3); a.abs(0x4c, 'found');
+    a.label('key2'); ldx(2); a.abs(0x4c, 'found');
+    a.label('key1'); ldx(1); a.abs(0x4c, 'found');
+    a.label('key0'); ldx(0);
+    a.label('found');
+    txa();
+    a.b(0xc5, 0x00);                      // CMP $00 (still held?)
+    a.rel(0xf0, 'loop');
+    staZp(0x00);
+    txa(); oraImm(0x10); sta(0x7000);     // VIA B = $10 | key
+    txa();
+    a.abs(0xbd, 'periods');               // LDA periods,X
+    staZp(0x01);
+    lda(0); sta(0x4000); ldaZp(0x01); sta(0x4001);
+    lda(8); sta(0x4000); lda(15); sta(0x4001);
+    a.abs(0x4c, 'loop');
+
+    a.label('release');
+    ldaZp(0x00); cmpImm(0xff); a.rel(0xf0, 'loop');
+    lda(0xff); staZp(0x00);
+    lda(0x55); sta(0x7000);
+    lda(8); sta(0x4000); lda(0); sta(0x4001);
+    a.abs(0x4c, 'loop');
+
+    a.label('periods');
+    a.b(71, 60, 55, 48);
+});
+
 export const IMAGES = [
     { example: 'i8086-blink', file: 'rom.bin', bytes: i8086BlinkRom },
     { example: 'eater6502-blink', file: 'rom.bin', bytes: () => eaterRom(EATER_BLINK) },
     { example: 'eater6502-vdp-hello', file: 'rom.bin', bytes: () => eaterRom(VDP_HELLO) },
     { example: 'z80-pd-bench', file: 'rom.bin', bytes: () => z80Rom(Z80_PD_WALK) },
     { example: 'z80-text-terminal', file: 'rom.bin', bytes: () => z80Rom(Z80_TEXT_TERMINAL) },
+    { example: 'w65c02-music-workstation', file: 'rom.bin', bytes: () => eaterRom(MUSIC_WORKSTATION) },
     { example: 'eater6502-bench', file: 'rom.bin', bytes: () => eaterRom(EATER_IRQ, EATER_IRQ_RESET,
         {irqAddr: EATER_IRQ_ISR, at: {[EATER_IRQ_ISR]: EATER_IRQ_HANDLER}}) },
 ];

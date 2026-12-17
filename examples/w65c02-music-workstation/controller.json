@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "mode": "play",
+  "widgets": [
+    {
+      "name": "TMS9918 Screen",
+      "type": "simplevga",
+      "config": {
+        "width": 256,
+        "height": 192
+      },
+      "layout": {
+        "x": 8,
+        "y": 8,
+        "w": 384,
+        "h": 288
+      },
+      "binding": {
+        "target": "part",
+        "partId": "vdp1"
+      }
+    },
+    {
+      "name": "music_hint",
+      "type": "text",
+      "config": {
+        "text": "W65C02 music workstation\nAY: $4000/$4001  VDP: $6000/$6001  VIA: $7000\nClick screen, hold Arrow/WASD: key 0-3 plays AY tone A",
+        "fontSize": 12
+      },
+      "layout": {
+        "x": 400,
+        "y": 8,
+        "w": 260,
+        "h": 92,
+        "hideLabel": true,
+        "borderless": true
+      }
+    }
+  ]
+}

@@ -18029,5 +18029,24 @@
    "controller": "z80-text-terminal/controller.json"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "w65c02-music-workstation",
+  "title": {
+   "en": "W65C02 Music Workstation",
+   "de": "W65C02-Musik-Arbeitsplatz"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "program": "w65c02-music-workstation/program.bw",
+   "circuit": "w65c02-music-workstation/circuit.json",
+   "intro": "w65c02-music-workstation/intro.md",
+   "introDE": "w65c02-music-workstation/intro.de.md",
+   "expected": "w65c02-music-workstation/EXPECTED.md",
+   "rom": "w65c02-music-workstation/rom.bin",
+   "controller": "w65c02-music-workstation/controller.json"
+  },
+  "kind": "circuit"
  }
 ]

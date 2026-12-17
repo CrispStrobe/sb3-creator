@@ -405,6 +405,55 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.equal(m.chips.crtc1.videoFrame().width, 320);
     });
 
+    test('w65c02-music-workstation boots to VIA $55, 13-pixel note and keyed AY tones', async () => {
+        const e = entryFor('w65c02-music-workstation');
+        assert.ok(e, 'w65c02-music-workstation is not in the catalog');
+        assert.equal(e.files.rom, 'w65c02-music-workstation/rom.bin');
+        assert.equal(e.files.controller, 'w65c02-music-workstation/controller.json');
+        const { extract6502Machine } = await import(join(BOARD, 'src', 'm6502-extract.js'));
+        const { M6502Machine } = await import(join(BOARD, 'src', 'm6502-machine.js'));
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        for (const part of circuit.parts.filter(p => !['breadboard', 'vcc', 'gnd'].includes(p.kind))) {
+            assert.ok(part.seat, `${part.id} belongs on a breadboard`);
+        }
+        const r = extract6502Machine(circuit);
+        assert.ok(r.ok, r.reasons.join('; '));
+        assert.deepEqual(r.regions, [
+            { kind: 'ram', start: 0x0000, end: 0x3fff },
+            { kind: 'rom', start: 0x8000, end: 0xffff },
+        ]);
+        assert.deepEqual(r.chips.map((c) => [c.kind, c.name, c.at]), [
+            ['vdp', 'vdp1', 0x6000],
+            ['via', 'via1', 0x7000],
+            ['psg8912', 'psg1', 0x4000],
+        ]);
+        const m = new M6502Machine({ clockHz: 1_000_000, regions: r.regions, chips: r.chips }, {});
+        m.loadRom(new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom))), 0x8000);
+        m.cpu.reset();
+        for (let i = 0; i < 3000; i++) m.step();
+        assert.equal(m.chips.via1._pbOut(), 0x55, 'resting VIA port B marker');
+        const frame = m.chips.vdp1.renderFrame();
+        assert.equal(frame.mode, 'text');
+        let lit = 0;
+        for (const v of frame.indices) if (v === 15) lit++;
+        assert.equal(lit, 13, 'one 13-pixel note glyph');
+        assert.equal(m.audioTone()[0].on, false, 'silent until a key is held');
+
+        m.setButtons(1);                      // key 0 (PA0 low)
+        for (let i = 0; i < 800; i++) m.step();
+        assert.equal(m.chips.via1._pbOut(), 0x10);
+        assert.equal(m.audioTone()[0].hz, 440);
+        assert.equal(m.audioTone()[0].on, true);
+        m.setButtons(4);                      // key 2 wins over held key 0
+        for (let i = 0; i < 800; i++) m.step();
+        assert.equal(m.chips.via1._pbOut(), 0x12);
+        assert.equal(m.audioTone()[0].hz, 568);
+        m.setButtons(0);                      // release -> marker back and silent
+        for (let i = 0; i < 800; i++) m.step();
+        assert.equal(m.chips.via1._pbOut(), 0x55);
+        assert.equal(m.audioTone()[0].on, false);
+    });
+
     // ---- eater6502-bench: the interrupt bench (D37) ------------------------
     // machines-interrupts-performance asks for latency, jitter and foreground
     // impact. Its bench was z80-bench, which ships no program; and measured
