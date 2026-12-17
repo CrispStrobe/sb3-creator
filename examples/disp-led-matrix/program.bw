@@ -24,7 +24,16 @@ STAGE:
   WHEN flag clicked:
     set clk to 0
     set cs to 1
-    # Register 12, value 1, wakes the chip.
+    # Disable display test and digit decoding. Scan all eight rows.
+    set command to 3840
+    write_command
+    set command to 2304
+    write_command
+    set command to 2823
+    write_command
+    # Use brightness 7, then leave shutdown.
+    set command to 2567
+    write_command
     set command to 3073
     write_command
     set column to 1
