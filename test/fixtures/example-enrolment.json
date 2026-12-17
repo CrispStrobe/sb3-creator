@@ -1,11 +1,11 @@
 {
   "note": "Which gates enrol which example, computed from scripts/lib/example-enrolment.mjs. A diff here is a change in COVERAGE — read it before regenerating.",
   "measuredOn": "2026-08-23",
-  "examples": 825,
+  "examples": 827,
   "gates": {
     "gallery": 746,
-    "example-kind-matches-content": 825,
-    "index-metadata-matches-disk": 825,
+    "example-kind-matches-content": 827,
+    "index-metadata-matches-disk": 827,
     "cp1-program": 56,
     "cardiac-program": 6,
     "retarget-gallery": 66,
@@ -15,7 +15,7 @@
     "assert-physics": 677,
     "debug-micropython": 10,
     "debug-trace-audit": 18,
-    "circuit-params-are-read": 790,
+    "circuit-params-are-read": 792,
     "program-reads-what-it-writes": 742,
     "vm-and-c-agree-on-arithmetic": 168,
     "documented-tables-are-derived": 4,
@@ -3220,6 +3220,16 @@
       "index-metadata-matches-disk"
     ],
     "pc114-alu-flags": [
+      "circuit-params-are-read",
+      "example-kind-matches-content",
+      "index-metadata-matches-disk"
+    ],
+    "pc116-call-and-return": [
+      "circuit-params-are-read",
+      "example-kind-matches-content",
+      "index-metadata-matches-disk"
+    ],
+    "pc115-the-stack": [
       "circuit-params-are-read",
       "example-kind-matches-content",
       "index-metadata-matches-disk"
