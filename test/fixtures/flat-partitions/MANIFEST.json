@@ -7450,9 +7450,9 @@
       "dir": "w65c02-music-workstation",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "a2066d21d90fe1a1c23b75b1052726159fd392208faf48be710259bd93290d41",
-      "twinSha": "21cf821f420659136fac90f912b2b5f02bedda77e01e2d49752fd149b8dd49d6",
-      "partitionSha": "219d47acc4fdd306a5b17a331e54a2c2a5cd6dfe481001420bc49b7ed359337b"
+      "flatSha": "6ffd0033533ad29fe0f74fe8301fee3d5dd892627298942c6f7f7c49c58840cb",
+      "twinSha": "6bcff30dde8dfb7259e7548f7d5e3158fd516a164a2f05060e968b0fd0ee9149",
+      "partitionSha": "9035715822bbf4ac09f88b0e76b5bbc616bd4a0f83219046d4e9d1ccc37ab9bf"
     },
     {
       "dir": "z80-bench",

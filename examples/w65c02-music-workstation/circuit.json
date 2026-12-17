@@ -1209,12 +1209,6 @@
    "toTerminal": "cs2b"
   },
   {
-   "from": "vcc1",
-   "fromTerminal": "vcc",
-   "to": "via1",
-   "toTerminal": "cs1"
-  },
-  {
    "from": "glue3",
    "fromTerminal": "2y",
    "to": "glue4",
@@ -1469,6 +1463,24 @@
    },
    "color": "black",
    "genPower": true
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "glue5",
+   "toTerminal": "4a"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "glue5",
+   "toTerminal": "4b"
+  },
+  {
+   "from": "glue5",
+   "fromTerminal": "4y",
+   "to": "via1",
+   "toTerminal": "cs1"
   }
  ],
  "holeWires": [

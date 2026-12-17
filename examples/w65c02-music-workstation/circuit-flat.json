@@ -1581,11 +1581,35 @@
       },
       "to": {
         "part": "glue5",
-        "terminal": "gnd"
+        "terminal": "4a"
       }
     },
     {
       "id": "w_flat_99",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "cpu1",
+        "terminal": "vss"
+      },
+      "to": {
+        "part": "glue5",
+        "terminal": "4b"
+      }
+    },
+    {
+      "id": "w_flat_100",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "cpu1",
+        "terminal": "vss"
+      },
+      "to": {
+        "part": "glue5",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_101",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "cpu1",
@@ -1597,7 +1621,7 @@
       }
     },
     {
-      "id": "w_flat_100",
+      "id": "w_flat_102",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "cpu1",
@@ -1609,7 +1633,7 @@
       }
     },
     {
-      "id": "w_flat_101",
+      "id": "w_flat_103",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "cpu1",
@@ -1618,30 +1642,6 @@
       "to": {
         "part": "ram1",
         "terminal": "gnd"
-      }
-    },
-    {
-      "id": "w_flat_102",
-      "netId": "bb1:rail-b-",
-      "from": {
-        "part": "cpu1",
-        "terminal": "vss"
-      },
-      "to": {
-        "part": "rom1",
-        "terminal": "gnd"
-      }
-    },
-    {
-      "id": "w_flat_103",
-      "netId": "bb1:rail-b-",
-      "from": {
-        "part": "cpu1",
-        "terminal": "vss"
-      },
-      "to": {
-        "part": "rom1",
-        "terminal": "oeb"
       }
     },
     {
@@ -1653,11 +1653,35 @@
       },
       "to": {
         "part": "rom1",
-        "terminal": "web"
+        "terminal": "gnd"
       }
     },
     {
       "id": "w_flat_105",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "cpu1",
+        "terminal": "vss"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "oeb"
+      }
+    },
+    {
+      "id": "w_flat_106",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "cpu1",
+        "terminal": "vss"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "web"
+      }
+    },
+    {
+      "id": "w_flat_107",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "cpu1",
@@ -1669,7 +1693,7 @@
       }
     },
     {
-      "id": "w_flat_106",
+      "id": "w_flat_108",
       "netId": "bb1:rail-b-",
       "from": {
         "part": "cpu1",
@@ -1681,30 +1705,6 @@
       }
     },
     {
-      "id": "w_flat_107",
-      "netId": "bb1:rail-b+",
-      "from": {
-        "part": "cpu1",
-        "terminal": "vdd"
-      },
-      "to": {
-        "part": "glue1",
-        "terminal": "vcc"
-      }
-    },
-    {
-      "id": "w_flat_108",
-      "netId": "bb1:rail-b+",
-      "from": {
-        "part": "cpu1",
-        "terminal": "vdd"
-      },
-      "to": {
-        "part": "glue2",
-        "terminal": "vcc"
-      }
-    },
-    {
       "id": "w_flat_109",
       "netId": "bb1:rail-b+",
       "from": {
@@ -1712,7 +1712,7 @@
         "terminal": "vdd"
       },
       "to": {
-        "part": "glue3",
+        "part": "glue1",
         "terminal": "vcc"
       }
     },
@@ -1724,7 +1724,7 @@
         "terminal": "vdd"
       },
       "to": {
-        "part": "glue4",
+        "part": "glue2",
         "terminal": "vcc"
       }
     },
@@ -1736,7 +1736,7 @@
         "terminal": "vdd"
       },
       "to": {
-        "part": "glue5",
+        "part": "glue3",
         "terminal": "vcc"
       }
     },
@@ -1748,7 +1748,7 @@
         "terminal": "vdd"
       },
       "to": {
-        "part": "psg1",
+        "part": "glue4",
         "terminal": "vcc"
       }
     },
@@ -1760,8 +1760,8 @@
         "terminal": "vdd"
       },
       "to": {
-        "part": "ram1",
-        "terminal": "vcc"
+        "part": "glue5",
+        "terminal": "4y"
       }
     },
     {
@@ -1772,7 +1772,7 @@
         "terminal": "vdd"
       },
       "to": {
-        "part": "rom1",
+        "part": "glue5",
         "terminal": "vcc"
       }
     },
@@ -1784,7 +1784,7 @@
         "terminal": "vdd"
       },
       "to": {
-        "part": "vcc1",
+        "part": "psg1",
         "terminal": "vcc"
       }
     },
@@ -1796,12 +1796,48 @@
         "terminal": "vdd"
       },
       "to": {
+        "part": "ram1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_117",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "cpu1",
+        "terminal": "vdd"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_118",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "cpu1",
+        "terminal": "vdd"
+      },
+      "to": {
+        "part": "vcc1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_119",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "cpu1",
+        "terminal": "vdd"
+      },
+      "to": {
         "part": "vdp1",
         "terminal": "vdd"
       }
     },
     {
-      "id": "w_flat_117",
+      "id": "w_flat_120",
       "netId": "bb1:rail-b+",
       "from": {
         "part": "cpu1",
@@ -1813,7 +1849,7 @@
       }
     },
     {
-      "id": "w_flat_118",
+      "id": "w_flat_121",
       "netId": "bb1:rail-b+",
       "from": {
         "part": "cpu1",
@@ -1825,7 +1861,7 @@
       }
     },
     {
-      "id": "w_flat_119",
+      "id": "w_flat_122",
       "netId": "bb2:n-col-t20",
       "from": {
         "part": "glue3",
@@ -1837,7 +1873,7 @@
       }
     },
     {
-      "id": "w_flat_120",
+      "id": "w_flat_123",
       "netId": "bb2:n-col-t35",
       "from": {
         "part": "glue1",
@@ -1849,7 +1885,7 @@
       }
     },
     {
-      "id": "w_flat_121",
+      "id": "w_flat_124",
       "netId": "bb2:n-col-t53",
       "from": {
         "part": "glue1",
@@ -1861,7 +1897,7 @@
       }
     },
     {
-      "id": "w_flat_122",
+      "id": "w_flat_125",
       "netId": "bb2:n-col-t53",
       "from": {
         "part": "glue1",
@@ -1873,7 +1909,7 @@
       }
     },
     {
-      "id": "w_flat_123",
+      "id": "w_flat_126",
       "netId": "bb2:n-col-t53",
       "from": {
         "part": "glue1",
@@ -1885,7 +1921,7 @@
       }
     },
     {
-      "id": "w_flat_124",
+      "id": "w_flat_127",
       "netId": "bb3:n-col-b26",
       "from": {
         "part": "glue1",
@@ -1897,7 +1933,7 @@
       }
     },
     {
-      "id": "w_flat_125",
+      "id": "w_flat_128",
       "netId": "bb3:n-col-b32",
       "from": {
         "part": "glue1",
@@ -1909,7 +1945,7 @@
       }
     },
     {
-      "id": "w_flat_126",
+      "id": "w_flat_129",
       "netId": "bb3:n-col-b32",
       "from": {
         "part": "glue1",
@@ -1921,7 +1957,7 @@
       }
     },
     {
-      "id": "w_flat_127",
+      "id": "w_flat_130",
       "netId": "bb3:n-col-b34",
       "from": {
         "part": "glue2",
@@ -1933,7 +1969,7 @@
       }
     },
     {
-      "id": "w_flat_128",
+      "id": "w_flat_131",
       "netId": "bb3:n-col-b34",
       "from": {
         "part": "glue2",
@@ -1945,7 +1981,7 @@
       }
     },
     {
-      "id": "w_flat_129",
+      "id": "w_flat_132",
       "netId": "bb3:n-col-b37",
       "from": {
         "part": "glue2",
@@ -1957,7 +1993,7 @@
       }
     },
     {
-      "id": "w_flat_130",
+      "id": "w_flat_133",
       "netId": "bb3:n-col-b45",
       "from": {
         "part": "glue3",
@@ -1969,7 +2005,7 @@
       }
     },
     {
-      "id": "w_flat_131",
+      "id": "w_flat_134",
       "netId": "bb3:n-col-b45",
       "from": {
         "part": "glue3",
@@ -1981,7 +2017,7 @@
       }
     },
     {
-      "id": "w_flat_132",
+      "id": "w_flat_135",
       "netId": "bb3:n-col-b48",
       "from": {
         "part": "glue3",
@@ -1993,7 +2029,7 @@
       }
     },
     {
-      "id": "w_flat_133",
+      "id": "w_flat_136",
       "netId": "bb3:n-col-b48",
       "from": {
         "part": "glue3",
@@ -2005,7 +2041,7 @@
       }
     },
     {
-      "id": "w_flat_134",
+      "id": "w_flat_137",
       "netId": "bb3:n-col-b55",
       "from": {
         "part": "glue3",
@@ -2017,7 +2053,7 @@
       }
     },
     {
-      "id": "w_flat_135",
+      "id": "w_flat_138",
       "netId": "bb3:n-col-b59",
       "from": {
         "part": "glue4",
@@ -2029,7 +2065,7 @@
       }
     },
     {
-      "id": "w_flat_136",
+      "id": "w_flat_139",
       "netId": "bb3:n-col-t14",
       "from": {
         "part": "glue4",
@@ -2041,7 +2077,7 @@
       }
     },
     {
-      "id": "w_flat_137",
+      "id": "w_flat_140",
       "netId": "bb3:n-col-t16",
       "from": {
         "part": "glue5",
@@ -2053,7 +2089,7 @@
       }
     },
     {
-      "id": "w_flat_138",
+      "id": "w_flat_141",
       "netId": "bb3:n-col-t33",
       "from": {
         "part": "glue2",
@@ -2065,7 +2101,7 @@
       }
     },
     {
-      "id": "w_flat_139",
+      "id": "w_flat_142",
       "netId": "bb3:n-col-t33",
       "from": {
         "part": "glue2",
@@ -2077,7 +2113,7 @@
       }
     },
     {
-      "id": "w_flat_140",
+      "id": "w_flat_143",
       "netId": "bb3:n-col-t35",
       "from": {
         "part": "glue2",
@@ -2089,7 +2125,7 @@
       }
     },
     {
-      "id": "w_flat_141",
+      "id": "w_flat_144",
       "netId": "bb3:n-col-t35",
       "from": {
         "part": "glue2",
@@ -2101,7 +2137,7 @@
       }
     },
     {
-      "id": "w_flat_142",
+      "id": "w_flat_145",
       "netId": "bb3:n-col-t55",
       "from": {
         "part": "glue4",
@@ -2113,7 +2149,7 @@
       }
     },
     {
-      "id": "w_flat_143",
+      "id": "w_flat_146",
       "netId": "bb3:n-col-t55",
       "from": {
         "part": "glue4",
@@ -2125,7 +2161,7 @@
       }
     },
     {
-      "id": "w_flat_144",
+      "id": "w_flat_147",
       "netId": "bb4:n-col-b5",
       "from": {
         "part": "glue5",
@@ -2137,7 +2173,7 @@
       }
     },
     {
-      "id": "w_flat_145",
+      "id": "w_flat_148",
       "netId": "bb4:n-col-b8",
       "from": {
         "part": "glue5",
@@ -2149,7 +2185,7 @@
       }
     },
     {
-      "id": "w_flat_146",
+      "id": "w_flat_149",
       "netId": "bb4:n-col-b8",
       "from": {
         "part": "glue5",
