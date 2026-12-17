@@ -2,9 +2,9 @@
   "note": "Vendored VERDICT for the flat circuit twins. CI cannot recompute the net partition (that needs bw-circuit-ui + bw-board), but it can prove neither file of a pair changed since a run that did. Regenerate with scripts/vendor-flat-partitions.mjs --write.",
   "engine": {
     "repo": "bw-circuit-ui",
-    "sha": "e6154446793b9c1770284544bae64f8e0347c258"
+    "sha": "45de78b973e882ce8940139eeae1d237e271d93b"
   },
-  "pairs": 932,
+  "pairs": 933,
   "entries": [
     {
       "dir": "01-blink",
@@ -7461,6 +7461,14 @@
       "flatSha": "56dad6fac1572d355ea570176f19c018ba6fc95d677ed2497dcd37caf5a781f5",
       "twinSha": "6f5034f0cc655823016dd8ce9b5e67c69e4fec61a6e9cc70d288485a6284057a",
       "partitionSha": "6d3fe6c425d1b89f476bf675ed35e9fb03cb89250c3d67d2b80eb426a83d8fe8"
+    },
+    {
+      "dir": "z80-text-terminal",
+      "flat": "circuit-flat.json",
+      "twin": "circuit.json",
+      "flatSha": "85b2c5eef66a3ada252cb7858bc5eb15a9874cfd3dbe3cbf1ec27d64e8d9fc2c",
+      "twinSha": "b3264ad3f03f27717a5f33755658ecf54bc97bd917391a32508b2d0a6b27f6a5",
+      "partitionSha": "52dc7bd1d699f3e61cd5d8e4180d67456a1eeabe4a50ef269c5b47329e4f3758"
     }
   ]
 }

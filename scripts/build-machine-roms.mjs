@@ -318,11 +318,39 @@ function i8086BlinkRom() {
     return rom;
 }
 
+
+/* ── Z80 text terminal: MC6845 40-column screen + shared RAM + PS/2 poll.
+ * Ports: CRTC address $00 / data $01; 74HC244 keyboard buffer $40;
+ * MC6850 ACIA data $81. Shared RAM at $F000 is the CRTC framebuffer.
+ * Writes 'A' at $F000, sends 'K' on serial, then polls $40 and stores any
+ * scanned PS/2 byte to RAM $F001 and the screen cell at $F000 before HALT.
+ */
+const Z80_TEXT_TERMINAL = asm(0, (a) => {
+    const ldA = (v) => a.b(0x3e, v);
+    const out = (port) => a.b(0xd3, port);
+    const sta = (addr) => a.b(0x32, addr & 0xff, addr >> 8);
+    const crtc = (reg, val) => { ldA(reg); out(0x00); ldA(val); out(0x01); };
+    // 40 columns, 25 rows, 8 scan lines; cursor off.
+    crtc(0, 49); crtc(1, 40); crtc(6, 25); crtc(9, 7); crtc(10, 0x20);
+    ldA(0x41); sta(0xf000);              // 'A' in shared screen RAM
+    ldA(0x4b); out(0x81);                // 'K' through the ACIA data port
+    a.label('loop');
+    a.b(0xdb, 0x40);                     // IN A,($40) keyboard buffer
+    a.b(0xb7);                           // OR A
+    a.rel(0x28, 'loop');                 // JR Z,loop (no key)
+    a.b(0xfe, 0xff);                     // CP $FF
+    a.rel(0x28, 'loop');                 // JR Z,loop (open bus is not a key)
+    sta(0xf001);                         // scanned key to RAM buffer
+    sta(0xf000);                         // and to the screen cell
+    a.b(0x76);                           // HALT
+});
+
 export const IMAGES = [
     { example: 'i8086-blink', file: 'rom.bin', bytes: i8086BlinkRom },
     { example: 'eater6502-blink', file: 'rom.bin', bytes: () => eaterRom(EATER_BLINK) },
     { example: 'eater6502-vdp-hello', file: 'rom.bin', bytes: () => eaterRom(VDP_HELLO) },
     { example: 'z80-pd-bench', file: 'rom.bin', bytes: () => z80Rom(Z80_PD_WALK) },
+    { example: 'z80-text-terminal', file: 'rom.bin', bytes: () => z80Rom(Z80_TEXT_TERMINAL) },
     { example: 'eater6502-bench', file: 'rom.bin', bytes: () => eaterRom(EATER_IRQ, EATER_IRQ_RESET,
         {irqAddr: EATER_IRQ_ISR, at: {[EATER_IRQ_ISR]: EATER_IRQ_HANDLER}}) },
 ];

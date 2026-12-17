@@ -1,0 +1,13 @@
+# Z80 text terminal — standalone circuit.
+#
+# Z80 + 32K ROM + 32K RAM + MC6850 ACIA + MC6845 CRTC + 74HC244 input buffer
+# + PS/2 keyboard module. The reset ROM at rom.bin programs the CRTC for 40
+# columns x 25 rows (320x200), writes 'A' into shared screen RAM at $F000,
+# emits 'K' through the serial ACIA at $80/$81, then polls the keyboard
+# buffer at $40 and shows a scanned PS/2 byte once one arrives.
+#
+# Port map (verified by check-extract.mjs):
+#   $00/$01  MC6845 CRTC address/data (framebuffer is system RAM at $F000)
+#   $40     74HC244 input buffer carrying the PS/2 parallel keyboard byte
+#   $80-$FF MC6850 ACIA (data at odd port $81)
+# Memory: ROM $0000-$7FFF, RAM $8000-$FFFF.

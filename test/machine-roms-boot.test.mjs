@@ -345,6 +345,66 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
             + 'read-back is a fixed point too, and it is not this program');
     });
 
+    test('z80-text-terminal boots to a 320x200 CRTC frame with A, serial K and PS/2 input', async () => {
+        const e = entryFor('z80-text-terminal');
+        assert.ok(e, 'z80-text-terminal is not in the catalog');
+        assert.equal(e.files.rom, 'z80-text-terminal/rom.bin');
+        assert.equal(e.files.controller, 'z80-text-terminal/controller.json');
+        const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
+        const { Z80Machine } = await import(join(BOARD, 'src', 'z80-machine.js'));
+        const { FUNSCII } = await import(join(BOARD, 'src', 'funscii-font.js'));
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        for (const part of circuit.parts.filter(p => !['breadboard', 'vcc', 'gnd'].includes(p.kind))) {
+            assert.ok(part.seat, `${part.id} belongs on a breadboard`);
+        }
+        const r = extractZ80Machine(circuit);
+        assert.ok(r.ok, r.reasons.join('; '));
+        assert.deepEqual(r.ports.map((p) => [p.kind, p.name, p.at]), [
+            ['acia6850', 'acia1', 0x80],
+            ['crtc', 'crtc1', 0x00],
+            ['buffer', 'buf1', 0x40],
+        ]);
+        assert.deepEqual(r.peripherals, [{ kind: 'ps2', name: 'kbd1', buffer: 'buf1' }]);
+        const font = Uint8Array.from(FUNSCII, (b) => {
+            let rev = 0;
+            for (let bit = 0; bit < 8; bit++) rev |= ((b >> bit) & 1) << (7 - bit);
+            return rev;
+        });
+        const crtc = r.ports.find((p) => p.kind === 'crtc');
+        crtc.charset = font;
+        const serial = [];
+        const m = new Z80Machine({ clockHz: 1_000_000, regions: r.regions, ports: r.ports },
+            { onSerial: (b) => serial.push(b) });
+        m.load(new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom))), 0);
+        m.cpu.pc = 0; m.cpu.sp = 0xff00;
+        m.chips.buf1.read = () => 0xff;       // open bus until a key arrives
+        for (let i = 0; i < 5000; i++) m.step();
+
+        assert.equal(m.mem[0xf000], 0x41, "'A' landed in shared screen RAM");
+        assert.deepEqual(serial, [0x4b], "'K' went out through the ACIA");
+        const f = m.chips.crtc1.videoFrame();
+        assert.equal(f.width, 320);
+        assert.equal(f.height, 200);
+        assert.equal(f.fontMissing, false);
+        let lit = 0;
+        for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+            if (f.rgba[((y * 320) + x) * 4] > 0) lit++;
+        }
+        let expected = 0;
+        for (let row = 0; row < 8; row++) {
+            const bits = font[0x41 * 8 + row];
+            for (let x = 0; x < 8; x++) if ((bits >> (7 - x)) & 1) expected++;
+        }
+        assert.equal(lit, expected, 'the rendered A matches its FUNSCII glyph');
+
+        // A scanned PS/2 byte arrives from the buffer and replaces the cell.
+        m.chips.buf1.read = () => 0x32;       // 'b' scan code
+        for (let i = 0; i < 200; i++) m.step();
+        assert.equal(m.mem[0xf001], 0x32, 'scanned key stored at RAM $F001');
+        assert.equal(m.mem[0xf000], 0x32, 'and shown at screen RAM $F000');
+        assert.equal(m.chips.crtc1.videoFrame().width, 320);
+    });
+
     // ---- eater6502-bench: the interrupt bench (D37) ------------------------
     // machines-interrupts-performance asks for latency, jitter and foreground
     // impact. Its bench was z80-bench, which ships no program; and measured

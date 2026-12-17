@@ -1,0 +1,2115 @@
+{
+  "vcc": 5,
+  "parts": [
+    {
+      "id": "cpu1",
+      "kind": "z80",
+      "params": {},
+      "terminals": [
+        "a11",
+        "a12",
+        "a13",
+        "a14",
+        "a15",
+        "clk",
+        "d4",
+        "d3",
+        "d5",
+        "d6",
+        "vcc",
+        "d2",
+        "d7",
+        "d0",
+        "d1",
+        "intb",
+        "nmib",
+        "haltb",
+        "mreqb",
+        "iorqb",
+        "a10",
+        "a9",
+        "a8",
+        "a7",
+        "a6",
+        "a5",
+        "a4",
+        "a3",
+        "a2",
+        "a1",
+        "a0",
+        "gnd",
+        "rfshb",
+        "m1b",
+        "resetb",
+        "busrqb",
+        "waitb",
+        "busakb",
+        "wrb",
+        "rdb"
+      ],
+      "x": 64,
+      "y": 349
+    },
+    {
+      "id": "rom1",
+      "kind": "28c256",
+      "params": {},
+      "terminals": [
+        "a14",
+        "a12",
+        "a7",
+        "a6",
+        "a5",
+        "a4",
+        "a3",
+        "a2",
+        "a1",
+        "a0",
+        "d0",
+        "d1",
+        "d2",
+        "gnd",
+        "vcc",
+        "web",
+        "a13",
+        "a8",
+        "a9",
+        "a11",
+        "oeb",
+        "a10",
+        "ceb",
+        "d7",
+        "d6",
+        "d5",
+        "d4",
+        "d3"
+      ],
+      "x": 64,
+      "y": 709
+    },
+    {
+      "id": "ram1",
+      "kind": "62256",
+      "params": {},
+      "terminals": [
+        "a14",
+        "a12",
+        "a7",
+        "a6",
+        "a5",
+        "a4",
+        "a3",
+        "a2",
+        "a1",
+        "a0",
+        "d0",
+        "d1",
+        "d2",
+        "gnd",
+        "vcc",
+        "web",
+        "a13",
+        "a8",
+        "a9",
+        "a11",
+        "oeb",
+        "a10",
+        "csb",
+        "d7",
+        "d6",
+        "d5",
+        "d4",
+        "d3"
+      ],
+      "x": 316,
+      "y": 709
+    },
+    {
+      "id": "acia1",
+      "kind": "mc6850",
+      "params": {},
+      "terminals": [
+        "vss",
+        "rxd",
+        "rxclk",
+        "txclk",
+        "rtsb",
+        "txd",
+        "irqb",
+        "cs0",
+        "cs2b",
+        "cs1",
+        "rs",
+        "vcc",
+        "ctsb",
+        "dcdb",
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "e",
+        "rw"
+      ],
+      "x": 568,
+      "y": 709
+    },
+    {
+      "id": "crtc1",
+      "kind": "mc6845",
+      "params": {
+        "vramAt": 61440,
+        "vramSize": 2048
+      },
+      "terminals": [
+        "vss",
+        "resetb",
+        "lpstb",
+        "ma0",
+        "ma1",
+        "ma2",
+        "ma3",
+        "ma4",
+        "ma5",
+        "ma6",
+        "ma7",
+        "ma8",
+        "ma9",
+        "ma10",
+        "ma11",
+        "ma12",
+        "ma13",
+        "de",
+        "cursor",
+        "vdd",
+        "hsync",
+        "ra0",
+        "ra1",
+        "ra2",
+        "ra3",
+        "ra4",
+        "vsync",
+        "clk",
+        "rsb",
+        "csb",
+        "e",
+        "rw",
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7"
+      ],
+      "x": 400,
+      "y": 349
+    },
+    {
+      "id": "buf1",
+      "kind": "74hc244",
+      "params": {},
+      "terminals": [
+        "vcc",
+        "gnd",
+        "1oeb",
+        "2oeb",
+        "1a0",
+        "1a1",
+        "1a2",
+        "1a3",
+        "1y0",
+        "1y1",
+        "1y2",
+        "1y3",
+        "2a0",
+        "2a1",
+        "2a2",
+        "2a3",
+        "2y0",
+        "2y1",
+        "2y2",
+        "2y3"
+      ],
+      "x": 64,
+      "y": 1069
+    },
+    {
+      "id": "kbd1",
+      "kind": "ps2",
+      "params": {},
+      "terminals": [
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "da"
+      ],
+      "x": 260,
+      "y": 1031
+    },
+    {
+      "id": "glue1",
+      "kind": "74hc00",
+      "params": {},
+      "terminals": [
+        "1a",
+        "1b",
+        "1y",
+        "2a",
+        "2b",
+        "2y",
+        "gnd",
+        "3y",
+        "3a",
+        "3b",
+        "4y",
+        "4a",
+        "4b",
+        "vcc"
+      ],
+      "x": 428,
+      "y": 1069
+    },
+    {
+      "id": "glue2",
+      "kind": "74hc00",
+      "params": {},
+      "terminals": [
+        "1a",
+        "1b",
+        "1y",
+        "2a",
+        "2b",
+        "2y",
+        "gnd",
+        "3y",
+        "3a",
+        "3b",
+        "4y",
+        "4a",
+        "4b",
+        "vcc"
+      ],
+      "x": 582,
+      "y": 1069
+    },
+    {
+      "id": "glue3",
+      "kind": "74hc00",
+      "params": {},
+      "terminals": [
+        "1a",
+        "1b",
+        "1y",
+        "2a",
+        "2b",
+        "2y",
+        "gnd",
+        "3y",
+        "3a",
+        "3b",
+        "4y",
+        "4a",
+        "4b",
+        "vcc"
+      ],
+      "x": 736,
+      "y": 1069
+    },
+    {
+      "id": "glue4",
+      "kind": "74hc00",
+      "params": {},
+      "terminals": [
+        "1a",
+        "1b",
+        "1y",
+        "2a",
+        "2b",
+        "2y",
+        "gnd",
+        "3y",
+        "3a",
+        "3b",
+        "4y",
+        "4a",
+        "4b",
+        "vcc"
+      ],
+      "x": 64,
+      "y": 1429
+    },
+    {
+      "id": "vcc1",
+      "kind": "vcc",
+      "params": {},
+      "terminals": [
+        "vcc"
+      ],
+      "x": 58,
+      "y": 115
+    },
+    {
+      "id": "gnd1",
+      "kind": "gnd",
+      "params": {},
+      "terminals": [
+        "gnd"
+      ],
+      "x": 134,
+      "y": 115
+    }
+  ],
+  "wires": [
+    {
+      "id": "w_flat_0",
+      "netId": "bb1:n-col-b10",
+      "from": {
+        "part": "acia1",
+        "terminal": "d3"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "1y3"
+      }
+    },
+    {
+      "id": "w_flat_1",
+      "netId": "bb1:n-col-b10",
+      "from": {
+        "part": "acia1",
+        "terminal": "d3"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "d3"
+      }
+    },
+    {
+      "id": "w_flat_2",
+      "netId": "bb1:n-col-b10",
+      "from": {
+        "part": "acia1",
+        "terminal": "d3"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "d3"
+      }
+    },
+    {
+      "id": "w_flat_3",
+      "netId": "bb1:n-col-b10",
+      "from": {
+        "part": "acia1",
+        "terminal": "d3"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "d3"
+      }
+    },
+    {
+      "id": "w_flat_4",
+      "netId": "bb1:n-col-b10",
+      "from": {
+        "part": "acia1",
+        "terminal": "d3"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "d3"
+      }
+    },
+    {
+      "id": "w_flat_5",
+      "netId": "bb1:n-col-b11",
+      "from": {
+        "part": "acia1",
+        "terminal": "d5"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "2y1"
+      }
+    },
+    {
+      "id": "w_flat_6",
+      "netId": "bb1:n-col-b11",
+      "from": {
+        "part": "acia1",
+        "terminal": "d5"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "d5"
+      }
+    },
+    {
+      "id": "w_flat_7",
+      "netId": "bb1:n-col-b11",
+      "from": {
+        "part": "acia1",
+        "terminal": "d5"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "d5"
+      }
+    },
+    {
+      "id": "w_flat_8",
+      "netId": "bb1:n-col-b11",
+      "from": {
+        "part": "acia1",
+        "terminal": "d5"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "d5"
+      }
+    },
+    {
+      "id": "w_flat_9",
+      "netId": "bb1:n-col-b11",
+      "from": {
+        "part": "acia1",
+        "terminal": "d5"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "d5"
+      }
+    },
+    {
+      "id": "w_flat_10",
+      "netId": "bb1:n-col-b12",
+      "from": {
+        "part": "acia1",
+        "terminal": "d6"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "2y2"
+      }
+    },
+    {
+      "id": "w_flat_11",
+      "netId": "bb1:n-col-b12",
+      "from": {
+        "part": "acia1",
+        "terminal": "d6"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "d6"
+      }
+    },
+    {
+      "id": "w_flat_12",
+      "netId": "bb1:n-col-b12",
+      "from": {
+        "part": "acia1",
+        "terminal": "d6"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "d6"
+      }
+    },
+    {
+      "id": "w_flat_13",
+      "netId": "bb1:n-col-b12",
+      "from": {
+        "part": "acia1",
+        "terminal": "d6"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "d6"
+      }
+    },
+    {
+      "id": "w_flat_14",
+      "netId": "bb1:n-col-b12",
+      "from": {
+        "part": "acia1",
+        "terminal": "d6"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "d6"
+      }
+    },
+    {
+      "id": "w_flat_15",
+      "netId": "bb1:n-col-b14",
+      "from": {
+        "part": "acia1",
+        "terminal": "d2"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "1y2"
+      }
+    },
+    {
+      "id": "w_flat_16",
+      "netId": "bb1:n-col-b14",
+      "from": {
+        "part": "acia1",
+        "terminal": "d2"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "d2"
+      }
+    },
+    {
+      "id": "w_flat_17",
+      "netId": "bb1:n-col-b14",
+      "from": {
+        "part": "acia1",
+        "terminal": "d2"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "d2"
+      }
+    },
+    {
+      "id": "w_flat_18",
+      "netId": "bb1:n-col-b14",
+      "from": {
+        "part": "acia1",
+        "terminal": "d2"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "d2"
+      }
+    },
+    {
+      "id": "w_flat_19",
+      "netId": "bb1:n-col-b14",
+      "from": {
+        "part": "acia1",
+        "terminal": "d2"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "d2"
+      }
+    },
+    {
+      "id": "w_flat_20",
+      "netId": "bb1:n-col-b15",
+      "from": {
+        "part": "acia1",
+        "terminal": "d7"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "2y3"
+      }
+    },
+    {
+      "id": "w_flat_21",
+      "netId": "bb1:n-col-b15",
+      "from": {
+        "part": "acia1",
+        "terminal": "d7"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "d7"
+      }
+    },
+    {
+      "id": "w_flat_22",
+      "netId": "bb1:n-col-b15",
+      "from": {
+        "part": "acia1",
+        "terminal": "d7"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "d7"
+      }
+    },
+    {
+      "id": "w_flat_23",
+      "netId": "bb1:n-col-b15",
+      "from": {
+        "part": "acia1",
+        "terminal": "d7"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "d7"
+      }
+    },
+    {
+      "id": "w_flat_24",
+      "netId": "bb1:n-col-b15",
+      "from": {
+        "part": "acia1",
+        "terminal": "d7"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "d7"
+      }
+    },
+    {
+      "id": "w_flat_25",
+      "netId": "bb1:n-col-b16",
+      "from": {
+        "part": "acia1",
+        "terminal": "d0"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "1y0"
+      }
+    },
+    {
+      "id": "w_flat_26",
+      "netId": "bb1:n-col-b16",
+      "from": {
+        "part": "acia1",
+        "terminal": "d0"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "d0"
+      }
+    },
+    {
+      "id": "w_flat_27",
+      "netId": "bb1:n-col-b16",
+      "from": {
+        "part": "acia1",
+        "terminal": "d0"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "d0"
+      }
+    },
+    {
+      "id": "w_flat_28",
+      "netId": "bb1:n-col-b16",
+      "from": {
+        "part": "acia1",
+        "terminal": "d0"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "d0"
+      }
+    },
+    {
+      "id": "w_flat_29",
+      "netId": "bb1:n-col-b16",
+      "from": {
+        "part": "acia1",
+        "terminal": "d0"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "d0"
+      }
+    },
+    {
+      "id": "w_flat_30",
+      "netId": "bb1:n-col-b17",
+      "from": {
+        "part": "acia1",
+        "terminal": "d1"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "1y1"
+      }
+    },
+    {
+      "id": "w_flat_31",
+      "netId": "bb1:n-col-b17",
+      "from": {
+        "part": "acia1",
+        "terminal": "d1"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "d1"
+      }
+    },
+    {
+      "id": "w_flat_32",
+      "netId": "bb1:n-col-b17",
+      "from": {
+        "part": "acia1",
+        "terminal": "d1"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "d1"
+      }
+    },
+    {
+      "id": "w_flat_33",
+      "netId": "bb1:n-col-b17",
+      "from": {
+        "part": "acia1",
+        "terminal": "d1"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "d1"
+      }
+    },
+    {
+      "id": "w_flat_34",
+      "netId": "bb1:n-col-b17",
+      "from": {
+        "part": "acia1",
+        "terminal": "d1"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "d1"
+      }
+    },
+    {
+      "id": "w_flat_35",
+      "netId": "bb1:n-col-b21",
+      "from": {
+        "part": "cpu1",
+        "terminal": "mreqb"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "1a"
+      }
+    },
+    {
+      "id": "w_flat_36",
+      "netId": "bb1:n-col-b21",
+      "from": {
+        "part": "cpu1",
+        "terminal": "mreqb"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "1b"
+      }
+    },
+    {
+      "id": "w_flat_37",
+      "netId": "bb1:n-col-b22",
+      "from": {
+        "part": "cpu1",
+        "terminal": "iorqb"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "1a"
+      }
+    },
+    {
+      "id": "w_flat_38",
+      "netId": "bb1:n-col-b22",
+      "from": {
+        "part": "cpu1",
+        "terminal": "iorqb"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "1b"
+      }
+    },
+    {
+      "id": "w_flat_39",
+      "netId": "bb1:n-col-b22",
+      "from": {
+        "part": "cpu1",
+        "terminal": "iorqb"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "1a"
+      }
+    },
+    {
+      "id": "w_flat_40",
+      "netId": "bb1:n-col-b22",
+      "from": {
+        "part": "cpu1",
+        "terminal": "iorqb"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "1b"
+      }
+    },
+    {
+      "id": "w_flat_41",
+      "netId": "bb1:n-col-b3",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a11"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a11"
+      }
+    },
+    {
+      "id": "w_flat_42",
+      "netId": "bb1:n-col-b3",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a11"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a11"
+      }
+    },
+    {
+      "id": "w_flat_43",
+      "netId": "bb1:n-col-b4",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a12"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a12"
+      }
+    },
+    {
+      "id": "w_flat_44",
+      "netId": "bb1:n-col-b4",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a12"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a12"
+      }
+    },
+    {
+      "id": "w_flat_45",
+      "netId": "bb1:n-col-b5",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a13"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a13"
+      }
+    },
+    {
+      "id": "w_flat_46",
+      "netId": "bb1:n-col-b5",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a13"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a13"
+      }
+    },
+    {
+      "id": "w_flat_47",
+      "netId": "bb1:n-col-b6",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a14"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a14"
+      }
+    },
+    {
+      "id": "w_flat_48",
+      "netId": "bb1:n-col-b6",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a14"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a14"
+      }
+    },
+    {
+      "id": "w_flat_49",
+      "netId": "bb1:n-col-b7",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a15"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "2a"
+      }
+    },
+    {
+      "id": "w_flat_50",
+      "netId": "bb1:n-col-b7",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a15"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "2b"
+      }
+    },
+    {
+      "id": "w_flat_51",
+      "netId": "bb1:n-col-b7",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a15"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "4b"
+      }
+    },
+    {
+      "id": "w_flat_52",
+      "netId": "bb1:n-col-b9",
+      "from": {
+        "part": "acia1",
+        "terminal": "d4"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "2y0"
+      }
+    },
+    {
+      "id": "w_flat_53",
+      "netId": "bb1:n-col-b9",
+      "from": {
+        "part": "acia1",
+        "terminal": "d4"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "d4"
+      }
+    },
+    {
+      "id": "w_flat_54",
+      "netId": "bb1:n-col-b9",
+      "from": {
+        "part": "acia1",
+        "terminal": "d4"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "d4"
+      }
+    },
+    {
+      "id": "w_flat_55",
+      "netId": "bb1:n-col-b9",
+      "from": {
+        "part": "acia1",
+        "terminal": "d4"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "d4"
+      }
+    },
+    {
+      "id": "w_flat_56",
+      "netId": "bb1:n-col-b9",
+      "from": {
+        "part": "acia1",
+        "terminal": "d4"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "d4"
+      }
+    },
+    {
+      "id": "w_flat_57",
+      "netId": "bb1:n-col-t10",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a3"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a3"
+      }
+    },
+    {
+      "id": "w_flat_58",
+      "netId": "bb1:n-col-t10",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a3"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a3"
+      }
+    },
+    {
+      "id": "w_flat_59",
+      "netId": "bb1:n-col-t11",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a2"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a2"
+      }
+    },
+    {
+      "id": "w_flat_60",
+      "netId": "bb1:n-col-t11",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a2"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a2"
+      }
+    },
+    {
+      "id": "w_flat_61",
+      "netId": "bb1:n-col-t12",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a1"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a1"
+      }
+    },
+    {
+      "id": "w_flat_62",
+      "netId": "bb1:n-col-t12",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a1"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a1"
+      }
+    },
+    {
+      "id": "w_flat_63",
+      "netId": "bb1:n-col-t13",
+      "from": {
+        "part": "acia1",
+        "terminal": "rs"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "a0"
+      }
+    },
+    {
+      "id": "w_flat_64",
+      "netId": "bb1:n-col-t13",
+      "from": {
+        "part": "acia1",
+        "terminal": "rs"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "rsb"
+      }
+    },
+    {
+      "id": "w_flat_65",
+      "netId": "bb1:n-col-t13",
+      "from": {
+        "part": "acia1",
+        "terminal": "rs"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a0"
+      }
+    },
+    {
+      "id": "w_flat_66",
+      "netId": "bb1:n-col-t13",
+      "from": {
+        "part": "acia1",
+        "terminal": "rs"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a0"
+      }
+    },
+    {
+      "id": "w_flat_67",
+      "netId": "bb1:n-col-t21",
+      "from": {
+        "part": "cpu1",
+        "terminal": "wrb"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "web"
+      }
+    },
+    {
+      "id": "w_flat_68",
+      "netId": "bb1:n-col-t22",
+      "from": {
+        "part": "acia1",
+        "terminal": "rw"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "rdb"
+      }
+    },
+    {
+      "id": "w_flat_69",
+      "netId": "bb1:n-col-t22",
+      "from": {
+        "part": "acia1",
+        "terminal": "rw"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "rw"
+      }
+    },
+    {
+      "id": "w_flat_70",
+      "netId": "bb1:n-col-t22",
+      "from": {
+        "part": "acia1",
+        "terminal": "rw"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "oeb"
+      }
+    },
+    {
+      "id": "w_flat_71",
+      "netId": "bb1:n-col-t3",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a10"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a10"
+      }
+    },
+    {
+      "id": "w_flat_72",
+      "netId": "bb1:n-col-t3",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a10"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a10"
+      }
+    },
+    {
+      "id": "w_flat_73",
+      "netId": "bb1:n-col-t36",
+      "from": {
+        "part": "crtc1",
+        "terminal": "csb"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "2y"
+      }
+    },
+    {
+      "id": "w_flat_74",
+      "netId": "bb1:n-col-t4",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a9"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a9"
+      }
+    },
+    {
+      "id": "w_flat_75",
+      "netId": "bb1:n-col-t4",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a9"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a9"
+      }
+    },
+    {
+      "id": "w_flat_76",
+      "netId": "bb1:n-col-t5",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a8"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a8"
+      }
+    },
+    {
+      "id": "w_flat_77",
+      "netId": "bb1:n-col-t5",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a8"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a8"
+      }
+    },
+    {
+      "id": "w_flat_78",
+      "netId": "bb1:n-col-t6",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs1"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "a7"
+      }
+    },
+    {
+      "id": "w_flat_79",
+      "netId": "bb1:n-col-t6",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs1"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "2a"
+      }
+    },
+    {
+      "id": "w_flat_80",
+      "netId": "bb1:n-col-t6",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs1"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "2b"
+      }
+    },
+    {
+      "id": "w_flat_81",
+      "netId": "bb1:n-col-t6",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs1"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a7"
+      }
+    },
+    {
+      "id": "w_flat_82",
+      "netId": "bb1:n-col-t6",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs1"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a7"
+      }
+    },
+    {
+      "id": "w_flat_83",
+      "netId": "bb1:n-col-t7",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a6"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "1a"
+      }
+    },
+    {
+      "id": "w_flat_84",
+      "netId": "bb1:n-col-t7",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a6"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "1b"
+      }
+    },
+    {
+      "id": "w_flat_85",
+      "netId": "bb1:n-col-t7",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a6"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "3b"
+      }
+    },
+    {
+      "id": "w_flat_86",
+      "netId": "bb1:n-col-t7",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a6"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a6"
+      }
+    },
+    {
+      "id": "w_flat_87",
+      "netId": "bb1:n-col-t7",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a6"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a6"
+      }
+    },
+    {
+      "id": "w_flat_88",
+      "netId": "bb1:n-col-t8",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a5"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a5"
+      }
+    },
+    {
+      "id": "w_flat_89",
+      "netId": "bb1:n-col-t8",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a5"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a5"
+      }
+    },
+    {
+      "id": "w_flat_90",
+      "netId": "bb1:n-col-t9",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a4"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "a4"
+      }
+    },
+    {
+      "id": "w_flat_91",
+      "netId": "bb1:n-col-t9",
+      "from": {
+        "part": "cpu1",
+        "terminal": "a4"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "a4"
+      }
+    },
+    {
+      "id": "w_flat_92",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "acia1",
+        "terminal": "vss"
+      }
+    },
+    {
+      "id": "w_flat_93",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_94",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_95",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "vss"
+      }
+    },
+    {
+      "id": "w_flat_96",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_97",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_98",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_99",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_100",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "gnd1",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_101",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_102",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "gnd"
+      }
+    },
+    {
+      "id": "w_flat_103",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "oeb"
+      }
+    },
+    {
+      "id": "w_flat_104",
+      "netId": "bb1:rail-b-",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs2b"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "web"
+      }
+    },
+    {
+      "id": "w_flat_105",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_106",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "cpu1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_107",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "resetb"
+      }
+    },
+    {
+      "id": "w_flat_108",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "crtc1",
+        "terminal": "vdd"
+      }
+    },
+    {
+      "id": "w_flat_109",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_110",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "2a"
+      }
+    },
+    {
+      "id": "w_flat_111",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "2b"
+      }
+    },
+    {
+      "id": "w_flat_112",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "3a"
+      }
+    },
+    {
+      "id": "w_flat_113",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "3b"
+      }
+    },
+    {
+      "id": "w_flat_114",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "4a"
+      }
+    },
+    {
+      "id": "w_flat_115",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "4b"
+      }
+    },
+    {
+      "id": "w_flat_116",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_117",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_118",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_119",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_120",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_121",
+      "netId": "bb1:rail-b+",
+      "from": {
+        "part": "acia1",
+        "terminal": "vcc"
+      },
+      "to": {
+        "part": "vcc1",
+        "terminal": "vcc"
+      }
+    },
+    {
+      "id": "w_flat_122",
+      "netId": "bb2:n-col-b46",
+      "from": {
+        "part": "acia1",
+        "terminal": "cs0"
+      },
+      "to": {
+        "part": "glue2",
+        "terminal": "1y"
+      }
+    },
+    {
+      "id": "w_flat_123",
+      "netId": "bb2:n-col-t11",
+      "from": {
+        "part": "glue1",
+        "terminal": "3y"
+      },
+      "to": {
+        "part": "rom1",
+        "terminal": "ceb"
+      }
+    },
+    {
+      "id": "w_flat_124",
+      "netId": "bb2:n-col-t29",
+      "from": {
+        "part": "glue1",
+        "terminal": "4y"
+      },
+      "to": {
+        "part": "ram1",
+        "terminal": "csb"
+      }
+    },
+    {
+      "id": "w_flat_125",
+      "netId": "bb3:n-col-b10",
+      "from": {
+        "part": "buf1",
+        "terminal": "1a3"
+      },
+      "to": {
+        "part": "kbd1",
+        "terminal": "d3"
+      }
+    },
+    {
+      "id": "w_flat_126",
+      "netId": "bb3:n-col-b3",
+      "from": {
+        "part": "buf1",
+        "terminal": "1oeb"
+      },
+      "to": {
+        "part": "buf1",
+        "terminal": "2oeb"
+      }
+    },
+    {
+      "id": "w_flat_127",
+      "netId": "bb3:n-col-b3",
+      "from": {
+        "part": "buf1",
+        "terminal": "1oeb"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "3y"
+      }
+    },
+    {
+      "id": "w_flat_128",
+      "netId": "bb3:n-col-b31",
+      "from": {
+        "part": "glue1",
+        "terminal": "1y"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "3a"
+      }
+    },
+    {
+      "id": "w_flat_129",
+      "netId": "bb3:n-col-b31",
+      "from": {
+        "part": "glue1",
+        "terminal": "1y"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "4a"
+      }
+    },
+    {
+      "id": "w_flat_130",
+      "netId": "bb3:n-col-b34",
+      "from": {
+        "part": "glue1",
+        "terminal": "2y"
+      },
+      "to": {
+        "part": "glue1",
+        "terminal": "3b"
+      }
+    },
+    {
+      "id": "w_flat_131",
+      "netId": "bb3:n-col-b4",
+      "from": {
+        "part": "buf1",
+        "terminal": "1a0"
+      },
+      "to": {
+        "part": "kbd1",
+        "terminal": "d0"
+      }
+    },
+    {
+      "id": "w_flat_132",
+      "netId": "bb3:n-col-b53",
+      "from": {
+        "part": "glue3",
+        "terminal": "1y"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "3a"
+      }
+    },
+    {
+      "id": "w_flat_133",
+      "netId": "bb3:n-col-b56",
+      "from": {
+        "part": "glue3",
+        "terminal": "2y"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "3b"
+      }
+    },
+    {
+      "id": "w_flat_134",
+      "netId": "bb3:n-col-b6",
+      "from": {
+        "part": "buf1",
+        "terminal": "1a1"
+      },
+      "to": {
+        "part": "kbd1",
+        "terminal": "d1"
+      }
+    },
+    {
+      "id": "w_flat_135",
+      "netId": "bb3:n-col-b8",
+      "from": {
+        "part": "buf1",
+        "terminal": "1a2"
+      },
+      "to": {
+        "part": "kbd1",
+        "terminal": "d2"
+      }
+    },
+    {
+      "id": "w_flat_136",
+      "netId": "bb3:n-col-t10",
+      "from": {
+        "part": "buf1",
+        "terminal": "2a1"
+      },
+      "to": {
+        "part": "kbd1",
+        "terminal": "d5"
+      }
+    },
+    {
+      "id": "w_flat_137",
+      "netId": "bb3:n-col-t12",
+      "from": {
+        "part": "buf1",
+        "terminal": "2a0"
+      },
+      "to": {
+        "part": "kbd1",
+        "terminal": "d4"
+      }
+    },
+    {
+      "id": "w_flat_138",
+      "netId": "bb3:n-col-t23",
+      "from": {
+        "part": "buf1",
+        "terminal": "2a2"
+      },
+      "to": {
+        "part": "kbd1",
+        "terminal": "d6"
+      }
+    },
+    {
+      "id": "w_flat_139",
+      "netId": "bb3:n-col-t24",
+      "from": {
+        "part": "buf1",
+        "terminal": "2a3"
+      },
+      "to": {
+        "part": "kbd1",
+        "terminal": "d7"
+      }
+    },
+    {
+      "id": "w_flat_140",
+      "netId": "bb3:n-col-t52",
+      "from": {
+        "part": "glue3",
+        "terminal": "3y"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "4a"
+      }
+    },
+    {
+      "id": "w_flat_141",
+      "netId": "bb3:n-col-t52",
+      "from": {
+        "part": "glue3",
+        "terminal": "3y"
+      },
+      "to": {
+        "part": "glue3",
+        "terminal": "4b"
+      }
+    },
+    {
+      "id": "w_flat_142",
+      "netId": "bb3:n-col-t54",
+      "from": {
+        "part": "glue3",
+        "terminal": "4y"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "2a"
+      }
+    },
+    {
+      "id": "w_flat_143",
+      "netId": "bb3:n-col-t54",
+      "from": {
+        "part": "glue3",
+        "terminal": "4y"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "3a"
+      }
+    },
+    {
+      "id": "w_flat_144",
+      "netId": "bb4:n-col-b5",
+      "from": {
+        "part": "glue4",
+        "terminal": "1y"
+      },
+      "to": {
+        "part": "glue4",
+        "terminal": "2b"
+      }
+    }
+  ],
+  "holeWires": []
+}

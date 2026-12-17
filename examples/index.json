@@ -18010,5 +18010,24 @@
    "introDE": "lab-dual-gate-pinch/intro.de.md"
   },
   "devices": []
+ },
+ {
+  "id": "z80-text-terminal",
+  "title": {
+   "en": "Z80 Text Terminal (40 columns)",
+   "de": "Z80-Textterminal (40 Spalten)"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "program": "z80-text-terminal/program.bw",
+   "circuit": "z80-text-terminal/circuit.json",
+   "intro": "z80-text-terminal/intro.md",
+   "introDE": "z80-text-terminal/intro.de.md",
+   "expected": "z80-text-terminal/EXPECTED.md",
+   "rom": "z80-text-terminal/rom.bin",
+   "controller": "z80-text-terminal/controller.json"
+  },
+  "kind": "circuit"
  }
 ]
