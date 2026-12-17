@@ -4,17 +4,21 @@ age: 10+
 teaches: [led-matrix, max7219, spi, pixel]
 ---
 ## What you see
-An 8×8 LED matrix (MAX7219) with a column of lit pixels scrolling left to
-right. Each step lights a full column and clears the previous one.
+A bar of eight lit pixels moves across the 8×8 matrix. Watch the matrix
+on the circuit canvas as the program runs.
 
 ## Try this
-1. Run the program — a vertical bar sweeps across the matrix.
-2. Change the byte 255 in the column command to light a subset of its eight LEDs.
+1. Choose a chip and language, then switch to **Sim mode**. Watch the
+   bar move on the matrix.
+2. To edit a source-language version, open **Code**. Change the pattern
+   byte from 255 to 129 to light just the two end pixels, then choose
+   **Run in Circuit**.
 
 ## What is going on
-The MAX7219 drives the matrix through DIN, CS and CLK. Each command
-shifts a register address and a data byte into the chip. The program writes
-one column and clears it again after 200 ms.
+The program sets the brightness, turns off digit decoding, and tells the
+MAX7219 to scan all eight rows. It sends each row address and an eight-bit
+pixel pattern over DIN, CLK, and LOAD. Every 200 ms it clears the old
+pattern and lights the next row.
 
 ## Why it matters
 LED matrices are used for scrolling text, simple graphics, and status
