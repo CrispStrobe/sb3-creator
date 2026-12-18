@@ -1,0 +1,110 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import SB3Creator from '../src/utils/sb3Creator.js';
+import cToPseudocode from '../src/utils/cToPseudocode.js';
+import { PIN_ROLE_PARTS, matchPinRoleDecl, pinRoleDeclText, pinRoleMarkerText, parsePinRoleMarker } from '../src/utils/pinRoleParts.js';
+
+test('PIN_ROLE_PARTS includes nrf24l01 with SPI roles and round-trips decl/marker', () => {
+    assert.ok(PIN_ROLE_PARTS.nrf24l01);
+    assert.equal(PIN_ROLE_PARTS.nrf24l01.word, 'NRF24L01');
+    assert.equal(PIN_ROLE_PARTS.nrf24l01.bus, 'spi');
+
+    const decl = matchPinRoleDecl('PART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2');
+    assert.equal(decl.name, 'radio');
+    assert.equal(decl.type, 'nrf24l01');
+    assert.deepEqual(decl.wheres, { ce: 'D9', csn: 'D10', sck: 'D13', mosi: 'D11', miso: 'D12', irq: 'D2' });
+
+    const part = {
+        name: 'radio', type: 'nrf24l01',
+        ce: { where: 'D9' }, csn: { where: 'D10' }, sck: { where: 'D13' },
+        mosi: { where: 'D11' }, miso: { where: 'D12' }, irq: { where: 'D2' }
+    };
+    assert.equal(pinRoleDeclText(part), 'PART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2');
+    const marker = pinRoleMarkerText(part);
+    assert.equal(marker, 'part radio nrf24l01 ce D9 csn D10 sck D13 mosi D11 miso D12 irq D2');
+    const parsed = parsePinRoleMarker(marker.replace(/^part\s+/, ''));
+    assert.deepEqual(parsed, part);
+});
+
+test('nrf24l01 pseudocode -> blocks -> pseudocode round-trip and shared SPI bus', () => {
+    const src = [
+        'DEVICE arduino-uno',
+        'PART tx = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2',
+        'PART rx = NRF24L01 CE D7 CSN D8 SCK D13 MOSI D11 MISO D12 IRQ D3',
+        '',
+        'WHEN flag clicked:',
+        '    set channel 76 on tx',
+        '    set channel 76 on rx',
+        '    start listening on rx',
+        '    send "hello" on tx',
+        '    send "ping" without ack on tx',
+        '    IF packet available on rx THEN:',
+        '        set msg to packet from rx',
+        '    IF carrier detected on rx THEN:',
+        '        stop listening on rx'
+    ].join('\n');
+
+    const creator = new SB3Creator();
+    creator.parse(src);
+    assert.equal(creator.warnings.length, 0, `warnings: ${creator.warnings.join(' | ')}`);
+    const project = creator.project;
+    const opcodes = new Set(project.targets.flatMap((t) => Object.values(t.blocks || {})).map((b) => b.opcode));
+
+    for (const op of [
+        'devices_rfchannel', 'devices_rfsend', 'devices_rfsendnoack',
+        'devices_rflisten', 'devices_rfavailable', 'devices_rfread', 'devices_rfcarrier'
+    ]) {
+        assert.ok(opcodes.has(op), `expected opcode ${op}`);
+    }
+
+    const decompiled = creator.decompile();
+    assert.match(decompiled, /PART tx = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2/);
+    assert.match(decompiled, /set channel 76 on tx/);
+    assert.match(decompiled, /start listening on rx/);
+    assert.match(decompiled, /send "hello" on tx/);
+    assert.match(decompiled, /send "ping" without ack on tx/);
+    assert.match(decompiled, /packet available on rx/);
+    assert.match(decompiled, /packet from rx/);
+    assert.match(decompiled, /carrier detected on rx/);
+    assert.match(decompiled, /stop listening on rx/);
+});
+
+test('nrf24l01 C lowering emits crisp_nrf24_* and cToPseudocode decompiles back', () => {
+    const src = [
+        'DEVICE arduino-uno',
+        'PART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2',
+        '',
+        'WHEN flag clicked:',
+        '    set channel 76 on radio',
+        '    start listening on radio',
+        '    send "hi" on radio',
+        '    send "ok" without ack on radio',
+        '    IF packet available on radio THEN:',
+        '        set msg to packet from radio',
+        '    IF carrier detected on radio THEN:',
+        '        stop listening on radio'
+    ].join('\n');
+
+    const creator = new SB3Creator();
+    creator.parse(src);
+    const cCode = creator.generateC();
+
+    assert.match(cCode, /crisp_nrf24_set_channel\(&radio, 76\);/);
+    assert.match(cCode, /crisp_nrf24_start_listening\(&radio\);/);
+    assert.match(cCode, /crisp_nrf24_send\(&radio, \(const unsigned char \*\)"hi", 2\);/);
+    assert.match(cCode, /crisp_nrf24_send_no_ack\(&radio, \(const unsigned char \*\)"ok", 2\);/);
+    assert.match(cCode, /crisp_nrf24_available\(&radio, 0\)/);
+    assert.match(cCode, /crisp_nrf24_read\(&radio, 0, 0\)/);
+    assert.match(cCode, /crisp_nrf24_carrier_detect\(&radio\)/);
+    assert.match(cCode, /crisp_nrf24_stop_listening\(&radio\);/);
+
+    const pseudo = cToPseudocode(cCode).pseudocode;
+    assert.match(pseudo, /set channel 76 on radio/);
+    assert.match(pseudo, /start listening on radio/);
+    assert.match(pseudo, /send "hi" on radio/);
+    assert.match(pseudo, /send "ok" without ack on radio/);
+    assert.match(pseudo, /packet available on radio/);
+    assert.match(pseudo, /packet from radio/);
+    assert.match(pseudo, /carrier detected on radio/);
+    assert.match(pseudo, /stop listening on radio/);
+});

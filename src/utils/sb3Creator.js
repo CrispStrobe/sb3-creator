@@ -4037,6 +4037,23 @@ class SB3Creator {
                 return B('devices_i2cfound', { ADDRESS: this.parseValue(m[1], context), BUS: [1, [10, i2cPart(m[2]).name]] });
             }
         }
+        // Radio (nRF24L01+ 2.4 GHz transceiver) reporters and booleans
+        {
+            const rfArg = (raw) => {
+                const clean = String(raw).trim().replace(/^"(.*)"$/, '$1');
+                const p = this.stcPart(clean);
+                return [1, [10, p && p.type === 'nrf24l01' ? p.name : clean]];
+            };
+            if ((m = s.match(/^packet available on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+                return B('devices_rfavailable', { RADIO: rfArg(m[1]) });
+            }
+            if ((m = s.match(/^packet from\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+                return B('devices_rfread', { RADIO: rfArg(m[1]) });
+            }
+            if ((m = s.match(/^carrier detected on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+                return B('devices_rfcarrier', { RADIO: rfArg(m[1]) });
+            }
+        }
         if ((m = s.match(/^temperature from\s+(.+)$/i))) {
             return B('devices_temperature', { SENSOR: sensorPart(m[1], 'ds18b20') || this.parseValue(m[1], context) });
         }
@@ -5648,16 +5665,21 @@ class SB3Creator {
                     const claim = where;
                     // An I2C bus is shared: another I2C part's pin in the same
                     // role, or a PIN named for that role (the LCD/OLED idiom),
-                    // is the same wire, not a clash.
+                    // is the same wire, not a clash. On SPI, SCK/MOSI/MISO may
+                    // likewise be shared across SPI parts in the same role.
                     const isI2c = PIN_ROLE_PARTS[decl.type].bus === 'i2c';
+                    const isSharedSpi = PIN_ROLE_PARTS[decl.type].bus === 'spi'
+                        && (role === 'sck' || role === 'mosi' || role === 'miso');
                     const at = (pt) => (pt && (pt.where || `P${pt.port}.${pt.bit}`) || '').toUpperCase();
                     const pinClash = cfg.pins.find((pin) => at(pin) === claim);
-                    if (pinClash && !(isI2c && pinClash.name.toLowerCase() === role)) {
+                    if (pinClash && !((isI2c || isSharedSpi) && pinClash.name.toLowerCase() === role)) {
                         return this.refuseDeclaration(lineIndex, trimmed, `${claim} is already declared as "${pinClash.name}"; a PART claims its pins`);
                     }
                     const partClash = cfg.parts.find((prev) => (prev.claims || []).some((c) => typeof c === 'string' && c.toUpperCase() === claim));
-                    if (partClash && !(isI2c && PIN_ROLE_PARTS[partClash.type] && PIN_ROLE_PARTS[partClash.type].bus === 'i2c'
-                        && at(partClash[role]) === claim)) {
+                    if (partClash && !((isI2c && PIN_ROLE_PARTS[partClash.type] && PIN_ROLE_PARTS[partClash.type].bus === 'i2c'
+                        && at(partClash[role]) === claim)
+                        || (isSharedSpi && PIN_ROLE_PARTS[partClash.type] && PIN_ROLE_PARTS[partClash.type].bus === 'spi'
+                        && at(partClash[role]) === claim))) {
                         return this.refuseDeclaration(lineIndex, trimmed, `${claim} is already claimed by "${partClash.name}"`);
                     }
                     part.claims.push(claim);
@@ -7793,6 +7815,38 @@ class SB3Creator {
             block[id].inputs.ADDRESS = val(match[2]);
             block[id].inputs.MEMORY = [1, [10, this.stcPart(match[3]).name]];
             return ret(block);
+        }
+        // Radio (nRF24L01+ 2.4 GHz transceiver) commands
+        {
+            const rfArg = (raw) => {
+                const clean = String(raw).trim().replace(/^"(.*)"$/, '$1');
+                const p = this.stcPart(clean);
+                return [1, [10, p && p.type === 'nrf24l01' ? p.name : clean]];
+            };
+            if ((match = matchTopLevel(line, /^set channel\s+(.+?)\s+on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+                const { id, block } = cmd('devices_rfchannel');
+                block[id].inputs.CHANNEL = val(match[1]);
+                block[id].inputs.RADIO = rfArg(match[2]);
+                return ret(block);
+            }
+            if ((match = matchTopLevel(line, /^send\s+(.+?)\s+without ack on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+                const { id, block } = cmd('devices_rfsendnoack');
+                block[id].inputs.DATA = val(match[1]);
+                block[id].inputs.RADIO = rfArg(match[2]);
+                return ret(block);
+            }
+            if ((match = matchTopLevel(line, /^send\s+(.+?)\s+on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+                const { id, block } = cmd('devices_rfsend');
+                block[id].inputs.DATA = val(match[1]);
+                block[id].inputs.RADIO = rfArg(match[2]);
+                return ret(block);
+            }
+            if ((match = matchTopLevel(line, /^(start|stop) listening on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+                const { id, block } = cmd('devices_rflisten');
+                block[id].inputs.RADIO = rfArg(match[2]);
+                block[id].fields = { STATE: [match[1].toLowerCase() === 'stop' ? 'off' : 'on', null] };
+                return ret(block);
+            }
         }
         if ((match = matchTopLevel(line, /^read temperature from\s+(.+)$/i))) {
             // Reporter — handled in parseReporter, not here
@@ -10023,6 +10077,9 @@ class SB3Creator {
             case 'devices_distance': return `distance from ${this.dSensorPart(b.inputs.SENSOR, 'hcsr04') || v('SENSOR')}`;
             case 'devices_eepromread': return `byte ${v('ADDRESS')} of ${this.dPartName(b.inputs.MEMORY)}`;
             case 'devices_i2cfound': return `i2c device ${v('ADDRESS')} on ${this.dPartName(b.inputs.BUS)}`;
+            case 'devices_rfavailable': return `packet available on ${this.dPartName(b.inputs.RADIO)}`;
+            case 'devices_rfread': return `packet from ${this.dPartName(b.inputs.RADIO)}`;
+            case 'devices_rfcarrier': return `carrier detected on ${this.dPartName(b.inputs.RADIO)}`;
             case 'devices_motorspeed': return `speed of ${v('MOTOR')}`;
             case 'devices_motordirection': return `direction of ${v('MOTOR')}`;
             case 'devices_devicestate': return `state of ${v('DEVICE')}`;
@@ -10459,6 +10516,10 @@ class SB3Creator {
             case 'devices_setrelay': return line(`set relay ${v('RELAY')} ${f('STATE')}`);
             case 'devices_settime': return line(`set time of ${this.dPartName(b.inputs.CLOCK)} to ${v('HOUR')} : ${v('MINUTE')} : ${v('SECOND')}`);
             case 'devices_eepromwrite': return line(`store ${v('VALUE')} at ${v('ADDRESS')} in ${this.dPartName(b.inputs.MEMORY)}`);
+            case 'devices_rfchannel': return line(`set channel ${v('CHANNEL')} on ${this.dPartName(b.inputs.RADIO)}`);
+            case 'devices_rfsend': return line(`send ${v('DATA')} on ${this.dPartName(b.inputs.RADIO)}`);
+            case 'devices_rfsendnoack': return line(`send ${v('DATA')} without ack on ${this.dPartName(b.inputs.RADIO)}`);
+            case 'devices_rflisten': return line(`${f('STATE') === 'off' ? 'stop' : 'start'} listening on ${this.dPartName(b.inputs.RADIO)}`);
             case 'devices_setdirection': return line(`set ${v('MOTOR')} direction ${f('DIR')}`);
             case 'devices_activate': return line(`activate ${v('DEVICE')}`);
             case 'devices_deactivate': return line(`deactivate ${v('DEVICE')}`);
@@ -13743,6 +13804,18 @@ class SB3Creator {
                 this.cWarn('no C equivalent for "i2c device ... on" without a declared I2C part — emitted as 0');
                 return '0';
             }
+            case 'devices_rfavailable': {
+                const n = this.cSensorPart(b.inputs.RADIO, 'nrf24l01') || this.dPartName(b.inputs.RADIO);
+                return `crisp_nrf24_available(&${n}, 0)`;
+            }
+            case 'devices_rfread': {
+                const n = this.cSensorPart(b.inputs.RADIO, 'nrf24l01') || this.dPartName(b.inputs.RADIO);
+                return `crisp_nrf24_read(&${n}, 0, 0)`;
+            }
+            case 'devices_rfcarrier': {
+                const n = this.cSensorPart(b.inputs.RADIO, 'nrf24l01') || this.dPartName(b.inputs.RADIO);
+                return `crisp_nrf24_carrier_detect(&${n})`;
+            }
             case 'devices_distance': if (this.cSensorPart(b.inputs.SENSOR, 'hcsr04')) return `bw_part_${this.cSensorPart(b.inputs.SENSOR, 'hcsr04')}_distance()`;
             // falls through: the fixed 8051 P3.6/P3.7 driver
             { this._cUses.devices = true; this._cUses.ultrasonic = true; return `bw_distance(${v('SENSOR')})`; }
@@ -14353,6 +14426,30 @@ class SB3Creator {
                 const n = this.cSensorPart(b.inputs.MEMORY, 'at24c02');
                 if (!n) { this.cWarn('no C equivalent for "store ... in" without a declared AT24C02 — emitted as a comment'); return line('/* store */'); }
                 return line(`bw_part_${n}_write(${v('ADDRESS')}, ${v('VALUE')});`);
+            }
+            case 'devices_rfchannel': {
+                const n = this.cSensorPart(b.inputs.RADIO, 'nrf24l01') || this.dPartName(b.inputs.RADIO);
+                return line(`crisp_nrf24_set_channel(&${n}, ${v('CHANNEL')});`);
+            }
+            case 'devices_rfsend': {
+                const n = this.cSensorPart(b.inputs.RADIO, 'nrf24l01') || this.dPartName(b.inputs.RADIO);
+                const t = this.cTextArg(b.inputs.DATA, blocks);
+                return line(t.isString
+                    ? `crisp_nrf24_send(&${n}, (const unsigned char *)${t.code}, ${t.code.length - 2});`
+                    : `crisp_nrf24_send(&${n}, (const unsigned char *)${t.code}, 1);`);
+            }
+            case 'devices_rfsendnoack': {
+                const n = this.cSensorPart(b.inputs.RADIO, 'nrf24l01') || this.dPartName(b.inputs.RADIO);
+                const t = this.cTextArg(b.inputs.DATA, blocks);
+                return line(t.isString
+                    ? `crisp_nrf24_send_no_ack(&${n}, (const unsigned char *)${t.code}, ${t.code.length - 2});`
+                    : `crisp_nrf24_send_no_ack(&${n}, (const unsigned char *)${t.code}, 1);`);
+            }
+            case 'devices_rflisten': {
+                const n = this.cSensorPart(b.inputs.RADIO, 'nrf24l01') || this.dPartName(b.inputs.RADIO);
+                return line(f('STATE') === 'off'
+                    ? `crisp_nrf24_stop_listening(&${n});`
+                    : `crisp_nrf24_start_listening(&${n});`);
             }
             case 'devices_activate': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_device_activate(${v('DEVICE')});`); }
             case 'devices_deactivate': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_device_deactivate(${v('DEVICE')});`); }
@@ -22780,6 +22877,14 @@ SB3Creator.RUNTIME_EXTENSIONS = {
             eepromwrite: { kind: 'command', method: 'eepromWrite', args: ['MEMORY', 'ADDRESS', 'VALUE'] },
             eepromread: { kind: 'reporter', method: 'eepromRead', args: ['MEMORY', 'ADDRESS'], neutral: '0' },
             i2cfound: { kind: 'boolean', method: 'i2cFound', args: ['BUS', 'ADDRESS'], neutral: 'false' },
+            // Radio (nRF24L01+ 2.4 GHz transceiver)
+            rfchannel: { kind: 'command', method: 'rfChannel', args: ['RADIO', 'CHANNEL'] },
+            rfsend: { kind: 'command', method: 'rfSend', args: ['DATA', 'RADIO'] },
+            rfsendnoack: { kind: 'command', method: 'rfSendNoAck', args: ['DATA', 'RADIO'] },
+            rflisten: { kind: 'command', method: 'rfListen', args: ['RADIO', 'STATE'] },
+            rfavailable: { kind: 'boolean', method: 'rfAvailable', args: ['RADIO'], neutral: 'false' },
+            rfread: { kind: 'reporter', method: 'rfRead', args: ['RADIO'], neutral: '""' },
+            rfcarrier: { kind: 'boolean', method: 'rfCarrier', args: ['RADIO'], neutral: 'false' },
             // char_lcd
             lcdprint: { kind: 'command', method: 'lcdPrint', args: ['TEXT', 'DISPLAY'] },
             lcdcursor: { kind: 'command', method: 'lcdCursor', args: ['ROW', 'COL', 'DISPLAY'] },

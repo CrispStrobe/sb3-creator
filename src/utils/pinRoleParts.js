@@ -33,6 +33,20 @@ export const PIN_ROLE_PARTS = Object.freeze({
     i2c: Object.freeze({
         word: 'I2C', bus: 'i2c',
         roles: Object.freeze([['sda', 'SDA', 'opendrain'], ['scl', 'SCL', 'opendrain']])
+    }),
+    // SPI 2.4 GHz radio transceiver (nRF24L01+): CE, CSN, SCK, MOSI are
+    // outputs; MISO and IRQ are inputs. SCK/MOSI/MISO may be shared across
+    // SPI parts on the same bus.
+    nrf24l01: Object.freeze({
+        word: 'NRF24L01', bus: 'spi',
+        roles: Object.freeze([
+            ['ce', 'CE', 'output'],
+            ['csn', 'CSN', 'output'],
+            ['sck', 'SCK', 'output'],
+            ['mosi', 'MOSI', 'output'],
+            ['miso', 'MISO', 'input'],
+            ['irq', 'IRQ', 'input']
+        ])
     })
 });
 
