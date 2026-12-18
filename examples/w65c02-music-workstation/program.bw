@@ -31,16 +31,16 @@ WHEN flag clicked:
   FOREVER:
     set key to 255
     set keys to read via port a
-    IF (keys bitand 8) = 8 THEN:
+    IF (keys bitand 8) = 0 THEN:
       set key to 3
     ELSE:
-      IF (keys bitand 4) = 4 THEN:
+      IF (keys bitand 4) = 0 THEN:
         set key to 2
       ELSE:
-        IF (keys bitand 2) = 2 THEN:
+        IF (keys bitand 2) = 0 THEN:
           set key to 1
         ELSE:
-          IF (keys bitand 1) = 1 THEN:
+          IF (keys bitand 1) = 0 THEN:
             set key to 0
     IF not (key = last) THEN:
       set last to key

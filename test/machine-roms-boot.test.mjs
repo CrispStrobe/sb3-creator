@@ -22,7 +22,9 @@
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { requireSiblings, siblingGuardTest } from './helpers/siblings.mjs';
 
@@ -523,12 +525,97 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.deepEqual(warnings, []);
         assert.match(pseudocode, /^CHIP ay1 = AY38912 AT \$4000$/m);
         assert.match(pseudocode, /^\s*write vdp vram 2063 value 0$/m);
-        assert.match(pseudocode, /^\s*IF \(keys bitand 8\) = 8 THEN:$/m);
+        assert.match(pseudocode, /^\s*IF \(keys bitand 8\) = 0 THEN:$/m);
         assert.match(pseudocode, /^\s*write ay register 0 value 71$/m);
         const again = new SB3Creator();
         again.parse(pseudocode);
         const back = cToPseudocode(again.generateC()).pseudocode;
         assert.equal(back, pseudocode, 'blocks -> C -> blocks is stable');
+    });
+
+    test('the block programs compile through native cc65/SDCC and boot on their benches', {
+        skip: !(['cl65', 'sdcc', 'makebin'].every(t => spawnSync(t, ['--version']).error?.code !== 'ENOENT'))
+            && 'native cc65/SDCC toolchains unavailable'
+    }, async () => {
+        const { default: SB3Creator } = await import('../src/utils/sb3Creator.js');
+        const root = mkdtempSync(join(process.env.BW_TEST_TMPDIR || tmpdir(), 'bw-block-roms-'));
+        try {
+            // 6502: program.bw -> C -> cc65 ROM -> extracted music workstation.
+            const musicDir = join(root, 'music'); execFileSync('mkdir', ['-p', musicDir]);
+            const mCreator = new SB3Creator();
+            mCreator.parse(readFileSync(join(EXAMPLES, 'w65c02-music-workstation', 'program.bw'), 'utf8'));
+            const mCfg = SB3Creator.generate6502LinkerCfg(mCreator.project.stc.machine);
+            assert.equal(mCfg.ok, true, mCfg.reasons.join('; '));
+            writeFileSync(join(musicDir, 'main.c'), mCreator.generateC());
+            writeFileSync(join(musicDir, 'music.cfg'), mCfg.cfg);
+            writeFileSync(join(musicDir, 'vectors.s'), '.segment "VECTORS"\n.word $8000, $8000, $8000\n');
+            execFileSync('cl65', ['-t', 'none', '-Oirs', '-C', join(musicDir, 'music.cfg'),
+                '-o', join(musicDir, 'rom.bin'), join(musicDir, 'main.c'), join(musicDir, 'vectors.s')],
+                { cwd: musicDir, stdio: 'pipe' });
+            const musicRom = readFileSync(join(musicDir, 'rom.bin'));
+            assert.equal(musicRom.length, 0x8000);
+            const { extract6502Machine } = await import(join(BOARD, 'src', 'm6502-extract.js'));
+            const { M6502Machine } = await import(join(BOARD, 'src', 'm6502-machine.js'));
+            const mCircuit = JSON.parse(readFileSync(join(EXAMPLES, 'w65c02-music-workstation', 'circuit.json'), 'utf8'));
+            const mr = extract6502Machine(mCircuit);
+            assert.ok(mr.ok, mr.reasons.join('; '));
+            const mm = new M6502Machine({ clockHz: 1_000_000, regions: mr.regions, chips: mr.chips }, {});
+            mm.loadRom(new Uint8Array(musicRom), 0x8000);
+            mm.cpu.reset();
+            for (let i = 0; i < 5000; i++) mm.step();
+            assert.equal(mm.chips.via1._pbOut(), 0x55, 'compiled C rests at VIA $55');
+            let lit = 0; for (const v of mm.chips.vdp1.renderFrame().indices) if (v === 15) lit++;
+            assert.equal(lit, 13, 'compiled C draws the 13-pixel glyph');
+            assert.equal(mm.audioTone()[0].on, false, 'compiled C is silent at rest');
+            mm.setButtons(1); for (let i = 0; i < 5000; i++) mm.step();
+            assert.equal(mm.chips.via1._pbOut(), 0x10);
+            assert.deepEqual([mm.audioTone()[0].hz, mm.audioTone()[0].on], [440, true]);
+            mm.setButtons(4); for (let i = 0; i < 5000; i++) mm.step();
+            assert.equal(mm.chips.via1._pbOut(), 0x12);
+            assert.deepEqual([mm.audioTone()[0].hz, mm.audioTone()[0].on], [568, true]);
+            mm.setButtons(0); for (let i = 0; i < 5000; i++) mm.step();
+            assert.equal(mm.chips.via1._pbOut(), 0x55);
+            assert.equal(mm.audioTone()[0].on, false);
+
+            // Z80: program.bw -> C -> SDCC ROM -> extracted text terminal.
+            const zDir = join(root, 'z80'); execFileSync('mkdir', ['-p', zDir]);
+            const zCreator = new SB3Creator();
+            zCreator.parse(readFileSync(join(EXAMPLES, 'z80-text-terminal', 'program.bw'), 'utf8'));
+            writeFileSync(join(zDir, 'main.c'), zCreator.generateC());
+            execFileSync('sdcc', ['-mz80', '--code-loc', '0x0200', '--data-loc', '0x8000', 'main.c'],
+                { cwd: zDir, stdio: 'pipe' });
+            execFileSync('makebin', ['-s', '32768', 'main.ihx', 'main.bin'], { cwd: zDir, stdio: 'pipe' });
+            const zRom = readFileSync(join(zDir, 'main.bin'));
+            assert.equal(zRom.length, 0x8000);
+            const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
+            const { Z80Machine } = await import(join(BOARD, 'src', 'z80-machine.js'));
+            const { FUNSCII } = await import(join(BOARD, 'src', 'funscii-font.js'));
+            const zCircuit = JSON.parse(readFileSync(join(EXAMPLES, 'z80-text-terminal', 'circuit.json'), 'utf8'));
+            const zr = extractZ80Machine(zCircuit);
+            assert.ok(zr.ok, zr.reasons.join('; '));
+            const font = Uint8Array.from(FUNSCII, (b) => {
+                let rev = 0; for (let bit = 0; bit < 8; bit++) rev |= ((b >> bit) & 1) << (7 - bit);
+                return rev;
+            });
+            zr.ports.find((p) => p.kind === 'crtc').charset = font;
+            const serial = [];
+            const zm = new Z80Machine({ clockHz: 1_000_000, regions: zr.regions, ports: zr.ports },
+                { onSerial: (b) => serial.push(b) });
+            zm.load(new Uint8Array(zRom), 0);
+            zm.cpu.pc = 0; zm.cpu.sp = 0xff00;
+            zm.chips.buf1.read = () => 0xff;
+            for (let i = 0; i < 5000; i++) zm.step();
+            assert.equal(zm.mem[0xf000], 0x41, 'compiled C writes A to shared screen RAM');
+            assert.deepEqual(serial, [0x4b], 'compiled C sends K through the ACIA');
+            const zf = zm.chips.crtc1.videoFrame();
+            assert.deepEqual([zf.width, zf.height], [320, 200]);
+            zm.chips.buf1.read = () => 0x32;
+            for (let i = 0; i < 500; i++) zm.step();
+            assert.equal(zm.mem[0xf001], 0x32);
+            assert.equal(zm.mem[0xf000], 0x32);
+        } finally {
+            rmSync(root, { recursive: true, force: true });
+        }
     });
 
     // ---- eater6502-bench: the interrupt bench (D37) ------------------------
