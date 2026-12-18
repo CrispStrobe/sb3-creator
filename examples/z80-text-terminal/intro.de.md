@@ -31,6 +31,8 @@ Der Bildschirm ist 320 × 200 groß und nutzt den freien FUNSCII-Zeichensatz.
 - `$40` liest den 74HC244-Puffer des 9-poligen parallelen PS/2-Tastaturmoduls.
   `$80–$FF` hält die bestehende serielle ACIA funktionsfähig.
 
+[Originaler Z80-Assemblerquelltext](main.s)
+
 ## Verdrahtung prüfen
 
 ```sh

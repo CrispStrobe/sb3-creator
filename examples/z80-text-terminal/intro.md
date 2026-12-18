@@ -31,6 +31,8 @@ The screen is 320 × 200 with an original public-domain FUNSCII character ROM.
 - `$40` reads the 74HC244 buffer driven by the 9-pin parallel PS/2 keyboard
   interface module. `$80–$FF` keeps the existing serial ACIA working.
 
+[Original Z80 assembly source](main.s)
+
 ## Check the wiring
 
 ```sh
