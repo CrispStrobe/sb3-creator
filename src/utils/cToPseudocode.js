@@ -222,15 +222,20 @@ function readMarkers (source) {
                 h.machine.regions.push({ kind: p[1].toLowerCase(), start: parseInt(p[2], 16), end: parseInt(p[3], 16) });
             }
         } else if (kind === 'chip') {
-            const p = rest.match(/^(\w+)\s+(w65c22|w65c51|tms9918|ay38912|simplevga)\s+([0-9a-f]{1,4})/i);
+            const p = rest.match(/^(\w+)\s+(w65c22|w65c51|tms9918|ay38912|simplevga|mc6850|mc6845|hc244)\s+([0-9a-f]{1,4})/i);
             if (p) {
                 if (!h.machine) h.machine = { regions: [], chips: [] };
+                const isPort = /^(mc6850|mc6845|hc244)$/i.test(p[2]);
                 h.machine.chips.push({
                     name: p[1],
                     kind: /22$/i.test(p[2]) ? 'via' : /9918$/i.test(p[2]) ? 'vdp'
                         : /8912$/i.test(p[2]) ? 'psg8912'
+                        : /^mc6850$/i.test(p[2]) ? 'acia6850'
+                        : /^mc6845$/i.test(p[2]) ? 'crtc'
+                        : /^hc244$/i.test(p[2]) ? 'buffer'
                         : /vga$/i.test(p[2]) ? 'simplevga' : 'acia',
                     at: parseInt(p[3], 16),
+                    ...(isPort ? { port: true } : {}),
                 });
             }
         } else if (kind === 'list') {
@@ -1362,6 +1367,21 @@ export default function cToPseudocode (source, opts = {}) {
         if (name === 'bw_via_read_ira' && args.length === 0) {
             return { text: 'read via port a', level: 99 };
         }
+        if (name === 'bw_input_buffer' && args.length === 0) {
+            return { text: 'read input buffer', level: 99 };
+        }
+        if (name === 'bw_mem_r8' && args.length === 1) {
+            return { text: `read memory ${args[0].text}`, level: 99 };
+        }
+        if (name === 'bw_crtc_reg' && args.length === 2) {
+            return { text: '0', level: 99, stmt: `write crtc register ${args[0].text} value ${args[1].text}` };
+        }
+        if (name === 'bw_acia_tx' && args.length === 1) {
+            return { text: '0', level: 99, stmt: `write acia data value ${args[0].text}` };
+        }
+        if (name === 'bw_mem_w8' && args.length === 2) {
+            return { text: '0', level: 99, stmt: `write memory ${args[0].text} value ${args[1].text}` };
+        }
         if (name === 'bw_ay_write' && args.length === 2) {
             return { text: '0', level: 99, stmt: `write ay register ${args[0].text} value ${args[1].text}` };
         }
@@ -2252,6 +2272,10 @@ export default function cToPseudocode (source, opts = {}) {
         for (const r of markers.machine.regions) out.push(`MAP ${r.kind.toUpperCase()} ${hx(r.start)}-${hx(r.end)}`);
         for (const ch of markers.machine.chips) {
             if (ch.kind === 'simplevga') { out.push(`CHIP ${ch.name} = SIMPLEVGA`); continue; }
+            if (ch.port || ['acia6850', 'crtc', 'buffer'].includes(ch.kind)) {
+                out.push(`CHIP ${ch.name} = ${{ acia6850: 'MC6850', crtc: 'MC6845', buffer: '74HC244 IN buffer' }[ch.kind] || 'MC6850'} AT PORT ${hx(ch.at)}`);
+                continue;
+            }
             out.push(`CHIP ${ch.name} = ${{ via: 'W65C22', acia: 'W65C51', vdp: 'TMS9918', psg8912: 'AY38912' }[ch.kind] || 'W65C51'} AT ${hx(ch.at)}`);
         }
     }
@@ -2392,7 +2416,8 @@ export default function cToPseudocode (source, opts = {}) {
         'bw_pressed', 'bw_above', 'bw_closer', 'bw_motion', 'bw_tilted', 'bw_energised',
         'bw_print', 'bw_print_num',
         'bw_ay_write', 'bw_vdp_reg', 'bw_vdp_vram',
-        'bw_via_ora', 'bw_via_orb', 'bw_via_ddra', 'bw_via_ddrb', 'bw_via_read_ira']);
+        'bw_via_ora', 'bw_via_orb', 'bw_via_ddra', 'bw_via_ddrb', 'bw_via_read_ira',
+        'bw_acia_tx', 'bw_crtc_reg', 'bw_mem_w8', 'bw_mem_r8', 'bw_input_buffer']);
     const procFns = funcs.filter((f) => markers && markers.procs.has(f.name));
     const scriptFns = funcs.filter((f) => !IGNORE_FNS.has(f.name)
         && (markers ? markers.scripts.has(f.name) : f.name === 'main'));

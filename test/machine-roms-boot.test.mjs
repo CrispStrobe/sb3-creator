@@ -410,6 +410,43 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.equal(m.chips.crtc1.videoFrame().width, 320);
     });
 
+    test('z80-text-terminal program.bw is executable and round-trips through C', async () => {
+        const { default: SB3Creator } = await import('../src/utils/sb3Creator.js');
+        const mod = await import('../src/utils/cToPseudocode.js');
+        const cToPseudocode = mod.cToPseudocode || mod.default;
+        const source = readFileSync(join(EXAMPLES, 'z80-text-terminal', 'program.bw'), 'utf8');
+        const creator = new SB3Creator();
+        creator.parse(source);
+        assert.deepEqual(creator.cWarnings ?? [], []);
+        const c = creator.generateC();
+        assert.match(c, /__sfr __at 0x80 BW_ACIA_CTRL;/);
+        assert.match(c, /__sfr __at 0x81 BW_ACIA_DATA;/);
+        assert.match(c, /__sfr __at 0x00 BW_CRTC_ADDR;/);
+        assert.match(c, /__sfr __at 0x01 BW_CRTC_DATA;/);
+        assert.match(c, /__sfr __at 0x40 BW_INPUT_BUFFER;/);
+        assert.match(c, /bw_crtc_reg\(1, 40\);/);
+        assert.match(c, /bw_mem_w8\(61440, 65\);/);
+        assert.match(c, /bw_acia_tx\(75\);/);
+        assert.match(c, /key = bw_input_buffer\(\);/);
+        assert.match(c, /bw_mem_w8\(61441, key\);/);
+        const { pseudocode, warnings } = cToPseudocode(c);
+        assert.deepEqual(warnings, []);
+        assert.match(pseudocode, /^DEVICE Z80$/m);
+        assert.match(pseudocode, /^CHIP acia1 = MC6850 AT PORT \$0080$/m);
+        assert.match(pseudocode, /^CHIP crtc1 = MC6845 AT PORT \$0000$/m);
+        assert.match(pseudocode, /^CHIP buf1 = 74HC244 IN buffer AT PORT \$0040$/m);
+        assert.match(pseudocode, /^\s*write crtc register 1 value 40$/m);
+        assert.match(pseudocode, /^\s*write memory 61440 value 65$/m);
+        assert.match(pseudocode, /^\s*write acia data value 75$/m);
+        assert.match(pseudocode, /^\s*set key to read input buffer$/m);
+        const again = new SB3Creator();
+        again.parse(pseudocode);
+        const back = cToPseudocode(again.generateC());
+        assert.deepEqual(back.warnings, []);
+        assert.equal(back.pseudocode, pseudocode, 'blocks -> C -> blocks is stable');
+        assert.equal(again.generateC(), c, 'C regeneration is byte-identical');
+    });
+
     test('w65c02-music-workstation boots to VIA $55, 13-pixel note and keyed AY tones', async () => {
         const e = entryFor('w65c02-music-workstation');
         assert.ok(e, 'w65c02-music-workstation is not in the catalog');

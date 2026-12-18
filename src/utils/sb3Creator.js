@@ -3946,6 +3946,13 @@ class SB3Creator {
         if ((m = s.match(/^read\s+via\s+port\s+a\s*$/i))) {
             return B('machine_via_ira', {}, {});
         }
+        // Z80 74HC244 input buffer (PS/2 parallel byte) and shared memory peek.
+        if ((m = s.match(/^read\s+input\s+buffer\s*$/i))) {
+            return B('z80_input_read', {}, {});
+        }
+        if ((m = s.match(/^read\s+memory\s+(\S+)$/i))) {
+            return B('machine_mem_read', {ADDR: this.parseValue(m[1], context)}, {});
+        }
         // STC12 pin read: digital level, or the 10-bit ADC value for an ANALOG pin.
         if ((m = s.match(/^read\s+([A-Za-z_]\w*)$/i)) && this.stcPin(m[1])) {
             return B('stc12_read', {}, { PIN: [this.stcPin(m[1]).name, null] });
@@ -5345,8 +5352,8 @@ class SB3Creator {
         if ((m = trimmed.match(/^MAP\s+(RAM|ROM)\s+[$0]?[x$]?([0-9a-f]{1,4})\s*-\s*[$0]?[x$]?([0-9a-f]{1,4})$/i))) {
             const cfg = this.stcConfig();
             const part = SB3Creator.STC_PARTS[cfg.device];
-            if (!part || part.core !== 'w65c02') {
-                return this.refuseDeclaration(lineIndex, trimmed, 'MAP declarations describe the 6502 machine — this device has a fixed memory map');
+            if (!part || (part.core !== 'w65c02' && part.core !== 'z80')) {
+                return this.refuseDeclaration(lineIndex, trimmed, 'MAP declarations describe the 6502/Z80 machines — this device has a fixed memory map');
             }
             const start = parseInt(m[2], 16); const end = parseInt(m[3], 16);
             if (start >= end) { return this.refuseDeclaration(lineIndex, trimmed, `MAP range $${m[2]} >= $${m[3]} — start must be below end`); }
@@ -5357,6 +5364,28 @@ class SB3Creator {
                 }
             }
             cfg.machine.regions.push({ kind: m[1].toLowerCase(), start, end });
+            return true;
+        }
+        if ((m = trimmed.match(/^CHIP\s+([A-Za-z_]\w*)\s*=\s*(MC6850|MC6845|74HC244(?:\s+IN\s+buffer)?)\s+AT\s+PORT\s+[$0]?[x$]?([0-9a-f]{1,4})$/i))) {
+            const cfg = this.stcConfig();
+            const part = SB3Creator.STC_PARTS[cfg.device];
+            if (!part || part.core !== 'z80') {
+                return this.refuseDeclaration(lineIndex, trimmed, 'AT PORT CHIP declarations describe the Z80 machine — declare DEVICE Z80');
+            }
+            const kind = /^74HC244/i.test(m[2]) ? 'buffer' : /^MC6850/i.test(m[2]) ? 'acia6850' : 'crtc';
+            const at = parseInt(m[3], 16);
+            if (at > 0xff) return this.refuseDeclaration(lineIndex, trimmed, `Z80 port $${m[3]} is outside 0..255`);
+            if (!cfg.machine) cfg.machine = { regions: [], chips: [] };
+            if (cfg.machine.chips.some((c) => c.kind === kind)) {
+                return this.refuseDeclaration(lineIndex, trimmed, `a ${m[2].toUpperCase()} is already declared — one of each for now (the emitter names its registers singly)`);
+            }
+            for (const c of cfg.machine.chips) {
+                if (!c.port && c.kind === kind) continue;
+                if (c.name.toLowerCase() === m[1].toLowerCase()) {
+                    return this.refuseDeclaration(lineIndex, trimmed, `CHIP "${m[1]}" is declared twice`);
+                }
+            }
+            cfg.machine.chips.push({ name: m[1], kind, at, port: true });
             return true;
         }
         if ((m = trimmed.match(/^CHIP\s+([A-Za-z_]\w*)\s*=\s*SIMPLEVGA$/i))) {
@@ -6775,6 +6804,24 @@ class SB3Creator {
             const { id, block } = cmd('machine_via_write');
             block[id].fields.TARGET = [`${match[1].toLowerCase()} ${match[2].toLowerCase()}`, null];
             block[id].inputs.VALUE = val(match[3]);
+            return ret(block);
+        }
+        // ---- Z80 machine chip primitives (CHIP MC6845 / MC6850 / 74HC244) ----
+        if ((match = matchTopLevel(line, /^write\s+crtc\s+register\s+(\S+)\s+value\s+(\S+)$/i))) {
+            const { id, block } = cmd('z80_crtc_write');
+            block[id].inputs.REG = val(match[1]);
+            block[id].inputs.VALUE = val(match[2]);
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^write\s+acia\s+data\s+value\s+(\S+)$/i))) {
+            const { id, block } = cmd('z80_acia_write');
+            block[id].inputs.VALUE = val(match[1]);
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^write\s+memory\s+(\S+)\s+value\s+(\S+)$/i))) {
+            const { id, block } = cmd('machine_mem_write');
+            block[id].inputs.ADDR = val(match[1]);
+            block[id].inputs.VALUE = val(match[2]);
             return ret(block);
         }
         // ---- STC12 / 8051 PORT and PART commands ------------------------------------
@@ -9572,6 +9619,11 @@ class SB3Creator {
                 }
                 for (const c of cfg.machine.chips || []) {
                     if (c.kind === 'simplevga') { out.push(`CHIP ${c.name} = SIMPLEVGA`); continue; }
+                    if (c.port || ['acia6850', 'crtc', 'buffer'].includes(c.kind)) {
+                        const label = { acia6850: 'MC6850', crtc: 'MC6845', buffer: '74HC244 IN buffer' }[c.kind] || 'MC6850';
+                        out.push(`CHIP ${c.name} = ${label} AT PORT $${Number(c.at).toString(16).toUpperCase().padStart(4, '0')}`);
+                        continue;
+                    }
                     const chipName = { via: 'W65C22', acia: 'W65C51', vdp: 'TMS9918', psg8912: 'AY38912' }[c.kind] || 'W65C51';
                     out.push(`CHIP ${c.name} = ${chipName} AT ${hx(c.at)}`);
                 }
@@ -9956,6 +10008,8 @@ class SB3Creator {
             // STC12 / 8051 pin read (digital level or ADC value).
             case 'stc12_read': return `read ${f('PIN')}`;
             case 'machine_via_ira': return 'read via port a';
+            case 'z80_input_read': return 'read input buffer';
+            case 'machine_mem_read': return `read memory ${v('ADDR')}`;
             case 'stc12_chiptemp': return 'chip temperature';
             case 'stc12_readport': return `read ${f('PORT')}`;
             case 'stc12_keypad': return f('PART');
@@ -10253,7 +10307,10 @@ class SB3Creator {
             case 'arrays_insert': return line(`insert ${v('VALUE')} at ${v('INDEX')} of array ${v('NAME')}`);
             case 'arrays_remove': return line(`remove item ${v('INDEX')} of array ${v('NAME')}`);
             case 'arrays_delete': return line(`delete array ${v('NAME')}`);
-            // ---- 6502 machine chip primitives ----
+            // ---- 6502/Z80 machine chip primitives ----
+            case 'z80_crtc_write': return line(`write crtc register ${v('REG')} value ${v('VALUE')}`);
+            case 'z80_acia_write': return line(`write acia data value ${v('VALUE')}`);
+            case 'machine_mem_write': return line(`write memory ${v('ADDR')} value ${v('VALUE')}`);
             case 'machine_ay_write': return line(`write ay register ${v('REG')} value ${v('VALUE')}`);
             case 'machine_vdp_reg': return line(`write vdp register ${v('REG')} value ${v('VALUE')}`);
             case 'machine_vdp_vram': return line(`write vdp vram ${v('ADDR')} value ${v('VALUE')}`);
@@ -13621,6 +13678,22 @@ class SB3Creator {
                 this._cUses.viaRead = true;
                 return 'bw_via_read_ira()';
             }
+            case 'z80_input_read': {
+                if (this._core !== 'z80' || !(this.project?.stc?.machine?.chips || []).some(c => c.kind === 'buffer' && c.port)) {
+                    this.cWarn('read input buffer requires DEVICE Z80 and CHIP <name> = 74HC244 IN buffer AT PORT $xxxx');
+                    return '0 /* read input buffer */';
+                }
+                this._cUses.z80Input = true;
+                return 'bw_input_buffer()';
+            }
+            case 'machine_mem_read': {
+                if (this._core !== 'z80') {
+                    this.cWarn('read memory requires DEVICE Z80');
+                    return '0 /* read memory */';
+                }
+                this._cUses.memoryRead = true;
+                return `bw_mem_r8(${v('ADDR')})`;
+            }
             case 'stc12_chiptemp': return this.cChipTemp();
             case 'stc12_readport': {
                 const portCfg = this.project && this.project.stc && (this.project.stc.ports || []).find((p) => p.name.toLowerCase() === f('PORT').toLowerCase());
@@ -13748,6 +13821,22 @@ class SB3Creator {
                 }
                 this._cUses.viaRead = true;
                 return 'bw_via_read_ira()';
+            }
+            case 'z80_input_read': {
+                if (this._core !== 'z80' || !(this.project?.stc?.machine?.chips || []).some(c => c.kind === 'buffer' && c.port)) {
+                    this.cWarn('read input buffer requires DEVICE Z80 and CHIP <name> = 74HC244 IN buffer AT PORT $xxxx');
+                    return '0 /* read input buffer */';
+                }
+                this._cUses.z80Input = true;
+                return 'bw_input_buffer()';
+            }
+            case 'machine_mem_read': {
+                if (this._core !== 'z80') {
+                    this.cWarn('read memory requires DEVICE Z80');
+                    return '0 /* read memory */';
+                }
+                this._cUses.memoryRead = true;
+                return `bw_mem_r8(${v('ADDR')})`;
             }
             case 'stc12_chiptemp': return this.cChipTemp();
             case 'stc12_readport': {
@@ -13935,6 +14024,30 @@ class SB3Creator {
                 if (!helper) return line(`/* write via ${this.cComment(f('TARGET'))} */`);
                 this._cUses.viaWrite = true;
                 return line(`${helper}(${v('VALUE')});`);
+            }
+            case 'z80_crtc_write': {
+                if (this._core !== 'z80' || !(this.project?.stc?.machine?.chips || []).some(c => c.kind === 'crtc' && c.port)) {
+                    this.cWarn('write crtc requires DEVICE Z80 and CHIP <name> = MC6845 AT PORT $xxxx');
+                    return line(`/* write crtc register ${this.cComment(v('REG'))} */`);
+                }
+                this._cUses.z80Crtc = true;
+                return line(`bw_crtc_reg(${v('REG')}, ${v('VALUE')});`);
+            }
+            case 'z80_acia_write': {
+                if (this._core !== 'z80' || !(this.project?.stc?.machine?.chips || []).some(c => c.kind === 'acia6850' && c.port)) {
+                    this.cWarn('write acia requires DEVICE Z80 and CHIP <name> = MC6850 AT PORT $xxxx');
+                    return line(`/* write acia data */`);
+                }
+                this._cUses.z80Acia = true;
+                return line(`bw_acia_tx(${v('VALUE')});`);
+            }
+            case 'machine_mem_write': {
+                if (this._core !== 'z80') {
+                    this.cWarn('write memory requires DEVICE Z80');
+                    return line(`/* write memory */`);
+                }
+                this._cUses.memoryWrite = true;
+                return line(`bw_mem_w8(${v('ADDR')}, ${v('VALUE')});`);
             }
             case 'stc12_setpin': return line(this.cSetPin(f('PIN'), f('STATE')));
             case 'stc12_writepin': {
@@ -18365,7 +18478,7 @@ class SB3Creator {
                 ...((stored.machine ? stored.machine.regions || [] : [])
                     .map((r) => `map ${r.kind} ${r.start.toString(16)} ${r.end.toString(16)}`)),
                 ...((stored.machine ? stored.machine.chips || [] : [])
-                    .map((ch) => `chip ${ch.name} ${{ via: 'w65c22', acia: 'w65c51', vdp: 'tms9918', psg8912: 'ay38912', simplevga: 'simplevga' }[ch.kind] || 'w65c51'} ${ch.at.toString(16)}`)),
+                    .map((ch) => `chip ${ch.name} ${{ via: 'w65c22', acia: 'w65c51', vdp: 'tms9918', psg8912: 'ay38912', simplevga: 'simplevga', acia6850: 'mc6850', crtc: 'mc6845', buffer: 'hc244' }[ch.kind] || 'w65c51'} ${ch.at.toString(16)}`)),
                 ...tables.map((t) => `table ${t.name} ${t.values.length}`),
                 ...markVars, ...markProcs, ...markScripts,
                 // The yield map: `<task>_state == N` means "about to run this block". It is
@@ -18476,11 +18589,46 @@ class SB3Creator {
             out.push('#include <stdint.h>', '');
             out.push(`#define F_CPU ${clock}UL`, '');
             out.push('/* Z80 breadboard machine: OUT latch (74HC374) + IN buffer (74HC244)',
-                ' * on I/O port 0. sdcc -mz80 compatible C. */',
+                ' * on I/O port 0, plus any declared CHIP ports. sdcc -mz80 compatible C. */',
                 `__sfr __at 0x${outPort.toString(16).padStart(2, '0')} BW_PORT_OUT;`,
                 `__sfr __at 0x${outPort.toString(16).padStart(2, '0')} BW_PORT_IN;`,
-                'static uint8_t _z80_sh;  /* shadow byte for the OUT latch */',
-                '');
+                'static uint8_t _z80_sh;  /* shadow byte for the OUT latch */');
+            const z80Chips = _machine && Array.isArray(_machine.chips) ? _machine.chips : [];
+            const z80Acia = z80Chips.find((c) => c.kind === 'acia6850');
+            const z80Crtc = z80Chips.find((c) => c.kind === 'crtc');
+            const z80Input = z80Chips.find((c) => c.kind === 'buffer');
+            const ph = (n) => '0x' + (n & 0xff).toString(16).padStart(2, '0');
+            if (z80Acia) {
+                out.push(`__sfr __at ${ph(z80Acia.at)} BW_ACIA_CTRL;`,
+                    `__sfr __at ${ph(z80Acia.at + 1)} BW_ACIA_DATA;`);
+            }
+            if (z80Crtc) {
+                out.push(`__sfr __at ${ph(z80Crtc.at)} BW_CRTC_ADDR;`,
+                    `__sfr __at ${ph(z80Crtc.at + 1)} BW_CRTC_DATA;`);
+            }
+            if (z80Input) out.push(`__sfr __at ${ph(z80Input.at)} BW_INPUT_BUFFER;`);
+            if (z80Acia && this._cUses.z80Acia) {
+                out.push('static void bw_acia_tx(unsigned char val) { BW_ACIA_DATA = val; }');
+            }
+            if (z80Crtc && this._cUses.z80Crtc) {
+                out.push('static void bw_crtc_reg(unsigned char reg, unsigned char val)',
+                    '{',
+                    '    BW_CRTC_ADDR = reg;',
+                    '    BW_CRTC_DATA = val;',
+                    '}');
+            }
+            if (z80Input && this._cUses.z80Input) {
+                out.push('static unsigned char bw_input_buffer(void) { return BW_INPUT_BUFFER; }');
+            }
+            if (this._cUses.memoryWrite) {
+                out.push('static void bw_mem_w8(unsigned int addr, unsigned char val)',
+                    '{', '    *((volatile unsigned char *)(addr)) = val;', '}');
+            }
+            if (this._cUses.memoryRead) {
+                out.push('static unsigned char bw_mem_r8(unsigned int addr)',
+                    '{', '    return *((volatile unsigned char *)(addr));', '}');
+            }
+            if (z80Acia || z80Crtc || z80Input || this._cUses.memoryWrite || this._cUses.memoryRead) out.push('');
             // Z80: no timer, no ISR. delay_ms is a calibrated busy loop.
             if (this._cUses.delay || this._cUses.blockDelay) {
                 const inner = Math.max(1, Math.round(clock / 10000));

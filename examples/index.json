@@ -18028,7 +18028,7 @@
    "rom": "z80-text-terminal/rom.bin",
    "controller": "z80-text-terminal/controller.json"
   },
-  "kind": "circuit"
+  "kind": "full"
  },
  {
   "id": "w65c02-music-workstation",
