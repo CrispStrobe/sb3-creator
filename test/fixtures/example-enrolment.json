@@ -17,7 +17,7 @@
     "debug-trace-audit": 18,
     "circuit-params-are-read": 793,
     "program-reads-what-it-writes": 744,
-    "vm-and-c-agree-on-arithmetic": 168,
+    "vm-and-c-agree-on-arithmetic": 170,
     "documented-tables-are-derived": 4,
     "vm": 748,
     "simulator-driver-controls-respond": 43,
@@ -8082,7 +8082,8 @@
       "gallery",
       "index-metadata-matches-disk",
       "program-reads-what-it-writes",
-      "vm"
+      "vm",
+      "vm-and-c-agree-on-arithmetic"
     ],
     "w65c02-music-workstation": [
       "assert-physics",
@@ -8090,7 +8091,8 @@
       "gallery",
       "index-metadata-matches-disk",
       "program-reads-what-it-writes",
-      "vm"
+      "vm",
+      "vm-and-c-agree-on-arithmetic"
     ]
   }
 }

@@ -69,6 +69,16 @@ const HEADLESS_BUILTINS = {
         hat: ['whenbutton', 'whenlogo', 'whengesture', 'whenconn', 'whenradionum',
             'whenradiostr', 'whentouch']
     },
+    machine: {
+        command: ['ay_write', 'vdp_reg', 'vdp_vram', 'via_write', 'mem_write'],
+        reporter: ['via_ira', 'mem_read'],
+        methods: { via_ira: () => 0, mem_read: () => 0 }
+    },
+    z80: {
+        command: ['crtc_write', 'acia_write'],
+        reporter: ['input_read'],
+        methods: { input_read: () => 0 }
+    },
     spikeprime: {
         command: ['motorStart', 'motorStop', 'displayText', 'displayClear',
             'setMovementMotors', 'setMovementSpeed', 'steer', 'startTank', 'stopMovement'],

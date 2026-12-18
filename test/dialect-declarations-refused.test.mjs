@@ -54,6 +54,11 @@ const CASES = [
     ['DEVICE EATER6502\nCHIP a = W65C22 AT $6000\nCHIP b = W65C22 AT $7000', /already declared — one of each/],
     ['DEVICE EATER6502\nMAP RAM $0000-$3FFF\nCHIP a = W65C22 AT $2000', /sits inside the RAM region/],
     ['DEVICE EATER6502\nCHIP a = W65C22 AT $6000\nCHIP b = TMS9918 AT $600e', /overlaps "a"/],
+    // AT PORT CHIP (Z80 machine: MC6850 / MC6845 / 74HC244 input buffer)
+    ['DEVICE PICO\nCHIP a = MC6850 AT PORT $0080', /AT PORT CHIP declarations describe the Z80 machine — declare DEVICE Z80/],
+    ['DEVICE Z80\nCHIP a = MC6850 AT PORT $0100', /Z80 port \$0100 is outside 0\.\.255/],
+    ['DEVICE Z80\nCHIP a = MC6850 AT PORT $0080\nCHIP b = MC6850 AT PORT $0081', /a MC6850 is already declared — one of each for now/],
+    ['DEVICE Z80\nCHIP dev = MC6850 AT PORT $0080\nCHIP dev = MC6845 AT PORT $0000', /CHIP "dev" is declared twice/],
     // PIN, board spellings
     ['DEVICE ARDUINO-UNO\nPIN x = P9 OUTPUT', /"P9" is not how arduino-uno names a pin/],
     ['DEVICE ARDUINO-UNO\nPIN x = D14 OUTPUT', /has no D14; it goes up to D13/],

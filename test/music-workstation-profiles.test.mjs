@@ -8,10 +8,13 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import SB3Creator from '../src/utils/sb3Creator.js';
+import { requireSiblings, siblingGuardTest } from './helpers/siblings.mjs';
 
 const EXAMPLES = join(import.meta.dirname, '..', 'examples');
 const DIR = join(EXAMPLES, 'w65c02-music-workstation');
-const BOARD = join(import.meta.dirname, '..', '..', 'bw-board');
+const boardGate = requireSiblings('bw-board');
+siblingGuardTest(boardGate, 'the MUSIC-05 source profile build');
+const BOARD = boardGate.paths['bw-board'];
 const hasCl65 = spawnSync('cl65', ['--version'], { stdio: 'ignore' }).error?.code !== 'ENOENT';
 
 function build() {
@@ -74,7 +77,7 @@ test('MUSIC-05 manifest advertises the three rebuildable profiles and names unav
 });
 
 test('MUSIC-05 assembly, C and blocks rebuild edited sources with the same ordered register writes', {
-    skip: !hasCl65 && 'native cl65 unavailable'
+    skip: boardGate.skip || (!hasCl65 && 'native cl65 unavailable')
 }, async () => {
     const root = build();
     try {
