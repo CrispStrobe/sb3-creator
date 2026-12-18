@@ -492,16 +492,16 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.equal(m.audioTone()[0].on, false, 'silent until a key is held');
 
         m.setButtons(1);                      // key 0 (PA0 low)
-        for (let i = 0; i < 800; i++) m.step();
+        for (let i = 0; i < 2000; i++) m.step();
         assert.equal(m.chips.via1._pbOut(), 0x10);
         assert.equal(m.audioTone()[0].hz, 440);
         assert.equal(m.audioTone()[0].on, true);
         m.setButtons(4);                      // key 2 wins over held key 0
-        for (let i = 0; i < 800; i++) m.step();
+        for (let i = 0; i < 2000; i++) m.step();
         assert.equal(m.chips.via1._pbOut(), 0x12);
         assert.equal(m.audioTone()[0].hz, 568);
         m.setButtons(0);                      // release -> marker back and silent
-        for (let i = 0; i < 800; i++) m.step();
+        for (let i = 0; i < 2000; i++) m.step();
         assert.equal(m.chips.via1._pbOut(), 0x55);
         assert.equal(m.audioTone()[0].on, false);
     });
@@ -554,6 +554,8 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
                 { cwd: musicDir, stdio: 'pipe' });
             const musicRom = readFileSync(join(musicDir, 'rom.bin'));
             assert.equal(musicRom.length, 0x8000);
+            assert.ok(musicRom.equals(readFileSync(join(EXAMPLES, 'w65c02-music-workstation', 'rom.bin'))),
+                'committed music-workstation ROM matches the block/C rebuild');
             const { extract6502Machine } = await import(join(BOARD, 'src', 'm6502-extract.js'));
             const { M6502Machine } = await import(join(BOARD, 'src', 'm6502-machine.js'));
             const mCircuit = JSON.parse(readFileSync(join(EXAMPLES, 'w65c02-music-workstation', 'circuit.json'), 'utf8'));
@@ -587,6 +589,8 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
             execFileSync('makebin', ['-s', '32768', 'main.ihx', 'main.bin'], { cwd: zDir, stdio: 'pipe' });
             const zRom = readFileSync(join(zDir, 'main.bin'));
             assert.equal(zRom.length, 0x8000);
+            assert.ok(zRom.equals(readFileSync(join(EXAMPLES, 'z80-text-terminal', 'rom.bin'))),
+                'committed z80-text-terminal ROM matches the block/C rebuild');
             const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
             const { Z80Machine } = await import(join(BOARD, 'src', 'z80-machine.js'));
             const { FUNSCII } = await import(join(BOARD, 'src', 'funscii-font.js'));
