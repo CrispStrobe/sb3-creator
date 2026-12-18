@@ -1,9 +1,9 @@
 /*
  * w65c02-music-workstation — C source counterpart of rom.bin.
  *
- * The committed ROM is assembled directly by scripts/build-machine-roms.mjs;
- * this file documents the same reset sequence for the composable W65C02
- * machine and can be used as the source-profile basis for EX-02/EX-04.
+ * The committed ROM is generated from the executable blocks program
+ * (program.bw -> generated C -> cc65) by scripts/build-block-roms.mjs; this
+ * file documents the same reset sequence as a readable C source profile.
  *
  * Map:
  *   $0000-$3FFF RAM

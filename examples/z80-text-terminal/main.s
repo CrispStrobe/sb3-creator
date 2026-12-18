@@ -1,7 +1,8 @@
 ; z80-text-terminal — original reset program for the Searle-style Z80 bench.
 ;
-; This is the readable source counterpart of rom.bin; scripts/build-machine-roms.mjs
-; assembles the same instruction sequence directly into the committed 32 KiB image.
+; This is the readable source profile of the same program; the committed
+; 32 KiB rom.bin is generated from the executable program.bw via C and SDCC
+; by scripts/build-block-roms.mjs.
 ;
 ; I/O map (verified by check-extract.mjs):
 ;   $00  MC6845 address register (write)

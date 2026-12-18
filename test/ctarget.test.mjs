@@ -3191,6 +3191,44 @@ WHEN flag clicked:
     assert.match(c.decompile(), /^\s*write ay register 8 value 15$/m);
 });
 
+test('machine chip primitives give actionable refusal reasons when hardware is missing or on the wrong device', () => {
+    const warned = (src, pattern) => {
+        const c = build(src);
+        const out = c.generateC();
+        assert.ok((c._cWarnings || []).some((w) => pattern.test(w)),
+            `expected warning ${pattern} for:\n${src}\ngot: ${JSON.stringify(c._cWarnings)}`);
+        assert.match(out, /\/\* /, 'the failed primitive is emitted as a named comment, not invalid C');
+    };
+    warned(`DEVICE EATER6502\nWHEN flag clicked:\n  write ay register 0 value 71\n`,
+        /write ay requires DEVICE EATER6502 and CHIP <name> = AY38912/);
+    warned(`DEVICE EATER6502\nWHEN flag clicked:\n  write vdp register 1 value 208\n`,
+        /write vdp requires DEVICE EATER6502 and CHIP <name> = TMS9918/);
+    warned(`DEVICE EATER6502\nWHEN flag clicked:\n  write vdp vram 2056 value 16\n`,
+        /write vdp requires DEVICE EATER6502 and CHIP <name> = TMS9918/);
+    warned(`DEVICE Z80\nWHEN flag clicked:\n  write crtc register 1 value 40\n`,
+        /write crtc requires DEVICE Z80 and CHIP <name> = MC6845/);
+    warned(`DEVICE Z80\nWHEN flag clicked:\n  write acia data value 75\n`,
+        /write acia requires DEVICE Z80 and CHIP <name> = MC6850/);
+    warned(`DEVICE Z80\nWHEN flag clicked:\n  set key to read input buffer\n`,
+        /read input buffer requires DEVICE Z80 and CHIP <name> = 74HC244 IN buffer/);
+    warned(`DEVICE Z80\nWHEN flag clicked:\n  write ay register 0 value 71\n`,
+        /write ay requires DEVICE EATER6502/);
+    warned(`DEVICE EATER6502\nWHEN flag clicked:\n  write memory 61440 value 65\n`,
+        /write memory requires DEVICE Z80/);
+    const viaPreset = build(`DEVICE EATER6502\nWHEN flag clicked:\n  write via port b value 85\n`);
+    viaPreset.generateC();
+    assert.deepEqual(viaPreset._cWarnings, [], 'VIA primitives use the EATER6502 preset without needing a CHIP line');
+    assert.match(refused('DEVICE EATER6502\nCHIP buf = 74HC244 IN buffer AT PORT $40\n'),
+        /AT PORT CHIP declarations describe the Z80 machine/);
+    assert.match(refused('DEVICE Z80\nCHIP ay = AY38912 AT $4000\n'),
+        /CHIP declarations describe the 6502 machine/);
+    assert.match(refused('DEVICE Z80\nCHIP a = MC6850 AT PORT $100\n'), /outside 0\.\.255/);
+    assert.match(refused('DEVICE Z80\nCHIP a = MC6850 AT PORT $80\nCHIP b = MC6850 AT PORT $90\n'),
+        /already declared/);
+    assert.match(refused('DEVICE EATER6502\nCHIP ay = AY38912 AT $4000\nCHIP ay2 = AY38912 AT $4008\n'),
+        /already declared/);
+});
+
 test('CHIP TMS9918 refusals: duplicate vdp, overlap with a chip window', () => {
     const warnsOf = refused;
     assert.match(warnsOf('DEVICE EATER6502\nCHIP a = TMS9918 AT $9000\nCHIP b = TMS9918 AT $9800\n'),
