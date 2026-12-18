@@ -18047,6 +18047,6 @@
    "rom": "w65c02-music-workstation/rom.bin",
    "controller": "w65c02-music-workstation/controller.json"
   },
-  "kind": "circuit"
+  "kind": "full"
  }
 ]

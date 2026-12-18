@@ -3144,6 +3144,53 @@ WHEN flag clicked:
     assert.match(c.decompile(), /^CHIP ay = AY38912 AT \$4000$/m);
 });
 
+test('6502 CHIP primitives: AY/VDP/VIA register writes round-trip through C and blocks', async () => {
+    const src = `DEVICE EATER6502
+CLOCK 1000000
+MAP RAM $0000-$3FFF
+MAP ROM $8000-$FFFF
+CHIP ay = AY38912 AT $4000
+CHIP vdp = TMS9918 AT $6000
+CHIP via = W65C22 AT $7000
+PIN key0 = PA0 INPUT
+
+WHEN flag clicked:
+  write via ddr b value 255
+  write via port b value 85
+  write ay register 0 value 71
+  write ay register 8 value 15
+  write vdp register 1 value 208
+  write vdp vram 2056 value 16
+  set keys to read via port a
+  IF (keys bitand 1) = 0 THEN:
+    write via port b value 170
+`;
+    const c = build(src);
+    assert.deepEqual(c.warnings || [], []);
+    const out = c.generateC(undefined, {});
+    assert.match(out, /static void bw_ay_write\(uint8_t reg, uint8_t val\)/);
+    assert.match(out, /BW_AY_SELECT = reg;/);
+    assert.match(out, /static void bw_vdp_reg\(uint8_t reg, uint8_t val\)/);
+    assert.match(out, /static void bw_vdp_vram\(uint16_t addr, uint8_t val\)/);
+    assert.match(out, /static void bw_via_orb\(uint8_t val\)/);
+    assert.match(out, /bw_via_ddrb\(255\);/);
+    assert.match(out, /bw_ay_write\(0, 71\);/);
+    assert.match(out, /bw_vdp_vram\(2056, 16\);/);
+    assert.match(out, /static uint8_t bw_via_read_ira\(void\)/);
+    assert.match(out, /keys = bw_via_read_ira\(\);/);
+    const cToPseudocode = (await import('../src/utils/cToPseudocode.js')).default;
+    const back = cToPseudocode(out).pseudocode;
+    assert.match(back, /^\s*write ay register 0 value 71$/m);
+    assert.match(back, /^\s*write vdp register 1 value 208$/m);
+    assert.match(back, /^\s*write vdp vram 2056 value 16$/m);
+    assert.match(back, /^\s*write via ddr b value 255$/m);
+    assert.match(back, /^\s*write via port b value 85$/m);
+    assert.match(back, /^\s*set keys to read via port a$/m);
+    assert.match(back, /^\s*IF \(keys bitand 1\) = 0 THEN:$/m);
+    assert.match(back, /^\s*write via port b value 170$/m);
+    assert.match(c.decompile(), /^\s*write ay register 8 value 15$/m);
+});
+
 test('CHIP TMS9918 refusals: duplicate vdp, overlap with a chip window', () => {
     const warnsOf = refused;
     assert.match(warnsOf('DEVICE EATER6502\nCHIP a = TMS9918 AT $9000\nCHIP b = TMS9918 AT $9800\n'),

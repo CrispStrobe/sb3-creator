@@ -1,14 +1,65 @@
-# W65C02 music workstation — standalone circuit.
-#
-# W65C02 + 16K RAM + 32K ROM + AY-3-8912 PSG + TMS9918A VDP + W65C22 VIA.
-# The ROM at rom.bin runs at 1 MHz and installs the ENG-11 map:
-#   $0000-$3FFF  RAM
-#   $4000/$4001  AY-3-8912 register select / data (tone A at $4000 base)
-#   $6000/$6001  TMS9918A data / control (text mode, 13-pixel note glyph)
-#   $7000-$700F  W65C22 VIA (port A keys, port B marker)
-#   $8000-$FFFF  ROM
-#
-# At rest VIA port B shows $55 and the VDP draws the note glyph. Holding
-# VIA PA0..PA3 low (arrow keys / WASD in the VdpScreen) selects a note,
-# writes $10|key to port B, retunes AY R0 and turns tone A on at volume 15.
-# Releasing returns port B to $55 and silences AY R8.
+DEVICE EATER6502
+CLOCK 1000000
+MAP RAM $0000-$3FFF
+MAP ROM $8000-$FFFF
+CHIP ay1 = AY38912 AT $4000
+CHIP vdp1 = TMS9918 AT $6000
+CHIP via1 = W65C22 AT $7000
+
+WHEN flag clicked:
+  write via ddr b value 255
+  write via port b value 85
+  write via ddr a value 0
+  write ay register 1 value 0
+  write ay register 7 value 62
+  write ay register 8 value 0
+  write ay register 0 value 71
+  write vdp register 1 value 208
+  write vdp register 2 value 0
+  write vdp register 4 value 1
+  write vdp register 7 value 241
+  write vdp vram 0 value 1
+  write vdp vram 2056 value 16
+  write vdp vram 2057 value 24
+  write vdp vram 2058 value 20
+  write vdp vram 2059 value 16
+  write vdp vram 2060 value 16
+  write vdp vram 2061 value 112
+  write vdp vram 2062 value 112
+  write vdp vram 2063 value 0
+  set last to 255
+  FOREVER:
+    set key to 255
+    set keys to read via port a
+    IF (keys bitand 8) = 8 THEN:
+      set key to 3
+    ELSE:
+      IF (keys bitand 4) = 4 THEN:
+        set key to 2
+      ELSE:
+        IF (keys bitand 2) = 2 THEN:
+          set key to 1
+        ELSE:
+          IF (keys bitand 1) = 1 THEN:
+            set key to 0
+    IF not (key = last) THEN:
+      set last to key
+      IF key = 255 THEN:
+        write via port b value 85
+        write ay register 8 value 0
+      ELSE:
+        IF key = 0 THEN:
+          write via port b value 16
+          write ay register 0 value 71
+        ELSE:
+          IF key = 1 THEN:
+            write via port b value 17
+            write ay register 0 value 60
+          ELSE:
+            IF key = 2 THEN:
+              write via port b value 18
+              write ay register 0 value 55
+            ELSE:
+              write via port b value 19
+              write ay register 0 value 48
+        write ay register 8 value 15

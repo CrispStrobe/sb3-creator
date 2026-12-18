@@ -3942,6 +3942,10 @@ class SB3Creator {
             return B('spikeprime_isGesture', {}, { GESTURE: [m[1].toLowerCase(), null] });
         if ((m = s.match(/^spike\s+color\s+([A-F])\s+is\s+(\w+)\s*$/i)))
             return B('spikeprime_isColor', {}, { PORT: [m[1].toUpperCase(), null], COLOR: [m[2].toLowerCase(), null] });
+        // 6502 VIA port-A input register (keys/buttons on PA0-PA7).
+        if ((m = s.match(/^read\s+via\s+port\s+a\s*$/i))) {
+            return B('machine_via_ira', {}, {});
+        }
         // STC12 pin read: digital level, or the 10-bit ADC value for an ANALOG pin.
         if ((m = s.match(/^read\s+([A-Za-z_]\w*)$/i)) && this.stcPin(m[1])) {
             return B('stc12_read', {}, { PIN: [this.stcPin(m[1]).name, null] });
@@ -6747,6 +6751,31 @@ class SB3Creator {
             const { id, block } = this.createBlock('stc12_toggle');
             block[id].fields.PIN = [this.stcPin(match[1]).name, null];
             return { block, extraBlocks: {} };
+        }
+        // ---- 6502 machine chip primitives (CHIP AY38912 / TMS9918 / W65C22) ----
+        if ((match = matchTopLevel(line, /^write\s+ay\s+register\s+(\S+)\s+value\s+(\S+)$/i))) {
+            const { id, block } = cmd('machine_ay_write');
+            block[id].inputs.REG = val(match[1]);
+            block[id].inputs.VALUE = val(match[2]);
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^write\s+vdp\s+register\s+(\S+)\s+value\s+(\S+)$/i))) {
+            const { id, block } = cmd('machine_vdp_reg');
+            block[id].inputs.REG = val(match[1]);
+            block[id].inputs.VALUE = val(match[2]);
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^write\s+vdp\s+vram\s+(\S+)\s+value\s+(\S+)$/i))) {
+            const { id, block } = cmd('machine_vdp_vram');
+            block[id].inputs.ADDR = val(match[1]);
+            block[id].inputs.VALUE = val(match[2]);
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^write\s+via\s+(port|ddr)\s+([ab])\s+value\s+(\S+)$/i))) {
+            const { id, block } = cmd('machine_via_write');
+            block[id].fields.TARGET = [`${match[1].toLowerCase()} ${match[2].toLowerCase()}`, null];
+            block[id].inputs.VALUE = val(match[3]);
+            return ret(block);
         }
         // ---- STC12 / 8051 PORT and PART commands ------------------------------------
         // `set <port> to <n>` — writes the whole 8-bit port at once.
@@ -9926,6 +9955,7 @@ class SB3Creator {
             case 'microbitplus_map': return `map ${v('VALUE')} from low ${v('FROMLOW')} high ${v('FROMHIGH')} to low ${v('TOLOW')} high ${v('TOHIGH')}`;
             // STC12 / 8051 pin read (digital level or ADC value).
             case 'stc12_read': return `read ${f('PIN')}`;
+            case 'machine_via_ira': return 'read via port a';
             case 'stc12_chiptemp': return 'chip temperature';
             case 'stc12_readport': return `read ${f('PORT')}`;
             case 'stc12_keypad': return f('PART');
@@ -10223,6 +10253,11 @@ class SB3Creator {
             case 'arrays_insert': return line(`insert ${v('VALUE')} at ${v('INDEX')} of array ${v('NAME')}`);
             case 'arrays_remove': return line(`remove item ${v('INDEX')} of array ${v('NAME')}`);
             case 'arrays_delete': return line(`delete array ${v('NAME')}`);
+            // ---- 6502 machine chip primitives ----
+            case 'machine_ay_write': return line(`write ay register ${v('REG')} value ${v('VALUE')}`);
+            case 'machine_vdp_reg': return line(`write vdp register ${v('REG')} value ${v('VALUE')}`);
+            case 'machine_vdp_vram': return line(`write vdp vram ${v('ADDR')} value ${v('VALUE')}`);
+            case 'machine_via_write': return line(`write via ${f('TARGET')} value ${v('VALUE')}`);
             // ---- STC12 / 8051 pins ----
             case 'stc12_setpin': {
                 const state = f('STATE');
@@ -13578,6 +13613,14 @@ class SB3Creator {
                 return `0 /* ${this.cComment(text)} */`;
             }
             case 'stc12_read': return this.cPinRead(f('PIN'));
+            case 'machine_via_ira': {
+                if (this._core !== '6502') {
+                    this.cWarn('read via port a requires DEVICE EATER6502');
+                    return '0 /* read via port a */';
+                }
+                this._cUses.viaRead = true;
+                return 'bw_via_read_ira()';
+            }
             case 'stc12_chiptemp': return this.cChipTemp();
             case 'stc12_readport': {
                 const portCfg = this.project && this.project.stc && (this.project.stc.ports || []).find((p) => p.name.toLowerCase() === f('PORT').toLowerCase());
@@ -13698,6 +13741,14 @@ class SB3Creator {
             case 'planetemaths_not': return `(!${c('OPERAND1')})`;
             case 'planetemaths_multiple': return `((${v('NUM1')} % ${v('NUM2')}) == 0)`;
             case 'stc12_read': return this.cPinRead(f('PIN'));
+            case 'machine_via_ira': {
+                if (this._core !== '6502') {
+                    this.cWarn('read via port a requires DEVICE EATER6502');
+                    return '0 /* read via port a */';
+                }
+                this._cUses.viaRead = true;
+                return 'bw_via_read_ira()';
+            }
             case 'stc12_chiptemp': return this.cChipTemp();
             case 'stc12_readport': {
                 const portCfg = this.project && this.project.stc && (this.project.stc.ports || []).find((p) => p.name.toLowerCase() === f('PORT').toLowerCase());
@@ -13850,6 +13901,41 @@ class SB3Creator {
             }
             case 'data_setvariableto': return line(`${this.cRef(f('VARIABLE'))} = ${v('VALUE')};`);
             case 'data_changevariableby': return line(`${this.cRef(f('VARIABLE'))} += ${v('VALUE')};`);
+            case 'machine_ay_write': {
+                if (this._core !== '6502' || !(this.project?.stc?.machine?.chips || []).some(c => c.kind === 'psg8912')) {
+                    this.cWarn('write ay requires DEVICE EATER6502 and CHIP <name> = AY38912 AT $xxxx');
+                    return line(`/* write ay register ${this.cComment(v('REG'))} */`);
+                }
+                this._cUses.ayWrite = true;
+                return line(`bw_ay_write(${v('REG')}, ${v('VALUE')});`);
+            }
+            case 'machine_vdp_reg': {
+                if (this._core !== '6502' || !(this.project?.stc?.machine?.chips || []).some(c => c.kind === 'vdp')) {
+                    this.cWarn('write vdp requires DEVICE EATER6502 and CHIP <name> = TMS9918 AT $xxxx');
+                    return line(`/* write vdp register ${this.cComment(v('REG'))} */`);
+                }
+                this._cUses.vdpWrite = true;
+                return line(`bw_vdp_reg(${v('REG')}, ${v('VALUE')});`);
+            }
+            case 'machine_vdp_vram': {
+                if (this._core !== '6502' || !(this.project?.stc?.machine?.chips || []).some(c => c.kind === 'vdp')) {
+                    this.cWarn('write vdp requires DEVICE EATER6502 and CHIP <name> = TMS9918 AT $xxxx');
+                    return line(`/* write vdp vram */`);
+                }
+                this._cUses.vdpWrite = true;
+                return line(`bw_vdp_vram(${v('ADDR')}, ${v('VALUE')});`);
+            }
+            case 'machine_via_write': {
+                if (this._core !== '6502') {
+                    this.cWarn('write via requires DEVICE EATER6502');
+                    return line(`/* write via ${this.cComment(f('TARGET'))} */`);
+                }
+                const helper = { 'port a': 'bw_via_ora', 'port b': 'bw_via_orb',
+                    'ddr a': 'bw_via_ddra', 'ddr b': 'bw_via_ddrb' }[f('TARGET')];
+                if (!helper) return line(`/* write via ${this.cComment(f('TARGET'))} */`);
+                this._cUses.viaWrite = true;
+                return line(`${helper}(${v('VALUE')});`);
+            }
             case 'stc12_setpin': return line(this.cSetPin(f('PIN'), f('STATE')));
             case 'stc12_writepin': {
                 const sfr = this.cSfr(f('PIN'));
@@ -18351,6 +18437,35 @@ class SB3Creator {
                 out.push(
                     `#define BW_AY_SELECT (*(volatile uint8_t *)${hx(ayChip.at)}u)`,
                     `#define BW_AY_DATA (*(volatile uint8_t *)${hx(ayChip.at + 1)}u)`, '');
+            }
+            if (this._cUses.viaRead) {
+                out.push('static uint8_t bw_via_read_ira(void) { return BW_VIA_IRA; }', '');
+            }
+            if (this._cUses.viaWrite) {
+                out.push('static void bw_via_ora(uint8_t val) { BW_VIA_ORA = val; }',
+                    'static void bw_via_orb(uint8_t val) { BW_VIA_ORB = val; }',
+                    'static void bw_via_ddra(uint8_t val) { BW_VIA_DDRA = val; }',
+                    'static void bw_via_ddrb(uint8_t val) { BW_VIA_DDRB = val; }', '');
+            }
+            if (this._cUses.vdpWrite) {
+                out.push('static void bw_vdp_reg(uint8_t reg, uint8_t val)',
+                    '{',
+                    '    BW_VDP_CTRL = val;',
+                    '    BW_VDP_CTRL = (uint8_t)(0x80u | reg);',
+                    '}',
+                    'static void bw_vdp_vram(uint16_t addr, uint8_t val)',
+                    '{',
+                    '    BW_VDP_CTRL = (uint8_t)(addr & 0xffu);',
+                    '    BW_VDP_CTRL = (uint8_t)(0x40u | ((addr >> 8) & 0x3fu));',
+                    '    BW_VDP_DATA = val;',
+                    '}', '');
+            }
+            if (this._cUses.ayWrite) {
+                out.push('static void bw_ay_write(uint8_t reg, uint8_t val)',
+                    '{',
+                    '    BW_AY_SELECT = reg;',
+                    '    BW_AY_DATA = val;',
+                    '}', '');
             }
         } else if (this._core === 'z80') {
             // Z80 breadboard machine: OUT latch + IN buffer on I/O port 0.

@@ -1359,6 +1359,23 @@ export default function cToPseudocode (source, opts = {}) {
             return { text: '0', level: 99, stmt: `wait ${argText} ms` };
         }
         if (SETUP.has(name) || name === '_nop_' || name === 'NOP' || name === '__nop') return { text: '0', level: 99, stmt: null };
+        if (name === 'bw_via_read_ira' && args.length === 0) {
+            return { text: 'read via port a', level: 99 };
+        }
+        if (name === 'bw_ay_write' && args.length === 2) {
+            return { text: '0', level: 99, stmt: `write ay register ${args[0].text} value ${args[1].text}` };
+        }
+        if (name === 'bw_vdp_reg' && args.length === 2) {
+            return { text: '0', level: 99, stmt: `write vdp register ${args[0].text} value ${args[1].text}` };
+        }
+        if (name === 'bw_vdp_vram' && args.length === 2) {
+            return { text: '0', level: 99, stmt: `write vdp vram ${args[0].text} value ${args[1].text}` };
+        }
+        if (args.length === 1) {
+            const viaTarget = { bw_via_ora: 'port a', bw_via_orb: 'port b',
+                bw_via_ddra: 'ddr a', bw_via_ddrb: 'ddr b' }[name];
+            if (viaTarget) return { text: '0', level: 99, stmt: `write via ${viaTarget} value ${args[0].text}` };
+        }
         if (name === 'bw_clamp' && args.length === 2) {
             return { text: `bw_clamp(${args[0].text}, ${args[1].text})`, level: 99 };
         }
@@ -2373,7 +2390,9 @@ export default function cToPseudocode (source, opts = {}) {
         'bw_temperature', 'bw_chip_temp', 'bw_light', 'bw_distance', 'bw_flex', 'bw_force',
         'bw_ir_code', 'bw_device_state',
         'bw_pressed', 'bw_above', 'bw_closer', 'bw_motion', 'bw_tilted', 'bw_energised',
-        'bw_print', 'bw_print_num']);
+        'bw_print', 'bw_print_num',
+        'bw_ay_write', 'bw_vdp_reg', 'bw_vdp_vram',
+        'bw_via_ora', 'bw_via_orb', 'bw_via_ddra', 'bw_via_ddrb', 'bw_via_read_ira']);
     const procFns = funcs.filter((f) => markers && markers.procs.has(f.name));
     const scriptFns = funcs.filter((f) => !IGNORE_FNS.has(f.name)
         && (markers ? markers.scripts.has(f.name) : f.name === 'main'));

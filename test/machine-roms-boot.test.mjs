@@ -467,6 +467,33 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.equal(m.audioTone()[0].on, false);
     });
 
+    test('w65c02-music-workstation program.bw is executable and round-trips through C', async () => {
+        const { default: SB3Creator } = await import('../src/utils/sb3Creator.js');
+        const mod = await import('../src/utils/cToPseudocode.js');
+        const cToPseudocode = mod.cToPseudocode || mod.default;
+        const source = readFileSync(join(EXAMPLES, 'w65c02-music-workstation', 'program.bw'), 'utf8');
+        const creator = new SB3Creator();
+        creator.parse(source);
+        assert.deepEqual(creator.cWarnings ?? [], []);
+        const c = creator.generateC();
+        assert.match(c, /bw_ay_write\(0, 71\);/);
+        assert.match(c, /bw_ay_write\(8, 15\);/);
+        assert.match(c, /bw_vdp_vram\(2056, 16\);/);
+        assert.match(c, /bw_via_ddrb\(255\);/);
+        assert.match(c, /bw_via_orb\(85\);/);
+        assert.match(c, /bw_via_read_ira\(\)/);
+        const { pseudocode, warnings } = cToPseudocode(c);
+        assert.deepEqual(warnings, []);
+        assert.match(pseudocode, /^CHIP ay1 = AY38912 AT \$4000$/m);
+        assert.match(pseudocode, /^\s*write vdp vram 2063 value 0$/m);
+        assert.match(pseudocode, /^\s*IF \(keys bitand 8\) = 8 THEN:$/m);
+        assert.match(pseudocode, /^\s*write ay register 0 value 71$/m);
+        const again = new SB3Creator();
+        again.parse(pseudocode);
+        const back = cToPseudocode(again.generateC()).pseudocode;
+        assert.equal(back, pseudocode, 'blocks -> C -> blocks is stable');
+    });
+
     // ---- eater6502-bench: the interrupt bench (D37) ------------------------
     // machines-interrupts-performance asks for latency, jitter and foreground
     // impact. Its bench was z80-bench, which ships no program; and measured
