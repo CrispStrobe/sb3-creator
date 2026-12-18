@@ -120,7 +120,7 @@ test('MUSIC-05 assembly, C and blocks rebuild edited sources with the same order
         };
         const traces = Object.fromEntries(Object.entries(baseline).map(([id, rom]) => [id, runTrace(rom)]));
         const reference = traces.blocks.writes;
-        assert.ok(reference.length > 35, 'register-write trace covers setup and key transitions');
+        assert.ok(reference.length > 35, `register-write trace covers setup and key transitions: counted ${reference.length}`);
         assert.deepEqual(traces['c-cc65'].writes, reference, 'C profile agrees with blocks register-write order');
         assert.deepEqual(traces['asm-ca65'].writes, reference, 'assembly profile agrees with blocks register-write order');
         assert.equal(traces.blocks.machine.chips.via1._pbOut(), 0x55);
