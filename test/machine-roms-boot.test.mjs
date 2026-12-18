@@ -420,6 +420,9 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         const audio = controller.widgets.find(w => w.type === 'audio');
         assert.equal(audio?.name, 'AY Audio', 'the example declares the live AY/VIA audio summary widget');
         assert.ok(audio.layout.w > 0 && audio.layout.h > 0);
+        const status = controller.widgets.find(w => w.type === 'status');
+        assert.equal(status?.name, 'VIA Status', 'the example declares the live VIA key/port-B status widget');
+        assert.ok(status.layout.w > 0 && status.layout.h > 0);
         const { extract6502Machine } = await import(join(BOARD, 'src', 'm6502-extract.js'));
         const { M6502Machine } = await import(join(BOARD, 'src', 'm6502-machine.js'));
         const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));

@@ -46,6 +46,19 @@
         "w": 260,
         "h": 110
       }
+    },
+    {
+      "name": "VIA Status",
+      "type": "status",
+      "config": {
+        "title": "VIA keys / port B"
+      },
+      "layout": {
+        "x": 400,
+        "y": 232,
+        "w": 260,
+        "h": 56
+      }
     }
   ]
 }
