@@ -32,7 +32,7 @@ B. Click the video and hold an arrow/WASD key to play a note.
   its eight glyph rows at VRAM `$0808`; VIA port A bits 0–3 are active-low
   keys scanned by the ROM.
 
-[Original W65C02 C source](program.c)
+[65C02 assembly source](main.s) · [C source](program.c) · [Linker configuration](rom.cfg) · [Source profiles](profiles.json)
 
 ## Check the wiring
 

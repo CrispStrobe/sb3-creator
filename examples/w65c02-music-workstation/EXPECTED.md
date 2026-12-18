@@ -11,3 +11,14 @@ and silences the voice.
 # Supply rail: VCC = 5.0V
 net vcc1.vcc V 5.00 +-0.01
 ```
+
+
+## Source profiles
+
+`profiles.json` publishes three rebuildable profiles for this map: `blocks`
+(`program.bw`), `c-cc65` (`program.c`) and `asm-ca65` (`main.s` + `rom.cfg`).
+Each uses reset/IRQ/NMI vectors at `$8000` and produces the same ordered
+AY/VDP/VIA register-write trace on boot and key press/release. `c-llvm-mos`
+names its missing optional Toolchains pack and points at the available cc65
+profile; `crispbasic` names the missing AY/TMS9918/VIA primitives for this map
+and points at the available profiles.

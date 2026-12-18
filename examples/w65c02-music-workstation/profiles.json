@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "machine": "eater6502",
+  "map": "w65c02-music-workstation",
+  "resetVector": "0x8000",
+  "vectors": ["reset", "irq", "nmi"],
+  "profiles": [
+    {
+      "id": "blocks",
+      "kind": "blocks",
+      "status": "available",
+      "source": "program.bw",
+      "compiler": "sb3-creator generateC -> cc65 (cl65)",
+      "notes": "Executable blocks workspace; the committed rom.bin is rebuilt from this source by scripts/build-block-roms.mjs."
+    },
+    {
+      "id": "c-cc65",
+      "kind": "c",
+      "status": "available",
+      "source": "program.c",
+      "compiler": "cc65 (cl65 -t none -Oirs)",
+      "config": "rom.cfg",
+      "vectors": "reset/IRQ/NMI = $8000 via vectors.s",
+      "notes": "Readable C counterpart with active-low VIA key scan and per-byte VDP address writes matching the blocks trace."
+    },
+    {
+      "id": "asm-ca65",
+      "kind": "assembly",
+      "status": "available",
+      "source": "main.s",
+      "compiler": "ca65/ld65 via cl65 -t none",
+      "config": "rom.cfg",
+      "vectors": "reset/IRQ/NMI = $8000 in main.s VECTORS",
+      "notes": "Explicit 65C02 assembly profile with the same ordered AY/VDP/VIA register writes."
+    },
+    {
+      "id": "c-llvm-mos",
+      "kind": "c",
+      "status": "unavailable",
+      "source": "program.c",
+      "compiler": "LLVM-MOS mos-eater-clang",
+      "reason": "Install the LLVM-MOS pack in Settings -> Toolchains (CrispLLVM mos-eater-w65c02, optional user download); this builder has no mos-clang/mos-eater-clang executable, so rebuild the same program.c with the available cc65 profile instead."
+    },
+    {
+      "id": "crispbasic",
+      "kind": "basic",
+      "status": "unavailable",
+      "compiler": "CrispBASIC Eater W65C02",
+      "reason": "The CrispBASIC Eater W65C02 profile exposes console/BASIC firmware only and has no AY-3-8912, TMS9918A and W65C22 register-write primitives or ROM linker recipe for this map; use the blocks, C (cc65) or 65C02 assembly profiles."
+    }
+  ]
+}

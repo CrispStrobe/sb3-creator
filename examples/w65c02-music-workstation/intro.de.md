@@ -34,7 +34,7 @@ Klicke auf das Video und halte eine Pfeil-/WASD-Taste, um einen Ton zu spielen.
   und lädt seine acht Glyph-Zeilen bei VRAM `$0808`; VIA-Port-A-Bits 0–3
   sind aktiv niedrige Tasten, die das ROM abfragt.
 
-[Originaler W65C02-C-Quelltext](program.c)
+[65C02-Assembler](main.s) · [C-Quelltext](program.c) · [Linker-Konfiguration](rom.cfg) · [Quellprofile](profiles.json)
 
 ## Verdrahtung prüfen
 

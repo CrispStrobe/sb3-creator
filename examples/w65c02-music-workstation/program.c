@@ -67,14 +67,19 @@ void main(void)
 
     vdp_write_addr(0);        /* name table first cell = character 1 */
     VDP_DATA = 0x01;
-    vdp_write_addr(0x0808);   /* character 1 glyph rows at VRAM $0808 */
-    for (i = 0; i < 8; i++) VDP_DATA = note_glyph[i];
+    /* Write each glyph row through the same address/data sequence the
+       blocks program emits (bw_vdp_vram per byte), so assembly, C and blocks
+       agree on the ordered register-write trace as well as the final frame. */
+    for (i = 0; i < 8; i++) {
+        vdp_write_addr((unsigned int)(0x0808u + i));
+        VDP_DATA = note_glyph[i];
+    }
 
     for (;;) {
-        if (VIA_ORA & 0x08u) key = 3;
-        else if (VIA_ORA & 0x04u) key = 2;
-        else if (VIA_ORA & 0x02u) key = 1;
-        else if (VIA_ORA & 0x01u) key = 0;
+        if (!(VIA_ORA & 0x08u)) key = 3;
+        else if (!(VIA_ORA & 0x04u)) key = 2;
+        else if (!(VIA_ORA & 0x02u)) key = 1;
+        else if (!(VIA_ORA & 0x01u)) key = 0;
         else key = 0xFF;
 
         if (key == 0xFF) {
