@@ -30,7 +30,10 @@ The screen is 320 × 200 with an original public-domain FUNSCII character ROM.
   copy. The character ROM is supplied by the machine; without it the display
   warns that fallback glyphs are being shown.
 - `$40` reads the 74HC244 buffer driven by the 9-pin parallel PS/2 keyboard
-  interface module. `$80–$FF` keeps the existing serial ACIA working.
+  interface module. Its DA (data-available) strobe is inverted by a spare
+  74HC00 gate onto the Z80 `/INT` line and gates the capture bridge; cut DA
+  and the keyboard buffer reads blind. `$80–$FF` keeps the existing serial
+  ACIA working.
 
 [Original Z80 assembly source](main.s)
 

@@ -30,7 +30,10 @@ Der Bildschirm ist 320 × 200 groß und nutzt den freien FUNSCII-Zeichensatz.
   Kopie auf dem Bildschirm. Fehlt das Zeichen-ROM, warnen Oberfläche und
   Video-Schnittstelle vor den Ersatzzeichen.
 - `$40` liest den 74HC244-Puffer des 9-poligen parallelen PS/2-Tastaturmoduls.
-  `$80–$FF` hält die bestehende serielle ACIA funktionsfähig.
+  Sein DA-Signal (Daten verfügbar) wird über ein freies 74HC00-Gatter auf den
+  `/INT`-Eingang des Z80 invertiert und steuert die Erfassung; fehlt DA,
+  liest der Tastaturpuffer blind. `$80–$FF` hält die bestehende serielle ACIA
+  funktionsfähig.
 
 [Originaler Z80-Assemblerquelltext](main.s)
 
