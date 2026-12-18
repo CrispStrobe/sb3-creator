@@ -430,7 +430,7 @@ class ExprParser {
         // cursor is just past '('; a cast is a type keyword run then ')'.
         // Also handles pointer casts like `(char *)` and `(unsigned int *)`.
         let n = 0;
-        const types = new Set(['unsigned', 'signed', 'int', 'char', 'long', 'short', 'void', 'float', 'double',
+        const types = new Set(['const', 'unsigned', 'signed', 'int', 'char', 'long', 'short', 'void', 'float', 'double',
             'uint8_t', 'uint16_t', 'uint32_t', 'int8_t', 'int16_t', 'int32_t', 'size_t',
             'uchar', 'uint', 'ulong', 'ushort',
             'uint8', 'uint16', 'uint32', 'int8', 'int16', 'int32',
@@ -1549,6 +1549,49 @@ export default function cToPseudocode (source, opts = {}) {
             return pt ? pt.name : arg;
         };
         switch (name) {
+            // nRF24L01+ 2.4 GHz radio (CrispLib crisp_nrf24_* and bw_rf_* helpers)
+            case 'crisp_nrf24_set_channel':
+            case 'bw_rf_set_channel': {
+                const radio = a(0).replace(/^&\s*/, '');
+                return { text: '0', level: 99, stmt: `set channel ${a(1)} on ${radio}` };
+            }
+            case 'crisp_nrf24_send':
+            case 'bw_rf_send': {
+                const radio = a(0).replace(/^&\s*/, '');
+                const data = a(1).replace(/^\(\s*const\s+unsigned\s+char\s*\*\s*\)\s*/, '').replace(/^\(\s*unsigned\s+char\s*\*\s*\)\s*/, '');
+                return { text: '0', level: 99, stmt: `send ${data} on ${radio}` };
+            }
+            case 'crisp_nrf24_send_no_ack':
+            case 'bw_rf_send_no_ack': {
+                const radio = a(0).replace(/^&\s*/, '');
+                const data = a(1).replace(/^\(\s*const\s+unsigned\s+char\s*\*\s*\)\s*/, '').replace(/^\(\s*unsigned\s+char\s*\*\s*\)\s*/, '');
+                return { text: '0', level: 99, stmt: `send ${data} without ack on ${radio}` };
+            }
+            case 'crisp_nrf24_start_listening':
+            case 'bw_rf_start_listening': {
+                const radio = a(0).replace(/^&\s*/, '');
+                return { text: '0', level: 99, stmt: `start listening on ${radio}` };
+            }
+            case 'crisp_nrf24_stop_listening':
+            case 'bw_rf_stop_listening': {
+                const radio = a(0).replace(/^&\s*/, '');
+                return { text: '0', level: 99, stmt: `stop listening on ${radio}` };
+            }
+            case 'crisp_nrf24_available':
+            case 'bw_rf_available': {
+                const radio = a(0).replace(/^&\s*/, '');
+                return { text: `(packet available on ${radio})`, level: 99 };
+            }
+            case 'crisp_nrf24_read':
+            case 'bw_rf_read': {
+                const radio = a(0).replace(/^&\s*/, '');
+                return { text: `(packet from ${radio})`, level: 99 };
+            }
+            case 'crisp_nrf24_carrier_detect':
+            case 'bw_rf_carrier_detect': {
+                const radio = a(0).replace(/^&\s*/, '');
+                return { text: `(carrier detected on ${radio})`, level: 99 };
+            }
             // Servo
             case 'bw_servo_set': return { text: '0', level: 99, stmt: `set ${actuator('servo', a(0))} angle to ${a(1)}` };
             case 'bw_servo_get': return { text: `angle of ${actuator('servo', a(0))}`, level: 99 };

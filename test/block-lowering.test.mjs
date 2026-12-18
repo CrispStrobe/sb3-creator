@@ -136,6 +136,14 @@ test('block lowering census', () => {
         'devices_eepromwrite', // AT24C02: byte write + ACK-polled write cycle
         'devices_eepromread',  // AT24C02: random read (dummy write + repeated START)
         'devices_i2cfound',    // address probe: START, address, ACK?, STOP
+        // nRF24L01+ 2.4 GHz radio (CrispLib crisp_nrf24_* C driver)
+        'devices_rfchannel',   // crisp_nrf24_set_channel
+        'devices_rfsend',      // crisp_nrf24_send
+        'devices_rfsendnoack', // crisp_nrf24_send_no_ack
+        'devices_rflisten',    // crisp_nrf24_start_listening / stop_listening
+        'devices_rfavailable', // crisp_nrf24_available
+        'devices_rfread',      // crisp_nrf24_read
+        'devices_rfcarrier',   // crisp_nrf24_carrier_detect
     ]);
     const allDevices = hw.filter(op => op.startsWith('devices_'));
     const stubs = allDevices.filter(op => !REAL_DRIVERS.has(op));
