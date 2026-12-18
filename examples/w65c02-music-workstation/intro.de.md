@@ -13,10 +13,10 @@ Klicke auf das Video und halte eine Pfeil-/WASD-Taste, um einen Ton zu spielen.
 
 ## Probiere aus
 
-1. Starte die Simulation: Der Bildschirm zeigt die Note, VIA-Port B meldet
-   `$55`.
-2. Klicke auf die Anzeige und halte Taste 0 (unten/W): Port B wechselt auf
-   `$10`, AY-Ton A erklingt bei 440 Hz.
+1. Starte die Simulation: Der Bildschirm zeigt die Note, das Audio-Widget
+   listet die drei AY-Stimmen als still und VIA B als `$55`.
+2. Klicke auf die Anzeige und halte Taste 0 (unten/W): Das Audio-Widget zeigt
+   VIA B `$10` und AY-Stimme A aktiv bei 440 Hz.
 3. Halte eine zweite Taste dazu: Die höhere Taste gewinnt, die AY-Periode
    ändert sich, und nach dem Loslassen gilt wieder die gehaltene Taste.
 4. Lass alle Tasten los: Port B kehrt zu `$55` zurück, der Ton verstummt.
