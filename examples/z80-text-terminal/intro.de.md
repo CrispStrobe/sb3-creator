@@ -14,9 +14,10 @@ Der Bildschirm ist 320 × 200 groß und nutzt den freien FUNSCII-Zeichensatz.
 ## Probiere aus
 
 1. Klicke auf Starten und suche das `A` auf dem CRTC-Bildschirm und `K` in der
-   seriellen Konsole.
-2. Tippe auf der Tastatur: Das PS/2-Scanbyte landet bei `$F001` und ersetzt
-   das angezeigte Zeichen bei `$F000`.
+   seriellen Konsole; das Machine-Status-Widget meldet die 40×25×8-Geometrie
+   und das PS/2-Scanbyte.
+2. Tippe auf der Tastatur: Das PS/2-Scanbyte landet bei `$F001`, ersetzt das
+   angezeigte Zeichen bei `$F000` und aktualisiert das Status-Widget.
 3. Stelle die Anzeige über Register R1 des CRTC auf 40 Spalten um und
    beobachte die Änderung der Bildbreite.
 

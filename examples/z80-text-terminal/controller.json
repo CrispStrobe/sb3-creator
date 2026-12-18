@@ -30,6 +30,19 @@
         "w": 320,
         "h": 180
       }
+    },
+    {
+      "name": "Machine Status",
+      "type": "status",
+      "config": {
+        "title": "Z80 bench"
+      },
+      "layout": {
+        "x": 340,
+        "y": 196,
+        "w": 320,
+        "h": 104
+      }
     }
   ]
 }

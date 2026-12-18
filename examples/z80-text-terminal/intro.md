@@ -14,9 +14,10 @@ The screen is 320 × 200 with an original public-domain FUNSCII character ROM.
 ## Try this
 
 1. Click Run and look for the `A` on the CRTC screen and `K` in the serial
-   console.
-2. Type on the keyboard: the scanned PS/2 byte lands at `$F001` and replaces
-   the displayed glyph at `$F000`.
+   console; the Machine Status widget reports the 40×25×8 geometry and the
+   PS/2 capture byte.
+2. Type on the keyboard: the scanned PS/2 byte lands at `$F001`, replaces
+   the displayed glyph at `$F000`, and updates the status widget.
 3. Switch the display to 40 columns by writing 40 to CRTC register R1 through
    `$00/$01`, and watch the frame width change.
 

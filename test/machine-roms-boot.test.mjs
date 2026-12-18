@@ -350,6 +350,11 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.ok(e, 'z80-text-terminal is not in the catalog');
         assert.equal(e.files.rom, 'z80-text-terminal/rom.bin');
         assert.equal(e.files.controller, 'z80-text-terminal/controller.json');
+        const controller = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        assert.equal(controller.mode, 'play');
+        const status = controller.widgets.find(w => w.type === 'status');
+        assert.equal(status?.name, 'Machine Status', 'the example declares the live CRTC/PS2 status widget');
+        assert.ok(status.layout.w > 0 && status.layout.h > 0);
         const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
         const { Z80Machine } = await import(join(BOARD, 'src', 'z80-machine.js'));
         const { FUNSCII } = await import(join(BOARD, 'src', 'funscii-font.js'));
