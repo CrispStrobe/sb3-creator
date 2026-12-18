@@ -410,6 +410,11 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.ok(e, 'w65c02-music-workstation is not in the catalog');
         assert.equal(e.files.rom, 'w65c02-music-workstation/rom.bin');
         assert.equal(e.files.controller, 'w65c02-music-workstation/controller.json');
+        const controller = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        assert.equal(controller.mode, 'play');
+        const audio = controller.widgets.find(w => w.type === 'audio');
+        assert.equal(audio?.name, 'AY Audio', 'the example declares the live AY/VIA audio summary widget');
+        assert.ok(audio.layout.w > 0 && audio.layout.h > 0);
         const { extract6502Machine } = await import(join(BOARD, 'src', 'm6502-extract.js'));
         const { M6502Machine } = await import(join(BOARD, 'src', 'm6502-machine.js'));
         const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
