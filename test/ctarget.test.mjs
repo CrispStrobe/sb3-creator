@@ -3115,6 +3115,35 @@ WHEN flag clicked:
     assert.match(c.decompile(), /^CHIP vdp = TMS9918 AT \$9000$/m);
 });
 
+test('CHIP ay = AY38912: parses, names its ports, round-trips', async () => {
+    const src = `DEVICE EATER6502
+MAP RAM $0000-$3FFF
+MAP ROM $8000-$FFFF
+CHIP vdp = TMS9918 AT $6000
+CHIP via = W65C22 AT $7000
+CHIP ay = AY38912 AT $4000
+PIN led1 = PA0 OUTPUT
+
+WHEN flag clicked:
+  FOREVER:
+    toggle led1
+    wait 0.5 seconds
+`;
+    const c = build(src);
+    assert.deepEqual(c.warnings || [], []);
+    const chip = c.project.stc.machine.chips.find((ch) => ch.kind === 'psg8912');
+    assert.ok(chip, 'AY chip stored on the machine');
+    assert.equal(chip.name, 'ay');
+    assert.equal(chip.at, 0x4000);
+    const out = c.generateC(undefined, {});
+    assert.match(out, /#define BW_AY_SELECT \(\*\(volatile uint8_t \*\)0x4000u\)/);
+    assert.match(out, /#define BW_AY_DATA \(\*\(volatile uint8_t \*\)0x4001u\)/);
+    const cToPseudocode = (await import('../src/utils/cToPseudocode.js')).default;
+    const back = cToPseudocode(out).pseudocode;
+    assert.match(back, /^CHIP ay = AY38912 AT \$4000$/m);
+    assert.match(c.decompile(), /^CHIP ay = AY38912 AT \$4000$/m);
+});
+
 test('CHIP TMS9918 refusals: duplicate vdp, overlap with a chip window', () => {
     const warnsOf = refused;
     assert.match(warnsOf('DEVICE EATER6502\nCHIP a = TMS9918 AT $9000\nCHIP b = TMS9918 AT $9800\n'),

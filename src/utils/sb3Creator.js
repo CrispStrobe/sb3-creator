@@ -5372,17 +5372,18 @@ class SB3Creator {
             cfg.machine.chips.push({ name: m[1], kind: 'simplevga', at: 0 });
             return true;
         }
-        if ((m = trimmed.match(/^CHIP\s+([A-Za-z_]\w*)\s*=\s*(W65C22|W65C51|TMS9918)\s+AT\s+[$0]?[x$]?([0-9a-f]{1,4})$/i))) {
+        if ((m = trimmed.match(/^CHIP\s+([A-Za-z_]\w*)\s*=\s*(W65C22|W65C51|TMS9918|AY38912)\s+AT\s+[$0]?[x$]?([0-9a-f]{1,4})$/i))) {
             const cfg = this.stcConfig();
             const part = SB3Creator.STC_PARTS[cfg.device];
             if (!part || part.core !== 'w65c02') {
                 return this.refuseDeclaration(lineIndex, trimmed, 'CHIP declarations describe the 6502 machine — this device has its peripherals on-die');
             }
-            const kind = /22$/i.test(m[2]) ? 'via' : /9918$/i.test(m[2]) ? 'vdp' : 'acia';
+            const kind = /22$/i.test(m[2]) ? 'via' : /9918$/i.test(m[2]) ? 'vdp'
+                : /8912$/i.test(m[2]) ? 'psg8912' : 'acia';
             const at = parseInt(m[3], 16);
             // Register-window widths, matching the machine's decode table:
-            // VIA 16, ACIA 4, VDP 2 (data + control ports).
-            const CHIP_SPAN = { via: 16, acia: 4, vdp: 2 };
+            // VIA 16, ACIA 4, VDP 2 (data + control ports), AY 2 (select + data).
+            const CHIP_SPAN = { via: 16, acia: 4, vdp: 2, psg8912: 2 };
             const span = CHIP_SPAN[kind];
             if (!cfg.machine) cfg.machine = { regions: [], chips: [] };
             if (cfg.machine.chips.some((c) => c.kind === kind)) {
@@ -9542,7 +9543,7 @@ class SB3Creator {
                 }
                 for (const c of cfg.machine.chips || []) {
                     if (c.kind === 'simplevga') { out.push(`CHIP ${c.name} = SIMPLEVGA`); continue; }
-                    const chipName = { via: 'W65C22', acia: 'W65C51', vdp: 'TMS9918' }[c.kind] || 'W65C51';
+                    const chipName = { via: 'W65C22', acia: 'W65C51', vdp: 'TMS9918', psg8912: 'AY38912' }[c.kind] || 'W65C51';
                     out.push(`CHIP ${c.name} = ${chipName} AT ${hx(c.at)}`);
                 }
             }
@@ -18278,7 +18279,7 @@ class SB3Creator {
                 ...((stored.machine ? stored.machine.regions || [] : [])
                     .map((r) => `map ${r.kind} ${r.start.toString(16)} ${r.end.toString(16)}`)),
                 ...((stored.machine ? stored.machine.chips || [] : [])
-                    .map((ch) => `chip ${ch.name} ${{ via: 'w65c22', acia: 'w65c51', vdp: 'tms9918', simplevga: 'simplevga' }[ch.kind] || 'w65c51'} ${ch.at.toString(16)}`)),
+                    .map((ch) => `chip ${ch.name} ${{ via: 'w65c22', acia: 'w65c51', vdp: 'tms9918', psg8912: 'ay38912', simplevga: 'simplevga' }[ch.kind] || 'w65c51'} ${ch.at.toString(16)}`)),
                 ...tables.map((t) => `table ${t.name} ${t.values.length}`),
                 ...markVars, ...markProcs, ...markScripts,
                 // The yield map: `<task>_state == N` means "about to run this block". It is
@@ -18344,6 +18345,12 @@ class SB3Creator {
                 out.push(
                     `#define BW_VDP_DATA (*(volatile uint8_t *)${hx(vdpChip.at)}u)`,
                     `#define BW_VDP_CTRL (*(volatile uint8_t *)${hx(vdpChip.at + 1)}u)`, '');
+            }
+            const ayChip = machine && (machine.chips || []).find((c) => c.kind === 'psg8912');
+            if (ayChip) {
+                out.push(
+                    `#define BW_AY_SELECT (*(volatile uint8_t *)${hx(ayChip.at)}u)`,
+                    `#define BW_AY_DATA (*(volatile uint8_t *)${hx(ayChip.at + 1)}u)`, '');
             }
         } else if (this._core === 'z80') {
             // Z80 breadboard machine: OUT latch + IN buffer on I/O port 0.
