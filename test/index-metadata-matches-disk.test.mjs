@@ -137,20 +137,23 @@ describe('index metadata agrees with the files and the compiler', () => {
     });
 
     test('a compileOnly entry names its reason and ships the compiled ROM it runs as', () => {
-        // compileOnly: the program drives machine chips on the CPU bus (machine_*
-        // blocks) that only the compiled ROM reaches, so the Stage VM does not run
-        // it. Brickwright's example-vm-execution gate reads this marker and still
-        // checks that the blocks the Stage refuses are the machine-bus ones.
-        const marked = index.filter(entry => 'compileOnly' in entry);
-        assert.ok(marked.length >= 2, `only ${marked.length} compileOnly entries — the scan is broken`);
-        for (const entry of marked) {
+        // compileOnly: the program drives something only its compiled ROM
+        // reaches, so the Stage VM does not run it. Brickwright's
+        // example-vm-execution gate reads this marker and still checks which
+        // blocks the Stage refuses. The machine-bus blocks (machine_*, z80_*)
+        // were the first such reason; since CrispStrobe/extensions #87 the
+        // Stage defines them (the Machine Bus and Z80 Ports extensions), so
+        // the two examples that drive them are no longer marked.
+        for (const id of ['w65c02-music-workstation', 'z80-text-terminal']) {
+            const entry = index.find(e => e.id === id);
+            assert.ok(entry, `${id} is present`);
+            assert.ok(!('compileOnly' in entry), `${id}: the Stage runs its machine-bus blocks now`);
+        }
+        for (const entry of index.filter(e => 'compileOnly' in e)) {
             assert.equal(typeof entry.compileOnly, 'string', `${entry.id}: compileOnly must be the reason`);
             assert.ok(entry.compileOnly.length >= 20, `${entry.id}: compileOnly reason is too short`);
             assert.ok(entry.files?.program && entry.files?.rom,
                 `${entry.id}: a compileOnly entry ships both its program and the ROM it compiles to`);
-            const program = readFileSync(join(EXAMPLES, entry.files.program), 'utf8');
-            assert.match(program, /^CHIP \S+ = .+ AT /m,
-                `${entry.id}: compileOnly but the program declares no machine chip on the bus`);
         }
     });
 
