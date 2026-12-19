@@ -109,6 +109,8 @@ const CASES = [
     // PART SERVO / MOTOR
     [`${P8051}PART a = SERVO 1\nPART b = SERVO 1`, /servo channel 1 is already declared as "a"/],
     [`${P8051}PART a = SERVO 1\nPART a = MOTOR 1`, /"a" is already a declared part/],
+    [`DEVICE ARDUINO-UNO\nPART a = SERVO ON D9\nPART a = MOTOR ON D10`, /"a" is already a declared part/],
+    [`DEVICE ARDUINO-UNO\nPART a = SERVO ON D9\nPART b = SERVO ON D9`, /pin D9 is already declared for "a"/],
     // PART KEYPAD4X4, 8051 spelling
     [`DEVICE ARDUINO-UNO\n${KEY8051}`, /KEYPAD4X4 is not available on arduino-uno/],
     [`${P8051}PIN keys = P3.0 OUTPUT\n${KEY8051}`, /"keys" declared twice/],

@@ -2670,12 +2670,23 @@ class SB3Creator {
                 '    # blocks take (bw-board: speed/angle on the MCU pin that drives the part,',
                 '    # direction through an H-bridge). A servo or motor is a part id, or its',
                 '    # ordinal in its family (servo 1 = the first servo) - the C drivers\' numbering.',
+                '    _aliases = {}',
+                '    def definePart(self, name, kind, pin):',
+                '        self._aliases[str(name).lower()] = (str(kind).lower(), str(pin))',
                 '    def _part(self, ref, kind):',
                 '        b = _dev_board()',
                 '        s = str(ref)',
                 '        if isinstance(ref, float) and ref == int(ref): s = str(int(ref))',
                 '        parts = list(getattr(b, "parts", None) or []) if b else []',
                 '        if not parts or any(str(getattr(p, "id", "")) == s for p in parts): return s',
+                '        alias = self._aliases.get(s.lower())',
+                '        if alias:',
+                '            pin = alias[1]',
+                '            if "#" in pin:',
+                '                tail = pin.split("#", 1)[1].rstrip(") ")',
+                '                if tail.isdigit(): s = tail',
+                '            else:',
+                '                s = "1"',
                 '        try: n = int(float(s))',
                 '        except (TypeError, ValueError): return s',
                 '        fam = [p for p in parts if str(getattr(p, "kind", "")).lower() == kind]',
@@ -2741,8 +2752,12 @@ class SB3Creator {
             '    // blocks take (bw-board: speed/angle on the MCU pin that drives the part,',
             '    // direction through an H-bridge). A servo or motor is a part id, or its',
             '    // ordinal in its family (servo 1 = the first servo) - the C drivers\' numbering.',
-            '    _part: (ref, kind) => { const b = _dev_board(); const s = String(ref);',
+            '    _aliases: {},',
+            '    definePart: (name, kind, pin) => { _devices._aliases[String(name).toLowerCase()] = { kind: String(kind).toLowerCase(), pin: String(pin) }; },',
+            '    _part: (ref, kind) => { const b = _dev_board(); let s = String(ref);',
             '        if (!b || !Array.isArray(b.parts) || b.parts.some((p) => p.id === s)) return s;',
+            '        const alias = _devices._aliases[s.toLowerCase()];',
+            '        if (alias) { const m = /#(\\d+)/.exec(alias.pin); s = m ? m[1] : "1"; }',
             '        const n = parseInt(s, 10); if (!Number.isFinite(n) || n < 1) return s;',
             '        const fam = b.parts.filter((p) => String(p.kind || "").toLowerCase() === kind);',
             '        return fam[n - 1] ? fam[n - 1].id : s; },',
@@ -4060,20 +4075,20 @@ class SB3Creator {
         if ((m = s.match(/^light from\s+(.+)$/i))) {
             return B('devices_light', { SENSOR: this.parseValue(m[1], context) });
         }
-        if ((m = s.match(/^angle of\s+(.+)$/i))) {
-            const ch = this.stcActuatorChannel(m[1].trim(), 'servo');
-            return B('devices_servoangle', { SERVO: this.parseValue(ch == null ? m[1] : String(ch), context) });
+        if ((m = s.match(/^angle of\s+(?:servo\s+)?(.+)$/i))) {
+            const sp = this.stcActuatorPart(m[1].trim(), 'servo');
+            return B('devices_servoangle', { SERVO: sp ? [1, [10, sp.name]] : this.parseValue(m[1], context) });
         }
         if ((m = s.match(/^distance from\s+(.+)$/i))) {
             return B('devices_distance', { SENSOR: sensorPart(m[1], 'hcsr04') || this.parseValue(m[1], context) });
         }
-        if ((m = s.match(/^speed of\s+(.+)$/i))) {
-            const ch = this.stcActuatorChannel(m[1].trim(), 'motor');
-            return B('devices_motorspeed', { MOTOR: this.parseValue(ch == null ? m[1] : String(ch), context) });
+        if ((m = s.match(/^speed of\s+(?:motor\s+)?(.+)$/i))) {
+            const mp = this.stcActuatorPart(m[1].trim(), 'motor');
+            return B('devices_motorspeed', { MOTOR: mp ? [1, [10, mp.name]] : this.parseValue(m[1], context) });
         }
-        if ((m = s.match(/^direction of\s+(.+)$/i))) {
-            const ch = this.stcActuatorChannel(m[1].trim(), 'motor');
-            return B('devices_motordirection', { MOTOR: this.parseValue(ch == null ? m[1] : String(ch), context) });
+        if ((m = s.match(/^direction of\s+(?:motor\s+)?(.+)$/i))) {
+            const mp = this.stcActuatorPart(m[1].trim(), 'motor');
+            return B('devices_motordirection', { MOTOR: mp ? [1, [10, mp.name]] : this.parseValue(m[1], context) });
         }
         if ((m = s.match(/^state of\s+(.+)$/i))) {
             return B('devices_devicestate', { DEVICE: this.parseValue(m[1], context) });
@@ -4297,12 +4312,96 @@ class SB3Creator {
         return p && p.type === type ? p.name : null;
     }
 
+    /** An actuator input that names a declared PART of `type` (a text literal
+     *  — see the command/reporter parse), or a bare identifier text literal
+     *  from a hand-built block. Decompiles to the bare alias name. */
+    dActuatorName(input, type) {
+        const known = this.dSensorPart(input, type);
+        if (known) return known;
+        const prim = input && input[1];
+        if (Array.isArray(prim) && prim[0] === 10 && /^[A-Za-z_]\w*$/.test(String(prim[1] || ''))) {
+            return String(prim[1]);
+        }
+        return null;
+    }
+
+    /** Collect parts declared via `devices_definepart` blocks (covers both
+     *  in-script `part ...` statements and block JSON loaded directly). */
+    definedParts(project = this.project) {
+        const list = [];
+        const seen = new Set();
+        const usedByKind = new Map();
+        const addPart = (name, kind, pinStr) => {
+            if (!name || !kind) return;
+            const lower = String(name).toLowerCase();
+            if (seen.has(lower)) return;
+            seen.add(lower);
+            const k = String(kind).toLowerCase();
+            if (!usedByKind.has(k)) usedByKind.set(k, new Set());
+            const used = usedByKind.get(k);
+            const autoM = String(pinStr || '').trim().match(/^(?:auto\s*\(\s*#(\d+)\s*\)|#(\d+))$/i);
+            let channel = autoM ? Number(autoM[1] || autoM[2]) : null;
+            const pin = autoM ? null : (String(pinStr || '').trim() || null);
+            if (channel == null) {
+                channel = 1;
+                while (used.has(channel)) channel++;
+            }
+            used.add(channel);
+            list.push({ name: String(name), type: k, channel, ...(pin ? { pin } : {}), claims: [] });
+        };
+        if (this._definedParts) {
+            for (const p of this._definedParts) addPart(p.name, p.type, p.pinStr);
+        }
+        for (const t of (project && project.targets) || []) {
+            for (const b of Object.values(t.blocks || {})) {
+                if (!b || b.opcode !== 'devices_definepart') continue;
+                const nameInp = b.inputs && b.inputs.NAME;
+                const name = nameInp ? this.dPartName(nameInp) : (b.fields && b.fields.NAME ? b.fields.NAME[0] : '');
+                const kind = (b.fields && b.fields.KIND ? b.fields.KIND[0] : '')
+                    || (b.inputs && b.inputs.KIND ? this.dPartName(b.inputs.KIND) : '');
+                const pinInp = b.inputs && b.inputs.PIN;
+                const pinStr = pinInp ? this.dPartName(pinInp) : (b.fields && b.fields.PIN ? b.fields.PIN[0] : '');
+                addPart(name, kind, pinStr);
+            }
+        }
+        return list;
+    }
+
+    /** True if `project` already has a `devices_definepart` block for `name`. */
+    hasDefinePartBlock(project, name) {
+        const lower = String(name || '').toLowerCase();
+        for (const t of (project && project.targets) || []) {
+            for (const b of Object.values(t.blocks || {})) {
+                if (!b || b.opcode !== 'devices_definepart') continue;
+                const nameInp = b.inputs && b.inputs.NAME;
+                const bn = nameInp ? this.dPartName(nameInp) : (b.fields && b.fields.NAME ? b.fields.NAME[0] : '');
+                if (String(bn || '').toLowerCase() === lower) return true;
+            }
+        }
+        return false;
+    }
+
     // A declared shift-register part by name, or null.
     stcPart(name) {
         const cfg = this.project && this.project.stc;
         if (!cfg || !cfg.parts || !name) return null;
         const lower = String(name).trim().toLowerCase();
         return cfg.parts.find((p) => p.name.toLowerCase() === lower) || null;
+    }
+
+    /**
+     * The declared actuator PART (`servo` or `motor`) by name, or null.
+     * Checks both `project.stc.parts` and `devices_definepart` blocks.
+     *
+     * @param {string} name @param {'servo'|'motor'} type
+     */
+    stcActuatorPart(name, type) {
+        if (!name) return null;
+        const part = this.stcPart(name);
+        if (part) return part.type === type ? part : null;
+        const lower = String(name).trim().toLowerCase();
+        const def = this.definedParts().find((p) => p.name.toLowerCase() === lower);
+        return def && def.type === type ? def : null;
     }
 
     /**
@@ -4320,8 +4419,19 @@ class SB3Creator {
      * @returns {number|null} the 1-based channel
      */
     stcActuatorChannel(name, type) {
-        const part = this.stcPart(name);
-        return part && part.type === type ? part.channel : null;
+        const part = this.stcActuatorPart(name, type);
+        return part ? part.channel : null;
+    }
+
+    /** Resolve a C actuator argument: a text-literal alias resolves to its
+     *  1-based driver channel; literal numbers and variables lower as usual. */
+    cActuatorChannel(input, type, blocks) {
+        const prim = input && input[1];
+        if (Array.isArray(prim) && prim[0] === 10) {
+            const ch = this.stcActuatorChannel(prim[1], type);
+            if (ch != null) return String(ch);
+        }
+        return this.cVal(input, blocks);
     }
 
     // The one KEYPAD4X4, for the phrases that do not name it (`a key is
@@ -5843,6 +5953,25 @@ class SB3Creator {
                 return this.refuseDeclaration(lineIndex, trimmed, `"${name}" is already a declared part`);
             }
             cfg.parts.push({ name, type, channel, claims: [] });
+            return true;
+        }
+        // PART <name> = SERVO|MOTOR ON <pin> — explicit pin binding (e.g. D9, GP15, P1.3).
+        if ((m = trimmed.match(/^PART\s+([A-Za-z_]\w*)\s*=\s*(SERVO|MOTOR)\s+ON\s+(\S+)$/i))) {
+            const name = m[1];
+            const type = m[2].toLowerCase();
+            const pin = m[3];
+            const cfg = this.stcConfig();
+            if (cfg.parts.some((q) => q.name.toLowerCase() === name.toLowerCase())) {
+                return this.refuseDeclaration(lineIndex, trimmed, `"${name}" is already a declared part`);
+            }
+            const pinClash = cfg.parts.find((q) => q.pin && q.pin.toLowerCase() === pin.toLowerCase());
+            if (pinClash) {
+                return this.refuseDeclaration(lineIndex, trimmed, `pin ${pin} is already declared for "${pinClash.name}"`);
+            }
+            const used = new Set(cfg.parts.filter((q) => q.type === type && q.channel != null).map((q) => q.channel));
+            let channel = 1;
+            while (used.has(channel)) channel++;
+            cfg.parts.push({ name, type, channel, pin, claims: [] });
             return true;
         }
         // PART <name> = KEYPAD4X4 ROWS P<..> x4 COLS P<..> x4 — sixteen keys for
@@ -7758,19 +7887,54 @@ class SB3Creator {
             block[id].inputs.B = val(match[4]);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^set\s+(.+?)\s+angle to\s+(.+)$/i))) {
+        // First-class part/pin binding block:
+        //   part arm = servo on D9       -> devices_definepart (NAME="arm", KIND="servo", PIN="D9")
+        //   part arm = servo 1           -> devices_definepart (NAME="arm", KIND="servo", PIN="auto (#1)")
+        if ((match = matchTopLevel(line, /^part\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s+(?:on\s+(\S+)|(\d+))$/i))) {
+            const name = match[1];
+            const kind = match[2].toLowerCase();
+            const explicitPin = match[3] || null;
+            const ordinal = match[4] ? Number(match[4]) : null;
+            const pinText = explicitPin || `auto (#${ordinal})`;
+            const { id, block } = cmd('devices_definepart');
+            block[id].inputs.NAME = [1, [10, name]];
+            block[id].fields.KIND = [kind, null];
+            block[id].inputs.PIN = [1, [10, pinText]];
+            if (!this._definedParts) this._definedParts = [];
+            if (!this._definedParts.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
+                this._definedParts.push({ name, type: kind, pinStr: pinText });
+            }
+            // Also register actuator parts in project.stc.parts when an STC config
+            // already exists so C/MicroPython/retarget see the declaration too.
+            if ((kind === 'servo' || kind === 'motor') && this.project && this.project.stc) {
+                const cfg = this.stcConfig();
+                if (!cfg.parts.some((q) => q.name.toLowerCase() === name.toLowerCase())) {
+                    const used = new Set(cfg.parts.filter((q) => q.type === kind && q.channel != null).map((q) => q.channel));
+                    let ch = ordinal;
+                    if (ch == null) {
+                        ch = 1;
+                        while (used.has(ch)) ch++;
+                    }
+                    cfg.parts.push({ name, type: kind, channel: ch, ...(explicitPin ? { pin: explicitPin } : {}), claims: [] });
+                }
+            }
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^set\s+(?:servo\s+)?(.+?)\s+angle to\s+(.+)$/i))
+            || (match = matchTopLevel(line, /^servo\s+([A-Za-z_]\w*|\d+)\s+(.+)$/i))) {
             const { id, block } = cmd('devices_setservo');
-            // A declared SERVO part addresses its channel; anything else is
+            // A declared SERVO part preserves its alias name in the block slot
+            // instead of erasing it to a raw channel number; anything else is
             // still an ordinary value, so `set 1 angle to 90` keeps working.
-            const servoCh = this.stcActuatorChannel(match[1].trim(), 'servo');
-            block[id].inputs.SERVO = servoCh == null ? val(match[1]) : val(String(servoCh));
+            const servoPart = this.stcActuatorPart(match[1].trim(), 'servo');
+            block[id].inputs.SERVO = servoPart ? [1, [10, servoPart.name]] : val(match[1]);
             block[id].inputs.ANGLE = val(match[2]);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^set\s+(.+?)\s+speed to\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^set\s+(?:motor\s+)?(.+?)\s+speed to\s+(.+)$/i))) {
             const { id, block } = cmd('devices_setmotor');
-            const motorCh = this.stcActuatorChannel(match[1].trim(), 'motor');
-            block[id].inputs.MOTOR = motorCh == null ? val(match[1]) : val(String(motorCh));
+            const motorPart = this.stcActuatorPart(match[1].trim(), 'motor');
+            block[id].inputs.MOTOR = motorPart ? [1, [10, motorPart.name]] : val(match[1]);
             block[id].inputs.SPEED = val(match[2]);
             return ret(block);
         }
@@ -7780,10 +7944,10 @@ class SB3Creator {
             block[id].fields.STATE = [match[2].toLowerCase(), null];
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^set\s+(.+?)\s+direction\s+(forward|reverse|brake|coast)$/i))) {
+        if ((match = matchTopLevel(line, /^set\s+(?:motor\s+)?(.+?)\s+direction\s+(forward|reverse|brake|coast)$/i))) {
             const { id, block } = cmd('devices_setdirection');
-            const dirCh = this.stcActuatorChannel(match[1].trim(), 'motor');
-            block[id].inputs.MOTOR = dirCh == null ? val(match[1]) : val(String(dirCh));
+            const motorPart = this.stcActuatorPart(match[1].trim(), 'motor');
+            block[id].inputs.MOTOR = motorPart ? [1, [10, motorPart.name]] : val(match[1]);
             block[id].fields.DIR = [match[2].toLowerCase(), null];
             return ret(block);
         }
@@ -9023,6 +9187,7 @@ class SB3Creator {
 
         // First pass: collect sprite names and register all custom-block signatures so
         // forward references (sensing_of a later sprite, calling a later DEFINE) resolve.
+        this._definedParts = [];
         for (const l of lines) {
             const t = l.trim();
             const sm = t.match(/^SPRITE\s+(.+?):/i);
@@ -9218,6 +9383,60 @@ class SB3Creator {
         if (this.project.boards) {
             this.project.stc = this.project.boards[0].stc;
             this._board = null;
+        }
+        // Emit first-class `devices_definepart` blocks for top-level SERVO/MOTOR
+        // PART declarations that are not already represented by a block in the
+        // stack, so Blocks view shows the part/pin binding instead of dropping it.
+        const topActuators = ((this.project.stc && this.project.stc.parts) || [])
+            .filter((p) => (p.type === 'servo' || p.type === 'motor') && !this.hasDefinePartBlock(this.project, p.name));
+        if (topActuators.length) {
+            let hostTarget = null;
+            let hostHatId = null;
+            // Prefer the first `event_whenflagclicked` hat, else any top-level hat.
+            for (const preferFlag of [true, false]) {
+                if (hostHatId) break;
+                for (const t of this.project.targets) {
+                    const blocks = t.blocks || {};
+                    for (const [bid, b] of Object.entries(blocks)) {
+                        if (!b || !b.topLevel || b.shadow) continue;
+                        if (preferFlag ? b.opcode === 'event_whenflagclicked' : /^event_|_when/.test(b.opcode)) {
+                            hostTarget = t;
+                            hostHatId = bid;
+                            break;
+                        }
+                    }
+                    if (hostHatId) break;
+                }
+            }
+            if (hostTarget && hostHatId) {
+                const blocks = hostTarget.blocks;
+                const oldNext = blocks[hostHatId].next;
+                let prevId = hostHatId;
+                for (const p of topActuators) {
+                    const defId = this.generateId();
+                    const pinText = p.pin || `auto (#${p.channel})`;
+                    blocks[defId] = {
+                        opcode: 'devices_definepart',
+                        next: null,
+                        parent: prevId,
+                        inputs: {
+                            NAME: [1, [10, p.name]],
+                            PIN: [1, [10, pinText]]
+                        },
+                        fields: {
+                            KIND: [p.type, null]
+                        },
+                        shadow: false,
+                        topLevel: false
+                    };
+                    blocks[prevId].next = defId;
+                    prevId = defId;
+                }
+                if (oldNext && blocks[oldNext]) {
+                    blocks[prevId].next = oldNext;
+                    blocks[oldNext].parent = prevId;
+                }
+            }
         }
         try{validateProcedureParameterConstraints(this.project);}catch(error){throw new ParseError('Procedure parameter constraint: '+error.message);}
         this.validateReferences();
@@ -9704,12 +9923,18 @@ class SB3Creator {
                     continue;
                 }
                 if (p.type === 'servo' || p.type === 'motor') {
+                    // If a `devices_definepart` block already represents this
+                    // part in the block stack, let that block emit `part ...`
+                    // so blocks <-> pseudocode round-trips without duplication.
+                    if (this.hasDefinePartBlock(this._decompileProject || this.project, p.name)) continue;
                     // The one PART that declares a CHANNEL rather than pins —
                     // see the parser's note. Without this branch the writer
                     // fell through to the 74HC595 line below and dereferenced
                     // p.data, so every retarget of a program with a declared
                     // servo crashed in decompile rather than round-tripping.
-                    out.push(`PART ${p.name} = ${p.type.toUpperCase()} ${p.channel}`);
+                    out.push(p.pin
+                        ? `PART ${p.name} = ${p.type.toUpperCase()} ON ${p.pin}`
+                        : `PART ${p.name} = ${p.type.toUpperCase()} ${p.channel}`);
                     continue;
                 }
                 if (p.type === 'ledbank8') {
@@ -9799,6 +10024,7 @@ class SB3Creator {
         const portableSource = validateCrispBasicProject(project);
         try{validateProcedureParameterConstraints(project);}catch(error){throw new ParseError('Procedure parameter constraint: '+error.message);}
         project = this.refreshCallableSourceBindings(project);
+        this._decompileProject = project;
         const out = portableSource ? [CRISPBASIC_PSEUDOCODE_MARKER] : [];
         const stage = project.targets.find(t => t.isStage);
         // STC12 / 8051 device declarations first — they are read before any script.
@@ -10073,15 +10299,15 @@ class SB3Creator {
             // Device reporters
             case 'devices_temperature': return `temperature from ${this.dSensorPart(b.inputs.SENSOR, 'ds18b20') || v('SENSOR')}`;
             case 'devices_light': return `light from ${v('SENSOR')}`;
-            case 'devices_servoangle': return `angle of ${v('SERVO')}`;
+            case 'devices_servoangle': return `angle of ${this.dActuatorName(b.inputs.SERVO, 'servo') || v('SERVO')}`;
             case 'devices_distance': return `distance from ${this.dSensorPart(b.inputs.SENSOR, 'hcsr04') || v('SENSOR')}`;
             case 'devices_eepromread': return `byte ${v('ADDRESS')} of ${this.dPartName(b.inputs.MEMORY)}`;
             case 'devices_i2cfound': return `i2c device ${v('ADDRESS')} on ${this.dPartName(b.inputs.BUS)}`;
             case 'devices_rfavailable': return `packet available on ${this.dPartName(b.inputs.RADIO)}`;
             case 'devices_rfread': return `packet from ${this.dPartName(b.inputs.RADIO)}`;
             case 'devices_rfcarrier': return `carrier detected on ${this.dPartName(b.inputs.RADIO)}`;
-            case 'devices_motorspeed': return `speed of ${v('MOTOR')}`;
-            case 'devices_motordirection': return `direction of ${v('MOTOR')}`;
+            case 'devices_motorspeed': return `speed of ${this.dActuatorName(b.inputs.MOTOR, 'motor') || v('MOTOR')}`;
+            case 'devices_motordirection': return `direction of ${this.dActuatorName(b.inputs.MOTOR, 'motor') || v('MOTOR')}`;
             case 'devices_devicestate': return `state of ${v('DEVICE')}`;
             case 'devices_flex': return `flex of ${v('SENSOR')}`;
             case 'devices_force': return `force on ${v('SENSOR')}`;
@@ -10511,8 +10737,15 @@ class SB3Creator {
             // Device convenience blocks
             case 'devices_showdigit': return line(`show digit ${v('DIGIT')} on ${v('DISPLAY')}`);
             case 'devices_setrgb': return line(`set ${v('LED')} colour to R ${v('R')} G ${v('G')} B ${v('B')}`);
-            case 'devices_setservo': return line(`set ${v('SERVO')} angle to ${v('ANGLE')}`);
-            case 'devices_setmotor': return line(`set ${v('MOTOR')} speed to ${v('SPEED')}`);
+            case 'devices_definepart': {
+                const name = b.inputs && b.inputs.NAME ? this.dPartName(b.inputs.NAME) : f('NAME');
+                const kind = f('KIND') || (b.inputs && b.inputs.KIND ? this.dPartName(b.inputs.KIND) : 'servo');
+                const pin = b.inputs && b.inputs.PIN ? this.dPartName(b.inputs.PIN) : f('PIN');
+                const autoM = String(pin || '').trim().match(/^(?:auto\s*\(\s*#(\d+)\s*\)|#(\d+))$/i);
+                return line(autoM ? `part ${name} = ${kind} ${autoM[1] || autoM[2]}` : `part ${name} = ${kind} on ${pin}`);
+            }
+            case 'devices_setservo': return line(`set ${this.dActuatorName(b.inputs.SERVO, 'servo') || v('SERVO')} angle to ${v('ANGLE')}`);
+            case 'devices_setmotor': return line(`set ${this.dActuatorName(b.inputs.MOTOR, 'motor') || v('MOTOR')} speed to ${v('SPEED')}`);
             case 'devices_setrelay': return line(`set relay ${v('RELAY')} ${f('STATE')}`);
             case 'devices_settime': return line(`set time of ${this.dPartName(b.inputs.CLOCK)} to ${v('HOUR')} : ${v('MINUTE')} : ${v('SECOND')}`);
             case 'devices_eepromwrite': return line(`store ${v('VALUE')} at ${v('ADDRESS')} in ${this.dPartName(b.inputs.MEMORY)}`);
@@ -10520,7 +10753,7 @@ class SB3Creator {
             case 'devices_rfsend': return line(`send ${v('DATA')} on ${this.dPartName(b.inputs.RADIO)}`);
             case 'devices_rfsendnoack': return line(`send ${v('DATA')} without ack on ${this.dPartName(b.inputs.RADIO)}`);
             case 'devices_rflisten': return line(`${f('STATE') === 'off' ? 'stop' : 'start'} listening on ${this.dPartName(b.inputs.RADIO)}`);
-            case 'devices_setdirection': return line(`set ${v('MOTOR')} direction ${f('DIR')}`);
+            case 'devices_setdirection': return line(`set ${this.dActuatorName(b.inputs.MOTOR, 'motor') || v('MOTOR')} direction ${f('DIR')}`);
             case 'devices_activate': return line(`activate ${v('DEVICE')}`);
             case 'devices_deactivate': return line(`deactivate ${v('DEVICE')}`);
             case 'devices_lcdprint': return line(`lcd print ${v('TEXT')} on ${v('DISPLAY')}`);
@@ -13785,9 +14018,9 @@ class SB3Creator {
             case 'argument_reporter_string_number':
             case 'argument_reporter_boolean': return this.cName(f('VALUE'));
             // Device reporters: sensor reads, actuator readback, generic state.
-            case 'devices_servoangle': { if (this._core === '6502') return '0 /* no servo on this machine */'; this._cUses.devices = true; this._cUses.servo = true; return `bw_servo_get(${v('SERVO')})`; }
-            case 'devices_motorspeed': { if (this._core === '6502') return '0 /* no motor on this machine */'; this._cUses.devices = true; this._cUses.motor = true; return `bw_motor_get_speed(${v('MOTOR')})`; }
-            case 'devices_motordirection': { if (this._core === '6502') return '0 /* no motor on this machine */'; this._cUses.devices = true; this._cUses.motor = true; return `bw_motor_get_dir(${v('MOTOR')})`; }
+            case 'devices_servoangle': { if (this._core === '6502') return '0 /* no servo on this machine */'; this._cUses.devices = true; this._cUses.servo = true; return `bw_servo_get(${this.cActuatorChannel(b.inputs.SERVO, 'servo', blocks)})`; }
+            case 'devices_motorspeed': { if (this._core === '6502') return '0 /* no motor on this machine */'; this._cUses.devices = true; this._cUses.motor = true; return `bw_motor_get_speed(${this.cActuatorChannel(b.inputs.MOTOR, 'motor', blocks)})`; }
+            case 'devices_motordirection': { if (this._core === '6502') return '0 /* no motor on this machine */'; this._cUses.devices = true; this._cUses.motor = true; return `bw_motor_get_dir(${this.cActuatorChannel(b.inputs.MOTOR, 'motor', blocks)})`; }
             case 'devices_temperature': if (this.cSensorPart(b.inputs.SENSOR, 'ds18b20')) return `bw_part_${this.cSensorPart(b.inputs.SENSOR, 'ds18b20')}_temperature()`;
             // falls through: the fixed analog TMP36 driver
             { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_temperature(${v('SENSOR')})`; }
@@ -14404,17 +14637,30 @@ class SB3Creator {
             // that this emitter does not yet generate. The stubs make the code
             // COMPILE, which is better than a link error, and the /* TODO */
             // comment in each stub says what a real implementation would do.
+            case 'devices_definepart': {
+                // Compile-time part/pin binding: explicit pins emit a #define
+                // macro in the header and a comment here; ordinal auto (#N)
+                // bindings are already emitted in the @bw header so no extra
+                // runtime statement is needed.
+                const name = b.inputs && b.inputs.NAME ? this.dPartName(b.inputs.NAME) : f('NAME');
+                const kind = f('KIND') || (b.inputs && b.inputs.KIND ? this.dPartName(b.inputs.KIND) : 'servo');
+                const pin = b.inputs && b.inputs.PIN ? this.dPartName(b.inputs.PIN) : f('PIN');
+                const isAuto = /^(?:auto\s*\(\s*#\d+\s*\)|#\d+)$/i.test(String(pin || '').trim());
+                if (isAuto) return [];
+                this._cUses.devices = true;
+                return line(`/* part ${this.cComment(name)} = ${this.cComment(kind)} on ${this.cComment(pin)} */`);
+            }
             case 'devices_setservo': {
                 if (this._core === '6502') { this.cWarn('no servo on the 6502 machine: it needs a PWM frame, and the VIA has no compare unit'); return line('/* no servo on this machine */'); }
-                this._cUses.devices = true; this._cUses.servo = true; return line(`bw_servo_set(${v('SERVO')}, ${v('ANGLE')});`);
+                this._cUses.devices = true; this._cUses.servo = true; return line(`bw_servo_set(${this.cActuatorChannel(b.inputs.SERVO, 'servo', blocks)}, ${v('ANGLE')});`);
             }
             case 'devices_setmotor': {
                 if (this._core === '6502') { this.cWarn('no motor driver on the 6502 machine: speed control needs PWM, and the VIA has no compare unit'); return line('/* no motor on this machine */'); }
-                this._cUses.devices = true; this._cUses.motor = true; return line(`bw_motor_speed(${v('MOTOR')}, ${v('SPEED')});`);
+                this._cUses.devices = true; this._cUses.motor = true; return line(`bw_motor_speed(${this.cActuatorChannel(b.inputs.MOTOR, 'motor', blocks)}, ${v('SPEED')});`);
             }
             case 'devices_setdirection': {
                 if (this._core === '6502') { this.cWarn('no motor driver on the 6502 machine: speed control needs PWM, and the VIA has no compare unit'); return line('/* no motor on this machine */'); }
-                this._cUses.devices = true; this._cUses.motor = true; const d = f('DIR'); return line(`bw_motor_dir(${v('MOTOR')}, ${({ forward: 0, reverse: 1, brake: 2, coast: 3 })[d] || 0});`);
+                this._cUses.devices = true; this._cUses.motor = true; const d = f('DIR'); return line(`bw_motor_dir(${this.cActuatorChannel(b.inputs.MOTOR, 'motor', blocks)}, ${({ forward: 0, reverse: 1, brake: 2, coast: 3 })[d] || 0});`);
             }
             case 'devices_setrelay': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_relay_set(${v('RELAY')}, ${f('STATE') === 'on' ? 1 : 0});`); }
             case 'devices_settime': {
@@ -15887,10 +16133,27 @@ class SB3Creator {
                 // clamp are the shared _servoProtocol()/_motorProtocol() the C
                 // helpers also render; the pins (servo 1=GP16, 2=GP17; motor speed
                 // GP18, dir GP19/GP20) are set up once in the header.
+                case 'devices_definepart': {
+                    // Compile-time / startup part-to-pin binding. On Pico, an
+                    // explicit GP<n> pin overrides that servo channel's pin.
+                    const name = b.inputs && b.inputs.NAME ? this.dPartName(b.inputs.NAME) : f('NAME');
+                    const kind = (f('KIND') || (b.inputs && b.inputs.KIND ? this.dPartName(b.inputs.KIND) : '')).toLowerCase();
+                    const pin = b.inputs && b.inputs.PIN ? this.dPartName(b.inputs.PIN) : f('PIN');
+                    const gpM = isPico && String(pin || '').trim().match(/^GP(\d+)$/i);
+                    if (gpM && kind === 'servo') {
+                        const ch = this.stcActuatorChannel(name, 'servo') || 1;
+                        if (!uses.servoPins) uses.servoPins = new Map();
+                        uses.servoPins.set(ch, Number(gpM[1]));
+                    }
+                    return [];
+                }
                 case 'devices_setservo': {
                     if (!isPico) break;
                     uses.servo = true;
-                    return [`${pad}_servo_set(int(${v('SERVO')}), int(${v('ANGLE')}))`];
+                    const prim = b.inputs.SERVO && b.inputs.SERVO[1];
+                    const ch = (Array.isArray(prim) && prim[0] === 10) ? this.stcActuatorChannel(prim[1], 'servo') : null;
+                    const sArg = ch != null ? String(ch) : v('SERVO');
+                    return [`${pad}_servo_set(int(${sArg}), int(${v('ANGLE')}))`];
                 }
                 case 'devices_setmotor': {
                     if (!isPico) break;
@@ -16587,7 +16850,9 @@ class SB3Creator {
             // 1 kHz, GP19/GP20 direction) — the objects once, then the shared-
             // protocol driver, emitted only when a servo/motor verb actually ran.
             if (uses.servo) {
-                header.push('', '_servos = {1: PWM(Pin(16), freq=50), 2: PWM(Pin(17), freq=50)}',
+                const pin1 = (uses.servoPins && uses.servoPins.get(1)) ?? 16;
+                const pin2 = (uses.servoPins && uses.servoPins.get(2)) ?? 17;
+                header.push('', `_servos = {1: PWM(Pin(${pin1}), freq=50), 2: PWM(Pin(${pin2}), freq=50)}`,
                     ...this._mpyServoHelper());
             }
             if (uses.motor) {
@@ -18559,11 +18824,12 @@ class SB3Creator {
                     if (pt.type === 'ledbank8') {
                         return `part ${pt.name} ledbank8 P${pt.ledPort}${pt.activeLow ? ' active-low' : ''}`;
                     }
-                    // A named actuator carries a CHANNEL, not pins: the driver
-                    // owns the pin (OCR1A for servo 1, OCR1B for servo 2), so
-                    // there is nothing else to round-trip.
+                    // A named actuator carries a CHANNEL, and optionally an
+                    // explicit PIN (e.g. `PART arm = SERVO ON D9`).
                     if (pt.type === 'servo' || pt.type === 'motor') {
-                        return `part ${pt.name} ${pt.type} ${pt.channel}`;
+                        return pt.pin
+                            ? `part ${pt.name} ${pt.type} ${pt.channel} on ${pt.pin}`
+                            : `part ${pt.name} ${pt.type} ${pt.channel}`;
                     }
                     if (pt.type === 'lcd1602') {
                         return `part ${pt.name} lcd1602 data ${pt.data.map(w).join(' ')} rs ${w(pt.rs)}${pt.rw ? ` rw ${w(pt.rw)}` : ''} en ${w(pt.en)}${pt.writeOnly ? ' write-only' : ''}`;
@@ -20404,6 +20670,15 @@ class SB3Creator {
             // stderr — one line per stub, naming the block that will do nothing.
             const stub = (sig, marker) => `${sig} { /* BW_STUB: ${marker} — no-op on hardware */ }`;
             const rstub = (sig, marker) => `${sig} { /* BW_STUB: ${marker} */ return 0; }`;
+            // Explicit pin bindings from `part <name> = <kind> on <pin>` / `devices_definepart`.
+            const pinBoundParts = [...(stored.parts || []), ...this.definedParts(project)]
+                .filter((pt, idx, arr) => pt.pin && arr.findIndex((x) => x.name.toLowerCase() === pt.name.toLowerCase()) === idx);
+            for (const pt of pinBoundParts) {
+                const macro = `${pt.name.toUpperCase().replace(/[^A-Z0-9_]/g, '_')}_PIN`;
+                const numM = String(pt.pin).match(/^(?:D|GP|GPIO)(\d+)$/i);
+                const pinVal = numM ? numM[1] : String(pt.pin).replace(/[^A-Za-z0-9_]/g, '_');
+                out.push(`#define ${macro} ${pinVal} /* part ${this.cComment(pt.name)} = ${this.cComment(pt.type)} on ${this.cComment(pt.pin)} */`);
+            }
             // Servo: a real driver per core when _cUses.servo is set,
             // otherwise fall back to the stub.
             // Servo driver (protocol/bus split, P2): one servo body over the
@@ -22863,6 +23138,7 @@ SB3Creator.RUNTIME_EXTENSIONS = {
     devices: {
         runtime: 'devices',
         ops: {
+            definepart: { kind: 'command', method: 'definePart', args: ['NAME', 'KIND', 'PIN'] },
             showdigit: { kind: 'command', method: 'showDigit', args: ['DIGIT', 'DISPLAY'] },
             setrgb: { kind: 'command', method: 'setRgb', args: ['LED', 'R', 'G', 'B'] },
             setservo: { kind: 'command', method: 'setServo', args: ['SERVO', 'ANGLE'] },
