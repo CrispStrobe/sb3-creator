@@ -89,6 +89,7 @@ test('block lowering census', () => {
     // number. Lower it when a real driver replaces a stub.
     // Blocks with REAL implementations (not stubs):
     const REAL_DRIVERS = new Set([
+        'devices_definepart',  // compile-time part/pin binding (#define <NAME>_PIN + alias resolution)
         'devices_setservo',    // PCA 16-bit compare/match, 50 Hz
         'devices_servoangle',  // reads _servo_angle
         'devices_setmotor',    // PCA 8-bit PWM on module 1 (CCP1/P1.4)

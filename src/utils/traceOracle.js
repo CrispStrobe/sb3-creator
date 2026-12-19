@@ -32,7 +32,7 @@ const KNOWN = new Set([
     'stc12_setpin', 'stc12_toggle', 'stc12_writepin', 'stc12_setpwm',
     'stc12_settone', 'stc12_print', 'stc12_read', 'stc12_setpart', 'stc12_chiptemp',
     'stc12_tableindex',
-    'devices_setservo', 'devices_servoangle',
+    'devices_definepart', 'devices_setservo', 'devices_servoangle',
     'devices_setmotor', 'devices_motorspeed', 'devices_motordirection',
     'devices_setdirection',
     'operator_add', 'operator_subtract', 'operator_multiply', 'operator_divide',
@@ -609,6 +609,10 @@ export function interpretTrace(project, opts = {}) {
                         emitPin(latchKey, high);
                     }
                     trace.devices.push({ tMs: now, kind: 'shift_out', name: String(partName).toLowerCase(), value });
+                    frame.block = b.next; continue;
+                }
+                case 'devices_definepart': {
+                    // Compile-time / startup part-to-pin binding.
                     frame.block = b.next; continue;
                 }
                 case 'devices_setservo': {
