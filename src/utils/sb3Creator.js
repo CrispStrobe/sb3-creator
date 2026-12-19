@@ -25,6 +25,15 @@ import {
 } from './arcadeDialect.js';
 import { cpxWordFor, cpxWordsOf } from './cpxDialect.js';
 
+// Device families supported by first-class `part <name> = <kind> on <pin|I2C ...|SPI ...>`
+// and `part <name> = <kind> <ordinal>` (`devices_definepart`) declarations.
+const SIMPLE_PART_KINDS = new Set([
+    'servo', 'motor', 'relay', 'led', 'rgb', 'neopixel',
+    'lcd', 'oled', 'tft', 'matrix', 'display',
+    'button', 'buzzer', 'pot', 'sensor',
+    'radio', 'rtc', 'eeprom', 'stepper'
+]);
+
 // The emitted no-import JSON serializer (the sim firmware ships without
 // the json module — measured 2026-08-19). Shared by the marker debugger's
 // halt dump and the settrace harness.
@@ -2673,6 +2682,10 @@ class SB3Creator {
                 '    _aliases = {}',
                 '    def definePart(self, name, kind, pin):',
                 '        self._aliases[str(name).lower()] = (str(kind).lower(), str(pin))',
+                '    def _pin(self, ref):',
+                '        s = str(ref)',
+                '        alias = self._aliases.get(s.lower())',
+                '        return alias[1] if alias else s',
                 '    def _part(self, ref, kind):',
                 '        b = _dev_board()',
                 '        s = str(ref)',
@@ -2694,12 +2707,30 @@ class SB3Creator {
                 '    def _ctl(self, ident, verb, value):',
                 '        b = _dev_board()',
                 '        if b and hasattr(b, "setDeviceControl"): b.setDeviceControl(ident, verb, value)',
+                '    def pinMode(self, pin, mode):',
+                '        p = self._pin(pin)',
+                '        b = _dev_board()',
+                '        if b and hasattr(b, "setPinMode"): b.setPinMode(p, str(mode))',
+                '    def digitalWrite(self, pin, val):',
+                '        p = self._pin(pin)',
+                '        b = _dev_board()',
+                '        v = 1 if str(val).lower() in ("1", "true", "high", "on") else 0',
+                '        if b and hasattr(b, "setPin"): b.setPin(p, "pushpull", bool(v))',
+                '    def digitalRead(self, pin):',
+                '        p = self._pin(pin)',
+                '        b = _dev_board()',
+                '        return (1 if b.getPin(p) else 0) if (b and hasattr(b, "getPin")) else 0',
+                '    def analogRead(self, pin):',
+                '        p = self._pin(pin)',
+                '        b = _dev_board()',
+                '        if b and hasattr(b, "getAnalogPin"): return b.getAnalogPin(p)',
+                '        return b.getPin(p) if (b and hasattr(b, "getPin")) else 0',
                 '    def setServo(self, s, a): self._ctl(self._part(s, "servo"), "angle", float(a))',
                 '    def setMotor(self, m, s): self._ctl(self._part(m, "dc_motor"), "speed", float(s))',
                 '    def setDirection(self, m, d): self._ctl(self._part(m, "dc_motor"), "direction", str(d))',
-                '    def setRelay(self, r, s): self._ctl(str(r), "state", 1 if str(s) in ("on", "1", "True") else 0)',
-                '    def activate(self, d): self._ctl(str(d), "state", 1)',
-                '    def deactivate(self, d): self._ctl(str(d), "state", 0)',
+                '    def setRelay(self, r, s): self._ctl(self._part(r, "relay"), "state", 1 if str(s) in ("on", "1", "True") else 0)',
+                '    def activate(self, d): self._ctl(self._part(d, "relay"), "state", 1)',
+                '    def deactivate(self, d): self._ctl(self._part(d, "relay"), "state", 0)',
                 '    # No board route for these yet (the devices extension stubs them too).',
                 '    def showDigit(self, d, n): pass',
                 '    def setRgb(self, l, r, g, b): pass',
@@ -2754,6 +2785,7 @@ class SB3Creator {
             '    // ordinal in its family (servo 1 = the first servo) - the C drivers\' numbering.',
             '    _aliases: {},',
             '    definePart: (name, kind, pin) => { _devices._aliases[String(name).toLowerCase()] = { kind: String(kind).toLowerCase(), pin: String(pin) }; },',
+            '    _pin: (ref) => { const s = String(ref); const alias = _devices._aliases[s.toLowerCase()]; return alias ? alias.pin : s; },',
             '    _part: (ref, kind) => { const b = _dev_board(); let s = String(ref);',
             '        if (!b || !Array.isArray(b.parts) || b.parts.some((p) => p.id === s)) return s;',
             '        const alias = _devices._aliases[s.toLowerCase()];',
@@ -2762,14 +2794,21 @@ class SB3Creator {
             '        const fam = b.parts.filter((p) => String(p.kind || "").toLowerCase() === kind);',
             '        return fam[n - 1] ? fam[n - 1].id : s; },',
             '    _ctl: (id, verb, v) => { const b = _dev_board(); if (b && b.setDeviceControl) b.setDeviceControl(id, verb, v); },',
+            '    pinMode: (pin, mode) => { const p = _devices._pin(pin); const b = _dev_board(); if (b && b.setPinMode) b.setPinMode(p, String(mode)); },',
+            '    digitalWrite: (pin, val) => { const p = _devices._pin(pin); const b = _dev_board();',
+            '        const on = String(val).toLowerCase() === "high" || String(val).toLowerCase() === "on" || val === true || Number(val) !== 0;',
+            '        if (b && b.setPin) b.setPin(p, "pushpull", on); },',
+            '    digitalRead: (pin) => { const p = _devices._pin(pin); const b = _dev_board(); return b && b.getPin ? (b.getPin(p) ? 1 : 0) : 0; },',
+            '    analogRead: (pin) => { const p = _devices._pin(pin); const b = _dev_board();',
+            '        if (b && b.getAnalogPin) return b.getAnalogPin(p); return b && b.getPin ? Number(b.getPin(p)) : 0; },',
             '    setServo: (s, a) => _devices._ctl(_devices._part(s, "servo"), "angle", Number(a)),',
             '    setMotor: (m, v) => _devices._ctl(_devices._part(m, "dc_motor"), "speed", Number(v)),',
             '    setDirection: (m, d) => _devices._ctl(_devices._part(m, "dc_motor"), "direction", String(d)),',
-            '    setRelay: (r, st) => _devices._ctl(String(r), "state", String(st) === "on" || st === 1 || st === true ? 1 : 0),',
-            '    activate: (d) => _devices._ctl(String(d), "state", 1),',
-            '    deactivate: (d) => _devices._ctl(String(d), "state", 0),',
-            '    setNeopixel: (i, r, g, bl, s) => _devices._ctl(String(s), "neopixel", [Number(i), Number(r), Number(g), Number(bl)]),',
-            '    clearNeopixels: (s) => _devices._ctl(String(s), "clearNeopixels", 1),',
+            '    setRelay: (r, st) => _devices._ctl(_devices._part(r, "relay"), "state", String(st) === "on" || st === 1 || st === true ? 1 : 0),',
+            '    activate: (d) => _devices._ctl(_devices._part(d, "relay"), "state", 1),',
+            '    deactivate: (d) => _devices._ctl(_devices._part(d, "relay"), "state", 0),',
+            '    setNeopixel: (i, r, g, bl, s) => _devices._ctl(_devices._part(s, "neopixel"), "neopixel", [Number(i), Number(r), Number(g), Number(bl)]),',
+            '    clearNeopixels: (s) => _devices._ctl(_devices._part(s, "neopixel"), "clearNeopixels", 1),',
             '    // No board route for these yet (the devices extension stubs them too).',
             '    showDigit: () => {}, setRgb: () => {}, setPixel: () => {}, clearMatrix: () => {},',
             '    // I2C displays are NOT side-channelled: the driver bit-bangs the',
@@ -4040,13 +4079,21 @@ class SB3Creator {
             const p = this.stcPart(String(text).trim().replace(/^"(.*)"$/, '$1'));
             return p && p.type === type ? [1, [10, p.name]] : null;
         };
+        if ((m = s.match(/^digital\s+read\s+(.+)$/i))) {
+            return B('devices_digitalread', { PIN: this.parsePinRef(m[1], context) });
+        }
+        if ((m = s.match(/^analog\s+read\s+(.+)$/i))) {
+            return B('devices_analogread', { PIN: this.parsePinRef(m[1], context) });
+        }
         {
             const i2cPart = (name, ...types) => {
                 const p = this.stcPart(name);
-                return p && (types.length ? types.includes(p.type) : PIN_ROLE_PARTS[p.type] && PIN_ROLE_PARTS[p.type].bus === 'i2c') ? p : null;
+                if (p && (types.length ? types.includes(p.type) : PIN_ROLE_PARTS[p.type] && PIN_ROLE_PARTS[p.type].bus === 'i2c')) return p;
+                const d = this.definedPart(name, types.length ? types : null);
+                return d || null;
             };
-            if ((m = s.match(/^byte\s+(.+)\s+of\s+([A-Za-z_]\w*)$/i)) && i2cPart(m[2], 'at24c02')) {
-                return B('devices_eepromread', { ADDRESS: this.parseValue(m[1], context), MEMORY: [1, [10, i2cPart(m[2], 'at24c02').name]] });
+            if ((m = s.match(/^byte\s+(.+)\s+of\s+(?:eeprom\s+)?([A-Za-z_]\w*)$/i)) && i2cPart(m[2], 'at24c02', 'eeprom')) {
+                return B('devices_eepromread', { ADDRESS: this.parseValue(m[1], context), MEMORY: [1, [10, i2cPart(m[2], 'at24c02', 'eeprom').name]] });
             }
             if ((m = s.match(/^i2c device\s+(.+)\s+on\s+([A-Za-z_]\w*)$/i)) && i2cPart(m[2])) {
                 return B('devices_i2cfound', { ADDRESS: this.parseValue(m[1], context), BUS: [1, [10, i2cPart(m[2]).name]] });
@@ -4056,51 +4103,52 @@ class SB3Creator {
         {
             const rfArg = (raw) => {
                 const clean = String(raw).trim().replace(/^"(.*)"$/, '$1');
-                const p = this.stcPart(clean);
-                return [1, [10, p && p.type === 'nrf24l01' ? p.name : clean]];
+                const p = this.definedPart(clean, ['nrf24l01', 'radio']);
+                return [1, [10, p ? p.name : clean]];
             };
-            if ((m = s.match(/^packet available on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+            if ((m = s.match(/^packet available on\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")$/i))
+                || (m = s.match(/^radio\s+([A-Za-z_]\w*|"[^"]+")\s+packet available\??$/i))) {
                 return B('devices_rfavailable', { RADIO: rfArg(m[1]) });
             }
-            if ((m = s.match(/^packet from\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+            if ((m = s.match(/^packet from\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")$/i))) {
                 return B('devices_rfread', { RADIO: rfArg(m[1]) });
             }
-            if ((m = s.match(/^carrier detected on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+            if ((m = s.match(/^carrier detected on\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")$/i))) {
                 return B('devices_rfcarrier', { RADIO: rfArg(m[1]) });
             }
         }
-        if ((m = s.match(/^temperature from\s+(.+)$/i))) {
-            return B('devices_temperature', { SENSOR: sensorPart(m[1], 'ds18b20') || this.parseValue(m[1], context) });
+        if ((m = s.match(/^temperature from\s+(?:sensor\s+)?(.+)$/i))) {
+            return B('devices_temperature', { SENSOR: sensorPart(m[1], 'ds18b20') || this.parsePartRef(m[1], context, ['sensor', 'pot']) });
         }
-        if ((m = s.match(/^light from\s+(.+)$/i))) {
-            return B('devices_light', { SENSOR: this.parseValue(m[1], context) });
+        if ((m = s.match(/^light from\s+(?:sensor\s+)?(.+)$/i))) {
+            return B('devices_light', { SENSOR: this.parsePartRef(m[1], context, ['sensor', 'pot']) });
         }
         if ((m = s.match(/^angle of\s+(?:servo\s+)?(.+)$/i))) {
             const sp = this.stcActuatorPart(m[1].trim(), 'servo');
             return B('devices_servoangle', { SERVO: sp ? [1, [10, sp.name]] : this.parseValue(m[1], context) });
         }
-        if ((m = s.match(/^distance from\s+(.+)$/i))) {
-            return B('devices_distance', { SENSOR: sensorPart(m[1], 'hcsr04') || this.parseValue(m[1], context) });
+        if ((m = s.match(/^distance from\s+(?:sensor\s+)?(.+)$/i))) {
+            return B('devices_distance', { SENSOR: sensorPart(m[1], 'hcsr04') || this.parsePartRef(m[1], context, ['sensor']) });
         }
-        if ((m = s.match(/^speed of\s+(?:motor\s+)?(.+)$/i))) {
-            const mp = this.stcActuatorPart(m[1].trim(), 'motor');
+        if ((m = s.match(/^speed of\s+(?:(?:motor|stepper)\s+)?(.+)$/i))) {
+            const mp = this.definedPart(m[1].trim(), ['motor', 'stepper']);
             return B('devices_motorspeed', { MOTOR: mp ? [1, [10, mp.name]] : this.parseValue(m[1], context) });
         }
-        if ((m = s.match(/^direction of\s+(?:motor\s+)?(.+)$/i))) {
-            const mp = this.stcActuatorPart(m[1].trim(), 'motor');
+        if ((m = s.match(/^direction of\s+(?:(?:motor|stepper)\s+)?(.+)$/i))) {
+            const mp = this.definedPart(m[1].trim(), ['motor', 'stepper']);
             return B('devices_motordirection', { MOTOR: mp ? [1, [10, mp.name]] : this.parseValue(m[1], context) });
         }
-        if ((m = s.match(/^state of\s+(.+)$/i))) {
-            return B('devices_devicestate', { DEVICE: this.parseValue(m[1], context) });
+        if ((m = s.match(/^state of\s+(?:(?:device|relay|solenoid|led|buzzer)\s+)?(.+)$/i))) {
+            return B('devices_devicestate', { DEVICE: this.parsePartRef(m[1], context) });
         }
-        if ((m = s.match(/^flex of\s+(.+)$/i))) {
-            return B('devices_flex', { SENSOR: this.parseValue(m[1], context) });
+        if ((m = s.match(/^flex of\s+(?:sensor\s+)?(.+)$/i))) {
+            return B('devices_flex', { SENSOR: this.parsePartRef(m[1], context, ['sensor']) });
         }
-        if ((m = s.match(/^force on\s+(.+)$/i))) {
-            return B('devices_force', { SENSOR: this.parseValue(m[1], context) });
+        if ((m = s.match(/^force on\s+(?:sensor\s+)?(.+)$/i))) {
+            return B('devices_force', { SENSOR: this.parsePartRef(m[1], context, ['sensor']) });
         }
-        if ((m = s.match(/^ir code from\s+(.+)$/i))) {
-            return B('devices_ircode', { SENSOR: this.parseValue(m[1], context) });
+        if ((m = s.match(/^ir code from\s+(?:sensor\s+)?(.+)$/i))) {
+            return B('devices_ircode', { SENSOR: this.parsePartRef(m[1], context, ['sensor']) });
         }
 
         if ((m = s.match(/^pick random\s+(.+)$/i))) {
@@ -4421,6 +4469,106 @@ class SB3Creator {
     stcActuatorChannel(name, type) {
         const part = this.stcActuatorPart(name, type);
         return part ? part.channel : null;
+    }
+
+    /** Look up a declared part by name (checking both `project.stc.parts` and
+     *  `devices_definepart` blocks), optionally filtered by `kinds`. */
+    definedPart(name, kinds = null, project = this.project) {
+        if (!name) return null;
+        const clean = String(name).trim().replace(/^"(.*)"$/, '$1');
+        if (!clean) return null;
+        const lower = clean.toLowerCase();
+        const kindMatch = (type) => {
+            if (!kinds) return true;
+            if (typeof kinds === 'string') return type === kinds;
+            return Array.isArray(kinds) ? kinds.includes(type) : kinds.has(type);
+        };
+        const stcCfg = project && project.stc;
+        if (stcCfg && Array.isArray(stcCfg.parts)) {
+            const p = stcCfg.parts.find((x) => x.name.toLowerCase() === lower);
+            if (p && kindMatch(p.type)) return p;
+        }
+        const def = this.definedParts(project).find((x) => x.name.toLowerCase() === lower);
+        return def && kindMatch(def.type) ? def : null;
+    }
+
+    /** Parse a device/part reference: if `raw` is a bare identifier matching a
+     *  declared part, preserve its alias as a text literal `[1, [10, name]]`
+     *  instead of treating it as a Scratch variable; otherwise fall back to
+     *  ordinary `parseValue` (keeping 100% compatibility with numbers, quoted
+     *  strings, variables, and expressions). */
+    parsePartRef(raw, context, kinds = null) {
+        const trimmed = String(raw || '').trim();
+        if (/^[A-Za-z_]\w*$/.test(trimmed)) {
+            const p = this.definedPart(trimmed, kinds) || (kinds ? this.definedPart(trimmed, null) : null);
+            if (p) return [1, [10, p.name]];
+        }
+        return this.parseValue(raw, context);
+    }
+
+    /** Parse a GPIO pin reference: resolves declared part aliases and bare pin
+     *  literals (D13, A0, GP15, P0, P1.3, PA0) to text literals so they do not
+     *  become Scratch variables; numbers/expressions fall back to `parseValue`. */
+    parsePinRef(raw, context) {
+        const trimmed = String(raw || '').trim();
+        if (/^[A-Za-z_]\w*$/.test(trimmed)) {
+            const p = this.definedPart(trimmed, null);
+            if (p) return [1, [10, p.name]];
+            if (/^(?:D|A|GP|GPIO|PA|PB|PC|PD|P)\d+$/i.test(trimmed)) {
+                return [1, [10, trimmed.toUpperCase()]];
+            }
+        }
+        if (/^P[0-4]\.[0-7]$/i.test(trimmed)) {
+            return [1, [10, trimmed.toUpperCase()]];
+        }
+        return this.parseValue(raw, context);
+    }
+
+    /** A device/part input that carries a declared part alias (or pin literal
+     *  when `allowPinLiteral` is true). Decompiles to the bare alias name;
+     *  returns null for undeclared string literals so legacy quoted strings
+     *  like `"lcd1"` round-trip unchanged. */
+    dDeviceName(input, kinds = null, allowPinLiteral = false) {
+        const prim = input && input[1];
+        if (!Array.isArray(prim) || prim[0] !== 10) return null;
+        const s = String(prim[1] || '');
+        if (!s) return null;
+        const proj = this._decompileProject || this.project;
+        const p = this.definedPart(s, kinds, proj) || (kinds ? this.definedPart(s, null, proj) : null);
+        if (p) return p.name;
+        if (allowPinLiteral && /^(?:D\d+|A\d+|GP\d+|GPIO\d+|P[A-D]\d+|P\d+(?:\.\d+)?)$/i.test(s)) {
+            return s;
+        }
+        return null;
+    }
+
+    /** Resolve a C device argument: a text-literal alias resolves to its
+     *  1-based channel within its kind; numbers and expressions lower as usual. */
+    cDeviceChannel(input, kinds, blocks) {
+        const prim = input && input[1];
+        if (Array.isArray(prim) && prim[0] === 10) {
+            const p = this.definedPart(prim[1], kinds) || (kinds ? this.definedPart(prim[1], null) : null);
+            if (p && p.channel != null) return String(p.channel);
+        }
+        return this.cVal(input, blocks);
+    }
+
+    /** Resolve a GPIO pin input to its physical pin string (e.g. declared
+     *  `part statusLed = led on D13` -> `"D13"`, or direct `"D13"` -> `"D13"`). */
+    resolvePinAlias(input, project = this.project) {
+        const prim = input && input[1];
+        if (Array.isArray(prim) && prim[0] === 10) {
+            const s = String(prim[1] || '').trim();
+            const p = this.definedPart(s, null, project);
+            if (p && p.pin) return { pin: p.pin, alias: p.name, part: p };
+            if (/^(?:D\d+|A\d+|GP\d+|GPIO\d+|P[A-D]\d+|P\d+(?:\.\d+)?|\d+)$/i.test(s)) {
+                return { pin: s.toUpperCase(), alias: null, part: null };
+            }
+        }
+        if (Array.isArray(prim) && (prim[0] === 4 || prim[0] === 5 || prim[0] === 6 || prim[0] === 7)) {
+            return { pin: String(prim[1]), alias: null, part: null };
+        }
+        return null;
     }
 
     /** Resolve a C actuator argument: a text-literal alias resolves to its
@@ -5940,7 +6088,9 @@ class SB3Creator {
         // something for a block to point AT. An undeclared name in `set <x>
         // angle to` used to compile to a variable worth 0, and 0 is outside the
         // driver's own 1..2 guard, so the call returned having done nothing.
-        if ((m = trimmed.match(/^PART\s+([A-Za-z_]\w*)\s*=\s*(SERVO|MOTOR)\s+([12])$/i))) {
+        // PART <name> = <kind> <ordinal> — ordinal channel binding for any simple device family.
+        if ((m = trimmed.match(/^PART\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s+(\d+)$/i))
+            && SIMPLE_PART_KINDS.has(m[2].toLowerCase())) {
             const name = m[1];
             const type = m[2].toLowerCase();
             const channel = Number(m[3]);
@@ -5955,11 +6105,12 @@ class SB3Creator {
             cfg.parts.push({ name, type, channel, claims: [] });
             return true;
         }
-        // PART <name> = SERVO|MOTOR ON <pin> — explicit pin binding (e.g. D9, GP15, P1.3).
-        if ((m = trimmed.match(/^PART\s+([A-Za-z_]\w*)\s*=\s*(SERVO|MOTOR)\s+ON\s+(\S+)$/i))) {
+        // PART <name> = <kind> ON <pin|I2C 0x..|SPI CS=..> — explicit pin/bus binding for any simple device family.
+        if ((m = trimmed.match(/^PART\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s+ON\s+(.+)$/i))
+            && SIMPLE_PART_KINDS.has(m[2].toLowerCase())) {
             const name = m[1];
             const type = m[2].toLowerCase();
-            const pin = m[3];
+            const pin = m[3].trim();
             const cfg = this.stcConfig();
             if (cfg.parts.some((q) => q.name.toLowerCase() === name.toLowerCase())) {
                 return this.refuseDeclaration(lineIndex, trimmed, `"${name}" is already a declared part`);
@@ -6351,24 +6502,44 @@ class SB3Creator {
             return push('operator_gt', { OPERAND1: [3, reader, [10, ""]], OPERAND2: [1, [4, "0"]] });
         }
         // Device predicates (boolean reporters)
-        // Device predicate: "<name> pressed?" — but NOT "key X pressed?" which is Scratch's own.
+        // Device predicate: "<name> pressed?" or "button <name> pressed?" — but NOT "key X pressed?"
+        // (Scratch's own) or undeclared "button a|b|ab pressed?" (micro:bit's own).
         if ((m = s.match(/^"((?:[^"\\]|\\.)+)"\s+pressed\??$/i))) {
             return push('devices_pressed', { BUTTON: this.parseValue(`"${m[1]}"`, context) });
         }
-        if ((m = s.match(/^(.+?)\s+above\s+(.+)$/i))) {
-            return push('devices_above', { SENSOR: this.parseValue(m[1], context), THRESHOLD: this.parseValue(m[2], context) });
+        if ((m = s.match(/^button\s+(.+?)\s+pressed\??$/i))
+            && (!/^(?:a|b|ab)$/i.test(m[1].trim()) || this.definedPart(m[1].trim(), ['button', 'switch']))) {
+            return push('devices_pressed', { BUTTON: this.parsePartRef(m[1], context, ['button', 'switch']) });
         }
-        if ((m = s.match(/^(.+?)\s+closer than\s+(.+)$/i))) {
-            return push('devices_closer', { SENSOR: this.parseValue(m[1], context), DISTANCE: this.parseValue(m[2], context) });
+        if ((m = s.match(/^([A-Za-z_]\w*)\s+pressed\??$/i)) && this.definedPart(m[1], ['button', 'switch'])) {
+            return push('devices_pressed', { BUTTON: [1, [10, this.definedPart(m[1], ['button', 'switch']).name]] });
         }
-        if ((m = s.match(/^motion detected on\s+(.+)$/i))) {
-            return push('devices_motion', { SENSOR: this.parseValue(m[1], context) });
+        if ((m = s.match(/^radio\s+([A-Za-z_]\w*|"[^"]+")\s+packet available\??$/i))
+            || (m = s.match(/^packet available on\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")\??$/i))) {
+            const clean = String(m[1]).trim().replace(/^"(.*)"$/, '$1');
+            const p = this.definedPart(clean, ['nrf24l01', 'radio']);
+            return push('devices_rfavailable', { RADIO: [1, [10, p ? p.name : clean]] });
         }
-        if ((m = s.match(/^(.+?)\s+tilted\??$/i))) {
-            return push('devices_tilted', { SENSOR: this.parseValue(m[1], context) });
+        if ((m = s.match(/^carrier detected on\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")\??$/i))) {
+            const clean = String(m[1]).trim().replace(/^"(.*)"$/, '$1');
+            const p = this.definedPart(clean, ['nrf24l01', 'radio']);
+            return push('devices_rfcarrier', { RADIO: [1, [10, p ? p.name : clean]] });
         }
-        if ((m = s.match(/^(.+?)\s+energised\??$/i)) || (m = s.match(/^(.+?)\s+energized\??$/i))) {
-            return push('devices_energised', { DEVICE: this.parseValue(m[1], context) });
+        if ((m = s.match(/^(?:sensor\s+)?(.+?)\s+above\s+(.+)$/i))) {
+            return push('devices_above', { SENSOR: this.parsePartRef(m[1], context, ['sensor', 'pot']), THRESHOLD: this.parseValue(m[2], context) });
+        }
+        if ((m = s.match(/^(?:sensor\s+)?(.+?)\s+closer than\s+(.+)$/i))) {
+            return push('devices_closer', { SENSOR: this.parsePartRef(m[1], context, ['sensor']), DISTANCE: this.parseValue(m[2], context) });
+        }
+        if ((m = s.match(/^motion detected on\s+(?:sensor\s+)?(.+)$/i))) {
+            return push('devices_motion', { SENSOR: this.parsePartRef(m[1], context, ['sensor']) });
+        }
+        if ((m = s.match(/^(?:sensor\s+)?(.+?)\s+tilted\??$/i))) {
+            return push('devices_tilted', { SENSOR: this.parsePartRef(m[1], context, ['sensor']) });
+        }
+        if ((m = s.match(/^(?:(?:device|relay|solenoid)\s+)?(.+?)\s+energised\??$/i))
+            || (m = s.match(/^(?:(?:device|relay|solenoid)\s+)?(.+?)\s+energized\??$/i))) {
+            return push('devices_energised', { DEVICE: this.parsePartRef(m[1], context) });
         }
         if ((m = s.match(/^touching color\s+(.+)$/i))) {
             const color = this.parseValue(m[1].trim(), context);
@@ -6786,38 +6957,48 @@ class SB3Creator {
             return { block: this.createBlock('event_whenflagclicked', { topLevel: true }).block, extraBlocks: {} };
         }
         // Device sensor hats: threshold-based and binary event blocks.
-        // Quoted sensor name avoids collision with Scratch's "when X key pressed".
-        if ((match = matchTopLevel(line, /^when\s+"([^"]+)"\s+above\s+(.+)$/i))) {
+        // Quoted sensor name or declared part alias / explicit `sensor <name>` avoids collision with Scratch's "when X key pressed".
+        if ((match = matchTopLevel(line, /^when\s+(?:"([^"]+)"|(?:sensor\s+)?([A-Za-z_]\w*))\s+above\s+(.+)$/i))
+            && (match[1] != null || /^when\s+sensor\s+/i.test(line) || this.definedPart(match[2], ['sensor', 'pot']))) {
             // cmd/ret, not a bare createBlock: the threshold may be a reporter,
             // and returning `extraBlocks: {}` threw its blocks away — the hat
             // pointed at a block that did not exist and read back as `()`.
             const { id, block } = cmd('devices_whenabove', { topLevel: true });
-            block[id].inputs.SENSOR = [1, [10, unescapeTextLiteral(match[1])]];
-            block[id].inputs.THRESHOLD = val(match[2]);
+            const p = match[2] ? this.definedPart(match[2], ['sensor', 'pot']) : null;
+            block[id].inputs.SENSOR = [1, [10, match[1] != null ? unescapeTextLiteral(match[1]) : (p ? p.name : match[2])]];
+            block[id].inputs.THRESHOLD = val(match[3]);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^when\s+"([^"]+)"\s+closer than\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^when\s+(?:"([^"]+)"|(?:sensor\s+)?([A-Za-z_]\w*))\s+closer than\s+(.+)$/i))
+            && (match[1] != null || /^when\s+sensor\s+/i.test(line) || this.definedPart(match[2], ['sensor']))) {
             // cmd/ret, not a bare createBlock: the threshold may be a reporter,
             // and returning `extraBlocks: {}` threw its blocks away — the hat
             // pointed at a block that did not exist and read back as `()`.
             const { id, block } = cmd('devices_whencloser', { topLevel: true });
-            block[id].inputs.SENSOR = [1, [10, unescapeTextLiteral(match[1])]];
-            block[id].inputs.DISTANCE = val(match[2]);
+            const p = match[2] ? this.definedPart(match[2], ['sensor']) : null;
+            block[id].inputs.SENSOR = [1, [10, match[1] != null ? unescapeTextLiteral(match[1]) : (p ? p.name : match[2])]];
+            block[id].inputs.DISTANCE = val(match[3]);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^when motion on\s+"([^"]+)"$/i))) {
+        if ((match = matchTopLevel(line, /^when motion on\s+(?:"([^"]+)"|(?:sensor\s+)?([A-Za-z_]\w*))$/i))
+            && (match[1] != null || /^when motion on\s+sensor\s+/i.test(line) || this.definedPart(match[2], ['sensor']))) {
             const { id, block } = this.createBlock('devices_whenmotion', { topLevel: true });
-            block[id].inputs.SENSOR = [1, [10, unescapeTextLiteral(match[1])]];
+            const p = match[2] ? this.definedPart(match[2], ['sensor']) : null;
+            block[id].inputs.SENSOR = [1, [10, match[1] != null ? unescapeTextLiteral(match[1]) : (p ? p.name : match[2])]];
             return { block, extraBlocks: {} };
         }
-        if ((match = matchTopLevel(line, /^when\s+"([^"]+)"\s+tilted$/i))) {
+        if ((match = matchTopLevel(line, /^when\s+(?:"([^"]+)"|(?:sensor\s+)?([A-Za-z_]\w*))\s+tilted$/i))
+            && (match[1] != null || /^when\s+sensor\s+/i.test(line) || this.definedPart(match[2], ['sensor']))) {
             const { id, block } = this.createBlock('devices_whentilted', { topLevel: true });
-            block[id].inputs.SENSOR = [1, [10, unescapeTextLiteral(match[1])]];
+            const p = match[2] ? this.definedPart(match[2], ['sensor']) : null;
+            block[id].inputs.SENSOR = [1, [10, match[1] != null ? unescapeTextLiteral(match[1]) : (p ? p.name : match[2])]];
             return { block, extraBlocks: {} };
         }
-        if ((match = matchTopLevel(line, /^when IR received on\s+"([^"]+)"$/i))) {
+        if ((match = matchTopLevel(line, /^when IR received on\s+(?:"([^"]+)"|(?:sensor\s+)?([A-Za-z_]\w*))$/i))
+            && (match[1] != null || /^when IR received on\s+sensor\s+/i.test(line) || this.definedPart(match[2], ['sensor']))) {
             const { id, block } = this.createBlock('devices_whenirreceived', { topLevel: true });
-            block[id].inputs.SENSOR = [1, [10, unescapeTextLiteral(match[1])]];
+            const p = match[2] ? this.definedPart(match[2], ['sensor']) : null;
+            block[id].inputs.SENSOR = [1, [10, match[1] != null ? unescapeTextLiteral(match[1]) : (p ? p.name : match[2])]];
             return { block, extraBlocks: {} };
         }
         // KEYPAD4X4 event hat: `when key N pressed` / `released` on the sole
@@ -7870,30 +8051,51 @@ class SB3Creator {
             }
         }
 
-        // ---- Device convenience blocks (seven-segment, RGB LED, servo, motor, relay) ----
+        // ---- Device convenience blocks (seven-segment, RGB LED, servo, motor, relay, GPIO, displays, sensors) ----
         // Higher-level vocabulary over the pin/port primitives. A learner says
         // "show digit 5" not "set port to font[5]".
-        if ((match = matchTopLevel(line, /^show digit\s+(.+?)\s+on\s+(.+)$/i))) {
-            const { id, block } = cmd('devices_showdigit');
-            block[id].inputs.DIGIT = val(match[1]);
-            block[id].inputs.DISPLAY = val(match[2]);
+        if ((match = matchTopLevel(line, /^pin\s+mode\s+(\S+)\s+(input_pullup|input|output|pullup|analog|pwm)$/i))) {
+            const { id, block } = cmd('devices_pinmode');
+            block[id].inputs.PIN = this.parsePinRef(match[1], context);
+            block[id].fields.MODE = [match[2].toLowerCase(), null];
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^set\s+(.+?)\s+colour to R\s+(.+?)\s+G\s+(.+?)\s+B\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^digital\s+write\s+(\S+)\s+(?:to\s+)?(high|low|on|off|true|false)$/i))) {
+            const { id, block } = cmd('devices_digitalwrite');
+            block[id].inputs.PIN = this.parsePinRef(match[1], context);
+            const high = /^(?:high|on|true)$/i.test(match[2]);
+            block[id].inputs.VALUE = [1, [4, high ? '1' : '0']];
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^digital\s+write\s+(\S+)\s+(?:to\s+)?(.+)$/i))) {
+            const { id, block } = cmd('devices_digitalwrite');
+            block[id].inputs.PIN = this.parsePinRef(match[1], context);
+            block[id].inputs.VALUE = val(match[2]);
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^show digit\s+(.+?)\s+on\s+(?:display\s+)?(.+)$/i))) {
+            const { id, block } = cmd('devices_showdigit');
+            block[id].inputs.DIGIT = val(match[1]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[2], context, ['display', 'sevenseg8']);
+            return ret(block);
+        }
+        if ((match = matchTopLevel(line, /^set\s+(?:(?:rgb|led)\s+)?(.+?)\s+colou?r to R\s+(.+?)\s+G\s+(.+?)\s+B\s+(.+)$/i))) {
             const { id, block } = cmd('devices_setrgb');
-            block[id].inputs.LED = val(match[1]);
+            block[id].inputs.LED = this.parsePartRef(match[1], context, ['rgb', 'led']);
             block[id].inputs.R = val(match[2]);
             block[id].inputs.G = val(match[3]);
             block[id].inputs.B = val(match[4]);
             return ret(block);
         }
         // First-class part/pin binding block:
-        //   part arm = servo on D9       -> devices_definepart (NAME="arm", KIND="servo", PIN="D9")
-        //   part arm = servo 1           -> devices_definepart (NAME="arm", KIND="servo", PIN="auto (#1)")
-        if ((match = matchTopLevel(line, /^part\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s+(?:on\s+(\S+)|(\d+))$/i))) {
+        //   part arm = servo on D9           -> devices_definepart (NAME="arm", KIND="servo", PIN="D9")
+        //   part screen = oled on I2C 0x3C   -> devices_definepart (NAME="screen", KIND="oled", PIN="I2C 0x3C")
+        //   part rf = radio on SPI CS=D10    -> devices_definepart (NAME="rf", KIND="radio", PIN="SPI CS=D10")
+        //   part arm = servo 1               -> devices_definepart (NAME="arm", KIND="servo", PIN="auto (#1)")
+        if ((match = matchTopLevel(line, /^part\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s+(?:on\s+(.+)|(\d+))$/i))) {
             const name = match[1];
             const kind = match[2].toLowerCase();
-            const explicitPin = match[3] || null;
+            const explicitPin = match[3] ? match[3].trim() : null;
             const ordinal = match[4] ? Number(match[4]) : null;
             const pinText = explicitPin || `auto (#${ordinal})`;
             const { id, block } = cmd('devices_definepart');
@@ -7904,9 +8106,9 @@ class SB3Creator {
             if (!this._definedParts.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
                 this._definedParts.push({ name, type: kind, pinStr: pinText });
             }
-            // Also register actuator parts in project.stc.parts when an STC config
+            // Also register simple parts in project.stc.parts when an STC config
             // already exists so C/MicroPython/retarget see the declaration too.
-            if ((kind === 'servo' || kind === 'motor') && this.project && this.project.stc) {
+            if (SIMPLE_PART_KINDS.has(kind) && this.project && this.project.stc) {
                 const cfg = this.stcConfig();
                 if (!cfg.parts.some((q) => q.name.toLowerCase() === name.toLowerCase())) {
                     const used = new Set(cfg.parts.filter((q) => q.type === kind && q.channel != null).map((q) => q.channel));
@@ -7931,81 +8133,81 @@ class SB3Creator {
             block[id].inputs.ANGLE = val(match[2]);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^set\s+(?:motor\s+)?(.+?)\s+speed to\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^set\s+(?:(?:motor|stepper)\s+)?(.+?)\s+speed to\s+(.+)$/i))) {
             const { id, block } = cmd('devices_setmotor');
-            const motorPart = this.stcActuatorPart(match[1].trim(), 'motor');
+            const motorPart = this.definedPart(match[1].trim(), ['motor', 'stepper']);
             block[id].inputs.MOTOR = motorPart ? [1, [10, motorPart.name]] : val(match[1]);
             block[id].inputs.SPEED = val(match[2]);
             return ret(block);
         }
         if ((match = matchTopLevel(line, /^set relay\s+(.+?)\s+(on|off)$/i))) {
             const { id, block } = cmd('devices_setrelay');
-            block[id].inputs.RELAY = val(match[1]);
+            block[id].inputs.RELAY = this.parsePartRef(match[1], context, ['relay']);
             block[id].fields.STATE = [match[2].toLowerCase(), null];
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^set\s+(?:motor\s+)?(.+?)\s+direction\s+(forward|reverse|brake|coast)$/i))) {
+        if ((match = matchTopLevel(line, /^set\s+(?:(?:motor|stepper)\s+)?(.+?)\s+direction\s+(forward|reverse|brake|coast)$/i))) {
             const { id, block } = cmd('devices_setdirection');
-            const motorPart = this.stcActuatorPart(match[1].trim(), 'motor');
+            const motorPart = this.definedPart(match[1].trim(), ['motor', 'stepper']);
             block[id].inputs.MOTOR = motorPart ? [1, [10, motorPart.name]] : val(match[1]);
             block[id].fields.DIR = [match[2].toLowerCase(), null];
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^activate\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^activate\s+(?:(?:device|relay|solenoid|buzzer|led)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_activate');
-            block[id].inputs.DEVICE = val(match[1]);
+            block[id].inputs.DEVICE = this.parsePartRef(match[1], context);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^deactivate\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^deactivate\s+(?:(?:device|relay|solenoid|buzzer|led)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_deactivate');
-            block[id].inputs.DEVICE = val(match[1]);
+            block[id].inputs.DEVICE = this.parsePartRef(match[1], context);
             return ret(block);
         }
-        // I2C parts (pinRoleParts.js): set a DS3231's time, store a byte in
-        // an AT24C02. The part is addressed by name, carried as text.
-        if ((match = matchTopLevel(line, /^set time of\s+([A-Za-z_]\w*)\s+to\s+(.+?)\s*:\s*(.+?)\s*:\s*(.+)$/i))
-            && this.stcPart(match[1]) && this.stcPart(match[1]).type === 'ds3231') {
+        // I2C parts (pinRoleParts.js) and declared rtc/eeprom parts: set a clock's time, store a byte in EEPROM.
+        // The part is addressed by name, carried as text.
+        if ((match = matchTopLevel(line, /^set time of\s+(?:rtc\s+)?([A-Za-z_]\w*)\s+to\s+(.+?)\s*:\s*(.+?)\s*:\s*(.+)$/i))
+            && this.definedPart(match[1], ['ds3231', 'rtc'])) {
             const { id, block } = cmd('devices_settime');
-            block[id].inputs.CLOCK = [1, [10, this.stcPart(match[1]).name]];
+            block[id].inputs.CLOCK = [1, [10, this.definedPart(match[1], ['ds3231', 'rtc']).name]];
             block[id].inputs.HOUR = val(match[2]);
             block[id].inputs.MINUTE = val(match[3]);
             block[id].inputs.SECOND = val(match[4]);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^store\s+(.+?)\s+at\s+(.+?)\s+in\s+([A-Za-z_]\w*)$/i))
-            && this.stcPart(match[3]) && this.stcPart(match[3]).type === 'at24c02') {
+        if ((match = matchTopLevel(line, /^store\s+(.+?)\s+at\s+(.+?)\s+in\s+(?:eeprom\s+)?([A-Za-z_]\w*)$/i))
+            && this.definedPart(match[3], ['at24c02', 'eeprom'])) {
             const { id, block } = cmd('devices_eepromwrite');
             block[id].inputs.VALUE = val(match[1]);
             block[id].inputs.ADDRESS = val(match[2]);
-            block[id].inputs.MEMORY = [1, [10, this.stcPart(match[3]).name]];
+            block[id].inputs.MEMORY = [1, [10, this.definedPart(match[3], ['at24c02', 'eeprom']).name]];
             return ret(block);
         }
         // Radio (nRF24L01+ 2.4 GHz transceiver) commands
         {
             const rfArg = (raw) => {
                 const clean = String(raw).trim().replace(/^"(.*)"$/, '$1');
-                const p = this.stcPart(clean);
-                return [1, [10, p && p.type === 'nrf24l01' ? p.name : clean]];
+                const p = this.definedPart(clean, ['nrf24l01', 'radio']);
+                return [1, [10, p ? p.name : clean]];
             };
-            if ((match = matchTopLevel(line, /^set channel\s+(.+?)\s+on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+            if ((match = matchTopLevel(line, /^set channel\s+(.+?)\s+on\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")$/i))) {
                 const { id, block } = cmd('devices_rfchannel');
                 block[id].inputs.CHANNEL = val(match[1]);
                 block[id].inputs.RADIO = rfArg(match[2]);
                 return ret(block);
             }
-            if ((match = matchTopLevel(line, /^send\s+(.+?)\s+without ack on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+            if ((match = matchTopLevel(line, /^send\s+(.+?)\s+without ack on\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")$/i))) {
                 const { id, block } = cmd('devices_rfsendnoack');
                 block[id].inputs.DATA = val(match[1]);
                 block[id].inputs.RADIO = rfArg(match[2]);
                 return ret(block);
             }
-            if ((match = matchTopLevel(line, /^send\s+(.+?)\s+on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+            if ((match = matchTopLevel(line, /^send\s+(.+?)\s+on\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")$/i))) {
                 const { id, block } = cmd('devices_rfsend');
                 block[id].inputs.DATA = val(match[1]);
                 block[id].inputs.RADIO = rfArg(match[2]);
                 return ret(block);
             }
-            if ((match = matchTopLevel(line, /^(start|stop) listening on\s+([A-Za-z_]\w*|"[^"]+")$/i))) {
+            if ((match = matchTopLevel(line, /^(start|stop) listening on\s+(?:radio\s+)?([A-Za-z_]\w*|"[^"]+")$/i))) {
                 const { id, block } = cmd('devices_rflisten');
                 block[id].inputs.RADIO = rfArg(match[2]);
                 block[id].fields = { STATE: [match[1].toLowerCase() === 'stop' ? 'off' : 'on', null] };
@@ -8019,47 +8221,47 @@ class SB3Creator {
             // Reporter — handled in parseReporter, not here
         }
         // ---- char_lcd blocks ----
-        if ((match = matchTopLevel(line, /^lcd print\s+"([^"]*)"\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^lcd print\s+"([^"]*)"\s+on\s+(?:(?:lcd|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_lcdprint');
             block[id].inputs.TEXT = [1, [10, unescapeTextLiteral(match[1])]];
-            block[id].inputs.DISPLAY = val(match[2]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[2], context, ['lcd', 'lcd1602', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^lcd print\s+(.+?)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^lcd print\s+(.+?)\s+on\s+(?:(?:lcd|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_lcdprint');
             block[id].inputs.TEXT = val(match[1]);
-            block[id].inputs.DISPLAY = val(match[2]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[2], context, ['lcd', 'lcd1602', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^lcd set cursor\s+(\S+)\s+(\S+)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^lcd set cursor\s+(\S+)\s+(\S+)\s+on\s+(?:(?:lcd|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_lcdcursor');
             block[id].inputs.ROW = val(match[1]);
             block[id].inputs.COL = val(match[2]);
-            block[id].inputs.DISPLAY = val(match[3]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[3], context, ['lcd', 'lcd1602', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^lcd clear\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^lcd clear\s+(?:(?:lcd|display)\s+)?(.+)$/i))) {
             // One display: a name, a number or a (parenthesised expression). A
             // spaced phrase used to warn and return nothing — the line vanished.
-            if (!matchTopLevel(line, /^lcd clear\s+(\S+)$/i)) {
+            if (!matchTopLevel(line, /^lcd clear\s+(?:(?:lcd|display)\s+)?(\S+)$/i)) {
                 throw new ParseError(`lcd clear takes a single display name, but got "${match[1].trim()}" (contains whitespace) — did you mean "lcd clear <display>"?`);
             }
             const { id, block } = cmd('devices_lcdclear');
-            block[id].inputs.DISPLAY = val(match[1]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[1], context, ['lcd', 'lcd1602', 'display']);
             return ret(block);
         }
         // ---- tft blocks (ILI9341) ----
-        if ((match = matchTopLevel(line, /^tft pixel\s+(\S+)\s+(\S+)\s+R\s+(.+?)\s+G\s+(.+?)\s+B\s+(.+?)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^tft pixel\s+(\S+)\s+(\S+)\s+R\s+(.+?)\s+G\s+(.+?)\s+B\s+(.+?)\s+on\s+(?:(?:tft|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_tftpixel');
             block[id].inputs.X = val(match[1]);
             block[id].inputs.Y = val(match[2]);
             block[id].inputs.R = val(match[3]);
             block[id].inputs.G = val(match[4]);
             block[id].inputs.B = val(match[5]);
-            block[id].inputs.DISPLAY = val(match[6]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[6], context, ['tft', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^tft fill\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+R\s+(.+?)\s+G\s+(.+?)\s+B\s+(.+?)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^tft fill\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+R\s+(.+?)\s+G\s+(.+?)\s+B\s+(.+?)\s+on\s+(?:(?:tft|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_tftfill');
             block[id].inputs.X = val(match[1]);
             block[id].inputs.Y = val(match[2]);
@@ -8068,45 +8270,45 @@ class SB3Creator {
             block[id].inputs.R = val(match[5]);
             block[id].inputs.G = val(match[6]);
             block[id].inputs.B = val(match[7]);
-            block[id].inputs.DISPLAY = val(match[8]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[8], context, ['tft', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^tft print\s+"([^"]*)"\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^tft print\s+"([^"]*)"\s+on\s+(?:(?:tft|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_tftprint');
             block[id].inputs.TEXT = [1, [10, unescapeTextLiteral(match[1])]];
-            block[id].inputs.DISPLAY = val(match[2]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[2], context, ['tft', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^tft print\s+(.+?)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^tft print\s+(.+?)\s+on\s+(?:(?:tft|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_tftprint');
             block[id].inputs.TEXT = val(match[1]);
-            block[id].inputs.DISPLAY = val(match[2]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[2], context, ['tft', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^tft set cursor\s+(\S+)\s+(\S+)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^tft set cursor\s+(\S+)\s+(\S+)\s+on\s+(?:(?:tft|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_tftcursor');
             block[id].inputs.ROW = val(match[1]);
             block[id].inputs.COL = val(match[2]);
-            block[id].inputs.DISPLAY = val(match[3]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[3], context, ['tft', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^tft clear\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^tft clear\s+(?:(?:tft|display)\s+)?(.+)$/i))) {
             // One display: a name, a number or a (parenthesised expression). A
             // spaced phrase used to warn and return nothing — the line vanished.
-            if (!matchTopLevel(line, /^tft clear\s+(\S+)$/i)) {
+            if (!matchTopLevel(line, /^tft clear\s+(?:(?:tft|display)\s+)?(\S+)$/i)) {
                 throw new ParseError(`tft clear takes a single display name, but got "${match[1].trim()}" (contains whitespace) — did you mean "tft clear <display>"?`);
             }
             const { id, block } = cmd('devices_tftclear');
-            block[id].inputs.DISPLAY = val(match[1]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[1], context, ['tft', 'display']);
             return ret(block);
         }
         // ---- oled blocks (SSD1306) ----
-        if ((match = matchTopLevel(line, /^oled pixel\s+(\S+)\s+(\S+)\s+(\S+)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^oled pixel\s+(\S+)\s+(\S+)\s+(\S+)\s+on\s+(?:(?:oled|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_oledpixel');
             block[id].inputs.X = val(match[1]);
             block[id].inputs.Y = val(match[2]);
             block[id].inputs.VALUE = val(match[3]);
-            block[id].inputs.DISPLAY = val(match[4]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[4], context, ['oled', 'display']);
             return ret(block);
         }
         // `oled show` is the flush. A buffered target (MicroPython framebuf)
@@ -8115,34 +8317,34 @@ class SB3Creator {
         // six verbs cost six of them and visibly flickered. A program that
         // never says `oled show` keeps the old draw-and-flush behaviour, so
         // this is additive.
-        if ((match = matchTopLevel(line, /^oled show\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^oled show\s+(?:(?:oled|display)\s+)?(.+)$/i))) {
             // One display: a name, a number or a (parenthesised expression). A
             // spaced phrase used to warn and return nothing — the line vanished.
-            if (!matchTopLevel(line, /^oled show\s+(\S+)$/i)) {
+            if (!matchTopLevel(line, /^oled show\s+(?:(?:oled|display)\s+)?(\S+)$/i)) {
                 throw new ParseError(`oled show takes a single display name, but got "${match[1].trim()}" (contains whitespace) — did you mean "oled show <display>"?`);
             }
             const { id, block } = cmd('devices_oledshow');
-            block[id].inputs.DISPLAY = val(match[1]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[1], context, ['oled', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^oled hline\s+(\S+)\s+(\S+)\s+(\S+)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^oled hline\s+(\S+)\s+(\S+)\s+(\S+)\s+on\s+(?:(?:oled|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_oledhline');
             block[id].inputs.X = val(match[1]);
             block[id].inputs.Y = val(match[2]);
             block[id].inputs.W = val(match[3]);
-            block[id].inputs.DISPLAY = val(match[4]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[4], context, ['oled', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^oled print\s+"([^"]*)"\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^oled print\s+"([^"]*)"\s+on\s+(?:(?:oled|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_oledprint');
             block[id].inputs.TEXT = [1, [10, unescapeTextLiteral(match[1])]];
-            block[id].inputs.DISPLAY = val(match[2]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[2], context, ['oled', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^oled print\s+(.+?)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^oled print\s+(.+?)\s+on\s+(?:(?:oled|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_oledprint');
             block[id].inputs.TEXT = val(match[1]);
-            block[id].inputs.DISPLAY = val(match[2]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[2], context, ['oled', 'display']);
             return ret(block);
         }
         // ---- grey blocks (the MakeCode lesson) ----
@@ -8156,50 +8358,50 @@ class SB3Creator {
             block[id].fields.TEXT = [text, null];
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^oled set cursor\s+(\S+)\s+(\S+)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^oled set cursor\s+(\S+)\s+(\S+)\s+on\s+(?:(?:oled|display)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_oledcursor');
             block[id].inputs.ROW = val(match[1]);
             block[id].inputs.COL = val(match[2]);
-            block[id].inputs.DISPLAY = val(match[3]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[3], context, ['oled', 'display']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^oled clear\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^oled clear\s+(?:(?:oled|display)\s+)?(.+)$/i))) {
             // One display: a name, a number or a (parenthesised expression). A
             // spaced phrase used to warn and return nothing — the line vanished.
-            if (!matchTopLevel(line, /^oled clear\s+(\S+)$/i)) {
+            if (!matchTopLevel(line, /^oled clear\s+(?:(?:oled|display)\s+)?(\S+)$/i)) {
                 throw new ParseError(`oled clear takes a single display name, but got "${match[1].trim()}" (contains whitespace) — did you mean "oled clear <display>"?`);
             }
             const { id, block } = cmd('devices_oledclear');
-            block[id].inputs.DISPLAY = val(match[1]);
+            block[id].inputs.DISPLAY = this.parsePartRef(match[1], context, ['oled', 'display']);
             return ret(block);
         }
         // ---- led_matrix blocks ----
-        if ((match = matchTopLevel(line, /^set pixel\s+(\S+)\s+(\S+)\s+to\s+(.+?)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^set pixel\s+(\S+)\s+(\S+)\s+to\s+(.+?)\s+on\s+(?:matrix\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_setpixel');
             block[id].inputs.X = val(match[1]);
             block[id].inputs.Y = val(match[2]);
             block[id].inputs.BRIGHTNESS = val(match[3]);
-            block[id].inputs.MATRIX = val(match[4]);
+            block[id].inputs.MATRIX = this.parsePartRef(match[4], context, ['matrix', 'matrix8x8', 'display']);
             return ret(block);
         }
         if ((match = matchTopLevel(line, /^clear matrix\s+(.+)$/i))) {
             const { id, block } = cmd('devices_clearmatrix');
-            block[id].inputs.MATRIX = val(match[1]);
+            block[id].inputs.MATRIX = this.parsePartRef(match[1], context, ['matrix', 'matrix8x8', 'display']);
             return ret(block);
         }
         // ---- neopixel blocks ----
-        if ((match = matchTopLevel(line, /^set neopixel\s+(.+?)\s+to R\s+(.+?)\s+G\s+(.+?)\s+B\s+(.+?)\s+on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^set neopixel\s+(.+?)\s+to R\s+(.+?)\s+G\s+(.+?)\s+B\s+(.+?)\s+on\s+(?:(?:neopixel|strip)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_setneopixel');
             block[id].inputs.INDEX = val(match[1]);
             block[id].inputs.R = val(match[2]);
             block[id].inputs.G = val(match[3]);
             block[id].inputs.B = val(match[4]);
-            block[id].inputs.STRIP = val(match[5]);
+            block[id].inputs.STRIP = this.parsePartRef(match[5], context, ['neopixel', 'led']);
             return ret(block);
         }
-        if ((match = matchTopLevel(line, /^clear neopixels on\s+(.+)$/i))) {
+        if ((match = matchTopLevel(line, /^clear neopixels on\s+(?:(?:neopixel|strip)\s+)?(.+)$/i))) {
             const { id, block } = cmd('devices_clearneopixels');
-            block[id].inputs.STRIP = val(match[1]);
+            block[id].inputs.STRIP = this.parsePartRef(match[1], context, ['neopixel', 'led']);
             return ret(block);
         }
 
@@ -9185,14 +9387,23 @@ class SB3Creator {
             return finish();
         };
 
-        // First pass: collect sprite names and register all custom-block signatures so
-        // forward references (sensing_of a later sprite, calling a later DEFINE) resolve.
+        // First pass: collect sprite names, custom-block signatures, and simple
+        // `part <name> = <kind> ...` bindings so forward references resolve.
         this._definedParts = [];
         for (const l of lines) {
             const t = l.trim();
             const sm = t.match(/^SPRITE\s+(.+?):/i);
             if (sm) this.targetNames.add(sm[1].trim());
             if (/^DEFINE\b/i.test(t)) this.registerProcedure(t);
+            const pm = t.match(/^part\s+([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s+(?:on\s+(.+)|(\d+))$/i);
+            if (pm && SIMPLE_PART_KINDS.has(pm[2].toLowerCase())) {
+                const pName = pm[1];
+                const pKind = pm[2].toLowerCase();
+                const pPin = pm[3] ? pm[3].trim() : `auto (#${Number(pm[4])})`;
+                if (!this._definedParts.some((p) => p.name.toLowerCase() === pName.toLowerCase())) {
+                    this._definedParts.push({ name: pName, type: pKind, pinStr: pPin });
+                }
+            }
         }
 
         let i = 0;
@@ -9384,11 +9595,11 @@ class SB3Creator {
             this.project.stc = this.project.boards[0].stc;
             this._board = null;
         }
-        // Emit first-class `devices_definepart` blocks for top-level SERVO/MOTOR
+        // Emit first-class `devices_definepart` blocks for top-level simple
         // PART declarations that are not already represented by a block in the
         // stack, so Blocks view shows the part/pin binding instead of dropping it.
         const topActuators = ((this.project.stc && this.project.stc.parts) || [])
-            .filter((p) => (p.type === 'servo' || p.type === 'motor') && !this.hasDefinePartBlock(this.project, p.name));
+            .filter((p) => SIMPLE_PART_KINDS.has(p.type) && !this.hasDefinePartBlock(this.project, p.name));
         if (topActuators.length) {
             let hostTarget = null;
             let hostHatId = null;
@@ -9922,7 +10133,7 @@ class SB3Creator {
                     out.push(`PART ${p.name} = SEVENSEG8 SEGMENTS P${p.segPort} SELECT ${p.selPins.map(pinStr).join(' ')}${p.commonAnode ? ' COMMON ANODE' : ''}`);
                     continue;
                 }
-                if (p.type === 'servo' || p.type === 'motor') {
+                if (SIMPLE_PART_KINDS.has(p.type)) {
                     // If a `devices_definepart` block already represents this
                     // part in the block stack, let that block emit `part ...`
                     // so blocks <-> pseudocode round-trips without duplication.
@@ -10297,21 +10508,23 @@ class SB3Creator {
             case 'stc12_tableindex': return `${f('TABLE')}[${v('INDEX')}]`;
             case 'ledcube_readvoxel': return `voxel ${v('X')} ${v('Y')} ${v('Z')}`;
             // Device reporters
-            case 'devices_temperature': return `temperature from ${this.dSensorPart(b.inputs.SENSOR, 'ds18b20') || v('SENSOR')}`;
-            case 'devices_light': return `light from ${v('SENSOR')}`;
+            case 'devices_digitalread': return `digital read ${this.dDeviceName(b.inputs.PIN, null, true) || v('PIN')}`;
+            case 'devices_analogread': return `analog read ${this.dDeviceName(b.inputs.PIN, null, true) || v('PIN')}`;
+            case 'devices_temperature': return `temperature from ${this.dSensorPart(b.inputs.SENSOR, 'ds18b20') || this.dDeviceName(b.inputs.SENSOR, ['sensor', 'pot']) || v('SENSOR')}`;
+            case 'devices_light': return `light from ${this.dDeviceName(b.inputs.SENSOR, ['sensor', 'pot']) || v('SENSOR')}`;
             case 'devices_servoangle': return `angle of ${this.dActuatorName(b.inputs.SERVO, 'servo') || v('SERVO')}`;
-            case 'devices_distance': return `distance from ${this.dSensorPart(b.inputs.SENSOR, 'hcsr04') || v('SENSOR')}`;
+            case 'devices_distance': return `distance from ${this.dSensorPart(b.inputs.SENSOR, 'hcsr04') || this.dDeviceName(b.inputs.SENSOR, ['sensor']) || v('SENSOR')}`;
             case 'devices_eepromread': return `byte ${v('ADDRESS')} of ${this.dPartName(b.inputs.MEMORY)}`;
             case 'devices_i2cfound': return `i2c device ${v('ADDRESS')} on ${this.dPartName(b.inputs.BUS)}`;
             case 'devices_rfavailable': return `packet available on ${this.dPartName(b.inputs.RADIO)}`;
             case 'devices_rfread': return `packet from ${this.dPartName(b.inputs.RADIO)}`;
             case 'devices_rfcarrier': return `carrier detected on ${this.dPartName(b.inputs.RADIO)}`;
-            case 'devices_motorspeed': return `speed of ${this.dActuatorName(b.inputs.MOTOR, 'motor') || v('MOTOR')}`;
-            case 'devices_motordirection': return `direction of ${this.dActuatorName(b.inputs.MOTOR, 'motor') || v('MOTOR')}`;
-            case 'devices_devicestate': return `state of ${v('DEVICE')}`;
-            case 'devices_flex': return `flex of ${v('SENSOR')}`;
-            case 'devices_force': return `force on ${v('SENSOR')}`;
-            case 'devices_ircode': return `ir code from ${v('SENSOR')}`;
+            case 'devices_motorspeed': return `speed of ${this.dActuatorName(b.inputs.MOTOR, 'motor') || this.dDeviceName(b.inputs.MOTOR, ['motor', 'stepper']) || v('MOTOR')}`;
+            case 'devices_motordirection': return `direction of ${this.dActuatorName(b.inputs.MOTOR, 'motor') || this.dDeviceName(b.inputs.MOTOR, ['motor', 'stepper']) || v('MOTOR')}`;
+            case 'devices_devicestate': return `state of ${this.dDeviceName(b.inputs.DEVICE) || v('DEVICE')}`;
+            case 'devices_flex': return `flex of ${this.dDeviceName(b.inputs.SENSOR, ['sensor']) || v('SENSOR')}`;
+            case 'devices_force': return `force on ${this.dDeviceName(b.inputs.SENSOR, ['sensor']) || v('SENSOR')}`;
+            case 'devices_ircode': return `ir code from ${this.dDeviceName(b.inputs.SENSOR, ['sensor']) || v('SENSOR')}`;
             case 'controller_menu_WIDGETS': return escapeTextLiteral(String(b.fields.WIDGETS?.[0] ?? ''));
             case 'controller_controllerValue': return `widget value ${v('NAME')}`;
             case 'controller_controllerX': return `widget x ${v('NAME')}`;
@@ -10411,12 +10624,15 @@ class SB3Creator {
             case 'planetemaths_multiple': return `${v('NUM1')} is multiple of ${v('NUM2')}`;
             case 'arrays_contains': return `array ${v('NAME')} contains ${v('VALUE')}`;
             // Device predicates
-            case 'devices_pressed': return `${v('BUTTON')} pressed?`;
-            case 'devices_above': return `${v('SENSOR')} above ${v('THRESHOLD')}`;
-            case 'devices_closer': return `${v('SENSOR')} closer than ${v('DISTANCE')}`;
-            case 'devices_motion': return `motion detected on ${v('SENSOR')}`;
-            case 'devices_tilted': return `${v('SENSOR')} tilted?`;
-            case 'devices_energised': return `${v('DEVICE')} energised?`;
+            case 'devices_pressed': {
+                const bn = this.dDeviceName(b.inputs.BUTTON, ['button', 'switch']);
+                return bn ? `button ${bn} pressed?` : `${v('BUTTON')} pressed?`;
+            }
+            case 'devices_above': return `${this.dDeviceName(b.inputs.SENSOR, ['sensor', 'pot']) || v('SENSOR')} above ${v('THRESHOLD')}`;
+            case 'devices_closer': return `${this.dDeviceName(b.inputs.SENSOR, ['sensor']) || v('SENSOR')} closer than ${v('DISTANCE')}`;
+            case 'devices_motion': return `motion detected on ${this.dDeviceName(b.inputs.SENSOR, ['sensor']) || v('SENSOR')}`;
+            case 'devices_tilted': return `${this.dDeviceName(b.inputs.SENSOR, ['sensor']) || v('SENSOR')} tilted?`;
+            case 'devices_energised': return `${this.dDeviceName(b.inputs.DEVICE) || v('DEVICE')} energised?`;
             default: return null;
         }
     }
@@ -10443,11 +10659,26 @@ class SB3Creator {
             case 'control_start_as_clone': return 'WHEN I start as a clone:';
             case 'stc12_whenpin': return `WHEN ${f('PIN')} ${f('EDGE')}:`;
             case 'stc12_whenkey': return `WHEN key ${f('KEY')} ${f('EDGE')}:`;
-            case 'devices_whenabove': return `WHEN ${v('SENSOR')} above ${v('THRESHOLD')}:`;
-            case 'devices_whencloser': return `WHEN ${v('SENSOR')} closer than ${v('DISTANCE')}:`;
-            case 'devices_whenmotion': return `WHEN motion on ${v('SENSOR')}:`;
-            case 'devices_whentilted': return `WHEN ${v('SENSOR')} tilted:`;
-            case 'devices_whenirreceived': return `WHEN IR received on ${v('SENSOR')}:`;
+            case 'devices_whenabove': {
+                const sn = this.dDeviceName(b.inputs.SENSOR, ['sensor', 'pot']);
+                return `WHEN ${sn ? `sensor ${sn}` : v('SENSOR')} above ${v('THRESHOLD')}:`;
+            }
+            case 'devices_whencloser': {
+                const sn = this.dDeviceName(b.inputs.SENSOR, ['sensor']);
+                return `WHEN ${sn ? `sensor ${sn}` : v('SENSOR')} closer than ${v('DISTANCE')}:`;
+            }
+            case 'devices_whenmotion': {
+                const sn = this.dDeviceName(b.inputs.SENSOR, ['sensor']);
+                return `WHEN motion on ${sn ? `sensor ${sn}` : v('SENSOR')}:`;
+            }
+            case 'devices_whentilted': {
+                const sn = this.dDeviceName(b.inputs.SENSOR, ['sensor']);
+                return `WHEN ${sn ? `sensor ${sn}` : v('SENSOR')} tilted:`;
+            }
+            case 'devices_whenirreceived': {
+                const sn = this.dDeviceName(b.inputs.SENSOR, ['sensor']);
+                return `WHEN IR received on ${sn ? `sensor ${sn}` : v('SENSOR')}:`;
+            }
             case 'microbitplus_whenradionum': return 'WHEN radio receives number:';
             case 'microbitplus_whenradiostr': return 'WHEN radio receives text:';
             case 'microbitplus_everyinterval': return `WHEN every ${v('MS')} ms:`;
@@ -10735,8 +10966,10 @@ class SB3Creator {
             case 'circuit_setcontrol': return line(`set control ${v('CONTROL')} to ${v('VALUE')}`);
             case 'circuit_setpower': return line(`turn power ${f('STATE')}`);
             // Device convenience blocks
-            case 'devices_showdigit': return line(`show digit ${v('DIGIT')} on ${v('DISPLAY')}`);
-            case 'devices_setrgb': return line(`set ${v('LED')} colour to R ${v('R')} G ${v('G')} B ${v('B')}`);
+            case 'devices_pinmode': return line(`pin mode ${this.dDeviceName(b.inputs.PIN, null, true) || v('PIN')} ${f('MODE')}`);
+            case 'devices_digitalwrite': return line(`digital write ${this.dDeviceName(b.inputs.PIN, null, true) || v('PIN')} ${v('VALUE')}`);
+            case 'devices_showdigit': return line(`show digit ${v('DIGIT')} on ${this.dDeviceName(b.inputs.DISPLAY, ['display', 'sevenseg8']) || v('DISPLAY')}`);
+            case 'devices_setrgb': return line(`set ${this.dDeviceName(b.inputs.LED, ['rgb', 'led']) || v('LED')} colour to R ${v('R')} G ${v('G')} B ${v('B')}`);
             case 'devices_definepart': {
                 const name = b.inputs && b.inputs.NAME ? this.dPartName(b.inputs.NAME) : f('NAME');
                 const kind = f('KIND') || (b.inputs && b.inputs.KIND ? this.dPartName(b.inputs.KIND) : 'servo');
@@ -10745,22 +10978,22 @@ class SB3Creator {
                 return line(autoM ? `part ${name} = ${kind} ${autoM[1] || autoM[2]}` : `part ${name} = ${kind} on ${pin}`);
             }
             case 'devices_setservo': return line(`set ${this.dActuatorName(b.inputs.SERVO, 'servo') || v('SERVO')} angle to ${v('ANGLE')}`);
-            case 'devices_setmotor': return line(`set ${this.dActuatorName(b.inputs.MOTOR, 'motor') || v('MOTOR')} speed to ${v('SPEED')}`);
-            case 'devices_setrelay': return line(`set relay ${v('RELAY')} ${f('STATE')}`);
+            case 'devices_setmotor': return line(`set ${this.dActuatorName(b.inputs.MOTOR, 'motor') || this.dDeviceName(b.inputs.MOTOR, ['motor', 'stepper']) || v('MOTOR')} speed to ${v('SPEED')}`);
+            case 'devices_setrelay': return line(`set relay ${this.dDeviceName(b.inputs.RELAY, ['relay']) || v('RELAY')} ${f('STATE')}`);
             case 'devices_settime': return line(`set time of ${this.dPartName(b.inputs.CLOCK)} to ${v('HOUR')} : ${v('MINUTE')} : ${v('SECOND')}`);
             case 'devices_eepromwrite': return line(`store ${v('VALUE')} at ${v('ADDRESS')} in ${this.dPartName(b.inputs.MEMORY)}`);
             case 'devices_rfchannel': return line(`set channel ${v('CHANNEL')} on ${this.dPartName(b.inputs.RADIO)}`);
             case 'devices_rfsend': return line(`send ${v('DATA')} on ${this.dPartName(b.inputs.RADIO)}`);
             case 'devices_rfsendnoack': return line(`send ${v('DATA')} without ack on ${this.dPartName(b.inputs.RADIO)}`);
             case 'devices_rflisten': return line(`${f('STATE') === 'off' ? 'stop' : 'start'} listening on ${this.dPartName(b.inputs.RADIO)}`);
-            case 'devices_setdirection': return line(`set ${this.dActuatorName(b.inputs.MOTOR, 'motor') || v('MOTOR')} direction ${f('DIR')}`);
-            case 'devices_activate': return line(`activate ${v('DEVICE')}`);
-            case 'devices_deactivate': return line(`deactivate ${v('DEVICE')}`);
-            case 'devices_lcdprint': return line(`lcd print ${v('TEXT')} on ${v('DISPLAY')}`);
-            case 'devices_lcdcursor': return line(`lcd set cursor ${v('ROW')} ${v('COL')} on ${v('DISPLAY')}`);
-            case 'devices_lcdclear': return line(`lcd clear ${v('DISPLAY')}`);
-            case 'devices_setpixel': return line(`set pixel ${v('X')} ${v('Y')} to ${v('BRIGHTNESS')} on ${v('MATRIX')}`);
-            case 'devices_clearmatrix': return line(`clear matrix ${v('MATRIX')}`);
+            case 'devices_setdirection': return line(`set ${this.dActuatorName(b.inputs.MOTOR, 'motor') || this.dDeviceName(b.inputs.MOTOR, ['motor', 'stepper']) || v('MOTOR')} direction ${f('DIR')}`);
+            case 'devices_activate': return line(`activate ${this.dDeviceName(b.inputs.DEVICE) || v('DEVICE')}`);
+            case 'devices_deactivate': return line(`deactivate ${this.dDeviceName(b.inputs.DEVICE) || v('DEVICE')}`);
+            case 'devices_lcdprint': return line(`lcd print ${v('TEXT')} on ${this.dDeviceName(b.inputs.DISPLAY, ['lcd', 'lcd1602', 'display']) || v('DISPLAY')}`);
+            case 'devices_lcdcursor': return line(`lcd set cursor ${v('ROW')} ${v('COL')} on ${this.dDeviceName(b.inputs.DISPLAY, ['lcd', 'lcd1602', 'display']) || v('DISPLAY')}`);
+            case 'devices_lcdclear': return line(`lcd clear ${this.dDeviceName(b.inputs.DISPLAY, ['lcd', 'lcd1602', 'display']) || v('DISPLAY')}`);
+            case 'devices_setpixel': return line(`set pixel ${v('X')} ${v('Y')} to ${v('BRIGHTNESS')} on ${this.dDeviceName(b.inputs.MATRIX, ['matrix', 'matrix8x8', 'display']) || v('MATRIX')}`);
+            case 'devices_clearmatrix': return line(`clear matrix ${this.dDeviceName(b.inputs.MATRIX, ['matrix', 'matrix8x8', 'display']) || v('MATRIX')}`);
             // MATRIX8X8 drawing verbs (the PART-based 8x8 screen).
             case 'stc12_matrix_clear': return line(`clear ${f('PART')}`);
             case 'stc12_seg_shownum': return line(`show number ${v('NUM')} on ${f('PART')}`);
@@ -10783,23 +11016,23 @@ class SB3Creator {
             case 'stc12_matrix_scroll': return line(`scroll ${f('PART')} ${f('DIR')}`);
             case 'stc12_matrix_dim': return line(`set ${f('PART')} brightness ${v('LEVEL')}`);
             case 'stc12_matrix_paint': return line(`paint ${this._paintStr(b, blocks)} on ${f('PART')}`);
-            case 'devices_setneopixel': return line(`set neopixel ${v('INDEX')} to R ${v('R')} G ${v('G')} B ${v('B')} on ${v('STRIP')}`);
-            case 'devices_clearneopixels': return line(`clear neopixels on ${v('STRIP')}`);
-            case 'devices_tftpixel': return line(`tft pixel ${v('X')} ${v('Y')} R ${v('R')} G ${v('G')} B ${v('B')} on ${v('DISPLAY')}`);
-            case 'devices_tftfill': return line(`tft fill ${v('X')} ${v('Y')} ${v('W')} ${v('H')} R ${v('R')} G ${v('G')} B ${v('B')} on ${v('DISPLAY')}`);
-            case 'devices_tftclear': return line(`tft clear ${v('DISPLAY')}`);
-            case 'devices_tftprint': return line(`tft print ${v('TEXT')} on ${v('DISPLAY')}`);
-            case 'devices_tftcursor': return line(`tft set cursor ${v('ROW')} ${v('COL')} on ${v('DISPLAY')}`);
-            case 'devices_oledpixel': return line(`oled pixel ${v('X')} ${v('Y')} ${v('VALUE')} on ${v('DISPLAY')}`);
+            case 'devices_setneopixel': return line(`set neopixel ${v('INDEX')} to R ${v('R')} G ${v('G')} B ${v('B')} on ${this.dDeviceName(b.inputs.STRIP, ['neopixel', 'led']) || v('STRIP')}`);
+            case 'devices_clearneopixels': return line(`clear neopixels on ${this.dDeviceName(b.inputs.STRIP, ['neopixel', 'led']) || v('STRIP')}`);
+            case 'devices_tftpixel': return line(`tft pixel ${v('X')} ${v('Y')} R ${v('R')} G ${v('G')} B ${v('B')} on ${this.dDeviceName(b.inputs.DISPLAY, ['tft', 'display']) || v('DISPLAY')}`);
+            case 'devices_tftfill': return line(`tft fill ${v('X')} ${v('Y')} ${v('W')} ${v('H')} R ${v('R')} G ${v('G')} B ${v('B')} on ${this.dDeviceName(b.inputs.DISPLAY, ['tft', 'display']) || v('DISPLAY')}`);
+            case 'devices_tftclear': return line(`tft clear ${this.dDeviceName(b.inputs.DISPLAY, ['tft', 'display']) || v('DISPLAY')}`);
+            case 'devices_tftprint': return line(`tft print ${v('TEXT')} on ${this.dDeviceName(b.inputs.DISPLAY, ['tft', 'display']) || v('DISPLAY')}`);
+            case 'devices_tftcursor': return line(`tft set cursor ${v('ROW')} ${v('COL')} on ${this.dDeviceName(b.inputs.DISPLAY, ['tft', 'display']) || v('DISPLAY')}`);
+            case 'devices_oledpixel': return line(`oled pixel ${v('X')} ${v('Y')} ${v('VALUE')} on ${this.dDeviceName(b.inputs.DISPLAY, ['oled', 'display']) || v('DISPLAY')}`);
             case 'bw_raw': {
                 const t = String(b.fields.TEXT ? b.fields.TEXT[0] : '');
                 return line(`raw ${escapeTextLiteral(t)}`);
             }
-            case 'devices_oledclear': return line(`oled clear ${v('DISPLAY')}`);
-            case 'devices_oledshow': return line(`oled show ${v('DISPLAY')}`);
-            case 'devices_oledhline': return line(`oled hline ${v('X')} ${v('Y')} ${v('W')} on ${v('DISPLAY')}`);
-            case 'devices_oledprint': return line(`oled print ${v('TEXT')} on ${v('DISPLAY')}`);
-            case 'devices_oledcursor': return line(`oled set cursor ${v('ROW')} ${v('COL')} on ${v('DISPLAY')}`);
+            case 'devices_oledclear': return line(`oled clear ${this.dDeviceName(b.inputs.DISPLAY, ['oled', 'display']) || v('DISPLAY')}`);
+            case 'devices_oledshow': return line(`oled show ${this.dDeviceName(b.inputs.DISPLAY, ['oled', 'display']) || v('DISPLAY')}`);
+            case 'devices_oledhline': return line(`oled hline ${v('X')} ${v('Y')} ${v('W')} on ${this.dDeviceName(b.inputs.DISPLAY, ['oled', 'display']) || v('DISPLAY')}`);
+            case 'devices_oledprint': return line(`oled print ${v('TEXT')} on ${this.dDeviceName(b.inputs.DISPLAY, ['oled', 'display']) || v('DISPLAY')}`);
+            case 'devices_oledcursor': return line(`oled set cursor ${v('ROW')} ${v('COL')} on ${this.dDeviceName(b.inputs.DISPLAY, ['oled', 'display']) || v('DISPLAY')}`);
             // LED cube commands
             case 'ledcube_setvoxel': return line(`set voxel ${v('X')} ${v('Y')} ${v('Z')} to ${v('COLOUR')}`);
             case 'ledcube_clearvoxel': return line(`clear voxel ${v('X')} ${v('Y')} ${v('Z')}`);
@@ -14017,14 +14250,48 @@ class SB3Creator {
             }
             case 'argument_reporter_string_number':
             case 'argument_reporter_boolean': return this.cName(f('VALUE'));
-            // Device reporters: sensor reads, actuator readback, generic state.
+            // Device reporters: sensor reads, actuator readback, generic state, GPIO reads.
+            case 'devices_digitalread': {
+                const resolved = this.resolvePinAlias(b.inputs.PIN);
+                if (resolved && this._core === 'avr') {
+                    const hw = this.avrHw({ where: resolved.pin });
+                    if (hw) return `((PIN${hw.reg} >> ${hw.bit}) & 1)`;
+                }
+                if (resolved && this._core === 'arm') {
+                    const gpM = String(resolved.pin).match(/^(?:GP|GPIO|D)(\d+)$/i);
+                    if (gpM) return `((BW_SIO_GPIO_IN >> ${gpM[1]}) & 1u)`;
+                }
+                this._cUses.devices = true;
+                this._cUses.gpio = true;
+                const pinNum = resolved ? (String(resolved.pin).match(/^(?:D|GP|GPIO)(\d+)$/i)?.[1] || resolved.pin) : v('PIN');
+                return `bw_digital_read(${pinNum})`;
+            }
+            case 'devices_analogread': {
+                const resolved = this.resolvePinAlias(b.inputs.PIN);
+                if (resolved && this._core === 'avr') {
+                    const aM = String(resolved.pin).match(/^A(\d+)$/i);
+                    if (aM) { this._cUses.adc = true; return `adc_read(${aM[1]})`; }
+                }
+                if (resolved && this._core === 'arm') {
+                    const gpM = String(resolved.pin).match(/^(?:GP|GPIO)(\d+)$/i);
+                    if (gpM && Number(gpM[1]) >= 26 && Number(gpM[1]) <= 28) {
+                        this._cUses.adc = true;
+                        return `adc_read(${Number(gpM[1]) - 26})`;
+                    }
+                }
+                this._cUses.devices = true;
+                this._cUses.gpio = true;
+                this._cUses.adc = true;
+                const pinNum = resolved ? (String(resolved.pin).match(/^(?:A|D|GP|GPIO)(\d+)$/i)?.[1] || resolved.pin) : v('PIN');
+                return `bw_analog_read(${pinNum})`;
+            }
             case 'devices_servoangle': { if (this._core === '6502') return '0 /* no servo on this machine */'; this._cUses.devices = true; this._cUses.servo = true; return `bw_servo_get(${this.cActuatorChannel(b.inputs.SERVO, 'servo', blocks)})`; }
-            case 'devices_motorspeed': { if (this._core === '6502') return '0 /* no motor on this machine */'; this._cUses.devices = true; this._cUses.motor = true; return `bw_motor_get_speed(${this.cActuatorChannel(b.inputs.MOTOR, 'motor', blocks)})`; }
-            case 'devices_motordirection': { if (this._core === '6502') return '0 /* no motor on this machine */'; this._cUses.devices = true; this._cUses.motor = true; return `bw_motor_get_dir(${this.cActuatorChannel(b.inputs.MOTOR, 'motor', blocks)})`; }
+            case 'devices_motorspeed': { if (this._core === '6502') return '0 /* no motor on this machine */'; this._cUses.devices = true; this._cUses.motor = true; return `bw_motor_get_speed(${this.cDeviceChannel(b.inputs.MOTOR, ['motor', 'stepper'], blocks)})`; }
+            case 'devices_motordirection': { if (this._core === '6502') return '0 /* no motor on this machine */'; this._cUses.devices = true; this._cUses.motor = true; return `bw_motor_get_dir(${this.cDeviceChannel(b.inputs.MOTOR, ['motor', 'stepper'], blocks)})`; }
             case 'devices_temperature': if (this.cSensorPart(b.inputs.SENSOR, 'ds18b20')) return `bw_part_${this.cSensorPart(b.inputs.SENSOR, 'ds18b20')}_temperature()`;
             // falls through: the fixed analog TMP36 driver
-            { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_temperature(${v('SENSOR')})`; }
-            case 'devices_light': { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_light(${v('SENSOR')})`; }
+            { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_temperature(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor', 'pot'], blocks)})`; }
+            case 'devices_light': { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_light(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor', 'pot'], blocks)})`; }
             case 'devices_eepromread': {
                 const n = this.cSensorPart(b.inputs.MEMORY, 'at24c02');
                 if (n) return `bw_part_${n}_read(${v('ADDRESS')})`;
@@ -14051,18 +14318,18 @@ class SB3Creator {
             }
             case 'devices_distance': if (this.cSensorPart(b.inputs.SENSOR, 'hcsr04')) return `bw_part_${this.cSensorPart(b.inputs.SENSOR, 'hcsr04')}_distance()`;
             // falls through: the fixed 8051 P3.6/P3.7 driver
-            { this._cUses.devices = true; this._cUses.ultrasonic = true; return `bw_distance(${v('SENSOR')})`; }
-            case 'devices_flex': { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_flex(${v('SENSOR')})`; }
-            case 'devices_force': { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_force(${v('SENSOR')})`; }
-            case 'devices_ircode': { this._cUses.devices = true; return `bw_ir_code(${v('SENSOR')})`; }
-            case 'devices_devicestate': { this._cUses.devices = true; return `bw_device_state(${v('DEVICE')})`; }
+            { this._cUses.devices = true; this._cUses.ultrasonic = true; return `bw_distance(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor'], blocks)})`; }
+            case 'devices_flex': { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_flex(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor'], blocks)})`; }
+            case 'devices_force': { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_force(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor'], blocks)})`; }
+            case 'devices_ircode': { this._cUses.devices = true; return `bw_ir_code(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor'], blocks)})`; }
+            case 'devices_devicestate': { this._cUses.devices = true; return `bw_device_state(${this.cDeviceChannel(b.inputs.DEVICE, null, blocks)})`; }
             // Device predicates (booleans): these also land here via cCond → cRep fallback.
-            case 'devices_pressed': { this._cUses.devices = true; this._cUses.button = true; return `bw_pressed(${v('BUTTON')})`; }
-            case 'devices_above': { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_above(${v('SENSOR')}, ${v('THRESHOLD')})`; }
-            case 'devices_closer': { this._cUses.devices = true; this._cUses.ultrasonic = true; return `bw_closer(${v('SENSOR')}, ${v('DISTANCE')})`; }
-            case 'devices_motion': { this._cUses.devices = true; this._cUses.button = true; return `bw_motion(${v('SENSOR')})`; }
-            case 'devices_tilted': { this._cUses.devices = true; this._cUses.button = true; return `bw_tilted(${v('SENSOR')})`; }
-            case 'devices_energised': { this._cUses.devices = true; this._cUses.relay = true; return `bw_energised(${v('DEVICE')})`; }
+            case 'devices_pressed': { this._cUses.devices = true; this._cUses.button = true; return `bw_pressed(${this.cDeviceChannel(b.inputs.BUTTON, ['button', 'switch'], blocks)})`; }
+            case 'devices_above': { this._cUses.devices = true; this._cUses.sensor = true; this._cUses.adc = true; return `bw_above(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor', 'pot'], blocks)}, ${v('THRESHOLD')})`; }
+            case 'devices_closer': { this._cUses.devices = true; this._cUses.ultrasonic = true; return `bw_closer(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor'], blocks)}, ${v('DISTANCE')})`; }
+            case 'devices_motion': { this._cUses.devices = true; this._cUses.button = true; return `bw_motion(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor'], blocks)})`; }
+            case 'devices_tilted': { this._cUses.devices = true; this._cUses.button = true; return `bw_tilted(${this.cDeviceChannel(b.inputs.SENSOR, ['sensor'], blocks)})`; }
+            case 'devices_energised': { this._cUses.devices = true; this._cUses.relay = true; return `bw_energised(${this.cDeviceChannel(b.inputs.DEVICE, null, blocks)})`; }
             case 'sensing_timer':
                 if (this._cStm32) {
                     // The STM32 build keeps a real millisecond count (TIM3's
@@ -14650,19 +14917,68 @@ class SB3Creator {
                 this._cUses.devices = true;
                 return line(`/* part ${this.cComment(name)} = ${this.cComment(kind)} on ${this.cComment(pin)} */`);
             }
+            case 'devices_pinmode': {
+                const resolved = this.resolvePinAlias(b.inputs.PIN);
+                const mode = String(f('MODE') || 'output').toLowerCase();
+                if (resolved && this._core === 'avr') {
+                    const hw = this.avrHw({ where: resolved.pin });
+                    if (hw) {
+                        if (mode === 'output' || mode === 'pwm') return line(`DDR${hw.reg} |= (1 << ${hw.bit}); /* ${this.cComment(resolved.pin)} output */`);
+                        if (mode === 'input_pullup' || mode === 'pullup') return line(`DDR${hw.reg} &= (uint8_t)~(1 << ${hw.bit}); PORT${hw.reg} |= (1 << ${hw.bit}); /* ${this.cComment(resolved.pin)} input_pullup */`);
+                        return line(`DDR${hw.reg} &= (uint8_t)~(1 << ${hw.bit}); /* ${this.cComment(resolved.pin)} input */`);
+                    }
+                }
+                if (resolved && this._core === 'arm') {
+                    const gpM = String(resolved.pin).match(/^(?:GP|GPIO|D)(\d+)$/i);
+                    if (gpM) {
+                        return line(mode === 'output' || mode === 'pwm'
+                            ? `BW_SIO_GPIO_OE_SET = (1UL << ${gpM[1]});`
+                            : `BW_SIO_GPIO_OE_CLR = (1UL << ${gpM[1]});`);
+                    }
+                }
+                this._cUses.devices = true;
+                this._cUses.gpio = true;
+                const pinNum = resolved ? (String(resolved.pin).match(/^(?:D|GP|GPIO)(\d+)$/i)?.[1] || resolved.pin) : v('PIN');
+                const modeCode = ({ input: 0, output: 1, input_pullup: 2, pullup: 2, analog: 3, pwm: 4 })[mode] ?? 1;
+                return line(`bw_pin_mode(${pinNum}, ${modeCode});`);
+            }
+            case 'devices_digitalwrite': {
+                const resolved = this.resolvePinAlias(b.inputs.PIN);
+                const valExpr = v('VALUE');
+                if (resolved && this._core === 'avr') {
+                    const hw = this.avrHw({ where: resolved.pin });
+                    if (hw) {
+                        if (valExpr === '1') return line(`PORT${hw.reg} |= (1 << ${hw.bit}); /* ${this.cComment(resolved.pin)} */`);
+                        if (valExpr === '0') return line(`PORT${hw.reg} &= (uint8_t)~(1 << ${hw.bit}); /* ${this.cComment(resolved.pin)} */`);
+                        return line(`if (${valExpr}) PORT${hw.reg} |= (1 << ${hw.bit}); else PORT${hw.reg} &= (uint8_t)~(1 << ${hw.bit}); /* ${this.cComment(resolved.pin)} */`);
+                    }
+                }
+                if (resolved && this._core === 'arm') {
+                    const gpM = String(resolved.pin).match(/^(?:GP|GPIO|D)(\d+)$/i);
+                    if (gpM) {
+                        if (valExpr === '1') return line(`BW_SIO_GPIO_OUT_SET = (1UL << ${gpM[1]});`);
+                        if (valExpr === '0') return line(`BW_SIO_GPIO_OUT_CLR = (1UL << ${gpM[1]});`);
+                        return line(`if (${valExpr}) BW_SIO_GPIO_OUT_SET = (1UL << ${gpM[1]}); else BW_SIO_GPIO_OUT_CLR = (1UL << ${gpM[1]});`);
+                    }
+                }
+                this._cUses.devices = true;
+                this._cUses.gpio = true;
+                const pinNum = resolved ? (String(resolved.pin).match(/^(?:D|GP|GPIO)(\d+)$/i)?.[1] || resolved.pin) : v('PIN');
+                return line(`bw_digital_write(${pinNum}, ${valExpr});`);
+            }
             case 'devices_setservo': {
                 if (this._core === '6502') { this.cWarn('no servo on the 6502 machine: it needs a PWM frame, and the VIA has no compare unit'); return line('/* no servo on this machine */'); }
                 this._cUses.devices = true; this._cUses.servo = true; return line(`bw_servo_set(${this.cActuatorChannel(b.inputs.SERVO, 'servo', blocks)}, ${v('ANGLE')});`);
             }
             case 'devices_setmotor': {
                 if (this._core === '6502') { this.cWarn('no motor driver on the 6502 machine: speed control needs PWM, and the VIA has no compare unit'); return line('/* no motor on this machine */'); }
-                this._cUses.devices = true; this._cUses.motor = true; return line(`bw_motor_speed(${this.cActuatorChannel(b.inputs.MOTOR, 'motor', blocks)}, ${v('SPEED')});`);
+                this._cUses.devices = true; this._cUses.motor = true; return line(`bw_motor_speed(${this.cDeviceChannel(b.inputs.MOTOR, ['motor', 'stepper'], blocks)}, ${v('SPEED')});`);
             }
             case 'devices_setdirection': {
                 if (this._core === '6502') { this.cWarn('no motor driver on the 6502 machine: speed control needs PWM, and the VIA has no compare unit'); return line('/* no motor on this machine */'); }
-                this._cUses.devices = true; this._cUses.motor = true; const d = f('DIR'); return line(`bw_motor_dir(${this.cActuatorChannel(b.inputs.MOTOR, 'motor', blocks)}, ${({ forward: 0, reverse: 1, brake: 2, coast: 3 })[d] || 0});`);
+                this._cUses.devices = true; this._cUses.motor = true; const d = f('DIR'); return line(`bw_motor_dir(${this.cDeviceChannel(b.inputs.MOTOR, ['motor', 'stepper'], blocks)}, ${({ forward: 0, reverse: 1, brake: 2, coast: 3 })[d] || 0});`);
             }
-            case 'devices_setrelay': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_relay_set(${v('RELAY')}, ${f('STATE') === 'on' ? 1 : 0});`); }
+            case 'devices_setrelay': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_relay_set(${this.cDeviceChannel(b.inputs.RELAY, ['relay'], blocks)}, ${f('STATE') === 'on' ? 1 : 0});`); }
             case 'devices_settime': {
                 const n = this.cSensorPart(b.inputs.CLOCK, 'ds3231');
                 if (!n) { this.cWarn('no C equivalent for "set time of" without a declared DS3231 — emitted as a comment'); return line('/* set time */'); }
@@ -14697,22 +15013,23 @@ class SB3Creator {
                     ? `crisp_nrf24_stop_listening(&${n});`
                     : `crisp_nrf24_start_listening(&${n});`);
             }
-            case 'devices_activate': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_device_activate(${v('DEVICE')});`); }
-            case 'devices_deactivate': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_device_deactivate(${v('DEVICE')});`); }
+            case 'devices_activate': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_device_activate(${this.cDeviceChannel(b.inputs.DEVICE, null, blocks)});`); }
+            case 'devices_deactivate': { this._cUses.devices = true; this._cUses.relay = true; return line(`bw_device_deactivate(${this.cDeviceChannel(b.inputs.DEVICE, null, blocks)});`); }
             case 'devices_lcdprint': {
                 this._cUses.devices = true; this._cUses.lcd = true;
                 if (this._cLcdParallelPart()) this._cUses.delay = true;
                 const t = this.cTextArg(b.inputs.TEXT, blocks);
+                const disp = this.cDeviceChannel(b.inputs.DISPLAY, ['lcd', 'lcd1602', 'display'], blocks);
                 return line(t.isString
-                    ? `bw_lcd_print_s(${v('DISPLAY')}, ${t.code});`
-                    : `bw_lcd_print_n(${v('DISPLAY')}, ${t.code});`);
+                    ? `bw_lcd_print_s(${disp}, ${t.code});`
+                    : `bw_lcd_print_n(${disp}, ${t.code});`);
             }
-            case 'devices_lcdcursor': { this._cUses.devices = true; this._cUses.lcd = true; if (this._cLcdParallelPart()) this._cUses.delay = true; return line(`bw_lcd_cursor(${v('DISPLAY')}, ${v('ROW')}, ${v('COL')});`); }
-            case 'devices_lcdclear': { this._cUses.devices = true; this._cUses.lcd = true; if (this._cLcdParallelPart()) this._cUses.delay = true; return line(`bw_lcd_clear(${v('DISPLAY')});`); }
-            case 'devices_showdigit': { this._cUses.devices = true; return line(`bw_7seg_show(${v('DISPLAY')}, ${v('DIGIT')});`); }
-            case 'devices_setrgb': { this._cUses.devices = true; return line(`bw_rgb_set(${v('LED')}, ${v('R')}, ${v('G')}, ${v('B')});`); }
-            case 'devices_setpixel': { this._cUses.devices = true; return line(`bw_matrix_set(${v('MATRIX')}, ${v('X')}, ${v('Y')}, ${v('BRIGHTNESS')});`); }
-            case 'devices_clearmatrix': { this._cUses.devices = true; return line(`bw_matrix_clear(${v('MATRIX')});`); }
+            case 'devices_lcdcursor': { this._cUses.devices = true; this._cUses.lcd = true; if (this._cLcdParallelPart()) this._cUses.delay = true; return line(`bw_lcd_cursor(${this.cDeviceChannel(b.inputs.DISPLAY, ['lcd', 'lcd1602', 'display'], blocks)}, ${v('ROW')}, ${v('COL')});`); }
+            case 'devices_lcdclear': { this._cUses.devices = true; this._cUses.lcd = true; if (this._cLcdParallelPart()) this._cUses.delay = true; return line(`bw_lcd_clear(${this.cDeviceChannel(b.inputs.DISPLAY, ['lcd', 'lcd1602', 'display'], blocks)});`); }
+            case 'devices_showdigit': { this._cUses.devices = true; return line(`bw_7seg_show(${this.cDeviceChannel(b.inputs.DISPLAY, ['display', 'sevenseg8'], blocks)}, ${v('DIGIT')});`); }
+            case 'devices_setrgb': { this._cUses.devices = true; return line(`bw_rgb_set(${this.cDeviceChannel(b.inputs.LED, ['rgb', 'led'], blocks)}, ${v('R')}, ${v('G')}, ${v('B')});`); }
+            case 'devices_setpixel': { this._cUses.devices = true; return line(`bw_matrix_set(${this.cDeviceChannel(b.inputs.MATRIX, ['matrix', 'matrix8x8', 'display'], blocks)}, ${v('X')}, ${v('Y')}, ${v('BRIGHTNESS')});`); }
+            case 'devices_clearmatrix': { this._cUses.devices = true; return line(`bw_matrix_clear(${this.cDeviceChannel(b.inputs.MATRIX, ['matrix', 'matrix8x8', 'display'], blocks)});`); }
             // MATRIX8X8 drawing verbs — plain RAM frame-buffer writes; the
             // Timer-0 ISR scans the buffer onto the panel. Mirrors matrix_stmt_c
             // in stc_pseudocode.py (a91981a).
@@ -14767,31 +15084,33 @@ class SB3Creator {
                 }
                 return out;
             }
-            case 'devices_setneopixel': { this._cUses.devices = true; this._cUses.neopixel = true; return line(`bw_neopixel_set(${v('STRIP')}, ${v('INDEX')}, ${v('R')}, ${v('G')}, ${v('B')});`); }
-            case 'devices_clearneopixels': { this._cUses.devices = true; this._cUses.neopixel = true; return line(`bw_neopixel_clear(${v('STRIP')});`); }
-            case 'devices_tftpixel': { this._cUses.devices = true; this._cUses.tft = true; return line(`bw_tft_pixel(${v('DISPLAY')}, ${v('X')}, ${v('Y')}, ${v('R')}, ${v('G')}, ${v('B')});`); }
-            case 'devices_tftfill': { this._cUses.devices = true; this._cUses.tft = true; return line(`bw_tft_fill(${v('DISPLAY')}, ${v('X')}, ${v('Y')}, ${v('W')}, ${v('H')}, ${v('R')}, ${v('G')}, ${v('B')});`); }
-            case 'devices_tftclear': { this._cUses.devices = true; this._cUses.tft = true; return line(`bw_tft_clear(${v('DISPLAY')});`); }
+            case 'devices_setneopixel': { this._cUses.devices = true; this._cUses.neopixel = true; return line(`bw_neopixel_set(${this.cDeviceChannel(b.inputs.STRIP, ['neopixel', 'led'], blocks)}, ${v('INDEX')}, ${v('R')}, ${v('G')}, ${v('B')});`); }
+            case 'devices_clearneopixels': { this._cUses.devices = true; this._cUses.neopixel = true; return line(`bw_neopixel_clear(${this.cDeviceChannel(b.inputs.STRIP, ['neopixel', 'led'], blocks)});`); }
+            case 'devices_tftpixel': { this._cUses.devices = true; this._cUses.tft = true; return line(`bw_tft_pixel(${this.cDeviceChannel(b.inputs.DISPLAY, ['tft', 'display'], blocks)}, ${v('X')}, ${v('Y')}, ${v('R')}, ${v('G')}, ${v('B')});`); }
+            case 'devices_tftfill': { this._cUses.devices = true; this._cUses.tft = true; return line(`bw_tft_fill(${this.cDeviceChannel(b.inputs.DISPLAY, ['tft', 'display'], blocks)}, ${v('X')}, ${v('Y')}, ${v('W')}, ${v('H')}, ${v('R')}, ${v('G')}, ${v('B')});`); }
+            case 'devices_tftclear': { this._cUses.devices = true; this._cUses.tft = true; return line(`bw_tft_clear(${this.cDeviceChannel(b.inputs.DISPLAY, ['tft', 'display'], blocks)});`); }
             case 'devices_tftprint': {
                 this._cUses.devices = true; this._cUses.tft = true;
                 const t = this.cTextArg(b.inputs.TEXT, blocks);
+                const disp = this.cDeviceChannel(b.inputs.DISPLAY, ['tft', 'display'], blocks);
                 return line(t.isString
-                    ? `bw_tft_print_s(${v('DISPLAY')}, ${t.code});`
-                    : `bw_tft_print_n(${v('DISPLAY')}, ${t.code});`);
+                    ? `bw_tft_print_s(${disp}, ${t.code});`
+                    : `bw_tft_print_n(${disp}, ${t.code});`);
             }
-            case 'devices_tftcursor': { this._cUses.devices = true; this._cUses.tft = true; return line(`bw_tft_cursor(${v('DISPLAY')}, ${v('ROW')}, ${v('COL')});`); }
-            case 'devices_oledpixel': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_pixel(${v('DISPLAY')}, ${v('X')}, ${v('Y')}, ${v('VALUE')});`); }
-            case 'devices_oledclear': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_clear(${v('DISPLAY')});`); }
-            case 'devices_oledshow': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_show(${v('DISPLAY')});`); }
-            case 'devices_oledhline': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_hline(${v('DISPLAY')}, ${v('X')}, ${v('Y')}, ${v('W')});`); }
+            case 'devices_tftcursor': { this._cUses.devices = true; this._cUses.tft = true; return line(`bw_tft_cursor(${this.cDeviceChannel(b.inputs.DISPLAY, ['tft', 'display'], blocks)}, ${v('ROW')}, ${v('COL')});`); }
+            case 'devices_oledpixel': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_pixel(${this.cDeviceChannel(b.inputs.DISPLAY, ['oled', 'display'], blocks)}, ${v('X')}, ${v('Y')}, ${v('VALUE')});`); }
+            case 'devices_oledclear': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_clear(${this.cDeviceChannel(b.inputs.DISPLAY, ['oled', 'display'], blocks)});`); }
+            case 'devices_oledshow': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_show(${this.cDeviceChannel(b.inputs.DISPLAY, ['oled', 'display'], blocks)});`); }
+            case 'devices_oledhline': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_hline(${this.cDeviceChannel(b.inputs.DISPLAY, ['oled', 'display'], blocks)}, ${v('X')}, ${v('Y')}, ${v('W')});`); }
             case 'devices_oledprint': {
                 this._cUses.devices = true; this._cUses.oled = true;
                 const t = this.cTextArg(b.inputs.TEXT, blocks);
+                const disp = this.cDeviceChannel(b.inputs.DISPLAY, ['oled', 'display'], blocks);
                 return line(t.isString
-                    ? `bw_oled_print_s(${v('DISPLAY')}, ${t.code});`
-                    : `bw_oled_print_n(${v('DISPLAY')}, ${t.code});`);
+                    ? `bw_oled_print_s(${disp}, ${t.code});`
+                    : `bw_oled_print_n(${disp}, ${t.code});`);
             }
-            case 'devices_oledcursor': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_cursor(${v('DISPLAY')}, ${v('ROW')}, ${v('COL')});`); }
+            case 'devices_oledcursor': { this._cUses.devices = true; this._cUses.oled = true; return line(`bw_oled_cursor(${this.cDeviceChannel(b.inputs.DISPLAY, ['oled', 'display'], blocks)}, ${v('ROW')}, ${v('COL')});`); }
             case 'procedures_call': return line(this.cProcCall(b, blocks));
             default: {
                 if (this._cStm32 && b.opcode === 'sensing_resettimer') {
@@ -15614,6 +15933,29 @@ class SB3Creator {
                 const n = pin.replace(/^p/, '');
                 return `pin${n}.read_analog()`;
             }
+            if (rb.opcode === 'devices_digitalread') {
+                const resolved = this.resolvePinAlias(rb.inputs && rb.inputs.PIN);
+                const pinStr = resolved ? resolved.pin : String(this.dPartName(rb.inputs && rb.inputs.PIN)).replace(/^["']|["']$/g, '');
+                if (isPico) {
+                    const num = pinStr.match(/^(?:GP|GPIO|D)(\d+)$/i)?.[1] || pinStr;
+                    return `Pin(${num}, Pin.IN).value()`;
+                }
+                const pM = pinStr.match(/^P(\d+)$/i);
+                if (pM) return `pin${pM[1]}.read_digital()`;
+                return `Pin(${pinStr.replace(/^(?:D|GP|GPIO)/i, '')}, Pin.IN).value()`;
+            }
+            if (rb.opcode === 'devices_analogread') {
+                const resolved = this.resolvePinAlias(rb.inputs && rb.inputs.PIN);
+                const pinStr = resolved ? resolved.pin : String(this.dPartName(rb.inputs && rb.inputs.PIN)).replace(/^["']|["']$/g, '');
+                if (isPico) {
+                    uses.adc = true;
+                    const num = pinStr.match(/^(?:GP|GPIO|D|A)(\d+)$/i)?.[1] || pinStr;
+                    return `ADC(Pin(${num})).read_u16()`;
+                }
+                const pM = pinStr.match(/^P(\d+)$/i);
+                if (pM) return `pin${pM[1]}.read_analog()`;
+                return `pin${pinStr.replace(/^[AP]/i, '')}.read_analog()`;
+            }
             if (rb.opcode === 'microbitplus_isbutton') {
                 uses.buttons = true;
                 return microbitButtonPy(rf('BTN'));
@@ -16147,6 +16489,29 @@ class SB3Creator {
                     }
                     return [];
                 }
+                case 'devices_pinmode': {
+                    const resolved = this.resolvePinAlias(b.inputs && b.inputs.PIN);
+                    const pinStr = resolved ? resolved.pin : String(v('PIN')).replace(/^["']|["']$/g, '');
+                    const mode = String(f('MODE') || 'output').toLowerCase();
+                    if (isPico) {
+                        const num = pinStr.match(/^(?:GP|GPIO|D)(\d+)$/i)?.[1] || pinStr;
+                        if (mode === 'output' || mode === 'pwm') return [`${pad}Pin(${num}, Pin.OUT)`];
+                        if (mode === 'input_pullup' || mode === 'pullup') return [`${pad}Pin(${num}, Pin.IN, Pin.PULL_UP)`];
+                        return [`${pad}Pin(${num}, Pin.IN)`];
+                    }
+                    return [`${pad}pass  # pin mode ${pinStr} ${mode}`];
+                }
+                case 'devices_digitalwrite': {
+                    const resolved = this.resolvePinAlias(b.inputs && b.inputs.PIN);
+                    const pinStr = resolved ? resolved.pin : String(v('PIN')).replace(/^["']|["']$/g, '');
+                    if (isPico) {
+                        const num = pinStr.match(/^(?:GP|GPIO|D)(\d+)$/i)?.[1] || pinStr;
+                        return [`${pad}Pin(${num}, Pin.OUT).value(1 if (${v('VALUE')}) else 0)`];
+                    }
+                    const pM = pinStr.match(/^P(\d+)$/i);
+                    if (pM) return [`${pad}pin${pM[1]}.write_digital(1 if (${v('VALUE')}) else 0)`];
+                    return [`${pad}Pin(${pinStr.replace(/^(?:D|GP|GPIO)/i, '')}, Pin.OUT).value(1 if (${v('VALUE')}) else 0)`];
+                }
                 case 'devices_setservo': {
                     if (!isPico) break;
                     uses.servo = true;
@@ -16525,7 +16890,7 @@ class SB3Creator {
 
         const header = isPico
             ? ['# generated for Raspberry Pi Pico (MicroPython)',
-                'from machine import Pin, I2C' + ((uses.servo || uses.motor) ? ', PWM' : ''),
+                'from machine import Pin, I2C' + ((uses.servo || uses.motor) ? ', PWM' : '') + (uses.adc ? ', ADC' : ''),
                 'import time',
                 '',
                 '# The shared scheduler speaks micro:bit; two shims make the',
@@ -18824,9 +19189,9 @@ class SB3Creator {
                     if (pt.type === 'ledbank8') {
                         return `part ${pt.name} ledbank8 P${pt.ledPort}${pt.activeLow ? ' active-low' : ''}`;
                     }
-                    // A named actuator carries a CHANNEL, and optionally an
-                    // explicit PIN (e.g. `PART arm = SERVO ON D9`).
-                    if (pt.type === 'servo' || pt.type === 'motor') {
+                    // A named simple part carries a CHANNEL, and optionally an
+                    // explicit PIN/bus spec (e.g. `PART arm = SERVO ON D9`, `PART screen = OLED ON I2C 0x3C`).
+                    if (SIMPLE_PART_KINDS.has(pt.type)) {
                         return pt.pin
                             ? `part ${pt.name} ${pt.type} ${pt.channel} on ${pt.pin}`
                             : `part ${pt.name} ${pt.type} ${pt.channel}`;
@@ -20670,14 +21035,30 @@ class SB3Creator {
             // stderr — one line per stub, naming the block that will do nothing.
             const stub = (sig, marker) => `${sig} { /* BW_STUB: ${marker} — no-op on hardware */ }`;
             const rstub = (sig, marker) => `${sig} { /* BW_STUB: ${marker} */ return 0; }`;
-            // Explicit pin bindings from `part <name> = <kind> on <pin>` / `devices_definepart`.
+            // Explicit pin/bus bindings from `part <name> = <kind> on <pin|I2C ...|SPI ...>` / `devices_definepart`.
             const pinBoundParts = [...(stored.parts || []), ...this.definedParts(project)]
                 .filter((pt, idx, arr) => pt.pin && arr.findIndex((x) => x.name.toLowerCase() === pt.name.toLowerCase()) === idx);
             for (const pt of pinBoundParts) {
-                const macro = `${pt.name.toUpperCase().replace(/[^A-Z0-9_]/g, '_')}_PIN`;
-                const numM = String(pt.pin).match(/^(?:D|GP|GPIO)(\d+)$/i);
-                const pinVal = numM ? numM[1] : String(pt.pin).replace(/[^A-Za-z0-9_]/g, '_');
-                out.push(`#define ${macro} ${pinVal} /* part ${this.cComment(pt.name)} = ${this.cComment(pt.type)} on ${this.cComment(pt.pin)} */`);
+                const base = pt.name.toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+                const pinRaw = String(pt.pin).trim();
+                const i2cM = pinRaw.match(/^I2C\s+(0x[0-9a-f]+|\d+)$/i);
+                const spiM = pinRaw.match(/^SPI\s+CS=(?:D|GP|GPIO)?(\w+)$/i);
+                if (i2cM) {
+                    out.push(`#define ${base}_I2C_ADDR ${i2cM[1]} /* part ${this.cComment(pt.name)} = ${this.cComment(pt.type)} on ${this.cComment(pinRaw)} */`);
+                } else if (spiM) {
+                    out.push(`#define ${base}_CS_PIN ${spiM[1]} /* part ${this.cComment(pt.name)} = ${this.cComment(pt.type)} on ${this.cComment(pinRaw)} */`);
+                } else {
+                    const numM = pinRaw.match(/^(?:D|GP|GPIO)(\d+)$/i);
+                    const pinVal = numM ? numM[1] : pinRaw.replace(/[^A-Za-z0-9_]/g, '_');
+                    out.push(`#define ${base}_PIN ${pinVal} /* part ${this.cComment(pt.name)} = ${this.cComment(pt.type)} on ${this.cComment(pinRaw)} */`);
+                }
+            }
+            if (this._cUses.gpio) {
+                out.push(
+                    stub('static void bw_pin_mode(int pin, int mode)', 'devices_pinmode'),
+                    stub('static void bw_digital_write(int pin, int value)', 'devices_digitalwrite'),
+                    rstub('static int bw_digital_read(int pin)', 'devices_digitalread'),
+                    rstub('static int bw_analog_read(int pin)', 'devices_analogread'));
             }
             // Servo: a real driver per core when _cUses.servo is set,
             // otherwise fall back to the stub.
@@ -23139,6 +23520,10 @@ SB3Creator.RUNTIME_EXTENSIONS = {
         runtime: 'devices',
         ops: {
             definepart: { kind: 'command', method: 'definePart', args: ['NAME', 'KIND', 'PIN'] },
+            pinmode: { kind: 'command', method: 'pinMode', args: ['PIN', 'MODE'] },
+            digitalwrite: { kind: 'command', method: 'digitalWrite', args: ['PIN', 'VALUE'] },
+            digitalread: { kind: 'reporter', method: 'digitalRead', args: ['PIN'], neutral: '0' },
+            analogread: { kind: 'reporter', method: 'analogRead', args: ['PIN'], neutral: '0' },
             showdigit: { kind: 'command', method: 'showDigit', args: ['DIGIT', 'DISPLAY'] },
             setrgb: { kind: 'command', method: 'setRgb', args: ['LED', 'R', 'G', 'B'] },
             setservo: { kind: 'command', method: 'setServo', args: ['SERVO', 'ANGLE'] },
