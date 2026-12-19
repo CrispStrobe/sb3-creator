@@ -194,10 +194,10 @@ function readMarkers (source) {
             if (lb) {
                 h.parts.push({ name: lb[1], type: 'ledbank8', ledPort: +lb[2], activeLow: !!lb[3] });
             }
-            // `part <name> servo|motor <channel> [on <pin>]` — a name for a driver channel / pin.
-            const act = (kp || ss || lb) ? null : rest.match(/^(\w+)\s+(servo|motor)\s+(\d+)(?:\s+on\s+(\S+))?\s*$/i);
+            // `part <name> <kind> <channel> [on <pin|I2C ...|SPI ...>]` — a name for a driver channel / pin.
+            const act = (kp || ss || lb) ? null : rest.match(/^(\w+)\s+(servo|motor|relay|led|rgb|neopixel|lcd|oled|tft|matrix|display|button|buzzer|pot|sensor|radio|rtc|eeprom|stepper)\s+(\d+)(?:\s+on\s+(.+))?\s*$/i);
             if (act) {
-                h.parts.push({ name: act[1], type: act[2].toLowerCase(), channel: +act[3], ...(act[4] ? { pin: act[4] } : {}) });
+                h.parts.push({ name: act[1], type: act[2].toLowerCase(), channel: +act[3], ...(act[4] ? { pin: act[4].trim() } : {}) });
             }
             // `part <name> lcd1602 data D4 D5 D6 D7 rs RS [rw RW] en EN [write-only]`
             const lcd = (kp || ss || lb || act) ? null : rest.match(/^(\w+)\s+lcd1602\s+data\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+rs\s+(\S+)(?:\s+rw\s+(\S+))?\s+en\s+(\S+)(\s+write-only)?/i);
@@ -2350,8 +2350,8 @@ export default function cToPseudocode (source, opts = {}) {
                 out.push(`PART ${pt.name} = LEDBANK8 ON P${pt.ledPort}${pt.activeLow ? ' ACTIVE LOW' : ''}`);
                 continue;
             }
-            if (pt.type === 'servo' || pt.type === 'motor') {
-                // Channel or explicit pin binding.
+            if (/^(?:servo|motor|relay|led|rgb|neopixel|lcd|oled|tft|matrix|display|button|buzzer|pot|sensor|radio|rtc|eeprom|stepper)$/.test(pt.type)) {
+                // Channel or explicit pin/bus binding.
                 out.push(pt.pin
                     ? `PART ${pt.name} = ${pt.type.toUpperCase()} ON ${pt.pin}`
                     : `PART ${pt.name} = ${pt.type.toUpperCase()} ${pt.channel}`);

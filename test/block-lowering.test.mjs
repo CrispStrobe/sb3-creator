@@ -90,6 +90,10 @@ test('block lowering census', () => {
     // Blocks with REAL implementations (not stubs):
     const REAL_DRIVERS = new Set([
         'devices_definepart',  // compile-time part/pin binding (#define <NAME>_PIN + alias resolution)
+        'devices_pinmode',     // GPIO pin mode (resolves declared part aliases to physical pins)
+        'devices_digitalwrite',// GPIO digital write (resolves declared part aliases to physical pins)
+        'devices_digitalread', // GPIO digital read (resolves declared part aliases to physical pins)
+        'devices_analogread',  // GPIO analog read (resolves declared part aliases to physical pins)
         'devices_setservo',    // PCA 16-bit compare/match, 50 Hz
         'devices_servoangle',  // reads _servo_angle
         'devices_setmotor',    // PCA 8-bit PWM on module 1 (CCP1/P1.4)
