@@ -18013,7 +18013,6 @@
  },
  {
   "id": "z80-text-terminal",
-  "compileOnly": "Drives Z80 memory, the MC6850 ACIA, the MC6845 CRTC and the input buffer on the CPU bus (machine_*/z80_* blocks); runs as the compiled ROM on its machine, not in the Stage VM.",
   "title": {
    "en": "Z80 Text Terminal (40 columns)",
    "de": "Z80-Textterminal (40 Spalten)"
@@ -18033,7 +18032,6 @@
  },
  {
   "id": "w65c02-music-workstation",
-  "compileOnly": "Drives the AY-3-8910, TMS9918 VDP and 65C22 VIA on the CPU bus (machine_* blocks); runs as the compiled ROM on its machine, not in the Stage VM.",
   "title": {
    "en": "W65C02 Music Workstation",
    "de": "W65C02-Musik-Arbeitsplatz"
