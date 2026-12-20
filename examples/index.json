@@ -18050,5 +18050,24 @@
    "controller": "w65c02-music-workstation/controller.json"
   },
   "kind": "full"
+ },
+ {
+  "id": "i8086-control-card",
+  "title": {
+   "en": "8088 control card: PPI, PIT and PIC interrupts",
+   "de": "8088-Steuerkarte: PPI, PIT und PIC-Unterbrechungen"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "i8086-control-card/circuit.json",
+   "expected": "i8086-control-card/EXPECTED.md",
+   "intro": "i8086-control-card/intro.md",
+   "introDE": "i8086-control-card/intro.de.md",
+   "rom": "i8086-control-card/rom.bin",
+   "controller": "i8086-control-card/controller.json",
+   "assembly": "i8086-control-card/main.s"
+  },
+  "kind": "circuit"
  }
 ]
