@@ -114,12 +114,32 @@ test('nrf24l01 C lowering initializes the named radio and cToPseudocode decompil
     assert.match(pseudo, /stop listening on radio/);
 });
 
+for (const device of ['stm32f030', 'stm32g030']) {
+    test(device + ' radio export uses the shared GPIO and timer helpers', () => {
+        const creator = new SB3Creator();
+        const source = [
+            'DEVICE ' + device,
+            'PART radio = NRF24L01 CE PA4 CSN PA2 SCK PA3 MOSI PA7 MISO PA6 IRQ PA1',
+            'WHEN flag clicked:',
+            '    send 32 on radio',
+            '    print "sent"'
+        ].join('\n');
+        creator.parse(source);
+        assert.deepEqual(creator.warnings, []);
+        const code = creator.generateC();
+        assert.match(code, /return bw_pin_get\(pin\)/);
+        assert.match(code, /uint32_t previous = TIM3_CNT/);
+        assert.match(code, /bw_rf_pins_radio = \{\s*4u,\s*2u,\s*3u,\s*7u,\s*6u/);
+        creator.parse(source.replace('SCK PA3', 'SCK PA9'));
+        assert.throws(() => creator.generateC(), /reserved for USART1/);
+    });
+}
 
-test('STM32F030 radio export uses the shared GPIO and timer helpers', () => {
+test('ATtiny88 radio export maps GPIO and protects software serial pins', () => {
     const creator = new SB3Creator();
     const source = [
-        'DEVICE stm32f030',
-        'PART radio = NRF24L01 CE PA4 CSN PA2 SCK PA3 MOSI PA7 MISO PA6 IRQ PA1',
+        'DEVICE attiny88',
+        'PART radio = NRF24L01 CE PD4 CSN PD2 SCK PB5 MOSI PB3 MISO PB4 IRQ PD3',
         'WHEN flag clicked:',
         '    send 32 on radio',
         '    print "sent"'
@@ -127,15 +147,15 @@ test('STM32F030 radio export uses the shared GPIO and timer helpers', () => {
     creator.parse(source);
     assert.deepEqual(creator.warnings, []);
     const code = creator.generateC();
-    assert.match(code, /return bw_pin_get\(pin\)/);
-    assert.match(code, /uint32_t previous = TIM3_CNT/);
-    assert.match(code, /bw_rf_pins_radio = \{\s*4u,\s*2u,\s*3u,\s*7u,\s*6u/);
-    creator.parse(source.replace('SCK PA3', 'SCK PA9'));
-    assert.throws(() => creator.generateC(), /reserved for USART1/);
+    const pins = code.match(/bw_rf_pins_radio = \{([^;]+);/)[1];
+    assert.deepEqual([...pins.matchAll(/&PORT([BD]), &PIN\1, \(1 << (\d)\)/g)]
+        .map(match => match[1] + match[2]), ['D4', 'D2', 'B5', 'B3', 'B4']);
+    creator.parse(source.replace('SCK PB5', 'SCK PD6'));
+    assert.throws(() => creator.generateC(), /reserved for software serial/);
 });
 
 test('radio C export reports unsupported devices at generation time', () => {
     const creator = new SB3Creator();
     creator.parse('DEVICE arduino-uno\nPART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2\nWHEN flag clicked:\n    send 255 on radio');
-    assert.throws(() => creator.generateC(undefined, {device: 'rp2040'}), /Radio C export supports Arduino Uno, classic Nano, Mega 2560, Pico, and STM32F030/);
+    assert.throws(() => creator.generateC(undefined, {device: 'rp2040'}), /Radio C export supports Arduino Uno, classic Nano, Mega 2560, Pico, STM32F030, STM32G030, and ATtiny88/);
 });

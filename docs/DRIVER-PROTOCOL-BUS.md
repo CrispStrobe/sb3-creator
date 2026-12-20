@@ -227,11 +227,12 @@ protocol, and named the two places it was not.
 A named radio part supplies the CE, CSN, SCK, MOSI, and MISO pins.
 Each export uses GPIO SPI callbacks and calls the CrispLib packet
 driver for radio setup and transmission. The C export supports Uno R3,
-classic Nano, Mega 2560, Pico (RP2040), and STM32F030. The Pico uses SIO
-GPIO and the microsecond timer. The STM32F030 uses the existing GPIO
-helpers and TIM3. When printing on STM32F030, keep PA9 and PA10 free for
-USART1. The example uses PA3 for SCK. The driver polls the radio, so the
-example leaves IRQ disconnected.
+classic Nano, Mega 2560, Pico (RP2040), STM32F030, STM32G030, and ATtiny88.
+The Pico uses SIO GPIO and its microsecond timer. The two STM32 targets
+use the existing GPIO helpers and TIM3. Their example uses PA3 for SCK
+and leaves PA9 and PA10 free for USART1. On ATtiny88, leave PD6 and PD7
+free when printing over the software UART. The driver polls the radio,
+so the example leaves IRQ disconnected.
 
 Use the same channel on both peers. C export starts on channel 76 with
 pipe 0 address E7:E7:E7:E7:E7, a 32-byte fixed payload, and 2 Mbps.
@@ -241,10 +242,11 @@ consumes one packet and returns its first byte, or −1 on an empty
 receiver. Use the CrispLib packet API directly to read every byte.
 
 Compile an AVR export with the SDK checkout and the corresponding MCU
-flag. Use atmega328p for Uno R3 or classic Nano and atmega2560 for Mega
-2560. Pico uses an RP2040 SRAM linker configuration in the simulator.
-STM32F030 builds use the flash linker script and startup object from
-stc-compiler. Its startup initializes SRAM before main runs.
+flag. Use atmega328p for Uno R3 or classic Nano, atmega2560 for Mega
+2560, or attiny88 for ATtiny88. Pico uses an RP2040 SRAM linker
+configuration in the simulator. The STM32F030 and STM32G030 builds
+use their respective flash linker scripts and the common startup object
+from stc-compiler. Startup initializes SRAM before main runs.
 
 ~~~sh
 avr-gcc -mmcu=atmega328p -std=gnu99 -Os -I "$CRISPLIB_SDK_DIR/include" \
