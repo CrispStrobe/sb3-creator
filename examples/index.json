@@ -18257,5 +18257,22 @@
    "assembly": "z80-compactflash-storage/main.s"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "lab32-line-follower",
+  "title": {
+   "en": "LM393 line-following robot with H-bridge motors",
+   "de": "LM393-Linienfolger-Roboter mit H-Br\u00fccken-Motoren"
+  },
+  "category": "pure-circuit",
+  "difficulty": 3,
+  "files": {
+   "circuit": "lab32-line-follower/circuit.json",
+   "expected": "lab32-line-follower/EXPECTED.md",
+   "intro": "lab32-line-follower/intro.md",
+   "introDE": "lab32-line-follower/intro.de.md",
+   "controller": "lab32-line-follower/controller.json"
+  },
+  "kind": "circuit"
  }
 ]

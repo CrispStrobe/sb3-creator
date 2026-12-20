@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "mode": "play",
+  "widgets": [
+    {
+      "name": "Left sensor",
+      "type": "slider",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "value": 0.2,
+        "label": "Left sensor: 0.2 dark, 0.8 line"
+      },
+      "layout": {
+        "x": 8,
+        "y": 8,
+        "w": 250,
+        "h": 60
+      },
+      "binding": {
+        "target": "part",
+        "partId": "pot_l"
+      }
+    },
+    {
+      "name": "Center sensor",
+      "type": "slider",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "value": 0.8,
+        "label": "Center sensor: 0.8 on line"
+      },
+      "layout": {
+        "x": 268,
+        "y": 8,
+        "w": 250,
+        "h": 60
+      },
+      "binding": {
+        "target": "part",
+        "partId": "pot_c"
+      }
+    },
+    {
+      "name": "Right sensor",
+      "type": "slider",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "value": 0.2,
+        "label": "Right sensor: 0.2 dark, 0.8 line"
+      },
+      "layout": {
+        "x": 528,
+        "y": 8,
+        "w": 250,
+        "h": 60
+      },
+      "binding": {
+        "target": "part",
+        "partId": "pot_r"
+      }
+    },
+    {
+      "name": "Line follower status",
+      "type": "status",
+      "config": {
+        "title": "LM393 + 74HC32 + H-bridge line follower: slide sensors above 0.5 to see the line"
+      },
+      "layout": {
+        "x": 8,
+        "y": 78,
+        "w": 770,
+        "h": 96
+      }
+    }
+  ]
+}
