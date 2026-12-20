@@ -69,7 +69,7 @@ test('nrf24l01 pseudocode -> blocks -> pseudocode round-trip and shared SPI bus'
     assert.match(decompiled, /stop listening on rx/);
 });
 
-test('nrf24l01 C lowering emits crisp_nrf24_* and cToPseudocode decompiles back', () => {
+test('nrf24l01 C lowering initializes the named radio and cToPseudocode decompiles back', () => {
     const src = [
         'DEVICE arduino-uno',
         'PART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2',
@@ -78,6 +78,7 @@ test('nrf24l01 C lowering emits crisp_nrf24_* and cToPseudocode decompiles back'
         '    set channel 76 on radio',
         '    start listening on radio',
         '    send "hi" on radio',
+        '    send 255 on radio',
         '    send "ok" without ack on radio',
         '    IF packet available on radio THEN:',
         '        set msg to packet from radio',
@@ -89,22 +90,32 @@ test('nrf24l01 C lowering emits crisp_nrf24_* and cToPseudocode decompiles back'
     creator.parse(src);
     const cCode = creator.generateC();
 
-    assert.match(cCode, /crisp_nrf24_set_channel\(&radio, 76\);/);
-    assert.match(cCode, /crisp_nrf24_start_listening\(&radio\);/);
-    assert.match(cCode, /crisp_nrf24_send\(&radio, \(const unsigned char \*\)"hi", 2\);/);
-    assert.match(cCode, /crisp_nrf24_send_no_ack\(&radio, \(const unsigned char \*\)"ok", 2\);/);
-    assert.match(cCode, /crisp_nrf24_available\(&radio, 0\)/);
-    assert.match(cCode, /crisp_nrf24_read\(&radio, 0, 0\)/);
-    assert.match(cCode, /crisp_nrf24_carrier_detect\(&radio\)/);
-    assert.match(cCode, /crisp_nrf24_stop_listening\(&radio\);/);
+    assert.match(cCode, /#include <crisp\/nrf24.h>/);
+    assert.match(cCode, /bw_rf_init\(&bw_rf_radio, &bw_rf_pins_radio\);/);
+    assert.match(cCode, /bw_rf_set_channel\(&bw_rf_radio, 76\);/);
+    assert.match(cCode, /bw_rf_start_listening\(&bw_rf_radio\);/);
+    assert.match(cCode, /bw_rf_send_text\(&bw_rf_radio, "hi", sizeof\("hi"\) - 1, 0\);/);
+    assert.match(cCode, /bw_rf_send_text\(&bw_rf_radio, "ok", sizeof\("ok"\) - 1, 1\);/);
+    assert.match(cCode, /bw_rf_send_byte\(&bw_rf_radio, 255, 0\);/);
+    assert.match(cCode, /bw_rf_available\(&bw_rf_radio\)/);
+    assert.match(cCode, /bw_rf_read\(&bw_rf_radio\)/);
+    assert.match(cCode, /bw_rf_carrier_detect\(&bw_rf_radio\)/);
+    assert.match(cCode, /bw_rf_stop_listening\(&bw_rf_radio\);/);
 
     const pseudo = cToPseudocode(cCode).pseudocode;
     assert.match(pseudo, /set channel 76 on radio/);
     assert.match(pseudo, /start listening on radio/);
     assert.match(pseudo, /send "hi" on radio/);
+    assert.match(pseudo, /send 255 on radio/);
     assert.match(pseudo, /send "ok" without ack on radio/);
     assert.match(pseudo, /packet available on radio/);
     assert.match(pseudo, /packet from radio/);
     assert.match(pseudo, /carrier detected on radio/);
     assert.match(pseudo, /stop listening on radio/);
+});
+
+test('radio C export reports unsupported devices at generation time', () => {
+    const creator = new SB3Creator();
+    creator.parse('DEVICE arduino-uno\nPART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2\nWHEN flag clicked:\n    send 255 on radio');
+    assert.throws(() => creator.generateC(undefined, {device: 'rp2040'}), /Radio C export supports Arduino Uno and classic Nano/);
 });

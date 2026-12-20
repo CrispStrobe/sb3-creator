@@ -221,3 +221,26 @@ protocol, and named the two places it was not.
    i8086 int-16 numeric model in the emitter with documented wrap), cost each by
    the corpus pass count it buys, then build the cheaper one with goldens for
    every other family and a bench differential for i8086.
+
+## nRF24L01+ C export
+
+A named radio part supplies the CE, CSN, SCK, MOSI, and MISO pins.
+The AVR export uses GPIO SPI callbacks and calls the CrispLib packet
+driver for radio setup and transmission. Uno R3 and classic Nano are the
+supported C export targets. The IRQ pin is optional in the circuit because
+this implementation polls the radio.
+
+Use the same channel on both peers. C export starts on channel 76 with
+pipe 0 address E7:E7:E7:E7:E7, a 32-byte fixed payload, and 2 Mbps.
+Send a byte from 0 to 255 or a text literal of up to 32 encoded bytes.
+Short sends fill the unused payload bytes with zero. The packet reporter
+consumes one packet and returns its first byte, or −1 on an empty
+receiver. Use the CrispLib packet API directly to read every byte.
+
+Compile an exported file with the SDK checkout and the AVR toolchain.
+
+~~~sh
+avr-gcc -mmcu=atmega328p -std=gnu99 -Os -I "$CRISPLIB_SDK_DIR/include" \
+  radio.c "$CRISPLIB_SDK_DIR/c/core/nrf24.c" -o radio.elf
+avr-objcopy -O ihex -R .eeprom radio.elf radio.hex
+~~~

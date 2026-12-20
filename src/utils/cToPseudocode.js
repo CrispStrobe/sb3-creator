@@ -1548,48 +1548,54 @@ export default function cToPseudocode (source, opts = {}) {
             const pt = hdrParts.find(q => q.type === type && String(q.channel) === String(arg));
             return pt ? pt.name : arg;
         };
+        const radioPart = () => a(0).replace(/^&\s*/, '').replace(/^bw_rf_/, '');
         switch (name) {
             // nRF24L01+ 2.4 GHz radio (CrispLib crisp_nrf24_* and bw_rf_* helpers)
             case 'crisp_nrf24_set_channel':
             case 'bw_rf_set_channel': {
-                const radio = a(0).replace(/^&\s*/, '');
+                const radio = radioPart();
                 return { text: '0', level: 99, stmt: `set channel ${a(1)} on ${radio}` };
+            }
+            case 'bw_rf_send_text':
+            case 'bw_rf_send_byte': {
+                const noAck = a(name === 'bw_rf_send_text' ? 3 : 2) === '1' ? ' without ack' : '';
+                return { text: '0', level: 99, stmt: `send ${a(1)}${noAck} on ${radioPart()}` };
             }
             case 'crisp_nrf24_send':
             case 'bw_rf_send': {
-                const radio = a(0).replace(/^&\s*/, '');
+                const radio = radioPart();
                 const data = a(1).replace(/^\(\s*const\s+unsigned\s+char\s*\*\s*\)\s*/, '').replace(/^\(\s*unsigned\s+char\s*\*\s*\)\s*/, '');
                 return { text: '0', level: 99, stmt: `send ${data} on ${radio}` };
             }
             case 'crisp_nrf24_send_no_ack':
             case 'bw_rf_send_no_ack': {
-                const radio = a(0).replace(/^&\s*/, '');
+                const radio = radioPart();
                 const data = a(1).replace(/^\(\s*const\s+unsigned\s+char\s*\*\s*\)\s*/, '').replace(/^\(\s*unsigned\s+char\s*\*\s*\)\s*/, '');
                 return { text: '0', level: 99, stmt: `send ${data} without ack on ${radio}` };
             }
             case 'crisp_nrf24_start_listening':
             case 'bw_rf_start_listening': {
-                const radio = a(0).replace(/^&\s*/, '');
+                const radio = radioPart();
                 return { text: '0', level: 99, stmt: `start listening on ${radio}` };
             }
             case 'crisp_nrf24_stop_listening':
             case 'bw_rf_stop_listening': {
-                const radio = a(0).replace(/^&\s*/, '');
+                const radio = radioPart();
                 return { text: '0', level: 99, stmt: `stop listening on ${radio}` };
             }
             case 'crisp_nrf24_available':
             case 'bw_rf_available': {
-                const radio = a(0).replace(/^&\s*/, '');
+                const radio = radioPart();
                 return { text: `(packet available on ${radio})`, level: 99 };
             }
             case 'crisp_nrf24_read':
             case 'bw_rf_read': {
-                const radio = a(0).replace(/^&\s*/, '');
+                const radio = radioPart();
                 return { text: `(packet from ${radio})`, level: 99 };
             }
             case 'crisp_nrf24_carrier_detect':
             case 'bw_rf_carrier_detect': {
-                const radio = a(0).replace(/^&\s*/, '');
+                const radio = radioPart();
                 return { text: `(carrier detected on ${radio})`, level: 99 };
             }
             // Servo
