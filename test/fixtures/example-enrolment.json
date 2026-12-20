@@ -1,11 +1,11 @@
 {
   "note": "Which gates enrol which example, computed from scripts/lib/example-enrolment.mjs. A diff here is a change in COVERAGE — read it before regenerating.",
   "measuredOn": "2026-08-23",
-  "examples": 840,
+  "examples": 841,
   "gates": {
     "gallery": 748,
-    "example-kind-matches-content": 840,
-    "index-metadata-matches-disk": 840,
+    "example-kind-matches-content": 841,
+    "index-metadata-matches-disk": 841,
     "cp1-program": 56,
     "cardiac-program": 6,
     "retarget-gallery": 66,
@@ -15,7 +15,7 @@
     "assert-physics": 679,
     "debug-micropython": 10,
     "debug-trace-audit": 18,
-    "circuit-params-are-read": 804,
+    "circuit-params-are-read": 805,
     "program-reads-what-it-writes": 744,
     "vm-and-c-agree-on-arithmetic": 170,
     "documented-tables-are-derived": 4,
@@ -8145,6 +8145,11 @@
       "index-metadata-matches-disk"
     ],
     "z80-compactflash-storage": [
+      "circuit-params-are-read",
+      "example-kind-matches-content",
+      "index-metadata-matches-disk"
+    ],
+    "lab32-line-follower": [
       "circuit-params-are-read",
       "example-kind-matches-content",
       "index-metadata-matches-disk"

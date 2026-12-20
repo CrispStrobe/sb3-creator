@@ -1,0 +1,455 @@
+{
+ "vcc": 5,
+ "parts": [
+  {
+   "id": "vcc1",
+   "kind": "vcc",
+   "params": {},
+   "x": 40,
+   "y": 40
+  },
+  {
+   "id": "gnd1",
+   "kind": "gnd",
+   "params": {},
+   "x": 180,
+   "y": 40
+  },
+  {
+   "id": "RREF1",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 360,
+   "y": 120
+  },
+  {
+   "id": "RREF2",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 360,
+   "y": 220
+  },
+  {
+   "id": "pot_l",
+   "kind": "potentiometer",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 120,
+   "y": 180
+  },
+  {
+   "id": "pot_c",
+   "kind": "potentiometer",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 260,
+   "y": 180
+  },
+  {
+   "id": "pot_r",
+   "kind": "potentiometer",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 400,
+   "y": 180
+  },
+  {
+   "id": "U1",
+   "kind": "lm393",
+   "params": {},
+   "x": 640,
+   "y": 240
+  },
+  {
+   "id": "U2",
+   "kind": "lm393",
+   "params": {},
+   "x": 640,
+   "y": 420
+  },
+  {
+   "id": "OR1",
+   "kind": "74hc32",
+   "params": {},
+   "x": 880,
+   "y": 300
+  },
+  {
+   "id": "BRIDGE",
+   "kind": "h_bridge",
+   "params": {},
+   "x": 1100,
+   "y": 340
+  },
+  {
+   "id": "MOTOR_L",
+   "kind": "dc_motor",
+   "params": {
+    "kV": 0.05,
+    "kT": 0.05,
+    "J": 0.000002,
+    "windingR": 5,
+    "windingH": 0,
+    "loadTorque": 0.002
+   },
+   "x": 1360,
+   "y": 260
+  },
+  {
+   "id": "MOTOR_R",
+   "kind": "dc_motor",
+   "params": {
+    "kV": 0.05,
+    "kT": 0.05,
+    "J": 0.000002,
+    "windingR": 5,
+    "windingH": 0,
+    "loadTorque": 0.002
+   },
+   "x": 1360,
+   "y": 420
+  },
+  {
+   "id": "RPU_L",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 880,
+   "y": 420
+  },
+  {
+   "id": "RPU_C",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 1000,
+   "y": 420
+  },
+  {
+   "id": "RPU_R",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 1120,
+   "y": 420
+  }
+ ],
+ "wires": [
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "pot_l",
+   "toTerminal": "a"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "pot_l",
+   "toTerminal": "b"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "pot_c",
+   "toTerminal": "a"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "pot_c",
+   "toTerminal": "b"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "pot_r",
+   "toTerminal": "a"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "pot_r",
+   "toTerminal": "b"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "RREF1",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RREF1",
+   "fromTerminal": "b",
+   "to": "RREF2",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RREF2",
+   "fromTerminal": "b",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "pot_l",
+   "fromTerminal": "wiper",
+   "to": "U1",
+   "toTerminal": "1_pos"
+  },
+  {
+   "from": "pot_c",
+   "fromTerminal": "wiper",
+   "to": "U1",
+   "toTerminal": "2_pos"
+  },
+  {
+   "from": "pot_r",
+   "fromTerminal": "wiper",
+   "to": "U2",
+   "toTerminal": "1_pos"
+  },
+  {
+   "from": "RREF1",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "1_neg"
+  },
+  {
+   "from": "RREF1",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "2_neg"
+  },
+  {
+   "from": "RREF1",
+   "fromTerminal": "b",
+   "to": "U2",
+   "toTerminal": "1_neg"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U2",
+   "toTerminal": "2_pos"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U2",
+   "toTerminal": "2_neg"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "U1",
+   "toTerminal": "vcc"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "U2",
+   "toTerminal": "vcc"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "OR1",
+   "toTerminal": "vcc"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "BRIDGE",
+   "toTerminal": "vcc"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U2",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "OR1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "BRIDGE",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "BRIDGE",
+   "toTerminal": "en1"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "BRIDGE",
+   "toTerminal": "en2"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "BRIDGE",
+   "toTerminal": "in2"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "BRIDGE",
+   "toTerminal": "in4"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "OR1",
+   "toTerminal": "3a"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "OR1",
+   "toTerminal": "3b"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "OR1",
+   "toTerminal": "3y"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "OR1",
+   "toTerminal": "4a"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "OR1",
+   "toTerminal": "4b"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "OR1",
+   "toTerminal": "4y"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "1_out",
+   "to": "RPU_L",
+   "toTerminal": "b"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_out",
+   "to": "RPU_C",
+   "toTerminal": "b"
+  },
+  {
+   "from": "U2",
+   "fromTerminal": "1_out",
+   "to": "RPU_R",
+   "toTerminal": "b"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "RPU_L",
+   "toTerminal": "a"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "RPU_C",
+   "toTerminal": "a"
+  },
+  {
+   "from": "vcc1",
+   "fromTerminal": "vcc",
+   "to": "RPU_R",
+   "toTerminal": "a"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_out",
+   "to": "OR1",
+   "toTerminal": "1a"
+  },
+  {
+   "from": "U2",
+   "fromTerminal": "1_out",
+   "to": "OR1",
+   "toTerminal": "1b"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_out",
+   "to": "OR1",
+   "toTerminal": "2a"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "1_out",
+   "to": "OR1",
+   "toTerminal": "2b"
+  },
+  {
+   "from": "OR1",
+   "fromTerminal": "1y",
+   "to": "BRIDGE",
+   "toTerminal": "in1"
+  },
+  {
+   "from": "OR1",
+   "fromTerminal": "2y",
+   "to": "BRIDGE",
+   "toTerminal": "in3"
+  },
+  {
+   "from": "BRIDGE",
+   "fromTerminal": "out1",
+   "to": "MOTOR_L",
+   "toTerminal": "a"
+  },
+  {
+   "from": "BRIDGE",
+   "fromTerminal": "out2",
+   "to": "MOTOR_L",
+   "toTerminal": "b"
+  },
+  {
+   "from": "BRIDGE",
+   "fromTerminal": "out3",
+   "to": "MOTOR_R",
+   "toTerminal": "a"
+  },
+  {
+   "from": "BRIDGE",
+   "fromTerminal": "out4",
+   "to": "MOTOR_R",
+   "toTerminal": "b"
+  }
+ ]
+}
