@@ -925,4 +925,225 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         settle();
         assert.equal(lit(), '', 'opening every switch clears the latch outputs');
     });
+
+    // ---- apple1-pia-terminal: MC6821 PIA switches and LEDs ------------------
+
+    test('apple1-pia-terminal ships a reproducible ROM, controller face and decoded PIA window', async () => {
+        const e = entryFor('apple1-pia-terminal');
+        assert.ok(e, 'apple1-pia-terminal is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'apple1-pia-terminal/rom.bin');
+        assert.equal(e.files.controller, 'apple1-pia-terminal/controller.json');
+        assert.equal(e.files.assembly, 'apple1-pia-terminal/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KiB 28C256 image');
+        assert.equal(rom[0x7ffc] | (rom[0x7ffd] << 8), 0x8000, 'the reset vector enters the ROM');
+        const { assembleW65C02 } = await import(join(BOARD, 'src', 'm6502-assemble.js'));
+        const source = readFileSync(join(EXAMPLES, e.files.assembly), 'utf8');
+        const assembled = assembleW65C02(source, { origin: 0x8000 });
+        assert.deepEqual(rom.slice(0, assembled.bytes.length), assembled.bytes,
+            'rom.bin must be exactly what main.s assembles to');
+
+        const { registerAllDevices } = await import(join(BOARD, 'src', 'register-all.js'));
+        const { extract6502Machine } = await import(join(BOARD, 'src', 'm6502-extract.js'));
+        registerAllDevices();
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extract6502Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        assert.deepEqual(config.regions, [
+            { kind: 'ram', start: 0x0000, end: 0x3fff },
+            { kind: 'rom', start: 0x8000, end: 0xffff },
+        ]);
+        assert.deepEqual(config.chips.find(chip => chip.name === 'pia1'),
+            { kind: 'pia', name: 'pia1', at: 0x4000, span: 0x1000 });
+        assert.ok(config.lines.includes('CHIP pia1 = MC6821 AT $4000'));
+
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const buttons = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(buttons.length, 8);
+        assert.equal(gauges.length, 8);
+        for (const w of buttons) {
+            assert.equal(w.type, 'button');
+            assert.equal(w.config.toggle, true);
+            assert.equal(circuit.parts.find(p => p.id === w.binding.partId)?.kind, 'switch');
+        }
+        for (const w of gauges) {
+            assert.equal(w.type, 'gauge');
+            assert.match(w.binding.pinName, /^pia1\.PB[0-7]$/);
+        }
+    });
+
+    test('apple1-pia-terminal mirrors PIA port A switches onto port B LEDs', async () => {
+        const { registerAllDevices } = await import(join(BOARD, 'src', 'register-all.js'));
+        const { extract6502Machine } = await import(join(BOARD, 'src', 'm6502-extract.js'));
+        const { createM6502Adapter } = await import(join(BOARD, 'src', 'm6502-adapter.js'));
+        const { BoardImpl } = await import(join(BOARD, 'src', 'board.js'));
+        const { circuitToNetlist } = await import(join(BOARD, 'src', 'rc2014-cards.js'));
+        const { getDevice } = await import(join(BOARD, 'src', 'devices.js'));
+        registerAllDevices();
+        const e = entryFor('apple1-pia-terminal');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extract6502Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        const BUILTIN_TERMINALS = {
+            vcc: ['vcc'], gnd: ['gnd'], resistor: ['a', 'b'],
+            led: ['anode', 'cathode'], switch: ['a', 'b'],
+        };
+        const hydrated = {
+            parts: circuit.parts.map(part => ({
+                ...part,
+                terminals: part.terminals ?? getDevice(part.kind)?.terminals ?? BUILTIN_TERMINALS[part.kind],
+            })),
+            wires: circuit.wires,
+        };
+        const { parts, nets } = circuitToNetlist(hydrated);
+        const board = new BoardImpl(5.0);
+        board.setNetlist(parts, nets);
+        board.setPower(true);
+        const adapter = createM6502Adapter({
+            config: { clockHz: 1_000_000, ...config },
+            rom: new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom))),
+        });
+        adapter.attachBoard(board);
+        const leds = () => Array.from({ length: 8 }, (_, bit) => bit)
+            .filter(bit => board.ledBrightnessNow(`led${bit}`) > 0.1)
+            .join(',');
+        adapter.advanceNs(100_000);
+        assert.equal(leds(), '', 'open switches leave all PIA port B LEDs dark');
+        assert.equal(adapter.machine.chips.pia1.ddra, 0, 'port A is configured as inputs');
+        assert.equal(adapter.machine.chips.pia1.ddrb, 0xff, 'port B is configured as outputs');
+        assert.equal(adapter.machine.chips.pia1.cra, 0x04);
+        assert.equal(adapter.machine.chips.pia1.crb, 0x04);
+
+        board.setControl('sw0', 1);
+        adapter.advanceNs(100_000);
+        assert.equal(leds(), '0', 'SW0 drives PA0 and the PIA copy lights PB0');
+        board.setControl('sw2', 1);
+        board.setControl('sw7', 1);
+        adapter.advanceNs(100_000);
+        assert.equal(leds(), '0,2,7', 'multiple switches appear on their matching PIA port B pins');
+        board.setControl('sw0', 0);
+        board.setControl('sw2', 0);
+        board.setControl('sw7', 0);
+        adapter.advanceNs(100_000);
+        assert.equal(leds(), '', 'opening the switches clears the PIA port B LEDs');
+    });
+
+    // ---- i8086-sampling-card: ADC0809 + DAC0832 + 8255 PPI -----------------
+
+    test('i8086-sampling-card ships a reproducible ROM, controller face and decoded sampling chips', async () => {
+        const e = entryFor('i8086-sampling-card');
+        assert.ok(e, 'i8086-sampling-card is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'i8086-sampling-card/rom.bin');
+        assert.equal(e.files.controller, 'i8086-sampling-card/controller.json');
+        assert.equal(e.files.assembly, 'i8086-sampling-card/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KB ROM image');
+        assert.deepEqual([...rom.slice(-16, -11)], [0xea, 0x00, 0x00, 0x00, 0xf8],
+            'reset vector far jump enters F800:0000');
+        const { assemble } = await import(join(BOARD, 'src', 'i8086-asm.js'));
+        const source = readFileSync(join(EXAMPLES, e.files.assembly), 'utf8');
+        const assembled = assemble(source);
+        assert.deepEqual(assembled.warnings, []);
+        assert.deepEqual(rom.slice(0, assembled.bytes.length), assembled.bytes);
+        assert.ok(rom.slice(assembled.bytes.length).every(byte => byte === 0));
+
+        const { registerAllDevices } = await import(join(BOARD, 'src', 'register-all.js'));
+        const { extract8086Machine } = await import(join(BOARD, 'src', 'i8086-extract.js'));
+        registerAllDevices();
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extract8086Machine({
+            parts: circuit.parts,
+            wires: circuit.wires,
+        });
+        // Raw circuit wires use the point-to-point JSON dialect; flatten to
+        // endpoint objects through the shared endpoint reader when present.
+        const flat = config;
+        assert.ok(flat.ok, (flat.reasons || []).join('; '));
+        assert.deepEqual(flat.regions, [
+            { kind: 'ram', start: 0x00000, end: 0x1ffff },
+            { kind: 'rom', start: 0xe0000, end: 0xfffff },
+        ]);
+        assert.deepEqual(flat.chips.map(chip => [chip.kind, chip.name, chip.at, chip.span]), [
+            ['adc0809', 'adc1', 0x300, 16],
+            ['dac0832', 'dac1', 0x310, 16],
+            ['ppi', 'ppi1', 0x320, 16],
+        ]);
+        assert.ok(flat.lines.some(line => /CHIP adc1 = ADC0809 AT PORT 0300h/.test(line)));
+        assert.ok(flat.lines.some(line => /CHIP dac1 = DAC0832 AT PORT 0310h/.test(line)));
+        assert.ok(flat.lines.some(line => /CHIP ppi1 = I8255 AT PORT 0320h/.test(line)));
+
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const sliders = layout.widgets.filter(w => w.type === 'slider');
+        const buttons = layout.widgets.filter(w => w.type === 'button');
+        const gauges = layout.widgets.filter(w => w.type === 'gauge');
+        assert.equal(sliders.length, 2, 'two potentiometer controls');
+        assert.equal(buttons.length, 1, 'one ADC channel select switch');
+        assert.equal(gauges.length, 8, 'eight PPI port B LED gauges');
+        for (const w of sliders) assert.ok(circuit.parts.some(p => p.id === w.binding.partId && p.kind === 'potentiometer'));
+        assert.equal(circuit.parts.find(p => p.id === buttons[0].binding.partId)?.kind, 'switch');
+        for (const w of gauges) assert.match(w.binding.pinName, /^ppi1\.PB[0-7]$/);
+    });
+
+    test('i8086-sampling-card samples the selected pot, lights LEDs and updates the DAC', async () => {
+        const [{registerAllDevices}, {extract8086Machine}, {createI8086Adapter},
+            {BoardImpl}, {circuitToNetlist}, {getDevice}] = await Promise.all([
+            import(join(BOARD, 'src', 'register-all.js')),
+            import(join(BOARD, 'src', 'i8086-extract.js')),
+            import(join(BOARD, 'src', 'i8086-adapter.js')),
+            import(join(BOARD, 'src', 'board.js')),
+            import(join(BOARD, 'src', 'rc2014-cards.js')),
+            import(join(BOARD, 'src', 'devices.js')),
+        ]);
+        registerAllDevices();
+        const e = entryFor('i8086-sampling-card');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extract8086Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        const BUILTIN_TERMINALS = {
+            vcc: ['vcc'], gnd: ['gnd'], resistor: ['a', 'b'],
+            led: ['anode', 'cathode'], switch: ['a', 'b'],
+            potentiometer: ['a', 'b', 'wiper'],
+        };
+        const hydrated = {
+            parts: circuit.parts.map(part => ({
+                ...part,
+                terminals: part.terminals ?? getDevice(part.kind)?.terminals ?? BUILTIN_TERMINALS[part.kind],
+            })),
+            wires: circuit.wires,
+        };
+        const { parts, nets } = circuitToNetlist(hydrated);
+        const board = new BoardImpl(5.0);
+        board.setNetlist(parts, nets);
+        board.setPower(true);
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        const adapter = createI8086Adapter({
+            config: { clockHz: 4_772_727, ...config },
+            rom,
+            romAt: 0x100000 - rom.length,
+        });
+        adapter.attachBoard(board);
+        const settle = () => { for (let i = 0; i < 4; i++) adapter.advanceNs(1_250_000); };
+        const code = () => adapter.machine.chips.ppi1.outB & 0xff;
+        const dacCode = () => adapter.machine.chips.dac1.counts & 0xff;
+        settle();
+        assert.equal(adapter.machine.chips.adc1.vref, 5, 'ADC reference is the solved VCC rail');
+
+        for (const [pot, expected] of [[0, 0], [0.5, 128], [1, 255]]) {
+            board.setControl('pot0', pot);
+            settle();
+            assert.ok(Math.abs(code() - expected) <= 2,
+                `channel 0 at ${pot} should sample near ${expected}, got ${code()}`);
+            assert.equal(dacCode(), code(), 'the DAC receives the same code as the LEDs');
+        }
+
+        board.setControl('sel', 1);
+        board.setControl('pot1', 0.25);
+        settle();
+        assert.ok(Math.abs(code() - 64) <= 2, `channel 1 at 0.25 should sample near 64, got ${code()}`);
+        assert.equal(dacCode(), code());
+        assert.equal(adapter.machine.chips.ppi1.inA & 1, 1, 'the closed switch drives PPI PA0 high');
+    });
 });

@@ -34,7 +34,7 @@ net lm358_5.1_out V 6.28 +-0.1
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@fc6c243` and `bw-circuit-ui@dc55f11` — the revisions pinned in
+> `bw-board@676b25d` and `bw-circuit-ui@8decc83` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **20 of this page's 32** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;

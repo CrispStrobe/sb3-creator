@@ -1,11 +1,11 @@
 {
   "note": "Which gates enrol which example, computed from scripts/lib/example-enrolment.mjs. A diff here is a change in COVERAGE — read it before regenerating.",
   "measuredOn": "2026-08-23",
-  "examples": 829,
+  "examples": 833,
   "gates": {
     "gallery": 748,
-    "example-kind-matches-content": 829,
-    "index-metadata-matches-disk": 829,
+    "example-kind-matches-content": 833,
+    "index-metadata-matches-disk": 833,
     "cp1-program": 56,
     "cardiac-program": 6,
     "retarget-gallery": 66,
@@ -15,7 +15,7 @@
     "assert-physics": 679,
     "debug-micropython": 10,
     "debug-trace-audit": 18,
-    "circuit-params-are-read": 793,
+    "circuit-params-are-read": 797,
     "program-reads-what-it-writes": 744,
     "vm-and-c-agree-on-arithmetic": 170,
     "documented-tables-are-derived": 4,
@@ -8093,6 +8093,26 @@
       "program-reads-what-it-writes",
       "vm",
       "vm-and-c-agree-on-arithmetic"
+    ],
+    "i8086-control-card": [
+      "circuit-params-are-read",
+      "example-kind-matches-content",
+      "index-metadata-matches-disk"
+    ],
+    "rc2014-z80-cards": [
+      "circuit-params-are-read",
+      "example-kind-matches-content",
+      "index-metadata-matches-disk"
+    ],
+    "i8086-sampling-card": [
+      "circuit-params-are-read",
+      "example-kind-matches-content",
+      "index-metadata-matches-disk"
+    ],
+    "apple1-pia-terminal": [
+      "circuit-params-are-read",
+      "example-kind-matches-content",
+      "index-metadata-matches-disk"
     ]
   }
 }
