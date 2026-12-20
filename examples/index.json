@@ -18200,5 +18200,43 @@
    "assembly": "i8086-ne2000-ping/main.s"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "z80-timer-sound-storage",
+  "title": {
+   "en": "Z80 timer, AY sound and CompactFlash storage",
+   "de": "Z80-Timer, AY-Sound und CompactFlash-Speicher"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "z80-timer-sound-storage/circuit.json",
+   "expected": "z80-timer-sound-storage/EXPECTED.md",
+   "intro": "z80-timer-sound-storage/intro.md",
+   "introDE": "z80-timer-sound-storage/intro.de.md",
+   "rom": "z80-timer-sound-storage/rom.bin",
+   "controller": "z80-timer-sound-storage/controller.json",
+   "assembly": "z80-timer-sound-storage/main.s"
+  },
+  "kind": "circuit"
+ },
+ {
+  "id": "i8086-eeprom-programmer",
+  "title": {
+   "en": "8088 EEPROM programmer with two 8255 PPIs",
+   "de": "8088-EEPROM-Programmierer mit zwei 8255-PPIs"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "i8086-eeprom-programmer/circuit.json",
+   "expected": "i8086-eeprom-programmer/EXPECTED.md",
+   "intro": "i8086-eeprom-programmer/intro.md",
+   "introDE": "i8086-eeprom-programmer/intro.de.md",
+   "rom": "i8086-eeprom-programmer/rom.bin",
+   "controller": "i8086-eeprom-programmer/controller.json",
+   "assembly": "i8086-eeprom-programmer/main.s"
+  },
+  "kind": "circuit"
  }
 ]
