@@ -117,5 +117,5 @@ test('nrf24l01 C lowering initializes the named radio and cToPseudocode decompil
 test('radio C export reports unsupported devices at generation time', () => {
     const creator = new SB3Creator();
     creator.parse('DEVICE arduino-uno\nPART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2\nWHEN flag clicked:\n    send 255 on radio');
-    assert.throws(() => creator.generateC(undefined, {device: 'rp2040'}), /Radio C export supports Arduino Uno and classic Nano/);
+    assert.throws(() => creator.generateC(undefined, {device: 'rp2040'}), /Radio C export supports Arduino Uno, classic Nano, Mega 2560, and Pico/);
 });

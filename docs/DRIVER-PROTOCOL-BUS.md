@@ -225,10 +225,11 @@ protocol, and named the two places it was not.
 ## nRF24L01+ C export
 
 A named radio part supplies the CE, CSN, SCK, MOSI, and MISO pins.
-The AVR export uses GPIO SPI callbacks and calls the CrispLib packet
-driver for radio setup and transmission. Uno R3 and classic Nano are the
-supported C export targets. The IRQ pin is optional in the circuit because
-this implementation polls the radio.
+Each export uses GPIO SPI callbacks and calls the CrispLib packet
+driver for radio setup and transmission. Uno R3, classic Nano, Mega 2560,
+and Pico (RP2040) are supported C export targets. The Pico adapter uses
+the existing SIO GPIO registers and microsecond timer. Leave IRQ
+unwired when polling the radio, as in the two-radio example.
 
 Use the same channel on both peers. C export starts on channel 76 with
 pipe 0 address E7:E7:E7:E7:E7, a 32-byte fixed payload, and 2 Mbps.
@@ -237,7 +238,9 @@ Short sends fill the unused payload bytes with zero. The packet reporter
 consumes one packet and returns its first byte, or −1 on an empty
 receiver. Use the CrispLib packet API directly to read every byte.
 
-Compile an exported file with the SDK checkout and the AVR toolchain.
+Compile an AVR export with the SDK checkout and the corresponding MCU
+flag. Use atmega328p for Uno R3 or classic Nano and atmega2560 for Mega
+2560. A Pico simulator build uses an RP2040 SRAM linker configuration.
 
 ~~~sh
 avr-gcc -mmcu=atmega328p -std=gnu99 -Os -I "$CRISPLIB_SDK_DIR/include" \
