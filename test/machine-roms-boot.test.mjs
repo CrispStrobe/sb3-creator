@@ -711,4 +711,114 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
             `the interrupt costs the foreground ${lostCycles.toFixed(1)} cycles, which is not `
             + 'the ~23 that entry + handler + RTI explains');
     });
+
+    // ---- i8086-control-card: 8255 PPI + 8254 PIT + 8259 PIC ----------------
+
+    test('i8086-control-card ships a reproducible ROM, a controller face, and the reset vector', async () => {
+        const e = entryFor('i8086-control-card');
+        assert.ok(e, 'i8086-control-card is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'i8086-control-card/rom.bin');
+        assert.equal(e.files.assembly, 'i8086-control-card/main.s');
+        assert.equal(e.files.controller, 'i8086-control-card/controller.json');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KB, matching the 28C256 the bench draws');
+        // A far jump at FFFF0h lands the reset fetch at F800:0000.
+        assert.deepEqual([...rom.slice(-16, -11)], [
+            0xEA, 0x00, 0x00, 0x00, 0xF8,
+        ], 'the reset vector must be a far jump to the ROM entry');
+        assert.equal(rom[0], 0xFA, 'the first instruction is CLI');
+        const { assemble } = await import(join(BOARD, 'src', 'i8086-asm.js'));
+        const source = readFileSync(join(EXAMPLES, e.files.assembly), 'utf8');
+        const assembled = assemble(source);
+        assert.deepEqual(assembled.warnings, [], 'main.s must assemble without warnings');
+        assert.deepEqual(rom.slice(0, assembled.bytes.length), assembled.bytes,
+            'rom.bin must be exactly what main.s assembles to');
+        assert.ok(rom.slice(assembled.bytes.length).every(b => b === 0),
+            'unused ROM past the emitted program stays zero');
+
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const partIds = new Set(circuit.parts.map(p => p.id));
+        const partsById = new Map(circuit.parts.map(p => [p.id, p]));
+        const switches = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(switches.length, 8, 'one clickable widget per switch');
+        assert.equal(gauges.length, 9, 'eight switch-mirror LEDs plus the heartbeat LED');
+        for (const w of switches) {
+            assert.equal(w.type, 'button');
+            assert.equal(w.config.toggle, true, 'a click toggles the switch instead of latching release');
+            assert.ok(partIds.has(w.binding.partId), `unknown part ${w.binding.partId}`);
+            assert.equal(partsById.get(w.binding.partId).kind, 'switch');
+        }
+        for (const w of gauges) {
+            assert.equal(w.type, 'gauge');
+            const m = /^([^.]+)\.(P[ABC][0-7])$/.exec(w.binding.pinName);
+            assert.ok(m, `gauge pin ${w.binding.pinName} must name a PPI port pin`);
+            assert.equal(partsById.get(m[1])?.kind, 'i8255');
+        }
+    });
+
+    test('i8086-control-card boots, mirrors switches, and toggles the timer heartbeat', async () => {
+        const { extract8086Machine } = await import(join(BOARD, 'src', 'i8086-extract.js'));
+        const { I8086Machine } = await import(join(BOARD, 'src', 'i8086-machine.js'));
+        const e = entryFor('i8086-control-card');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extract8086Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        assert.deepEqual(config.regions, [
+            { kind: 'ram', start: 0x00000, end: 0x1FFFF },
+            { kind: 'rom', start: 0xE0000, end: 0xFFFFF },
+        ]);
+        assert.deepEqual(config.chips.map(c => [c.kind, c.name, c.at]), [
+            ['ppi', 'ppi1', 0x0000],
+            ['pit', 'pit1', 0x0020],
+            ['pic', 'pic1', 0x0040],
+        ]);
+
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        const m = new I8086Machine({ clockHz: 4_772_727, ...config });
+        m.loadRom(rom, 0x100000 - rom.length);
+        m.reset();
+        assert.equal(m.cpu.cs, 0xFFFF, 'x86 reset fetch address is FFFF:0000');
+        assert.equal(m.cpu.ip, 0x0000);
+        assert.equal(m._read(0xFFFF0), 0xEA, 'the far jump opcode is at the reset vector');
+        m.step();
+        assert.equal(m.cpu.cs, 0xF800, 'the far jump enters the ROM segment');
+        assert.equal(m.cpu.ip, 0x0000);
+        // On a bare machine there is no board clocking the PPI input pins;
+        // start the eight switch lines at 0 (open) as the pulled-down bench does.
+        m.chips.ppi1.setInputPort('a', 0);
+
+        const word = (a) => m.mem[a] | (m.mem[a + 1] << 8);
+        const portValue = (port) => m.outputPoints().find(p => p.chip === 'ppi1' && p.port === port);
+
+        m.advanceToMs(20);
+        assert.equal(portValue('b').dir, 0xFF, 'port B must be configured as outputs');
+        assert.equal(portValue('c').dir, 0xFF, 'port C must be configured as outputs');
+        assert.equal(portValue('b').value, 0x00, 'with all switches open all eight LEDs are off');
+        assert.ok(word(0x500) > 500, 'the main loop is counting');
+        assert.ok(word(0x502) >= 2, `the PIT/PIC must have interrupted at least twice, saw ${word(0x502)}`);
+        assert.equal(m.chips.pic1.isr & 0xFF, 0, 'the handler acknowledges the PIC with EOI');
+
+        m.chips.ppi1.setInputPort('a', 0x81);
+        m.advanceToMs(21);
+        assert.equal(portValue('b').value, 0x81, 'closed switches appear on the matching PB LEDs');
+
+        const ticksBefore = word(0x502);
+        const mainBefore = word(0x500);
+        const hb = [];
+        let last = portValue('c').value & 1;
+        for (let ms = 21; ms < 1521; ms += 5) {
+            m.advanceToMs(ms);
+            const now = portValue('c').value & 1;
+            if (now !== last) { hb.push(ms); last = now; }
+        }
+        const interrupts = word(0x502) - ticksBefore;
+        assert.ok(interrupts > 80 && interrupts < 130,
+            `PIT divisor 16384 gives ~72.8 interrupts in 1.5 s; saw ${interrupts}`);
+        assert.ok(hb.length >= 2, `heartbeat toggled ${hb.length} times; expected at least 2`);
+        assert.ok(word(0x500) > mainBefore, 'the foreground loop keeps running through interrupts');
+        assert.equal(portValue('b').value, 0x81, 'the LED mirror is unaffected by the ISR');
+    });
 });
