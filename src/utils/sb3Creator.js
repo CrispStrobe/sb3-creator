@@ -68,6 +68,36 @@ static void bw_rf_wait_us(long us)
 }
 `;
 
+const BW_RADIO_STM32 = `
+typedef uint32_t bw_rf_pin;
+
+static void bw_rf_set(bw_rf_pin pin, int high)
+{
+    if (high) bw_pin_set(pin);
+    else bw_pin_clr(pin);
+}
+
+static int bw_rf_get(bw_rf_pin pin)
+{
+    return bw_pin_get(pin);
+}
+
+#ifndef TIM3_CNT
+#define TIM3_CNT BW_MMIO(0x40000424u)
+#endif
+
+static void bw_rf_wait_us(long us)
+{
+    /* TIM3 shares the scheduler's 1 MHz counter and wraps at 1000. */
+    uint32_t previous = TIM3_CNT;
+    while (us > 0) {
+        uint32_t current = TIM3_CNT;
+        us -= (long)(current >= previous ? current - previous : current + 1000u - previous);
+        previous = current;
+    }
+}
+`;
+
 const BW_RADIO_C = `
 /* NRF24L01 PARTs. Link this export with CrispLib c/core/nrf24.c (-I include). */
 #include <crisp/nrf24.h>
@@ -13678,8 +13708,8 @@ class SB3Creator {
         const part = Array.isArray(arg) && arg[0] === 10 && this.stcPart(arg[1]);
         if (!part || part.type !== 'nrf24l01')
             throw new Error('Radio C export requires a named NRF24L01 PART: ' + this.dPartName(input));
-        if (!['arduino-uno', 'arduino-nano', 'arduino-mega', 'pico'].includes(this._cRadioTarget))
-            throw new Error('Radio C export supports Arduino Uno, classic Nano, Mega 2560, and Pico. Selected: ' + this._cRadioTarget);
+        if (!['arduino-uno', 'arduino-nano', 'arduino-mega', 'pico', 'stm32f030'].includes(this._cRadioTarget))
+            throw new Error('Radio C export supports Arduino Uno, classic Nano, Mega 2560, Pico, and STM32F030. Selected: ' + this._cRadioTarget);
         this._cRadioParts.set(part.name, part);
         return '&bw_rf_' + part.name;
     }
@@ -13687,12 +13717,18 @@ class SB3Creator {
     cRadioDrivers() {
         if (!this._cRadioParts.size) return [];
         const avr = this._core === 'avr';
-        const out = [avr ? BW_RADIO_AVR : BW_RADIO_PICO, BW_RADIO_C];
+        const bus = avr ? BW_RADIO_AVR : this._cStm32 ? BW_RADIO_STM32 : BW_RADIO_PICO;
+        const out = [bus, BW_RADIO_C];
         for (const part of this._cRadioParts.values()) {
             const pins = ['ce', 'csn', 'sck', 'mosi', 'miso'].map(role => {
                 const hw = avr ? this.avrHw(part[role]) : this.armHw(part[role]);
                 if (!hw) throw new Error('Radio requires a digital pin for ' + part.name + '.' + role);
-                return avr ? `{ &PORT${hw.reg}, &PIN${hw.reg}, (1 << ${hw.bit}) }` : `(1UL << ${hw.gpio})`;
+                if (avr) return `{ &PORT${hw.reg}, &PIN${hw.reg}, (1 << ${hw.bit}) }`;
+                if (!this._cStm32) return `(1UL << ${hw.gpio})`;
+                if (this._cUses.print && (hw.gpio === 9 || hw.gpio === 10)) {
+                    throw new Error('Radio pin ' + part[role].where + ' is reserved for USART1 when the program prints.');
+                }
+                return `${hw.gpio}u`;
             });
             out.push(`static const struct bw_rf_wiring bw_rf_pins_${part.name} = {`,
                 '    ' + pins.join(',\n    '), '};',

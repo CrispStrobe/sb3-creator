@@ -226,10 +226,12 @@ protocol, and named the two places it was not.
 
 A named radio part supplies the CE, CSN, SCK, MOSI, and MISO pins.
 Each export uses GPIO SPI callbacks and calls the CrispLib packet
-driver for radio setup and transmission. Uno R3, classic Nano, Mega 2560,
-and Pico (RP2040) are supported C export targets. The Pico adapter uses
-the existing SIO GPIO registers and microsecond timer. Leave IRQ
-unwired when polling the radio, as in the two-radio example.
+driver for radio setup and transmission. The C export supports Uno R3,
+classic Nano, Mega 2560, Pico (RP2040), and STM32F030. The Pico uses SIO
+GPIO and the microsecond timer. The STM32F030 uses the existing GPIO
+helpers and TIM3. When printing on STM32F030, keep PA9 and PA10 free for
+USART1. The example uses PA3 for SCK. The driver polls the radio, so the
+example leaves IRQ disconnected.
 
 Use the same channel on both peers. C export starts on channel 76 with
 pipe 0 address E7:E7:E7:E7:E7, a 32-byte fixed payload, and 2 Mbps.
@@ -240,7 +242,9 @@ receiver. Use the CrispLib packet API directly to read every byte.
 
 Compile an AVR export with the SDK checkout and the corresponding MCU
 flag. Use atmega328p for Uno R3 or classic Nano and atmega2560 for Mega
-2560. A Pico simulator build uses an RP2040 SRAM linker configuration.
+2560. Pico uses an RP2040 SRAM linker configuration in the simulator.
+STM32F030 builds use the flash linker script and startup object from
+stc-compiler. Its startup initializes SRAM before main runs.
 
 ~~~sh
 avr-gcc -mmcu=atmega328p -std=gnu99 -Os -I "$CRISPLIB_SDK_DIR/include" \

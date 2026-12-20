@@ -114,8 +114,28 @@ test('nrf24l01 C lowering initializes the named radio and cToPseudocode decompil
     assert.match(pseudo, /stop listening on radio/);
 });
 
+
+test('STM32F030 radio export uses the shared GPIO and timer helpers', () => {
+    const creator = new SB3Creator();
+    const source = [
+        'DEVICE stm32f030',
+        'PART radio = NRF24L01 CE PA4 CSN PA2 SCK PA3 MOSI PA7 MISO PA6 IRQ PA1',
+        'WHEN flag clicked:',
+        '    send 32 on radio',
+        '    print "sent"'
+    ].join('\n');
+    creator.parse(source);
+    assert.deepEqual(creator.warnings, []);
+    const code = creator.generateC();
+    assert.match(code, /return bw_pin_get\(pin\)/);
+    assert.match(code, /uint32_t previous = TIM3_CNT/);
+    assert.match(code, /bw_rf_pins_radio = \{\s*4u,\s*2u,\s*3u,\s*7u,\s*6u/);
+    creator.parse(source.replace('SCK PA3', 'SCK PA9'));
+    assert.throws(() => creator.generateC(), /reserved for USART1/);
+});
+
 test('radio C export reports unsupported devices at generation time', () => {
     const creator = new SB3Creator();
     creator.parse('DEVICE arduino-uno\nPART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2\nWHEN flag clicked:\n    send 255 on radio');
-    assert.throws(() => creator.generateC(undefined, {device: 'rp2040'}), /Radio C export supports Arduino Uno, classic Nano, Mega 2560, and Pico/);
+    assert.throws(() => creator.generateC(undefined, {device: 'rp2040'}), /Radio C export supports Arduino Uno, classic Nano, Mega 2560, Pico, and STM32F030/);
 });
