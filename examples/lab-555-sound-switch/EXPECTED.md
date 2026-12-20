@@ -33,7 +33,7 @@ net timer_555_21.control V 6.0 +-0.01
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@5bda0b5` and `bw-circuit-ui@cc42460` — the revisions pinned in
+> `bw-board@7758091` and `bw-circuit-ui@02cc56f` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **17 of this page's 30** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;

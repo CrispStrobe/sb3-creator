@@ -51,7 +51,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: CrispStrobe/bw-board
-          ref: 5bda0b575195bc250e1000ca47900bd973788f2c
+          ref: 7758091385bfb452366871815c7356e3bb91719f
           path: siblings/bw-board
 
       - &checkout-circuit-ui
@@ -59,7 +59,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: CrispStrobe/bw-circuit-ui
-          ref: cc42460f91f7746a59d076bb070ce2497f5bcebc
+          ref: 02cc56f5ad1be052daeb483c07b1ef2505ee19d6
           path: siblings/bw-circuit-ui
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020

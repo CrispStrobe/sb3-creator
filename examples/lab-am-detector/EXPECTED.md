@@ -63,7 +63,7 @@ net rsrc.a V 0.00 +-0.02
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@5bda0b5` and `bw-circuit-ui@cc42460` — the revisions pinned in
+> `bw-board@7758091` and `bw-circuit-ui@02cc56f` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **4 of this page's 31** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;

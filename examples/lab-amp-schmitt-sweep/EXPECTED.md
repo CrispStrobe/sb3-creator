@@ -31,7 +31,7 @@ net led_13.anode V 2.907 +-0.05
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@5bda0b5` and `bw-circuit-ui@cc42460` — the revisions pinned in
+> `bw-board@7758091` and `bw-circuit-ui@02cc56f` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **21 of this page's 32** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;
