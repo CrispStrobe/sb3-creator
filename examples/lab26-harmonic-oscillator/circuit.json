@@ -1,0 +1,352 @@
+{
+ "vcc": 5,
+ "parts": [
+  {
+   "id": "gnd1",
+   "kind": "gnd",
+   "params": {},
+   "x": 60,
+   "y": 60
+  },
+  {
+   "id": "vpos",
+   "kind": "vsource",
+   "params": {
+    "volts": 5
+   },
+   "x": 180,
+   "y": 60
+  },
+  {
+   "id": "vneg",
+   "kind": "vsource",
+   "params": {
+    "volts": 5
+   },
+   "x": 320,
+   "y": 60
+  },
+  {
+   "id": "vk",
+   "kind": "vsource",
+   "params": {
+    "volts": 5
+   },
+   "x": 460,
+   "y": 60
+  },
+  {
+   "id": "U1",
+   "kind": "lm324",
+   "params": {},
+   "x": 780,
+   "y": 320
+  },
+  {
+   "id": "RX",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 360,
+   "y": 260
+  },
+  {
+   "id": "CX",
+   "kind": "capacitor",
+   "params": {
+    "farads": 8e-8
+   },
+   "x": 520,
+   "y": 260
+  },
+  {
+   "id": "RV",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 360,
+   "y": 460
+  },
+  {
+   "id": "CV",
+   "kind": "capacitor",
+   "params": {
+    "farads": 8e-8
+   },
+   "x": 520,
+   "y": 460
+  },
+  {
+   "id": "RINV",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 360,
+   "y": 660
+  },
+  {
+   "id": "RFB",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 520,
+   "y": 660
+  },
+  {
+   "id": "RD",
+   "kind": "resistor",
+   "params": {
+    "ohms": 1000000000000
+   },
+   "x": 700,
+   "y": 520
+  },
+  {
+   "id": "RDAMP",
+   "kind": "resistor",
+   "params": {
+    "ohms": 50000
+   },
+   "x": 700,
+   "y": 620
+  },
+  {
+   "id": "sw_damp",
+   "kind": "switch",
+   "params": {
+    "closed": false
+   },
+   "x": 880,
+   "y": 560
+  },
+  {
+   "id": "Rkick",
+   "kind": "resistor",
+   "params": {
+    "ohms": 100000
+   },
+   "x": 640,
+   "y": 120
+  },
+  {
+   "id": "sw_kick",
+   "kind": "switch",
+   "params": {
+    "closed": false
+   },
+   "x": 780,
+   "y": 120
+  },
+  {
+   "id": "scope",
+   "kind": "oscilloscope",
+   "params": {},
+   "x": 1080,
+   "y": 300
+  }
+ ],
+ "wires": [
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "vpos",
+   "toTerminal": "neg"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "vneg",
+   "toTerminal": "pos"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "vk",
+   "toTerminal": "neg"
+  },
+  {
+   "from": "vpos",
+   "fromTerminal": "pos",
+   "to": "U1",
+   "toTerminal": "vcc"
+  },
+  {
+   "from": "vneg",
+   "fromTerminal": "neg",
+   "to": "U1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U1",
+   "toTerminal": "1_pos"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U1",
+   "toTerminal": "2_pos"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U1",
+   "toTerminal": "3_pos"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U1",
+   "toTerminal": "4_pos"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "4_neg",
+   "to": "U1",
+   "toTerminal": "4_out"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "3_out",
+   "to": "RX",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RX",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "1_neg"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "1_neg",
+   "to": "CX",
+   "toTerminal": "b"
+  },
+  {
+   "from": "CX",
+   "fromTerminal": "a",
+   "to": "U1",
+   "toTerminal": "1_out"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "1_out",
+   "to": "RV",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RV",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "2_neg"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_neg",
+   "to": "CV",
+   "toTerminal": "b"
+  },
+  {
+   "from": "CV",
+   "fromTerminal": "a",
+   "to": "U1",
+   "toTerminal": "2_out"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_out",
+   "to": "RD",
+   "toTerminal": "b"
+  },
+  {
+   "from": "RD",
+   "fromTerminal": "a",
+   "to": "U1",
+   "toTerminal": "2_neg"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_out",
+   "to": "RDAMP",
+   "toTerminal": "b"
+  },
+  {
+   "from": "RDAMP",
+   "fromTerminal": "a",
+   "to": "sw_damp",
+   "toTerminal": "a"
+  },
+  {
+   "from": "sw_damp",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "2_neg"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_out",
+   "to": "RINV",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RINV",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "3_neg"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "3_neg",
+   "to": "RFB",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RFB",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "3_out"
+  },
+  {
+   "from": "vk",
+   "fromTerminal": "pos",
+   "to": "sw_kick",
+   "toTerminal": "a"
+  },
+  {
+   "from": "sw_kick",
+   "fromTerminal": "b",
+   "to": "Rkick",
+   "toTerminal": "a"
+  },
+  {
+   "from": "Rkick",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "1_neg"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "1_out",
+   "to": "scope",
+   "toTerminal": "ch1"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_out",
+   "to": "scope",
+   "toTerminal": "ch2"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "scope",
+   "toTerminal": "gnd"
+  }
+ ]
+}

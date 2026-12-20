@@ -18291,5 +18291,22 @@
    "controller": "lab25-leaky-integrator/controller.json"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "lab26-harmonic-oscillator",
+  "title": {
+   "en": "Three-op-amp harmonic oscillator",
+   "de": "Harmonischer Oszillator mit drei Op-Amps"
+  },
+  "category": "pure-circuit",
+  "difficulty": 5,
+  "files": {
+   "circuit": "lab26-harmonic-oscillator/circuit.json",
+   "expected": "lab26-harmonic-oscillator/EXPECTED.md",
+   "intro": "lab26-harmonic-oscillator/intro.md",
+   "introDE": "lab26-harmonic-oscillator/intro.de.md",
+   "controller": "lab26-harmonic-oscillator/controller.json"
+  },
+  "kind": "circuit"
  }
 ]
