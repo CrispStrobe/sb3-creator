@@ -59,6 +59,7 @@ describe('lab26-harmonic-oscillator behaves as documented', { skip: SKIP }, () =
         assert.ok(circuit.parts.some(p => p.kind === 'lm324'));
         assert.ok(circuit.parts.some(p => p.kind === 'oscilloscope'));
         const bench = fresh();
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(bench.run(0.1).x) < 0.01 -> observed 0.0000533.
         assert.ok(Math.abs(bench.run(0.1).x) < 0.01, 'rest state is near 0 V');
     });
 
@@ -75,15 +76,19 @@ describe('lab26-harmonic-oscillator behaves as documented', { skip: SKIP }, () =
                 crossings.push(a.t + (b.t - a.t) * (-a.x) / (b.x - a.x));
             }
         }
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): crossings.length >= 3 -> observed 6.
         assert.ok(crossings.length >= 3, 'recorded several rising zero crossings');
         const periods = crossings.slice(1).map((t, i) => t - crossings[i]);
         const average = periods.reduce((a, b) => a + b, 0) / periods.length;
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(average - PERIOD_MS) / PERIOD_MS < 0.025 -> observed 0.000407.
         assert.ok(Math.abs(average - PERIOD_MS) / PERIOD_MS < 0.025,
             `period ${average.toFixed(3)} ms vs 2*pi*R*C ${PERIOD_MS.toFixed(3)} ms`);
         const amplitude = arr => Math.max(...arr.map(s => Math.abs(s.x)));
         const early = amplitude(samples.slice(0, 40));
         const late = amplitude(samples.slice(80));
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): early < 0.6 -> observed 0.37; early > 0.2 -> observed 0.37.
         assert.ok(early > 0.2 && early < 0.6, `kick gives usable amplitude, got ${early}`);
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(early - late) / early < 0.12 -> observed 0.0031.
         assert.ok(Math.abs(early - late) / early < 0.12,
             `undamped amplitude stays constant: ${early} -> ${late}`);
         const vPeak = Math.max(...samples.map(s => Math.abs(s.v)));
@@ -103,9 +108,11 @@ describe('lab26-harmonic-oscillator behaves as documented', { skip: SKIP }, () =
             const a = samples[i - 1], b = samples[i], c = samples[i + 1];
             if (b.x > 0 && b.x >= a.x && b.x > c.x && b.x > 0.01) peaks.push(b.x);
         }
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): peaks.length >= 3 -> observed 5.
         assert.ok(peaks.length >= 3, `recorded positive peaks: ${peaks.length}`);
         const ratio = peaks[1] / peaks[0];
         const expected = Math.exp(-2 * Math.PI * 0.1);
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(ratio - expected) < 0.1 -> observed 0.00437.
         assert.ok(Math.abs(ratio - expected) < 0.1,
             `envelope ratio per cycle ${ratio.toFixed(3)} vs exp(-2*pi*0.1)=${expected.toFixed(3)}`);
         assert.ok(peaks.at(-1) < peaks[0] * 0.35, 'damped oscillation decays across cycles');

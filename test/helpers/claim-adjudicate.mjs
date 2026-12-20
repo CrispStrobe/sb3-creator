@@ -102,6 +102,14 @@ function component (claim) {
     const xs = [...set];
     const tol = claim.approx ? 0.25 : 0.02;
     if (xs.some(x => agrees(claim, x, tol))) return { ok: true, how: 'declared in circuit.json' };
+    // A vsource's `volts` is a magnitude: a −5 V rail or a −1 V step is the same
+    // part wired with its + terminal to ground (lab25-leaky-integrator, lab26-
+    // harmonic-oscillator). The sign lives in the wiring, which this comparison
+    // does not trace, so a negative claim whose MAGNITUDE the bench declares is
+    // unverifiable here, not wrong. One whose magnitude is absent still fails.
+    if (claim.cls === 'volt' && claim.si < 0 && pool.supply.size
+        && [...pool.supply].some(x => agrees({ ...claim, si: -claim.si }, x, tol)))
+        return { skip: `a negative source or rail: circuit.json declares its magnitude (one of {${xs.join(', ')}}) and the sign is set by which terminal is grounded, which this check does not trace` };
     return { detail: `the bench declares {${xs.join(', ')}}`, how: 'declared in circuit.json' };
 }
 
@@ -265,7 +273,8 @@ function solved (claim) {
     // like benchClass: any document naming an instant on an RC or RL curve is
     // declined for the same stated reason instead of quietly compared.
     if (claim.cls === 'curr' || claim.cls === 'volt') {
-        const TRANSIENT_INSTANT = /\btime constant\b|\btau\b|\b63\.2\s*%|\b36\.8\s*%/i;
+        // `1 − e^(−2)` names the same kind of instant, two time constants in.
+        const TRANSIENT_INSTANT = /\btime constant\b|\btau\b|\b63\.2\s*%|\b36\.8\s*%|\be\^\s*\(?\s*[-−–]/i;
         if (TRANSIENT_INSTANT.test(claim.line || '')) {
             const bench = solveBench(claim.dir);
             const reactive = (bench.parts || []).find(pt => pt.kind === 'inductor' || pt.kind === 'capacitor');

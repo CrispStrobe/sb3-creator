@@ -36,6 +36,7 @@ const EV3 = 'DEVICE EV3';
 const KEYPAD = 'DEVICE STC12C5A60S2\nPART keys = KEYPAD4X4 ROWS P1.7 P1.6 P1.5 P1.4 COLS P1.3 P1.2 P1.1 P1.0';
 const MATRIX = 'DEVICE STC89C52RC\nPART screen = MATRIX8X8 ROWS 74HC595 DATA P3.4 CLOCK P3.6 LATCH P3.5 COLUMNS P0';
 const UNO_BTN = 'DEVICE ARDUINO-UNO\nCLOCK 16000000\nPIN btn = D2 INPUT ACTIVE LOW';
+const UNO_RADIO = 'DEVICE ARDUINO-UNO\nPART radio = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12 IRQ D2';
 
 /**
  * [family, form, device preamble, Boolean opcode the form builds as a condition].
@@ -85,6 +86,9 @@ export const BOOLEAN_FORMS = [
     // ---- Boolean reporters (read by the value grammar too) ----
     ['reporter', 'flag', '', 'argument_reporter_boolean', { inProc: true }],
     ['reporter', 'button a pressed', MB, 'microbitplus_isbutton'],
+    ['reporter', 'packet available on radio', UNO_RADIO, 'devices_rfavailable'],
+    ['reporter', 'radio radio packet available?', UNO_RADIO, 'devices_rfavailable'],
+    ['reporter', 'carrier detected on radio', UNO_RADIO, 'devices_rfcarrier'],
     ['reporter', 'read button_a', MB, 'microbitplus_isbutton'],
     ['reporter', 'shake happening', MB, 'microbitplus_isgesture'],
     ['reporter', 'pin P0 touched', MB, 'microbitplus_istouch'],
