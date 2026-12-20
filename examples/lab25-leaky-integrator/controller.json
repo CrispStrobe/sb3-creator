@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "mode": "play",
+  "widgets": [
+    {
+      "name": "Input step",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "i"
+      },
+      "layout": {
+        "x": 8,
+        "y": 8,
+        "w": 180,
+        "h": 60,
+        "label": "Input step (-1 V)"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw_in"
+      }
+    },
+    {
+      "name": "High gain",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "g"
+      },
+      "layout": {
+        "x": 196,
+        "y": 8,
+        "w": 180,
+        "h": 60,
+        "label": "High gain (RIN 1 kΩ)"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw_gain"
+      }
+    },
+    {
+      "name": "Leaky integrator status",
+      "type": "status",
+      "config": {
+        "title": "Op-amp + R + C first-order response: close the step, watch the decay, try high gain to saturate"
+      },
+      "layout": {
+        "x": 386,
+        "y": 8,
+        "w": 560,
+        "h": 96
+      }
+    }
+  ]
+}

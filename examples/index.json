@@ -18274,5 +18274,22 @@
    "controller": "lab32-line-follower/controller.json"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "lab25-leaky-integrator",
+  "title": {
+   "en": "Op-amp first-order leaky integrator",
+   "de": "Op-Amp-Leaky-Integrator erster Ordnung"
+  },
+  "category": "pure-circuit",
+  "difficulty": 4,
+  "files": {
+   "circuit": "lab25-leaky-integrator/circuit.json",
+   "expected": "lab25-leaky-integrator/EXPECTED.md",
+   "intro": "lab25-leaky-integrator/intro.md",
+   "introDE": "lab25-leaky-integrator/intro.de.md",
+   "controller": "lab25-leaky-integrator/controller.json"
+  },
+  "kind": "circuit"
  }
 ]
