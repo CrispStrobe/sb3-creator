@@ -18067,5 +18067,24 @@
    "assembly": "i8086-control-card/main.s"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "rc2014-z80-cards",
+  "title": {
+   "en": "RC2014 Z80 card bus: switches and LEDs",
+   "de": "RC2014-Z80-Kartenbus: Schalter und LEDs"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "rc2014-z80-cards/circuit.json",
+   "expected": "rc2014-z80-cards/EXPECTED.md",
+   "intro": "rc2014-z80-cards/intro.md",
+   "introDE": "rc2014-z80-cards/intro.de.md",
+   "rom": "rc2014-z80-cards/rom.bin",
+   "controller": "rc2014-z80-cards/controller.json",
+   "assembly": "rc2014-z80-cards/main.s"
+  },
+  "kind": "circuit"
  }
 ]

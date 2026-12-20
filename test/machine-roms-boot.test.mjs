@@ -821,4 +821,108 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.ok(word(0x500) > mainBefore, 'the foreground loop keeps running through interrupts');
         assert.equal(portValue('b').value, 0x81, 'the LED mirror is unaffected by the ISR');
     });
+
+    // ---- rc2014-z80-cards: swappable cards on a Z80 port bus ----------------
+
+    test('rc2014-z80-cards ships its ROM, controller face and decoded card map', async () => {
+        const e = entryFor('rc2014-z80-cards');
+        assert.ok(e, 'rc2014-z80-cards is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'rc2014-z80-cards/rom.bin');
+        assert.equal(e.files.controller, 'rc2014-z80-cards/controller.json');
+        assert.equal(e.files.assembly, 'rc2014-z80-cards/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KB ROM at 0000h-7FFFh');
+        assert.deepEqual([...rom.slice(0, 6)], [0xdb, 0x00, 0xd3, 0x00, 0x18, 0xfa],
+            'the first bytes are IN A,(00); OUT (00),A; JR LOOP');
+
+        const { registerAllDevices } = await import(join(BOARD, 'src', 'register-all.js'));
+        const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
+        registerAllDevices();
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extractZ80Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        assert.deepEqual(config.regions, [
+            { kind: 'rom', start: 0x0000, end: 0x7fff },
+            { kind: 'ram', start: 0x8000, end: 0xffff },
+        ]);
+        const byKind = Object.fromEntries(config.ports.map(p => [p.kind, p]));
+        assert.equal(byKind.acia6850.at, 0x80);
+        assert.equal(byKind.acia6850.name, 'acia1');
+        assert.equal(byKind.buffer.name, 'in1');
+        assert.equal(byKind.buffer.at, 0x00);
+        assert.equal(byKind.latch.name, 'out1');
+        assert.equal(byKind.latch.at, 0x00);
+        assert.equal(byKind.buffer.selectMask, byKind.latch.selectMask,
+            'the input buffer and output latch share the direction-aware port window');
+
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const buttons = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(buttons.length, 8, 'one clickable switch per input-card bit');
+        assert.equal(gauges.length, 8, 'one gauge per output-latch bit');
+        for (const w of buttons) {
+            assert.equal(w.type, 'button');
+            assert.equal(w.config.toggle, true);
+            const part = circuit.parts.find(p => p.id === w.binding.partId);
+            assert.equal(part?.kind, 'switch');
+        }
+        for (const w of gauges) {
+            assert.equal(w.type, 'gauge');
+            assert.match(w.binding.pinName, /^out1\.Q[0-7]$/);
+        }
+    });
+
+    test('rc2014-z80-cards mirrors the input-card switches onto the output-card LEDs', async () => {
+        const { registerAllDevices } = await import(join(BOARD, 'src', 'register-all.js'));
+        const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
+        const { createZ80Adapter } = await import(join(BOARD, 'src', 'z80-adapter.js'));
+        const { BoardImpl } = await import(join(BOARD, 'src', 'board.js'));
+        const { circuitToNetlist } = await import(join(BOARD, 'src', 'rc2014-cards.js'));
+        const { getDevice } = await import(join(BOARD, 'src', 'devices.js'));
+        registerAllDevices();
+        const e = entryFor('rc2014-z80-cards');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extractZ80Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        const BUILTIN_TERMINALS = {
+            vcc: ['vcc'], gnd: ['gnd'], resistor: ['a', 'b'],
+            led: ['anode', 'cathode'], switch: ['a', 'b'],
+        };
+        const hydrated = {
+            parts: circuit.parts.map(part => ({
+                ...part,
+                terminals: part.terminals ?? getDevice(part.kind)?.terminals ?? BUILTIN_TERMINALS[part.kind],
+            })),
+            wires: circuit.wires,
+        };
+        const { parts, nets } = circuitToNetlist(hydrated);
+        const board = new BoardImpl(5.0);
+        board.setNetlist(parts, nets);
+        board.setPower(true);
+        const adapter = createZ80Adapter({
+            config: { clockHz: 4_000_000, regions: config.regions, ports: config.ports },
+            rom: new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom))),
+        });
+        adapter.attachBoard(board);
+        const lit = () => Array.from({ length: 8 }, (_, bit) => bit)
+            .filter(bit => board.ledBrightnessNow(`led${bit}`) > 0.1)
+            .join(',');
+        const settle = () => { for (let i = 0; i < 5; i++) adapter.advanceNs(2_000_000); };
+        settle();
+        assert.equal(lit(), '', 'open switches leave all output LEDs dark');
+
+        board.setControl('sw0', 1);
+        settle();
+        assert.equal(lit(), '0', 'SW0 closes the 74HC244 input and lights Q0');
+        board.setControl('sw2', 1);
+        board.setControl('sw7', 1);
+        settle();
+        assert.equal(lit(), '0,2,7', 'multiple closed switches map through the shared port');
+        board.setControl('sw0', 0);
+        board.setControl('sw2', 0);
+        board.setControl('sw7', 0);
+        settle();
+        assert.equal(lit(), '', 'opening every switch clears the latch outputs');
+    });
 });
