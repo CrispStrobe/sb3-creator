@@ -1462,4 +1462,204 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         adapter.advanceNs(2_000_000);
         assert.equal(leds(), '0,7', 'the loop keeps mirroring switches after receiving');
     });
+
+    // ---- z80-timer-sound-storage: CTC, AY and CompactFlash ------------------
+
+    test('z80-timer-sound-storage ships a ROM, controller face and decoded Z80 port cards', async () => {
+        const e = entryFor('z80-timer-sound-storage');
+        assert.ok(e, 'z80-timer-sound-storage is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'z80-timer-sound-storage/rom.bin');
+        assert.equal(e.files.controller, 'z80-timer-sound-storage/controller.json');
+        assert.equal(e.files.assembly, 'z80-timer-sound-storage/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KiB 28C256 ROM');
+        assert.deepEqual([...rom.slice(0, 3)], [0x31, 0xff, 0xff], 'LD SP,FFFFh entry');
+        assert.ok(rom.slice(0x200, 0x230).some(byte => byte !== 0), 'ISR bytes at 0200h');
+        const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extractZ80Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        assert.deepEqual(config.regions.map(({ kind, start, end }) => [kind, start, end])
+            .sort((a, b) => a[1] - b[1]), [
+            ['rom', 0x0000, 0x7fff],
+            ['ram', 0x8000, 0xffff],
+        ]);
+        const byKind = Object.fromEntries(config.ports.map(port => [port.kind, port]));
+        assert.deepEqual(['ctc', 'psg8912', 'cf8', 'latch', 'buffer'].map(kind =>
+            [kind, byKind[kind]?.name, byKind[kind]?.at]), [
+            ['ctc', 'ctc1', 0x10],
+            ['psg8912', 'ay1', 0x20],
+            ['cf8', 'cf1', 0x30],
+            ['latch', 'out1', 0x40],
+            ['buffer', 'in1', 0x50],
+        ]);
+        assert.ok(config.lines.includes('CHIP ctc1 = Z8430 CTC AT PORT $0010'));
+        assert.ok(config.lines.includes('CHIP ay1 = AY-3-8912 AT PORT $0020'));
+        assert.ok(config.lines.includes('CHIP cf1 = COMPACTFLASH8 AT PORT $0030'));
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const buttons = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(buttons.length, 8);
+        assert.equal(gauges.length, 8);
+        for (const w of gauges) assert.match(w.binding.pinName, /^out1\.Q[0-7]$/);
+    });
+
+    test('z80-timer-sound-storage runs CTC interrupts, AY tones, CF save and switch LEDs', async () => {
+        const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
+        const { createZ80Adapter } = await import(join(BOARD, 'src', 'z80-adapter.js'));
+        const { registerAllDevices } = await import(join(BOARD, 'src', 'register-all.js'));
+        registerAllDevices();
+        const e = entryFor('z80-timer-sound-storage');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extractZ80Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        const board = await buildExampleBoard(circuit);
+        const adapter = createZ80Adapter({
+            config: { clockHz: 4_000_000, regions: config.regions, ports: config.ports },
+            rom: new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom))),
+        });
+        adapter.attachBoard(board);
+        board.setControl('sw1', 1);
+        board.setControl('sw6', 1);
+        adapter.advanceNs(20_000_000);
+        assert.ok(adapter.machine.mem[0x8002] >= 2, 'CTC timer ISR advanced RAM 8002h');
+        assert.deepEqual(Array.from(adapter.machine.chips.cf1.card.image.slice(0, 8)),
+            [100, 0, 62, 15, 0, 0, 0, 0], 'AY state saved in CF sector 0');
+        const leds = () => Array.from({ length: 8 }, (_, bit) => bit)
+            .filter(bit => board.ledBrightnessNow(`led${bit}`) > 0.05)
+            .join(',');
+        assert.equal(leds(), '1,6', '74HC244 switches mirror through the 74HC374 LED latch');
+        const tones = new Set();
+        for (let i = 0; i < 30; i++) {
+            adapter.advanceNs(500_000);
+            const tone = adapter.machine.audioTone()[0];
+            if (tone?.on) tones.add(Math.round(tone.hz));
+        }
+        assert.ok(tones.has(1302) && tones.has(1953),
+            `timer ISR alternates AY tone periods, got ${[...tones].join(',')}`);
+        board.setControl('sw1', 0);
+        board.setControl('sw6', 0);
+        board.setControl('sw0', 1);
+        adapter.advanceNs(2_000_000);
+        assert.equal(leds(), '0', 'opening switches clears the old LED bits');
+    });
+
+    // ---- i8086-eeprom-programmer: 8088 + two 8255 PPIs + 28C256 target ------
+
+    test('i8086-eeprom-programmer ships a reproducible ROM, controller face and decoded PPIs', async () => {
+        const e = entryFor('i8086-eeprom-programmer');
+        assert.ok(e, 'i8086-eeprom-programmer is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'i8086-eeprom-programmer/rom.bin');
+        assert.equal(e.files.controller, 'i8086-eeprom-programmer/controller.json');
+        assert.equal(e.files.assembly, 'i8086-eeprom-programmer/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KiB 28C256 firmware ROM');
+        assert.deepEqual([...rom.slice(-16, -11)], [0xea, 0x00, 0x00, 0x00, 0xf8],
+            'reset vector far jump enters F800:0000');
+        const { assemble } = await import(join(BOARD, 'src', 'i8086-asm.js'));
+        const source = readFileSync(join(EXAMPLES, e.files.assembly), 'utf8');
+        const assembled = assemble(source);
+        assert.deepEqual(assembled.warnings, []);
+        assert.deepEqual(rom.slice(0, assembled.bytes.length), assembled.bytes);
+        assert.ok(rom.slice(assembled.bytes.length).every(byte => byte === 0));
+
+        const { registerAllDevices } = await import(join(BOARD, 'src', 'register-all.js'));
+        const { extract8086Machine } = await import(join(BOARD, 'src', 'i8086-extract.js'));
+        registerAllDevices();
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const target = circuit.parts.find(part => part.id === 'eeprom1');
+        assert.equal(target?.kind, '28c256');
+        assert.equal(target?.params?.programmerTarget, true, 'target EEPROM is off the CPU bus');
+        const config = extract8086Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        assert.deepEqual(config.regions, [
+            { kind: 'ram', start: 0x00000, end: 0x1ffff },
+            { kind: 'rom', start: 0xe0000, end: 0xfffff },
+        ]);
+        assert.deepEqual(config.chips.map(chip => [chip.kind, chip.name, chip.at, chip.span]), [
+            ['ppi', 'ppi1', 0x300, 16],
+            ['ppi', 'ppi2', 0x310, 16],
+        ]);
+        assert.ok(config.lines.some(line => /CHIP ppi1 = I8255 AT PORT 0300h/.test(line)));
+        assert.ok(config.lines.some(line => /CHIP ppi2 = I8255 AT PORT 0310h/.test(line)));
+
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const buttons = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(buttons.length, 8, 'eight program-data switches');
+        assert.equal(gauges.length, 8, 'eight readback LED gauges');
+        for (const w of gauges) assert.match(w.binding.pinName, /^ppi1\.PC[0-7]$/);
+    });
+
+    test('i8086-eeprom-programmer pulses /WE, reads back the programmed byte and lights its LEDs', async () => {
+        const [{ registerAllDevices }, { extract8086Machine }, { createI8086Adapter },
+            { BoardImpl }, { circuitToNetlist }, { getDevice }] = await Promise.all([
+            import(join(BOARD, 'src', 'register-all.js')),
+            import(join(BOARD, 'src', 'i8086-extract.js')),
+            import(join(BOARD, 'src', 'i8086-adapter.js')),
+            import(join(BOARD, 'src', 'board.js')),
+            import(join(BOARD, 'src', 'rc2014-cards.js')),
+            import(join(BOARD, 'src', 'devices.js')),
+        ]);
+        registerAllDevices();
+        const e = entryFor('i8086-eeprom-programmer');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extract8086Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        const BUILTIN_TERMINALS = {
+            vcc: ['vcc'], gnd: ['gnd'], resistor: ['a', 'b'],
+            led: ['anode', 'cathode'], switch: ['a', 'b'],
+        };
+        const hydrated = {
+            parts: circuit.parts.map(part => ({
+                ...part,
+                terminals: part.terminals ?? getDevice(part.kind)?.terminals ?? BUILTIN_TERMINALS[part.kind],
+            })),
+            wires: circuit.wires,
+        };
+        const { parts, nets } = circuitToNetlist(hydrated);
+        const board = new BoardImpl(5.0);
+        board.setNetlist(parts, nets);
+        board.setPower(true);
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        const adapter = createI8086Adapter({
+            config: { clockHz: 4_772_727, ...config },
+            rom,
+            romAt: 0x100000 - rom.length,
+        });
+        adapter.attachBoard(board);
+        const ledBits = () => Array.from({ length: 8 }, (_, bit) => bit)
+            .reduce((mask, bit) => mask | (board.ledBrightnessNow(`led${bit}`) > 0.05 ? 1 << bit : 0), 0);
+        const publish = (pattern) => {
+            for (let bit = 0; bit < 8; bit++) board.setControl(`sw${bit}`, (pattern >> bit) & 1);
+        };
+
+        publish(0x42);
+        let bits = 0;
+        for (let i = 0; i < 60 && bits !== 0x42; i++) {
+            adapter.advanceNs(500_000);
+            bits = ledBits();
+        }
+        assert.equal(bits, 0x42, 'readback LEDs show the programmed byte 42h');
+        assert.equal(adapter.machine.mem[0x400], 0x42, 'verified readback stored at RAM 0400h');
+        assert.equal(board.getDeviceState('eeprom1').mem[0x100], 0x42,
+            'target EEPROM address 0100h holds the programmed byte');
+        assert.ok(board.readPin('ppi1.PC1'), 'ppi1.PC1 drives high');
+        assert.ok(board.readPin('ppi1.PC6'), 'ppi1.PC6 drives high');
+
+        publish(0x81);
+        bits = 0;
+        for (let i = 0; i < 60 && bits !== 0x81; i++) {
+            adapter.advanceNs(500_000);
+            bits = ledBits();
+        }
+        assert.equal(bits, 0x81, 'second pattern reaches the LEDs after the next loop pass');
+        assert.equal(adapter.machine.mem[0x400], 0x81);
+        assert.equal(board.getDeviceState('eeprom1').mem[0x100], 0x81,
+            'target EEPROM address 0100h is reprogrammed to 81h');
+        assert.ok(board.readPin('ppi1.PC0'), 'ppi1.PC0 drives high');
+        assert.ok(board.readPin('ppi1.PC7'), 'ppi1.PC7 drives high');
+    });
 });

@@ -54,6 +54,12 @@ export const KNOWN_INERT = new Map([
         + 'a control store is never written. Flipping it changes nothing because nothing writes, '
         + 'which is the point of a control store. A bench that pulses /WE would move it.'],
 
+    ['28c256.programmerTarget',
+        'BLIND SPOT: read by bw-board i8086-extract.js to keep an off-bus 28C256 programming target out '
+        + 'of the CPU memory map; the board 28c256 solve is electrically identical and the static probe '
+        + 'never runs the 8086 extractor. test/machine-roms-boot.test.mjs boots the i8086-eeprom-programmer '
+        + 'guest, which programs and reads back the target through the two PPI ports.'],
+
     // Read off the solve path — geometry, rendering, export, load-time migration.
     ['arduino_mega.pins', 'BLIND SPOT: the controller pin table is consumed by terminal resolution and the exporters, not by a DC solve.'],
     ['arduino_nano.pins', 'BLIND SPOT: as arduino_mega.pins.'],

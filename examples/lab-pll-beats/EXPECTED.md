@@ -31,7 +31,7 @@ net cd4046_11.r2 V 4.50 +-0.02
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@b3e65dd` and `bw-circuit-ui@7e35c9c` — the revisions pinned in
+> `bw-board@5bda0b5` and `bw-circuit-ui@cc42460` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **17 of this page's 24** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;

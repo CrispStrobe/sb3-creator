@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "mode": "play",
+  "widgets": [
+    {
+      "name": "SW0",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "0"
+      },
+      "layout": {
+        "x": 8,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "IN port 50h SW0"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw0"
+      }
+    },
+    {
+      "name": "SW1",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "1"
+      },
+      "layout": {
+        "x": 120,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "IN port 50h SW1"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw1"
+      }
+    },
+    {
+      "name": "SW2",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "2"
+      },
+      "layout": {
+        "x": 232,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "IN port 50h SW2"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw2"
+      }
+    },
+    {
+      "name": "SW3",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "3"
+      },
+      "layout": {
+        "x": 344,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "IN port 50h SW3"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw3"
+      }
+    },
+    {
+      "name": "SW4",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "4"
+      },
+      "layout": {
+        "x": 8,
+        "y": 80,
+        "w": 104,
+        "h": 60,
+        "label": "IN port 50h SW4"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw4"
+      }
+    },
+    {
+      "name": "SW5",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "5"
+      },
+      "layout": {
+        "x": 120,
+        "y": 80,
+        "w": 104,
+        "h": 60,
+        "label": "IN port 50h SW5"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw5"
+      }
+    },
+    {
+      "name": "SW6",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "6"
+      },
+      "layout": {
+        "x": 232,
+        "y": 80,
+        "w": 104,
+        "h": 60,
+        "label": "IN port 50h SW6"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw6"
+      }
+    },
+    {
+      "name": "SW7",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "7"
+      },
+      "layout": {
+        "x": 344,
+        "y": 80,
+        "w": 104,
+        "h": 60,
+        "label": "IN port 50h SW7"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw7"
+      }
+    },
+    {
+      "name": "LED0",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "out1.Q0"
+      },
+      "layout": {
+        "x": 8,
+        "y": 154,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "out1.Q0"
+      }
+    },
+    {
+      "name": "LED1",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "out1.Q1"
+      },
+      "layout": {
+        "x": 120,
+        "y": 154,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "out1.Q1"
+      }
+    },
+    {
+      "name": "LED2",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "out1.Q2"
+      },
+      "layout": {
+        "x": 232,
+        "y": 154,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "out1.Q2"
+      }
+    },
+    {
+      "name": "LED3",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "out1.Q3"
+      },
+      "layout": {
+        "x": 344,
+        "y": 154,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "out1.Q3"
+      }
+    },
+    {
+      "name": "LED4",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "out1.Q4"
+      },
+      "layout": {
+        "x": 8,
+        "y": 226,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "out1.Q4"
+      }
+    },
+    {
+      "name": "LED5",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "out1.Q5"
+      },
+      "layout": {
+        "x": 120,
+        "y": 226,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "out1.Q5"
+      }
+    },
+    {
+      "name": "LED6",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "out1.Q6"
+      },
+      "layout": {
+        "x": 232,
+        "y": 226,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "out1.Q6"
+      }
+    },
+    {
+      "name": "LED7",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "out1.Q7"
+      },
+      "layout": {
+        "x": 344,
+        "y": 226,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "out1.Q7"
+      }
+    },
+    {
+      "name": "Status",
+      "type": "status",
+      "config": {
+        "title": "Z80 CTC timer + AY tone + CompactFlash card"
+      },
+      "layout": {
+        "x": 470,
+        "y": 8,
+        "w": 520,
+        "h": 120
+      }
+    }
+  ]
+}
