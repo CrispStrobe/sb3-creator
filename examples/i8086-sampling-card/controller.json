@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "mode": "play",
+  "widgets": [
+    {
+      "name": "Channel",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "c"
+      },
+      "layout": {
+        "x": 8,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA0: ch1 when closed"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sel"
+      }
+    },
+    {
+      "name": "ADC0 pot",
+      "type": "slider",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "value": 0,
+        "label": "ADC channel 0"
+      },
+      "layout": {
+        "x": 122,
+        "y": 8,
+        "w": 240,
+        "h": 60
+      },
+      "binding": {
+        "target": "part",
+        "partId": "pot0"
+      }
+    },
+    {
+      "name": "ADC1 pot",
+      "type": "slider",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "value": 0,
+        "label": "ADC channel 1"
+      },
+      "layout": {
+        "x": 372,
+        "y": 8,
+        "w": 240,
+        "h": 60
+      },
+      "binding": {
+        "target": "part",
+        "partId": "pot1"
+      }
+    },
+    {
+      "name": "LED0",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "PPI PB0"
+      },
+      "layout": {
+        "x": 8,
+        "y": 78,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB0"
+      }
+    },
+    {
+      "name": "LED1",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "PPI PB1"
+      },
+      "layout": {
+        "x": 120,
+        "y": 78,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB1"
+      }
+    },
+    {
+      "name": "LED2",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "PPI PB2"
+      },
+      "layout": {
+        "x": 232,
+        "y": 78,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB2"
+      }
+    },
+    {
+      "name": "LED3",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "PPI PB3"
+      },
+      "layout": {
+        "x": 344,
+        "y": 78,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB3"
+      }
+    },
+    {
+      "name": "LED4",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "PPI PB4"
+      },
+      "layout": {
+        "x": 8,
+        "y": 150,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB4"
+      }
+    },
+    {
+      "name": "LED5",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "PPI PB5"
+      },
+      "layout": {
+        "x": 120,
+        "y": 150,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB5"
+      }
+    },
+    {
+      "name": "LED6",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "PPI PB6"
+      },
+      "layout": {
+        "x": 232,
+        "y": 150,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB6"
+      }
+    },
+    {
+      "name": "LED7",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "PPI PB7"
+      },
+      "layout": {
+        "x": 344,
+        "y": 150,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB7"
+      }
+    },
+    {
+      "name": "Sampling card status",
+      "type": "status",
+      "config": {
+        "title": "ADC0809 + DAC0832 sampling card"
+      },
+      "layout": {
+        "x": 470,
+        "y": 78,
+        "w": 560,
+        "h": 96
+      }
+    }
+  ]
+}
