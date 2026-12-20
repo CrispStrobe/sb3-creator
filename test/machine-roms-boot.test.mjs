@@ -38,6 +38,30 @@ siblingGuardTest(gate, 'the machine-ROM boot gate');
 const index = JSON.parse(readFileSync(join(EXAMPLES, 'index.json'), 'utf8'));
 const entryFor = (id) => (Array.isArray(index) ? index : index.examples).find((e) => e.id === id);
 
+async function buildExampleBoard (circuit) {
+    const [{ BoardImpl }, { circuitToNetlist }, { getDevice }] = await Promise.all([
+        import(join(BOARD, 'src', 'board.js')),
+        import(join(BOARD, 'src', 'rc2014-cards.js')),
+        import(join(BOARD, 'src', 'devices.js')),
+    ]);
+    const BUILTIN_TERMINALS = {
+        vcc: ['vcc'], gnd: ['gnd'], resistor: ['a', 'b'],
+        led: ['anode', 'cathode'], switch: ['a', 'b'],
+    };
+    const hydrated = {
+        parts: circuit.parts.map(part => ({
+            ...part,
+            terminals: part.terminals ?? getDevice(part.kind)?.terminals ?? BUILTIN_TERMINALS[part.kind],
+        })),
+        wires: circuit.wires,
+    };
+    const { parts, nets } = circuitToNetlist(hydrated);
+    const board = new BoardImpl(5.0);
+    board.setNetlist(parts, nets);
+    board.setPower(true);
+    return board;
+}
+
 describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
     test('the seated 8086 bench boots and toggles only port B bit 0', async () => {
         const { extract8086Machine } = await import(join(BOARD, 'src', 'i8086-extract.js'));
@@ -1145,5 +1169,202 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.ok(Math.abs(code() - 64) <= 2, `channel 1 at 0.25 should sample near 64, got ${code()}`);
         assert.equal(dacCode(), code());
         assert.equal(adapter.machine.chips.ppi1.inA & 1, 1, 'the closed switch drives PPI PA0 high');
+    });
+
+    // ---- m6809-trainer: MC6809 + ACIA + PIA --------------------------------
+
+    test('m6809-trainer ships a reproducible ROM, controller face and decoded trainer windows', async () => {
+        const e = entryFor('m6809-trainer');
+        assert.ok(e, 'm6809-trainer is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'm6809-trainer/rom.bin');
+        assert.equal(e.files.controller, 'm6809-trainer/controller.json');
+        assert.equal(e.files.assembly, 'm6809-trainer/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x1000, '4 KiB 28C256 window');
+        assert.deepEqual([rom[0xffe], rom[0xfff]], [0xf0, 0x00], 'reset vector enters F000h');
+        const { extractM6809Machine } = await import(join(BOARD, 'src', 'classic-cpu-extract.js'));
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const result = extractM6809Machine(circuit);
+        assert.ok(result.ok, (result.reasons || []).join('; '));
+        assert.deepEqual(result.regions.map(({ kind, start, end }) => [kind, start, end]), [
+            ['ram', 0x0000, 0x7fff],
+            ['rom', 0xf000, 0xffff],
+        ]);
+        assert.deepEqual(result.chips.map(({ kind, name, at, span }) => [kind, name, at, span]), [
+            ['acia6850', 'acia1', 0xa000, 0x2000],
+            ['pia', 'pia1', 0xc000, 0x2000],
+        ]);
+        assert.ok(result.lines.includes('CHIP acia1 = MC6850 AT $A000'));
+        assert.ok(result.lines.includes('CHIP pia1 = MC6821 AT $C000'));
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const buttons = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(buttons.length, 8);
+        assert.equal(gauges.length, 8);
+        for (const w of buttons) {
+            assert.equal(w.type, 'button');
+            assert.equal(circuit.parts.find(p => p.id === w.binding.partId)?.kind, 'switch');
+        }
+        for (const w of gauges) assert.match(w.binding.pinName, /^pia1\.PB[0-7]$/);
+    });
+
+    test('m6809-trainer mirrors PIA switches to LEDs and echoes ACIA serial bytes', async () => {
+        const { extractM6809Machine } = await import(join(BOARD, 'src', 'classic-cpu-extract.js'));
+        const { createM6809Adapter } = await import(join(BOARD, 'src', 'm6809-adapter.js'));
+        const e = entryFor('m6809-trainer');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const result = extractM6809Machine(circuit);
+        assert.ok(result.ok, (result.reasons || []).join('; '));
+        const board = await buildExampleBoard(circuit);
+        const adapter = createM6809Adapter({
+            config: { clockHz: 1_000_000, ...result.config },
+            rom: new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom))),
+        });
+        adapter.attachBoard(board);
+        const serial = [];
+        adapter.onSerial(byte => serial.push(byte));
+        adapter.advanceNs(500_000);
+        assert.equal(adapter.machine.chips.pia1.ddra, 0);
+        assert.equal(adapter.machine.chips.pia1.ddrb, 0xff);
+        assert.equal(adapter.machine.chips.pia1.cra, 4);
+        assert.equal(adapter.machine.chips.pia1.crb, 4);
+        const leds = () => Array.from({ length: 8 }, (_, bit) => bit)
+            .filter(bit => board.ledBrightnessNow(`led${bit}`) > 0.05)
+            .join(',');
+        assert.equal(leds(), '', 'open switches leave every LED dark');
+        board.setControl('sw0', 1);
+        board.setControl('sw2', 1);
+        board.setControl('sw7', 1);
+        adapter.advanceNs(500_000);
+        assert.equal(leds(), '0,2,7', 'closed switches appear on the matching PIA port B LEDs');
+        for (const byte of [0x41, 0x00, 0xff]) {
+            adapter.sendSerial(byte);
+            adapter.advanceNs(500_000);
+        }
+        assert.deepEqual(serial, [0x41, 0x00, 0xff], 'MC6850 ACIA echoes received bytes');
+    });
+
+    // ---- i8085-trainer: 8085 + 74HC373 latch + I/O cards --------------------
+
+    test('i8085-trainer ships a ROM, controller face and latched memory/I/O decode', async () => {
+        const e = entryFor('i8085-trainer');
+        assert.ok(e, 'i8085-trainer is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'i8085-trainer/rom.bin');
+        assert.equal(e.files.controller, 'i8085-trainer/controller.json');
+        assert.equal(e.files.assembly, 'i8085-trainer/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KiB 28C256 ROM');
+        assert.deepEqual([...rom.slice(0, 11)], [
+            0x3e, 0x5a, 0x32, 0x00, 0x80, 0xdb, 0x42, 0xd3, 0x42, 0xc3, 0x05,
+        ]);
+        const { extractI8085Machine } = await import(join(BOARD, 'src', 'classic-cpu-extract.js'));
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const result = extractI8085Machine(circuit);
+        assert.ok(result.ok, (result.reasons || []).join('; '));
+        assert.deepEqual(result.regions.map(({ kind, start, end }) => [kind, start, end]), [
+            ['ram', 0x8000, 0xffff],
+            ['rom', 0x0000, 0x7fff],
+        ]);
+        assert.deepEqual(result.ports.map(({ kind, name }) => [kind, name]), [
+            ['latch', 'out1'], ['buffer', 'in1'],
+        ]);
+        assert.ok(result.lines.some(line => /external latch1 address latch/.test(line)));
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const buttons = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(buttons.length, 8);
+        assert.equal(gauges.length, 8);
+        for (const w of gauges) assert.match(w.binding.pinName, /^out1\.Q[0-7]$/);
+    });
+
+    test('i8085-trainer writes the RAM marker and mirrors switches to the output latch', async () => {
+        const { extractI8085Machine } = await import(join(BOARD, 'src', 'classic-cpu-extract.js'));
+        const { createI8085Adapter } = await import(join(BOARD, 'src', 'i8085-adapter.js'));
+        const e = entryFor('i8085-trainer');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const result = extractI8085Machine(circuit);
+        assert.ok(result.ok, (result.reasons || []).join('; '));
+        const board = await buildExampleBoard(circuit);
+        const adapter = createI8085Adapter({
+            clockHz: 1_000_000,
+            rom: new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom))),
+        });
+        adapter.attachBoard(board);
+        adapter.advanceNs(500_000);
+        assert.equal(adapter.machine.mem[0x8000], 0x5a, 'STA 8000h ran through the latch');
+        const leds = () => Array.from({ length: 8 }, (_, bit) => bit)
+            .filter(bit => board.ledBrightnessNow(`led${bit}`) > 0.05)
+            .join(',');
+        assert.equal(leds(), '', 'open switches leave every LED dark');
+        board.setControl('sw0', 1);
+        board.setControl('sw3', 1);
+        board.setControl('sw7', 1);
+        adapter.advanceNs(500_000);
+        assert.equal(leds(), '0,3,7', 'closed switches appear on the 74HC374 LED latch');
+        assert.equal(adapter.machine.ioOutputs[0x42], 0x89);
+        assert.ok(adapter.machine.ioWrites.some(write => write.port === 0x42 && write.value === 0x89));
+    });
+
+    // ---- cdp1802-elf: COSMAC ELF front panel --------------------------------
+
+    test('cdp1802-elf ships a ROM, controller face and 256-byte ELF page decode', async () => {
+        const e = entryFor('cdp1802-elf');
+        assert.ok(e, 'cdp1802-elf is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'cdp1802-elf/rom.bin');
+        assert.equal(e.files.controller, 'cdp1802-elf/controller.json');
+        assert.equal(e.files.assembly, 'cdp1802-elf/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 256, 'one 256-byte ELF page');
+        assert.deepEqual([...rom.slice(0, 12)], [
+            0x34, 0x20, 0x7b, 0xf8, 0x08, 0xa1, 0xf8, 0xff, 0xa2, 0x22, 0x82, 0x3a,
+        ]);
+        const { extractCdp1802Machine } = await import(join(BOARD, 'src', 'classic-cpu-extract.js'));
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const result = extractCdp1802Machine(circuit);
+        assert.ok(result.ok, (result.reasons || []).join('; '));
+        assert.deepEqual(result.regions.map(({ kind, start, end }) => [kind, start, end]), [
+            ['ram', 0x0000, 0x00ff],
+        ]);
+        assert.equal(result.config.memoryBytes, 256);
+        assert.ok(result.lines.some(line => /EF1-EF4 switches, Q output/.test(line)));
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const button = layout.widgets.find(w => w.type === 'button');
+        const gauge = layout.widgets.find(w => w.type === 'gauge');
+        assert.equal(button.binding.partId, 'sw_ef1');
+        assert.equal(gauge.binding.pinName, 'cpu1.Q');
+    });
+
+    test('cdp1802-elf blinks Q while EF1 is open and halts at IDL when closed', async () => {
+        const { extractCdp1802Machine } = await import(join(BOARD, 'src', 'classic-cpu-extract.js'));
+        const { createCdp1802Adapter } = await import(join(BOARD, 'src', 'cdp1802-adapter.js'));
+        const e = entryFor('cdp1802-elf');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const result = extractCdp1802Machine(circuit);
+        assert.ok(result.ok, (result.reasons || []).join('; '));
+        const board = await buildExampleBoard(circuit);
+        const adapter = createCdp1802Adapter({
+            clockHz: 1_000_000,
+            rom: new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom))),
+        });
+        adapter.attachBoard(board);
+        adapter.advanceNs(20_000_000);
+        assert.equal(adapter.machine.waiting, false, 'open EF1 runs the blink loop');
+        assert.ok(adapter.machine.qEvents.length >= 2, 'Q toggles high and low');
+        let sawLit = false;
+        for (let i = 0; i < 20 && !sawLit; i++) {
+            adapter.advanceNs(1_000_000);
+            if (adapter.machine.q === 1) sawLit = board.ledBrightnessNow('led1') > 0.05;
+        }
+        assert.equal(sawLit, true, 'Q high lights the LED');
+        assert.equal(board.getPinState('cpu1.q').driveHigh, !!adapter.machine.q);
+        board.setControl('sw_ef1', 1);
+        adapter.advanceNs(60_000_000);
+        assert.equal(adapter.machine.waiting, true, 'closed EF1 branches to IDL');
+        const events = adapter.machine.qEvents.length;
+        adapter.advanceNs(20_000_000);
+        assert.equal(adapter.machine.qEvents.length, events, 'IDL stops further Q edges');
     });
 });

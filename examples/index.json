@@ -18124,5 +18124,62 @@
    "assembly": "apple1-pia-terminal/main.s"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "m6809-trainer",
+  "title": {
+   "en": "MC6809 trainer: switches, LEDs and ACIA console",
+   "de": "MC6809-Trainer: Schalter, LEDs und ACIA-Konsole"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "m6809-trainer/circuit.json",
+   "expected": "m6809-trainer/EXPECTED.md",
+   "intro": "m6809-trainer/intro.md",
+   "introDE": "m6809-trainer/intro.de.md",
+   "rom": "m6809-trainer/rom.bin",
+   "controller": "m6809-trainer/controller.json",
+   "assembly": "m6809-trainer/main.s"
+  },
+  "kind": "circuit"
+ },
+ {
+  "id": "i8085-trainer",
+  "title": {
+   "en": "Intel 8085 trainer: latch, switches and LED output",
+   "de": "Intel-8085-Trainer: Latch, Schalter und LED-Ausgang"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "i8085-trainer/circuit.json",
+   "expected": "i8085-trainer/EXPECTED.md",
+   "intro": "i8085-trainer/intro.md",
+   "introDE": "i8085-trainer/intro.de.md",
+   "rom": "i8085-trainer/rom.bin",
+   "controller": "i8085-trainer/controller.json",
+   "assembly": "i8085-trainer/main.s"
+  },
+  "kind": "circuit"
+ },
+ {
+  "id": "cdp1802-elf",
+  "title": {
+   "en": "CDP1802 COSMAC ELF: Q output and EF1 switch",
+   "de": "CDP1802-COSMAC-ELF: Q-Ausgang und EF1-Schalter"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "cdp1802-elf/circuit.json",
+   "expected": "cdp1802-elf/EXPECTED.md",
+   "intro": "cdp1802-elf/intro.md",
+   "introDE": "cdp1802-elf/intro.de.md",
+   "rom": "cdp1802-elf/rom.bin",
+   "controller": "cdp1802-elf/controller.json",
+   "assembly": "cdp1802-elf/main.s"
+  },
+  "kind": "circuit"
  }
 ]
