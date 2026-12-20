@@ -1662,4 +1662,136 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.ok(board.readPin('ppi1.PC0'), 'ppi1.PC0 drives high');
         assert.ok(board.readPin('ppi1.PC7'), 'ppi1.PC7 drives high');
     });
+
+    // ---- z80-compactflash-storage: save, reload, refusal and missing card --
+
+    test('z80-compactflash-storage ships a ROM, controller face and decoded card ports', async () => {
+        const e = entryFor('z80-compactflash-storage');
+        assert.ok(e, 'z80-compactflash-storage is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'z80-compactflash-storage/rom.bin');
+        assert.equal(e.files.controller, 'z80-compactflash-storage/controller.json');
+        assert.equal(e.files.assembly, 'z80-compactflash-storage/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KiB 28C256 ROM');
+        assert.deepEqual([...rom.slice(0, 3)], [0x31, 0xff, 0xff], 'LD SP,FFFFh entry');
+        assert.deepEqual([...rom.slice(3, 5)], [0xdb, 0x50], 'IN A,(50h) switch read');
+        const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        assert.equal(circuit.parts.find(part => part.id === 'cf1')?.kind, 'compactflash8');
+        const config = extractZ80Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        assert.deepEqual(config.regions.map(({ kind, start, end }) => [kind, start, end])
+            .sort((a, b) => a[1] - b[1]), [
+            ['rom', 0x0000, 0x7fff],
+            ['ram', 0x8000, 0xffff],
+        ]);
+        const byKind = Object.fromEntries(config.ports.map(port => [port.kind, port]));
+        assert.deepEqual(['cf8', 'latch', 'buffer']
+            .map(kind => [kind, byKind[kind]?.name, byKind[kind]?.at]), [
+            ['cf8', 'cf1', 0x30],
+            ['latch', 'out1', 0x40],
+            ['buffer', 'in1', 0x50],
+        ]);
+        assert.ok(config.lines.includes('CHIP cf1 = COMPACTFLASH8 AT PORT $0030'));
+        assert.ok(config.lines.includes('CHIP out1 = 74HC374 OUT latch AT PORT $0040'));
+        assert.ok(config.lines.includes('CHIP in1 = 74HC244 IN buffer AT PORT $0050'));
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const buttons = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(buttons.length, 8, 'five data switches and SAVE/LOAD/REFUSE');
+        assert.deepEqual(buttons.map(w => w.binding.partId), Array.from({ length: 8 }, (_, i) => `sw${i}`));
+        assert.deepEqual(gauges.map(w => w.binding.pinName), [
+            'out1.Q0', 'out1.Q1', 'out1.Q2', 'out1.Q3', 'out1.Q4', 'out1.Q6', 'out1.Q7',
+        ]);
+    });
+
+    test('z80-compactflash-storage saves, reloads, refuses bad writes and rejects a missing card', async () => {
+        const [{ registerAllDevices }, { extractZ80Machine }, { createZ80Adapter }] = await Promise.all([
+            import(join(BOARD, 'src', 'register-all.js')),
+            import(join(BOARD, 'src', 'z80-extract.js')),
+            import(join(BOARD, 'src', 'z80-adapter.js')),
+        ]);
+        registerAllDevices();
+        const e = entryFor('z80-compactflash-storage');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extractZ80Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        const harness = async (ports = config.ports) => {
+            const board = await buildExampleBoard(circuit);
+            const adapter = createZ80Adapter({
+                config: { clockHz: 4_000_000, regions: config.regions, ports },
+                rom,
+            });
+            adapter.attachBoard(board);
+            const state = () => {
+                let data = 0;
+                for (let bit = 0; bit < 5; bit++) {
+                    if (board.ledBrightnessNow(`led${bit}`) > 0.05) data |= 1 << bit;
+                }
+                return {
+                    data,
+                    ok: board.ledBrightnessNow('led_ok') > 0.05,
+                    err: board.ledBrightnessNow('led_err') > 0.05,
+                };
+            };
+            const switches = ({ data = 0, save = false, load = false, refuse = false }) => {
+                for (let bit = 0; bit < 5; bit++) board.setControl(`sw${bit}`, (data >> bit) & 1);
+                board.setControl('sw5', save ? 1 : 0);
+                board.setControl('sw6', load ? 1 : 0);
+                board.setControl('sw7', refuse ? 1 : 0);
+            };
+            const waitFor = predicate => {
+                let observed = state();
+                for (let i = 0; i < 80 && !predicate(observed); i++) {
+                    adapter.advanceNs(500_000);
+                    observed = state();
+                }
+                return observed;
+            };
+            return { board, adapter, switches, waitFor, state };
+        };
+
+        const first = await harness();
+        assert.deepEqual(first.state(), { data: 0, ok: false, err: false }, 'idle leaves LEDs dark');
+        first.switches({ data: 0x15, save: true });
+        assert.deepEqual(first.waitFor(s => s.data === 0x15 && s.ok && !s.err),
+            { data: 0x15, ok: true, err: false }, 'SAVE lights pattern 15h and OK');
+        const card = first.adapter.machine.chips.cf1.card;
+        assert.deepEqual(Array.from(card.image.slice(0, 8)), [0x15, 0, 0, 0, 0, 0, 0, 0],
+            'sector 0 begins with 15h and zero fill');
+        first.switches({ data: 0x0a, load: true });
+        assert.deepEqual(first.waitFor(s => s.data === 0x15 && s.ok && !s.err),
+            { data: 0x15, ok: true, err: false }, 'LOAD returns stored 15h, not switch pattern 0Ah');
+        first.switches({ data: 0x0a, refuse: true });
+        assert.deepEqual(first.waitFor(s => s.data === 0x15 && s.err && !s.ok),
+            { data: 0x15, ok: false, err: true },
+            'REFUSE attempt to sector 9 reports ERR and shows preserved sector 0 byte');
+        assert.equal(card.image[0], 0x15, 'refused write leaves the last good sector 0 intact');
+        assert.equal(card.error, null, 'the following READ S0 succeeds with no card error');
+        first.switches({ data: 0x0b, save: true });
+        assert.deepEqual(first.waitFor(s => s.data === 0x0b && s.ok && !s.err),
+            { data: 0x0b, ok: true, err: false }, 'a later SAVE updates sector 0 to 0Bh');
+        assert.equal(card.image[0], 0x0b);
+        const savedImage = card.image.slice();
+
+        const reopened = await harness(config.ports.map(port =>
+            port.kind === 'cf8' ? { ...port, image: savedImage } : port));
+        reopened.switches({ data: 0, load: true });
+        assert.deepEqual(reopened.waitFor(s => s.data === 0x0b && s.ok && !s.err),
+            { data: 0x0b, ok: true, err: false },
+            'fresh machine LOAD reopens the saved card image');
+
+        const missing = await harness(config.ports.map(port =>
+            port.kind === 'cf8' ? { ...port, present: false } : port));
+        missing.switches({ data: 0x0c, save: true });
+        assert.deepEqual(missing.waitFor(s => s.err && !s.ok),
+            { data: 0, ok: false, err: true },
+            'SAVE with a missing card reports ERR instead of stale data');
+        missing.switches({ data: 0x0c, load: true });
+        assert.deepEqual(missing.waitFor(s => s.err && !s.ok),
+            { data: 0, ok: false, err: true },
+            'LOAD with a missing card reports ERR instead of stale data');
+    });
 });

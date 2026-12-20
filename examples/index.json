@@ -18238,5 +18238,24 @@
    "assembly": "i8086-eeprom-programmer/main.s"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "z80-compactflash-storage",
+  "title": {
+   "en": "Z80 CompactFlash save, reload and refusal trainer",
+   "de": "Z80-CompactFlash-Trainer f\u00fcr Speichern, Laden und Ablehnen"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "z80-compactflash-storage/circuit.json",
+   "expected": "z80-compactflash-storage/EXPECTED.md",
+   "intro": "z80-compactflash-storage/intro.md",
+   "introDE": "z80-compactflash-storage/intro.de.md",
+   "rom": "z80-compactflash-storage/rom.bin",
+   "controller": "z80-compactflash-storage/controller.json",
+   "assembly": "z80-compactflash-storage/main.s"
+  },
+  "kind": "circuit"
  }
 ]
