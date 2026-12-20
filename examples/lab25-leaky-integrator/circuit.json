@@ -1,0 +1,252 @@
+{
+ "vcc": 5,
+ "parts": [
+  {
+   "id": "gnd1",
+   "kind": "gnd",
+   "params": {},
+   "x": 60,
+   "y": 60
+  },
+  {
+   "id": "vpos",
+   "kind": "vsource",
+   "params": {
+    "volts": 5
+   },
+   "x": 180,
+   "y": 60
+  },
+  {
+   "id": "vneg",
+   "kind": "vsource",
+   "params": {
+    "volts": 5
+   },
+   "x": 320,
+   "y": 60
+  },
+  {
+   "id": "vin_src",
+   "kind": "vsource",
+   "params": {
+    "volts": 1
+   },
+   "x": 460,
+   "y": 60
+  },
+  {
+   "id": "U1",
+   "kind": "lm358",
+   "params": {},
+   "x": 700,
+   "y": 300
+  },
+  {
+   "id": "RIN",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 520,
+   "y": 480
+  },
+  {
+   "id": "RF",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 760,
+   "y": 480
+  },
+  {
+   "id": "CF",
+   "kind": "capacitor",
+   "params": {
+    "farads": 2e-7
+   },
+   "x": 900,
+   "y": 480
+  },
+  {
+   "id": "RPD",
+   "kind": "resistor",
+   "params": {
+    "ohms": 10000
+   },
+   "x": 340,
+   "y": 480
+  },
+  {
+   "id": "sw_in",
+   "kind": "switch",
+   "params": {
+    "closed": false
+   },
+   "x": 340,
+   "y": 360
+  },
+  {
+   "id": "RIN2",
+   "kind": "resistor",
+   "params": {
+    "ohms": 1000
+   },
+   "x": 520,
+   "y": 600
+  },
+  {
+   "id": "sw_gain",
+   "kind": "switch",
+   "params": {
+    "closed": false
+   },
+   "x": 340,
+   "y": 620
+  },
+  {
+   "id": "meter",
+   "kind": "analog_meter",
+   "params": {
+    "fullScale": 1.5
+   },
+   "x": 700,
+   "y": 150
+  }
+ ],
+ "wires": [
+  {
+   "from": "vpos",
+   "fromTerminal": "neg",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "vneg",
+   "fromTerminal": "pos",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "vin_src",
+   "fromTerminal": "pos",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "vpos",
+   "fromTerminal": "pos",
+   "to": "U1",
+   "toTerminal": "vcc"
+  },
+  {
+   "from": "vneg",
+   "fromTerminal": "neg",
+   "to": "U1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "1_pos",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "gnd1",
+   "fromTerminal": "gnd",
+   "to": "U1",
+   "toTerminal": "2_pos"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "2_neg",
+   "to": "U1",
+   "toTerminal": "2_out"
+  },
+  {
+   "from": "vin_src",
+   "fromTerminal": "neg",
+   "to": "sw_in",
+   "toTerminal": "a"
+  },
+  {
+   "from": "sw_in",
+   "fromTerminal": "b",
+   "to": "RIN",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RIN",
+   "fromTerminal": "a",
+   "to": "RPD",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RPD",
+   "fromTerminal": "b",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  },
+  {
+   "from": "RIN",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "1_neg"
+  },
+  {
+   "from": "RIN",
+   "fromTerminal": "a",
+   "to": "sw_gain",
+   "toTerminal": "a"
+  },
+  {
+   "from": "sw_gain",
+   "fromTerminal": "b",
+   "to": "RIN2",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RIN2",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "1_neg"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "1_neg",
+   "to": "RF",
+   "toTerminal": "a"
+  },
+  {
+   "from": "U1",
+   "fromTerminal": "1_neg",
+   "to": "CF",
+   "toTerminal": "a"
+  },
+  {
+   "from": "RF",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "1_out"
+  },
+  {
+   "from": "CF",
+   "fromTerminal": "b",
+   "to": "U1",
+   "toTerminal": "1_out"
+  },
+  {
+   "from": "meter",
+   "fromTerminal": "a",
+   "to": "U1",
+   "toTerminal": "1_out"
+  },
+  {
+   "from": "meter",
+   "fromTerminal": "b",
+   "to": "gnd1",
+   "toTerminal": "gnd"
+  }
+ ]
+}
