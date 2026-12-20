@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "mode": "play",
+  "widgets": [
+    {
+      "name": "Kick",
+      "type": "button",
+      "config": {
+        "toggle": false,
+        "key": "k"
+      },
+      "layout": {
+        "x": 8,
+        "y": 8,
+        "w": 180,
+        "h": 60,
+        "label": "Kick (hold briefly)"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw_kick"
+      }
+    },
+    {
+      "name": "Damping",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "d"
+      },
+      "layout": {
+        "x": 196,
+        "y": 8,
+        "w": 180,
+        "h": 60,
+        "label": "Damping (zeta 0.1)"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw_damp"
+      }
+    },
+    {
+      "name": "Harmonic oscillator status",
+      "type": "status",
+      "config": {
+        "title": "Op-amp harmonic oscillator: kick x briefly, watch x/v on the Scope, toggle Damping to see decay"
+      },
+      "layout": {
+        "x": 386,
+        "y": 8,
+        "w": 620,
+        "h": 96
+      }
+    }
+  ]
+}

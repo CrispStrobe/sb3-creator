@@ -1,0 +1,20 @@
+---
+level: advanced
+age: 14+
+prereqs: [lab25-leaky-integrator]
+teaches: [op-amp, oscillator, integrator, harmonic-oscillator, damping]
+---
+## Was du siehst
+Ein analoger harmonischer Oszillator aus drei Op-Amps eines LM324 an +5 V / −5 V. Op-Amp 1 mit RX = 10 kΩ und CX = 80 nF ist ein invertierender Integrator, dessen Ausgang die Positionsspannung x ist. Op-Amp 2 mit RV = 10 kΩ und CV = 80 nF ist ein zweiter Integrator mit der Geschwindigkeitsspannung v am Ausgang; ein 1-TΩ-Widerstand RD und ein schaltbarer 50-kΩ-Widerstand RDAMP liegen parallel zu CV. Op-Amp 3 mit RINV = RFB = 10 kΩ ist ein invertierender Verstärker mit Verstärkung −1, der −v auf den ersten Integrator zurückführt und so die Schleife schließt. Eine Oszilloskop-Sonde zeigt x auf Kanal 1 und v auf Kanal 2. Ein 100-kΩ-Widerstand und der Taster **Kick** speisen einen kleinen Strom aus einer 5-V-Quelle in den Summierknoten des ersten Integrators, um die Schwingung anzustoßen.
+
+## Probier das aus
+1. Klicke auf **Run**. Ohne gespeicherte Energie liegen x und v nahe 0 V.
+2. Halte **Kick** kurz gedrückt (etwa 0,1–0,2 s) und lass ihn los. Die beiden Integratoren haben nun einen von null verschiedenen Zustand, und die Schleife schwingt frei: x und v sind Sinuswellen in Quadratur mit f = 1/(2π·R·C) = 1/(2π × 10 kΩ × 80 nF) ≈ 199 Hz, also einer Periode von etwa 5,03 ms. Öffne das **Scope** und beobachte, wie beide Kanäle nach dem Loslassen eine konstante Amplitude von etwa 0,35 V Spitze beibehalten.
+3. Klicke auf **Damping**, um den 50-kΩ-Widerstand parallel zu CV zu schalten. Die Rückkopplung entzieht nun pro Zyklus Energie mit dem Dämpfungsverhältnis ζ ≈ R/(2·50 kΩ) = 0,1, sodass die Einhüllende pro Periode auf etwa e^(−2πζ) ≈ 53 % schrumpft, während sich die Frequenz nur leicht verschiebt. Klicke erneut auf **Damping**, um zur ungedämpften Schwingung mit konstanter Amplitude zurückzukehren (danach bei Bedarf erneut anstoßen).
+4. Beachte die Phasenlage zwischen den Kanälen: Bei einem positiven Maximum von x ist v nahe null und wird eine Viertelperiode später (T/4 ≈ 1,26 ms) negativ; wenn x nach unten durch null geht, hat v sein negatives Maximum. Diese Viertelperioden-Phasenbeziehung ist die Signatur eines harmonischen Oszillators, und die Frequenz hängt nur von den RC-Werten der Integratoren ab.
+
+## Was passiert da
+Ein Op-Amp-Integrator mit R und C ändert seinen Ausgang proportional zum Integral des Eingangs: x' = −v_inv/(R·C). Der Inverter mit Verstärkung −1 macht v_inv = −v, also x' = ω·v. Der zweite Integrator integriert x: v' = −ω·x minus einem eventuellen Dämpfungsterm. Ohne wirksamen Dämpfungswiderstand (1 TΩ) liefert Differenzieren der ersten Gleichung und Einsetzen der zweiten x'' = −ω²·x, die Gleichung des harmonischen Oszillators mit Kreisfrequenz ω = 1/(R·C) = 1250 rad/s (f ≈ 199 Hz). Die Lösung ist ein Sinus-/Kosinuspaar konstanter Gesamtenergie; die Kondensatorspannungen CX und CV speichern den Positions- und Geschwindigkeitszustand. Ein paralleler RDAMP zu CV zieht einen zu v proportionalen Strom und ändert die zweite Gleichung in v' = −ω·x − 2ζω·v mit ζ = R/(2·RDAMP) = 0,1; die Lösung ist eine gedämpfte Sinusschwingung, deren Einhüllende als e^(−ζωt) abfällt und pro Periode etwa 47 % ihrer Amplitude verliert. Der Kick-Widerstand lädt den ersten Kondensator während des Tastendrucks leicht auf und gibt dem Oszillator damit eine sichtbare Anfangsamplitude; nach dem Loslassen läuft die freie Lösung weiter.
+
+## Warum das wichtig ist
+Diese Schleife aus zwei Integratoren ist der Feder-Masse-Oszillator des Analogrechners und der Kern von Quadratur-Oszillatoren, Biquad-Filtern und State-Variable-Synthesizern. Die Frequenz wird durch RC-Verhältnisse eingestellt, die Dämpfung durch einen Rückkopplungswiderstand, und die beiden Zustandskondensatoren sind genau die Positions- und Geschwindigkeitsvariablen der Differentialgleichung zweiter Ordnung. Der Vergleich der gemessenen Periode mit 2πRC und des Einhüllenden-Verhältnisses pro Periode mit e^(−2πζ) zeigt, wie eine analoge Schaltung eine Differentialgleichung in Echtzeit löst.
