@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "mode": "play",
+  "widgets": [
+    {
+      "name": "EF1",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "1"
+      },
+      "layout": {
+        "x": 8,
+        "y": 8,
+        "w": 170,
+        "h": 60,
+        "label": "EF1: closed stops Q"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw_ef1"
+      }
+    },
+    {
+      "name": "Q LED",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "CPU Q output"
+      },
+      "layout": {
+        "x": 190,
+        "y": 8,
+        "w": 170,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "cpu1.Q"
+      }
+    },
+    {
+      "name": "Status",
+      "type": "status",
+      "config": {
+        "title": "CDP1802 COSMAC ELF front panel"
+      },
+      "layout": {
+        "x": 8,
+        "y": 78,
+        "w": 520,
+        "h": 96
+      }
+    }
+  ]
+}
