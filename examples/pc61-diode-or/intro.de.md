@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc08-diode-polarity]
 teaches: [diode-logic, or-gate, signal-combining]
 ---

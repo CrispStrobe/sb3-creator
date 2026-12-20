@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-03-fading]
 teaches: [pwm, mega-board, multiple-outputs]
 ---

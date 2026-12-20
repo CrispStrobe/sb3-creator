@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [10-motor-speed]
 teaches: [h-bridge, bidirectional-drive, motor-control]
 ---

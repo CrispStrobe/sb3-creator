@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [avr01-blink, avr04-serial-pot]
 teaches: [multitasking, concurrent-scripts, serial-output]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc70-schmitt-trigger, lab-diff-pair]
 teaches: [schmitt-trigger, hysteresis, emitter-coupled, latch, clap-switch]
 ---

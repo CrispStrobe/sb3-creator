@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc54-opamp-follower, pc06-rc-charge]
 teaches: [voltage-follower, RC-ramp, source-and-sink, LED-forward-voltage]
 ---

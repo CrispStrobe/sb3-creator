@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [lab-npn-two-tone-bell]
 teaches: [astable, diode, timbre, sound]
 ---

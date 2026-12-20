@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [gpio]
 teaches: [m6809, mc6809, mc6850, mc6821, acia, pia, port-io]
 ---

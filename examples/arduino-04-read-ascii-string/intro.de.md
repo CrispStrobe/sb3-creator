@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-04-dimmer]
 teaches: [rgb-led, analog-input, color-mixing]
 ---

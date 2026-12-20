@@ -1,6 +1,4 @@
 ---
-level: foundation
-age: 11+
 prereqs: [cp1-switch-input, cp1-blink]
 teaches: [binary-numbers, cp1-input, cp1-output, polling, output-initialization]
 ---

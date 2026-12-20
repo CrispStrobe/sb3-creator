@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [lab-astable-tone]
 teaches: [astable, frequency, sound]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-buffered-voltmeter]
 teaches: [ammeter, shunt, amplifier, calibration]
 ---

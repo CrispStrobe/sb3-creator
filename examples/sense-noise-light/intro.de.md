@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [03-night-light, 14-traffic-light]
 teaches: [sound-level, peak-detection, thresholds]
 ---

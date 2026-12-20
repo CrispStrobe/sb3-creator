@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [lab-light-link]
 teaches: [phototransistor, photodiode, testing-components]
 ---

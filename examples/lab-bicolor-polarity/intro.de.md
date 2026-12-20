@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [28-diode-polarity]
 teaches: [led-polarity, anti-parallel, polarity-tester]
 ---

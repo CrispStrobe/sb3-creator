@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-02-button]
 teaches: [internal-pullup, digital-input, inverted-logic]
 ---

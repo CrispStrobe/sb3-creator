@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-07-bar-graph, arduino-01-analog-read-serial]
 teaches: [led-matrix, xy-coordinates, analog-mapping, multiplexing]
 ---

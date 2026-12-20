@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [lab-crossfade]
 teaches: [rc-charging, emitter-follower, transistor]
 ---

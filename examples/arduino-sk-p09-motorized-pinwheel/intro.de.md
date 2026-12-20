@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-02-button]
 teaches: [motor-control, mosfet, button]
 ---

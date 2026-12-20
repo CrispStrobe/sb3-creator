@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 14+
 prereqs: [21-resistor-led]
 teaches: [mosfet, depletion-mode, constant-current-source]
 ---

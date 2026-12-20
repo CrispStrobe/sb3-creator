@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 12+
 prereqs: [lab-transistor-flip-flop]
 teaches: [toggle, t-flip-flop, memory, debounce]
 ---

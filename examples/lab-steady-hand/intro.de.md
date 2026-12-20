@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc47-555-monostable]
 teaches: [monostable, 555-timer, pulse-stretching, game]
 ---

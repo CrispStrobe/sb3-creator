@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [arduino-02-button]
 teaches: [random, tilt-sensor, serial-output]
 ---

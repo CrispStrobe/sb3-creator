@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-function-generator]
 teaches: [integrator, charge-pump, analog-memory, meter-protection]
 ---

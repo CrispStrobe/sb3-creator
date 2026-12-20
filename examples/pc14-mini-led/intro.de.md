@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [pc01-led-resistor]
 teaches: [breadboard-strips, mini-breadboard, no-power-rails]
 ---

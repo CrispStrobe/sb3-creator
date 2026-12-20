@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc06-rc-charge]
 teaches: [bleeder-resistor, capacitor-discharge, standby-power]
 ---

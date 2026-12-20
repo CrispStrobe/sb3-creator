@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: []
 teaches: [voltage-divider, resistor-ratio]
 ---

@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-03-analog-input]
 teaches: [smoothing, averaging, noise-reduction, lists]
 ---

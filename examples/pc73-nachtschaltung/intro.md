@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc72-tagschaltung]
 teaches: [LDR, transistor-switch, voltage-divider, night-light]
 ---

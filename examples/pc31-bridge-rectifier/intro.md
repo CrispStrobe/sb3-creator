@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc08-diode-polarity, pc34-polarity-protector]
 teaches: [rectifier, bridge, diode-conduction-path, forward-voltage-drop, polarity]
 ---

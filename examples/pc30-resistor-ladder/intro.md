@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc02-voltage-divider]
 teaches: [voltage-divider, series-circuit, kirchhoff-voltage-law, loading]
 ---

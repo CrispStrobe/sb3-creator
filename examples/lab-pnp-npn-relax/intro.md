@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-scr-pair, pc06-rc-charge]
 teaches: [relaxation-oscillator, unijunction, threshold, sawtooth]
 ---

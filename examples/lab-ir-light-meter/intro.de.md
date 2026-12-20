@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-led-sensor-colours, lab-led-light-sensor]
 teaches: [offset, zero-adjust, difference-amplifier, inverse-square-law]
 ---

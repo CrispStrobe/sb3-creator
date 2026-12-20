@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-humidity-comb, lab-opamp-gain]
 teaches: [humidity-sensor, inverting-amplifier, transimpedance, meter]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-v-to-f, lab-diff-pair]
 teaches: [voltage-to-frequency, integrator, schmitt-trigger, reset-transistor]
 ---

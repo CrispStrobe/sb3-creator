@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [gpio]
 teaches: [8086, 8088, 8255-ppi, 8254-pit, 8259-pic, interrupts, port-io]
 ---

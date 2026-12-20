@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-phase-shift, lab-meissner-am]
 teaches: [phase-shift-oscillator, amplitude-modulation, gain-control, phototransistor, infrared]
 ---

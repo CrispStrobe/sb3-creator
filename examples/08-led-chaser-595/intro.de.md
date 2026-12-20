@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 14+
 prereqs: [01-blink]
 teaches: [shift-register, serial-data, led-pattern]
 ---

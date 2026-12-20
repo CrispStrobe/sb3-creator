@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-wheatstone-bridge]
 teaches: [op-amp, constant-current, ohmmeter, linear-scale]
 ---

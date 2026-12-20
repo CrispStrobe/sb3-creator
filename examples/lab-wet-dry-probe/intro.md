@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [38-npn-switch]
 teaches: [conductivity, sensor, transistor-amplifier, inverter]
 ---

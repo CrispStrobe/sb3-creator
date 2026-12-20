@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc06-rc-charge, pc01-led-resistor]
 teaches: [capacitor, energy-storage, rc-time-constant, discharge, diode-forward-voltage]
 ---

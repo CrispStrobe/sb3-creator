@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [avr01-blink]
 teaches: [button-input, digital-input, conditional-logic]
 ---

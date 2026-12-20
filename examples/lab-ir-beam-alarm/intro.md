@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-amp-horn, lab-light-link]
 teaches: [light-barrier, oscillator, alarm]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-diff-pair, 17-comparator]
 teaches: [differential-pair, comparator, audio-amplifier, fine-tuning, sensitivity]
 ---

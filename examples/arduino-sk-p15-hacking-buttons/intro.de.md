@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-01-blink]
 teaches: [optocoupler, digital-output, isolation]
 ---

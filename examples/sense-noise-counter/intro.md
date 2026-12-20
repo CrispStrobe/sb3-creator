@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [sense-clap-switch]
 teaches: [edge-detection, counting, time-window]
 ---

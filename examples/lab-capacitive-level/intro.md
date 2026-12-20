@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [51-555-astable, 29-capacitor-charge]
 teaches: [capacitance, dielectric, non-contact-sensing, 555-timer]
 ---

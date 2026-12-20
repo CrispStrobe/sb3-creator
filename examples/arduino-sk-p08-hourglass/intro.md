@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-01-blink]
 teaches: [timer, tilt-sensor, led-sequence, state-machine]
 ---

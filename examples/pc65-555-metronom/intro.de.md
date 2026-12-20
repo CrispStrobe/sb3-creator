@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [51-555-astable]
 teaches: [555-timer, astable, potentiometer, frequency-control]
 ---

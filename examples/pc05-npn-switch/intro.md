@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc01-led-resistor]
 teaches: [npn-transistor, switching, amplification]
 ---

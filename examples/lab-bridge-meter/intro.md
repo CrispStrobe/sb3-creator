@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-linear-ohmmeter]
 teaches: [precision-rectifier, full-wave, op-amp, polarity]
 ---

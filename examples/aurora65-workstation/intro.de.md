@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [01-blink]
 teaches: [address-decode, via, ps2, oled, i2c, vga, memory-map, glue-logic]
 ---

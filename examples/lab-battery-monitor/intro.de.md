@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-pnp-npn-relax]
 teaches: [relaxation-oscillator, threshold, battery-monitor, peak-point-current]
 ---

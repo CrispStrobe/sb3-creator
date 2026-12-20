@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc15-mini-npn, pc01-led-resistor]
 teaches: [npn-switch, base-current, current-gain, low-side-switching]
 ---

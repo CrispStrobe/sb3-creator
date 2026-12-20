@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [38-npn-switch]
 teaches: [darlington, high-gain, buzzer-drive]
 ---

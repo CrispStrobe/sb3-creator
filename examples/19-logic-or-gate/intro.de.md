@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [18-logic-and-gate]
 teaches: [or-logic, boolean-algebra]
 ---

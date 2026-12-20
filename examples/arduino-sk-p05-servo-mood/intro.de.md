@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-01-analog-read-serial]
 teaches: [servo, analog-input, position-control]
 ---

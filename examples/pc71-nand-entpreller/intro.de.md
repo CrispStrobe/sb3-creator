@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc45-nand-test, pc69-nand-inverter]
 teaches: [NAND-gate, SR-latch, debounce, contact-bounce]
 ---

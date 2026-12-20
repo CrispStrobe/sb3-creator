@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-03-calibration]
 teaches: [while-loop, calibration, sensor-range, button-held]
 ---

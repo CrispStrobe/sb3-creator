@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-mosfet-vcr]
 teaches: [dual-gate-mosfet, pinch-off]
 ---

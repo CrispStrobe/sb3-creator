@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc05-npn-switch, pc06-rc-charge]
 teaches: [monostable, one-shot, schmitt-trigger, rc-time-constant]
 ---

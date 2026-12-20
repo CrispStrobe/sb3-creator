@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-virtual-ground]
 teaches: [voltage-follower, meter-loading, input-resistance, amplifier]
 ---

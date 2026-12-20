@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc08-diode-polarity, pc02-voltage-divider]
 teaches: [zener-diode, voltage-regulation, clamping]
 ---

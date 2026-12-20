@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-heat-alarm, lab-thermocouple]
 teaches: [current-mirror, junction-temperature, inverting-amplifier, thermometer]
 ---

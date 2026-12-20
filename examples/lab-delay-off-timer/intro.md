@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc06-rc-charge]
 teaches: [rc-time-constant, darlington, timer]
 ---

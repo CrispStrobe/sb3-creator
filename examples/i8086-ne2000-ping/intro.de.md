@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 13+
 prereqs: [gpio]
 teaches: [8086, 8088, ne2000, ethernet, 8255-ppi, lan, remote-dma]
 ---

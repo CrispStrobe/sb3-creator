@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: []
 teaches: [mcu-basics, gpio, atmega168p]
 ---

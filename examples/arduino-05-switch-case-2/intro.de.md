@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-05-switch-case]
 teaches: [switch-case, led-patterns, sequencing]
 ---

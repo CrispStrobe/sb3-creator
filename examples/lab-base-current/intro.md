@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc05-npn-switch]
 teaches: [current-gain, beta, saturation, transistor-test]
 ---

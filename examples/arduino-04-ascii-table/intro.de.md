@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: []
 teaches: [serial-output, ascii, character-encoding]
 ---

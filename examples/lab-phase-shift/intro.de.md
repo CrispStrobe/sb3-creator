@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 15+
 prereqs: [lab-opamp-gain, pc50-two-stage-rc]
 teaches: [phase-shift-oscillator, barkhausen-criterion, RC-phase, sine-oscillator, feedback]
 ---

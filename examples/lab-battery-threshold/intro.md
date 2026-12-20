@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc02-voltage-divider, pc05-npn-switch]
 teaches: [voltage-divider, threshold, base-emitter-voltage]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-colour-sensor, lab-nand-pips]
 teaches: [synchronous-detection, exclusive-or, nand-logic, infrared, light-barrier]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 11+
 prereqs: [cp1-first-display]
 teaches: [two-byte-words, self-modifying-code]
 ---

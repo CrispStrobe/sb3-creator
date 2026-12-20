@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-ce-vs-follower]
 teaches: [push-pull, crossover-distortion, class-ab, bias]
 ---

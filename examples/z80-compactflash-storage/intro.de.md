@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 13+
 prereqs: [gpio]
 teaches: [z80, compactflash, storage, sectors, error-handling]
 ---

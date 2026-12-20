@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [43-rc-timing]
 teaches: [sine-wave, function-generator, ac-signals]
 ---

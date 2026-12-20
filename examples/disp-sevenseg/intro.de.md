@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 teaches: [seven-segment, display, counting]
 ---
 ## Was du siehst

@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc09-direct-led]
 teaches: [voltage-divider, direct-wiring]
 ---

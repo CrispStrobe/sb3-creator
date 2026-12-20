@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [28-diode-polarity, 38-npn-switch, 10-motor-speed]
 teaches: [inductance, flyback, back-emf, transistor-protection]
 ---

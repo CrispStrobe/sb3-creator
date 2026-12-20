@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [lab-led-shunt]
 teaches: [transistor, shunt, current-paths]
 ---

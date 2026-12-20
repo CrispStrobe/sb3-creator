@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc77-klemmenspannung, pc78-belastete-quelle]
 teaches: [internal-resistance, battery-comparison, voltage-source, loaded]
 ---

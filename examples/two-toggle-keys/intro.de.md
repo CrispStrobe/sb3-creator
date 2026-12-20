@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [11-toggle-button]
 teaches: [edge-detection, polling, non-blocking]
 ---

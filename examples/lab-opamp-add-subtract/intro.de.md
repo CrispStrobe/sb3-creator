@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-opamp-gain]
 teaches: [summing-amplifier, difference-amplifier, forward-voltage, analog-computing]
 ---

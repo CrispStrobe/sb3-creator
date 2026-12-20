@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [gpio]
 teaches: [8085, i8085, 74hc373, 74hc244, 74hc374, port-io, multiplexed-bus]
 ---

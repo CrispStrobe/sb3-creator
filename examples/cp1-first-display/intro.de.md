@@ -1,6 +1,4 @@
 ---
-level: foundation
-age: 10+
 prereqs: []
 teaches: [cp1-cells, cp1-accumulator, seven-segment-display]
 ---

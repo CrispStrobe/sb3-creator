@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pico01-blink]
 teaches: [button-input, digital-input, led-control]
 ---

@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc17-current-compare, pc04-parallel-leds]
 teaches: [additive-colour, parallel-branches, per-channel-resistor]
 ---

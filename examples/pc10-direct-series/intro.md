@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [pc09-direct-led]
 teaches: [series-leds, voltage-sharing]
 ---

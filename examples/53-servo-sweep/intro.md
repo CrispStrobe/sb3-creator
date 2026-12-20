@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [01-blink]
 teaches: [servo, pwm-control, angular-position]
 ---

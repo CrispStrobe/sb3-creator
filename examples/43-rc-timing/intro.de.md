@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: []
 teaches: [rc-circuit, time-constant, exponential-charge]
 ---

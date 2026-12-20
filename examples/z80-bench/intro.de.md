@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: []
 teaches: [z80-cpu, retro-computing, serial-output]
 ---

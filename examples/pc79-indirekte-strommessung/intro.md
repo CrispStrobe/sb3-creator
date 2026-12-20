@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc77-klemmenspannung]
 teaches: [shunt-resistor, current-measurement, Ohms-law, voltmeter]
 ---

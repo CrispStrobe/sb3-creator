@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-01-analog-read-serial]
 teaches: [serial-protocol, multi-sensor, call-response]
 ---

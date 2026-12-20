@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc47-555-monostable, pc70-schmitt-trigger]
 teaches: [555-timer, comparator, hysteresis, schmitt-trigger, flip-flop]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-counter-timer, lab-ir-beam-alarm]
 teaches: [light-barrier, pulsed-light, counting, decoding, relay]
 ---

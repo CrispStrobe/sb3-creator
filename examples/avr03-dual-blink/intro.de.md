@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [avr01-blink]
 teaches: [multitasking, concurrent-scripts, timing]
 ---

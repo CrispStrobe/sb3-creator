@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [eater6502-bench]
 teaches: [bus-contention, address-decode-debugging, chip-select]
 ---

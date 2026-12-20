@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 teaches: [led-matrix, max7219, spi, pixel]
 ---
 ## Was du siehst

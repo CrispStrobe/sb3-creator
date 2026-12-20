@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-touch-darlington]
 teaches: [darlington, shunt-switching, inverting, touch-switch]
 ---

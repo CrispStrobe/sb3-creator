@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc81-led-lauflicht]
 teaches: [555-timer, CD4017, RC-decay, roulette, randomness]
 ---

@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [01-blink]
 teaches: [temperature, on-chip-sensor, serial-output]
 ---

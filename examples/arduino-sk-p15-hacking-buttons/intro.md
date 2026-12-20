@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-01-blink]
 teaches: [optocoupler, remote-trigger, digital-output]
 ---

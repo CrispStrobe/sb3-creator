@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc01-led-resistor, pc36-series-interlock]
 teaches: [relay, coil, isolation, switching-delay, normally-open-contact]
 ---

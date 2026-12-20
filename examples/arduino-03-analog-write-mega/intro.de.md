@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-01-fade]
 teaches: [pwm, mega, multi-pin]
 ---

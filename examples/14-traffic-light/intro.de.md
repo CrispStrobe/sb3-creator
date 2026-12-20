@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [12-dual-blink]
 teaches: [sequencing, state-machine, multi-output]
 ---

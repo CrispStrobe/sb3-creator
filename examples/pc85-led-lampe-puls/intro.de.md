@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc40-opamp-threshold]
 teaches: [LM358, triangle-wave, breathing-LED, analog-oscillator]
 ---

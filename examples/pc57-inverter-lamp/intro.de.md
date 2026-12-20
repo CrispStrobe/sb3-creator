@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc45-nand-test]
 teaches: [inverter, logic-not, lamp-driver]
 ---

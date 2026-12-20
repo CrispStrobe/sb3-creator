@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 14+
 prereqs: [pc05-npn-switch]
 teaches: [mosfet, voltage-control, gate-resistor]
 ---

@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [gpio]
 teaches: [8086, 8255-ppi, port-io, gpio]
 ---

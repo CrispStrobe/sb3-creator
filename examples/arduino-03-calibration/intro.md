@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-03-analog-input]
 teaches: [calibration, sensor-range, min-max-tracking, pwm, moving-average]
 ---

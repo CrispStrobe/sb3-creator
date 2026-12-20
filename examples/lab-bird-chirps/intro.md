@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-nand-pips, lab-opamp-blinker]
 teaches: [schmitt-oscillator, integrator, gated-oscillator, triangle-wave, sound]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab25-leaky-integrator]
 teaches: [op-amp, oscillator, integrator, harmonic-oscillator, damping]
 ---

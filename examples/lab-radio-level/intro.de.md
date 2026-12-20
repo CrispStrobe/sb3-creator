@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-crystal-set]
 teaches: [radio, level-indicator, diode-pump, comparator]
 ---

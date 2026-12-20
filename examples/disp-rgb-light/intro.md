@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 teaches: [neopixel, rgb, color-mixing, ws2812]
 ---
 ## What you see

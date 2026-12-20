@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [51-555-astable, 27-led-dice]
 teaches: [randomness, toggle-flip-flop, sampling, 555-timer]
 ---

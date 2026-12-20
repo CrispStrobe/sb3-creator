@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: []
 teaches: [ascii, character-codes, serial-print, loop]
 ---

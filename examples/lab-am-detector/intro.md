@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [42-diode-rectifier, pc21-rc-smoothing]
 teaches: [amplitude-modulation, envelope-detector, crystal-radio, rc-filter]
 ---

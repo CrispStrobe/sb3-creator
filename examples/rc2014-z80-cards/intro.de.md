@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [gpio]
 teaches: [z80, rc2014, 74hc244, 74hc374, port-io, card-bus]
 ---

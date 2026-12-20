@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [nano01-blink]
 teaches: [adc, serial-output, potentiometer]
 ---

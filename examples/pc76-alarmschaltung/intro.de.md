@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc59-nor-memory, pc75-alarmgeber]
 teaches: [NOR-latch, alarm, contact-switch, memory, buzzer]
 ---

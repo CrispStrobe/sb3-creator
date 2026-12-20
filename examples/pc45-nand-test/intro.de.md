@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc01-led-resistor]
 teaches: [nand-gate, truth-table, digital-logic]
 ---

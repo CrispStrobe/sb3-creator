@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [01-blink]
 teaches: [address-decode, bus-contention, open-vectors, memory-map, glue-logic]
 ---

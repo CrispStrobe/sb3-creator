@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc67-555-tongenerator, pc43-bleeder-discharge]
 teaches: [envelope, attack-decay, RC-discharge, sound-synthesis, 555-timer]
 ---

@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc01-led-resistor, pc08-diode-polarity]
 teaches: [diode, reverse-polarity-protection, forward-voltage-drop, one-way-valve]
 ---

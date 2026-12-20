@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc40-opamp-threshold, pc02-voltage-divider]
 teaches: [ldr, light-sensing, automatic-control]
 ---

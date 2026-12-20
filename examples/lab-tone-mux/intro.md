@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-nand-pips]
 teaches: [multiplexer, nand-logic, schmitt-oscillator, time-division]
 ---

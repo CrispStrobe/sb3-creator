@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [random-lucky-light, 05-counter]
 teaches: [input, random, loops, comparison]
 ---

@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-astable-blinker, pc67-555-tongenerator]
 teaches: [modulation, 555-control-voltage, diode-switch, siren]
 ---

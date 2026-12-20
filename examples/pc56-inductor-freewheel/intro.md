@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc08-diode-polarity]
 teaches: [freewheel-diode, inductive-kickback, protection]
 ---

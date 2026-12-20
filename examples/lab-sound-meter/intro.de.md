@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-bridge-meter]
 teaches: [microphone, amplifier, precision-rectifier, decibel]
 ---

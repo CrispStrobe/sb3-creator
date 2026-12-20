@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: []
 teaches: [rgb-led, color-mixing, parallel-branches]
 ---

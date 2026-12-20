@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc02-voltage-divider, pc01-led-resistor]
 teaches: [potentiometer, variable-resistance, dimming]
 ---

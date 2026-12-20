@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 11+
 prereqs: [cp1-expansion-step, cp1-cp4-relay-signals]
 teaches: [cp1-memory, cp1-output, relay, isolated-load]
 ---

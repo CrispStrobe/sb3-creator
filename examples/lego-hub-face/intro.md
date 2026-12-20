@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: []
 teaches: [variables, controller-panel, matrix-widget, gauge-widget, lego-hub]
 ---

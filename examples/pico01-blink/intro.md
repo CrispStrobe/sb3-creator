@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: []
 teaches: [raspberry-pi-pico, gpio, blink]
 ---

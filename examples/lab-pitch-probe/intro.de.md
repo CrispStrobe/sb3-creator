@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc67-555-tongenerator]
 teaches: [conductors, insulators, resistance, 555-timer, sensor-to-frequency]
 ---
