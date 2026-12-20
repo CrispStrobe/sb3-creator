@@ -5,7 +5,7 @@ prereqs: [gpio]
 teaches: [cdp1802, cosmac, elf, front-panel, q-output, ef-switch]
 ---
 ## What you see
-An RCA CDP1802 COSMAC ELF front panel: a CDP1802 CPU, a 62256 SRAM holding the ELF's 256-byte page on MA0-MA7, an EF1 front-panel switch with a 10k pulldown, and a green LED driven from the CPU's Q output through 330 ohms. The loaded ROM image is the seven-byte-style blink loop with a software delay: it toggles Q high and low while EF1 stays open, and if EF1 is closed it branches to the IDL instruction and stops.
+An RCA CDP1802 COSMAC ELF front panel: a CDP1802 CPU, a 62256 SRAM holding the ELF's 256-byte page on MA0-MA7, an EF1 front-panel switch with a 10k pulldown, and a green LED driven from the CPU's Q output through 330 ohms. The loaded ROM image is a blink loop with a software delay: it toggles Q high and low while EF1 stays open, and if EF1 is closed it branches to the IDL instruction and stops.
 
 ## Try this
 1. Click **Run**. With **EF1** open (low) the CPU runs the blink program: SEQ sets Q high, REQ clears Q low, and the two nested delay loops make the green LED blink.
