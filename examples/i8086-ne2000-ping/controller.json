@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "mode": "play",
+  "widgets": [
+    {
+      "name": "SW0",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "0"
+      },
+      "layout": {
+        "x": 8,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA0 switch"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw0"
+      }
+    },
+    {
+      "name": "SW1",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "1"
+      },
+      "layout": {
+        "x": 120,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA1 switch"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw1"
+      }
+    },
+    {
+      "name": "SW2",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "2"
+      },
+      "layout": {
+        "x": 232,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA2 switch"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw2"
+      }
+    },
+    {
+      "name": "SW3",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "3"
+      },
+      "layout": {
+        "x": 344,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA3 switch"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw3"
+      }
+    },
+    {
+      "name": "SW4",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "4"
+      },
+      "layout": {
+        "x": 456,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA4 switch"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw4"
+      }
+    },
+    {
+      "name": "SW5",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "5"
+      },
+      "layout": {
+        "x": 568,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA5 switch"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw5"
+      }
+    },
+    {
+      "name": "SW6",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "6"
+      },
+      "layout": {
+        "x": 680,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA6 switch"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw6"
+      }
+    },
+    {
+      "name": "SW7",
+      "type": "button",
+      "config": {
+        "toggle": true,
+        "key": "7"
+      },
+      "layout": {
+        "x": 792,
+        "y": 8,
+        "w": 104,
+        "h": 60,
+        "label": "PA7 switch"
+      },
+      "binding": {
+        "target": "part",
+        "partId": "sw7"
+      }
+    },
+    {
+      "name": "LED0",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PB0"
+      },
+      "layout": {
+        "x": 8,
+        "y": 78,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB0"
+      }
+    },
+    {
+      "name": "LED1",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PB1"
+      },
+      "layout": {
+        "x": 120,
+        "y": 78,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB1"
+      }
+    },
+    {
+      "name": "LED2",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PB2"
+      },
+      "layout": {
+        "x": 232,
+        "y": 78,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB2"
+      }
+    },
+    {
+      "name": "LED3",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PB3"
+      },
+      "layout": {
+        "x": 344,
+        "y": 78,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB3"
+      }
+    },
+    {
+      "name": "LED4",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PB4"
+      },
+      "layout": {
+        "x": 8,
+        "y": 150,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB4"
+      }
+    },
+    {
+      "name": "LED5",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PB5"
+      },
+      "layout": {
+        "x": 120,
+        "y": 150,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB5"
+      }
+    },
+    {
+      "name": "LED6",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PB6"
+      },
+      "layout": {
+        "x": 232,
+        "y": 150,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB6"
+      }
+    },
+    {
+      "name": "LED7",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PB7"
+      },
+      "layout": {
+        "x": 344,
+        "y": 150,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PB7"
+      }
+    },
+    {
+      "name": "INIT",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PC0"
+      },
+      "layout": {
+        "x": 8,
+        "y": 222,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PC0"
+      }
+    },
+    {
+      "name": "TX",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PC1"
+      },
+      "layout": {
+        "x": 120,
+        "y": 222,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PC1"
+      }
+    },
+    {
+      "name": "RX",
+      "type": "gauge",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "label": "ppi1.PC2"
+      },
+      "layout": {
+        "x": 232,
+        "y": 222,
+        "w": 104,
+        "h": 60
+      },
+      "binding": {
+        "target": "pin",
+        "pinName": "ppi1.PC2"
+      }
+    },
+    {
+      "name": "Status",
+      "type": "status",
+      "config": {
+        "title": "NE2000 link: INIT / TX / RX and switch LEDs"
+      },
+      "layout": {
+        "x": 470,
+        "y": 78,
+        "w": 560,
+        "h": 96
+      }
+    }
+  ]
+}

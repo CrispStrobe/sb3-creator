@@ -1367,4 +1367,99 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         adapter.advanceNs(20_000_000);
         assert.equal(adapter.machine.qEvents.length, events, 'IDL stops further Q edges');
     });
+
+    // ---- i8086-ne2000-ping: 8088 PC + NE2000 + PPI --------------------------
+
+    test('i8086-ne2000-ping ships a ROM, controller face and decoded NIC window', async () => {
+        const e = entryFor('i8086-ne2000-ping');
+        assert.ok(e, 'i8086-ne2000-ping is not in the catalog');
+        assert.equal(e.kind, 'circuit');
+        assert.equal(e.files.rom, 'i8086-ne2000-ping/rom.bin');
+        assert.equal(e.files.controller, 'i8086-ne2000-ping/controller.json');
+        assert.equal(e.files.assembly, 'i8086-ne2000-ping/main.s');
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        assert.equal(rom.length, 0x8000, '32 KiB 28C256 ROM');
+        assert.deepEqual([...rom.slice(-16, -11)], [0xea, 0x00, 0x00, 0x00, 0xf8],
+            'reset vector far jump enters F800:0000');
+        const { extract8086Machine } = await import(join(BOARD, 'src', 'i8086-extract.js'));
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extract8086Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        assert.deepEqual(config.regions.map(({ kind, start, end }) => [kind, start, end]), [
+            ['ram', 0x00000, 0x1ffff],
+            ['rom', 0xe0000, 0xfffff],
+        ]);
+        assert.deepEqual(config.chips.map(({ kind, name, at, span }) => [kind, name, at, span]), [
+            ['ppi', 'ppi1', 0x300, 32],
+            ['ne2000', 'eth0', 0x320, 32],
+        ]);
+        assert.ok(config.lines.includes('CHIP ppi1 = I8255 AT PORT 0300h'));
+        assert.ok(config.lines.includes('CHIP eth0 = NE2000 AT PORT 0320h'));
+        const layout = JSON.parse(readFileSync(join(EXAMPLES, e.files.controller), 'utf8'));
+        const buttons = layout.widgets.filter(w => w.binding?.target === 'part');
+        const gauges = layout.widgets.filter(w => w.binding?.target === 'pin');
+        assert.equal(buttons.length, 8);
+        assert.equal(gauges.length, 11, 'eight PB LEDs plus INIT/TX/RX status gauges');
+        for (const w of buttons) {
+            assert.equal(circuit.parts.find(p => p.id === w.binding.partId)?.kind, 'switch');
+        }
+        for (const w of gauges) assert.match(w.binding.pinName, /^ppi1\.(PB[0-7]|PC[0-2])$/);
+    });
+
+    test('i8086-ne2000-ping initialises the NIC, transmits and consumes a peer reply', async () => {
+        const { extract8086Machine } = await import(join(BOARD, 'src', 'i8086-extract.js'));
+        const { createI8086Adapter } = await import(join(BOARD, 'src', 'i8086-adapter.js'));
+        const { Lan } = await import(join(BOARD, 'src', 'net', 'lan.js'));
+        const e = entryFor('i8086-ne2000-ping');
+        const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
+        const config = extract8086Machine(circuit);
+        assert.ok(config.ok, (config.reasons || []).join('; '));
+        const board = await buildExampleBoard(circuit);
+        const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
+        const adapter = createI8086Adapter({
+            config: { clockHz: 4_772_727, ...config },
+            rom,
+            romAt: 0x100000 - rom.length,
+        });
+        adapter.attachBoard(board);
+        const lan = new Lan({ name: 'offline-peer' });
+        lan.attach(adapter.machine.chips.eth0);
+        const peer = {
+            deliver(frame) {
+                const bytes = Uint8Array.from(frame);
+                if (bytes[5] !== 0x0b ||
+                    String.fromCharCode(...bytes.subarray(14, 20)) !== 'PING42') return;
+                const reply = Uint8Array.from([
+                    0x02, 0x00, 0x00, 0x80, 0x00, 0x0a,
+                    0x02, 0x00, 0x00, 0x80, 0x00, 0x0b,
+                    0x88, 0xb5, ...Array.from('PONG99', ch => ch.charCodeAt(0)),
+                ]);
+                lan.send(reply, peer);
+            },
+        };
+        lan.attach(peer);
+        board.setControl('sw1', 1);
+        board.setControl('sw6', 1);
+        adapter.advanceNs(5_000_000);
+        assert.equal(adapter.machine.mem[0x400], 1, 'TXSENT marker written');
+        assert.equal(adapter.machine.mem[0x401], 1, 'reply consumed from the receive ring');
+        const leds = () => Array.from({ length: 8 }, (_, bit) => bit)
+            .filter(bit => board.ledBrightnessNow(`led${bit}`) > 0.05)
+            .join(',');
+        assert.equal(leds(), '1,6', 'closed switches mirror onto PPI port B LEDs');
+        const status = [0, 1, 2]
+            .filter(bit => board.ledBrightnessNow(`stat${bit}`) > 0.05)
+            .join(',');
+        assert.equal(status, '0,1,2', 'INIT, TX and RX status LEDs are lit');
+        const payload = Array.from(adapter.machine.mem.slice(0x500 + 14, 0x500 + 20))
+            .map(byte => String.fromCharCode(byte)).join('');
+        assert.equal(payload, 'PONG99', 'the 60-byte peer reply lands at 0500h');
+        assert.deepEqual(lan.counters, { sent: 2, delivered: 2, refused: 0 });
+        board.setControl('sw1', 0);
+        board.setControl('sw6', 0);
+        board.setControl('sw0', 1);
+        board.setControl('sw7', 1);
+        adapter.advanceNs(2_000_000);
+        assert.equal(leds(), '0,7', 'the loop keeps mirroring switches after receiving');
+    });
 });

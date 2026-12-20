@@ -18181,5 +18181,24 @@
    "assembly": "cdp1802-elf/main.s"
   },
   "kind": "circuit"
+ },
+ {
+  "id": "i8086-ne2000-ping",
+  "title": {
+   "en": "8088 PC with NE2000 Ethernet card",
+   "de": "8088-PC mit NE2000-Ethernetkarte"
+  },
+  "category": "digital",
+  "difficulty": 3,
+  "files": {
+   "circuit": "i8086-ne2000-ping/circuit.json",
+   "expected": "i8086-ne2000-ping/EXPECTED.md",
+   "intro": "i8086-ne2000-ping/intro.md",
+   "introDE": "i8086-ne2000-ping/intro.de.md",
+   "rom": "i8086-ne2000-ping/rom.bin",
+   "controller": "i8086-ne2000-ping/controller.json",
+   "assembly": "i8086-ne2000-ping/main.s"
+  },
+  "kind": "circuit"
  }
 ]
