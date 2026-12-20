@@ -1,0 +1,21 @@
+---
+level: intermediate
+age: 13+
+prereqs: [gpio]
+teaches: [z80, compactflash, storage, sectors, error-handling]
+---
+## Was du siehst
+Ein Z80-Speichertrainer mit einem 32-KiB-28C256-ROM bei 0000h-7FFFh, einem 62256-SRAM bei 8000h-FFFFh, einer 8-Bit-CompactFlash-Karte an den Ports 30h-37h, einem 74HC374-LED-Latch bei 40h und einem 74HC244-Schalterpuffer bei 50h. Ein 74HC138 decodiert das E/A-Fenster, und ein 74HC00 invertiert A15, sodass das ROM unten und das SRAM oben liegt. Acht Schalter speisen den Eingangspuffer: **SW0**–**SW4** sind fünf Datenbits, **SW5** fordert ein SAVE in Sektor 0 an, **SW6** ein LOAD aus Sektor 0 und **SW7** einen abgelehnten Schreibversuch in Sektor 9. Sieben LEDs zeigen das Ergebnis: **LED0**–**LED4** geben die Datenbits aus, **LED_OK** leuchtet grün bei erfolgreichem SAVE/LOAD, und **LED_ERR** leuchtet rot bei einer abgelehnten oder fehlgeschlagenen Operation.
+
+## Probier das aus
+1. Klicke mit allen Schaltern offen auf **Run**. Solange keine Operation angefordert wird, bleiben die Ausgänge dunkel.
+2. Schließe **SW0**, **SW2** und **SW4** (Datenwert 15h) und dann **SW5** (SAVE). Die Firmware schreibt einen 512-Byte-Sektor an LBA 0, liest ihn über den CompactFlash-Datenport zurück, lässt **LED0**, **LED2** und **LED4** leuchten und schaltet **LED_OK** ein. Prüfe Sektor 0 im Speicherzustand der Karte: Das erste Byte ist 15h, die restlichen 511 Bytes sind null.
+3. Öffne **SW5**, stelle die Datenschalter auf einen anderen Wert (z. B. **SW1** und **SW3**, Wert 0Ah) und schließe **SW6** (LOAD). Die LEDs zeigen wieder 15h mit leuchtendem **LED_OK**: Das Programm hat den gespeicherten Sektor von der Karte zurückgelesen und nicht das Schaltermuster verwendet.
+4. Öffne **SW6**, wähle erneut einen anderen Wert und schließe **SW7** (REFUSE). Die Firmware versucht, Sektor 9 zu schreiben, der außerhalb der acht Sektoren der Karte liegt. Die Karte meldet einen Fehler und lässt Sektor 0 unverändert; nach dem erneuten Lesen von Sektor 0 zeigt die Firmware den alten Wert auf **LED0**–**LED4** mit leuchtendem **LED_ERR** und ausgeschaltetem **LED_OK**.
+5. Öffne alle Schalter, setze die Maschine zurück und wähle anschließend LOAD über **SW6** bei offenem **SW7**: Das gespeicherte Byte ist weiterhin im Kartenabbild vorhanden und wird erneut geladen. Das zeigt, dass der Speicherinhalt einen CPU-Reset überdauert, während der RAM-Inhalt verloren ginge.
+
+## Was passiert da
+Die CompactFlash-Karte spricht die 8-Bit-True-IDE-Task-File-Teilmenge. Acht aufeinanderfolgende Ports bilden ihre Register: DATA bei 30h, ERROR/FEATURES bei 31h, SECTOR COUNT bei 32h, LBA0–LBA2 bei 33h–35h, DEVICE/HEAD bei 36h und STATUS/COMMAND bei 37h. Zum Schreiben von Sektor 0 schreibt die Firmware null auf LBA0–LBA2, sendet den Befehl 30h (WRITE SECTORS) an Port 37h und überträgt dann 512 Bytes an den Datenport: das gewählte Datenbyte gefolgt von 511 Nullen. Die Karte puffert diese Bytes und übernimmt sie erst nach dem letzten Byte ins Abbild. Zum Lesen sendet sie Befehl 20h (READ SECTORS) und taktet 512 Bytes aus dem Datenport heraus; sie speichert das erste Byte und verwirft den Rest. Das Schreiben von Sektor 9 trifft eine Adresse hinter dem Acht-Sektor-Abbild, daher setzt die Karte sofort die ERR-/IDNF-Bedingung und nimmt keine Daten an; das alte Abbild bleibt intakt. Die Firmware prüft das ERR-Bit im Statusregister, bewahrt das gewählte Datenbyte in Register H über Funktionsaufrufe hinweg auf und beschreibt das LED-Latch mit Bit 6 für OK oder Bit 7 für ERR zusammen mit den fünf Datenbits. Bei fehlender Karte schweben alle Status- und Datenlesevorgänge auf FFh mit gesetztem ERR-Bit, sodass derselbe Fehlerpfad die Operation ablehnt, statt veraltete Daten zu liefern.
+
+## Warum das wichtig ist
+Echte Speichermedien erfordern mehr als reines Byte-Verschieben: Ein Sektorprotokoll legt Adressierung, Übertragungslänge und Status-/Fehlermeldungen fest. Ein Staging-Puffer, der erst nach einem vollständigen Sektor festschreibt, und eine Bereichsprüfung, die einen ungültigen Schreibvorgang ablehnt, verhindern, dass ein gescheiterter Zugriff das letzte gute Abbild beschädigt. Dasselbe Muster – Befehl, Status, begrenzte Übertragung, ausdrückliche Ablehnung, Persistenz über einen Reset hinweg – findest du bei SD-Karten, Diskettencontrollern und Dateisystemen.
