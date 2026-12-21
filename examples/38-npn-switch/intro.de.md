@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [37-voltage-divider-basic]
 teaches: [npn-transistor, switching, button-control]
 ---

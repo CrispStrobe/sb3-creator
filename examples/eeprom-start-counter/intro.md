@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 11+
 prereqs: [05-counter, clock-ds3231]
 teaches: [memory, buses, variables]
 ---

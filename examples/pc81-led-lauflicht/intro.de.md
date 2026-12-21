@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [51-555-astable]
 teaches: [555-timer, CD4017, decade-counter, LED-chaser, sequential-logic]
 ---

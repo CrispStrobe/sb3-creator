@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc04-parallel-leds, pc05-npn-switch]
 teaches: [current-paths, bypass, forward-voltage, kirchhoff-current-law]
 ---

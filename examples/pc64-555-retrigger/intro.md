@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc47-555-monostable]
 teaches: [555-timer, monostable, retrigger, pulse-extension]
 ---

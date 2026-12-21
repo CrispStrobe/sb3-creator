@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc05-npn-switch]
 teaches: [sound-module, transistor-stages, colour-organ, audio-reactive]
 ---

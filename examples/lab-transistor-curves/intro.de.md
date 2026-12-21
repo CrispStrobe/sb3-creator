@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-base-current]
 teaches: [characteristic-curves, beta, saturation, operating-point]
 ---

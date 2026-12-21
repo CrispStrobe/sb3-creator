@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc14-mini-led, pc05-npn-switch]
 teaches: [npn-switch, base-current, current-gain, saturation]
 ---

@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc68-555-sirene, pc06-rc-charge]
 teaches: [voltage-controlled-oscillator, RC-envelope, 555-timer, siren]
 ---

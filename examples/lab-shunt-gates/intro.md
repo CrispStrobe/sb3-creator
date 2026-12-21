@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc36-series-interlock, pc61-diode-or]
 teaches: [logic-gates, not, nand, nor, shunt-switching, truth-table]
 ---

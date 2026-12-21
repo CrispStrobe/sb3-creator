@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc01-led-resistor]
 teaches: [diode, polarity, forward-voltage]
 ---

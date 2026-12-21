@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 11+
 prereqs: [01-blink, 14-traffic-light]
 teaches: [sensors, timing, nested-if]
 ---

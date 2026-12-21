@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc14-mini-led, pc06-rc-charge]
 teaches: [rc-time-constant, capacitor-charging, exponential-curve]
 ---

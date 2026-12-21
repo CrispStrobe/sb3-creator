@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-06-knock]
 teaches: [piezo-sensor, servo, state-machine, lock]
 ---

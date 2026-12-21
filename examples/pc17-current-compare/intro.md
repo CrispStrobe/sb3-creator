@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc01-led-resistor, pc04-parallel-leds]
 teaches: [ohms-law, current-limiting-resistor, parallel-circuit, brightness]
 ---

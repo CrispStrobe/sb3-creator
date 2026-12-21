@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc05-npn-switch, lab-transistor-flip-flop]
 teaches: [thyristor, latch, positive-feedback, holding-current]
 ---

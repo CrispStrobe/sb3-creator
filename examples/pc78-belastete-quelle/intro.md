@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc77-klemmenspannung]
 teaches: [loaded-source, voltage-sag, internal-resistance, battery]
 ---

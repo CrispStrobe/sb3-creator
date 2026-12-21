@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [12-dual-blink]
 teaches: [led-patterns, bit-manipulation, animation]
 ---

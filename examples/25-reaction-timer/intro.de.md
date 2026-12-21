@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [11-toggle-button]
 teaches: [timing-measurement, random, human-interface]
 ---

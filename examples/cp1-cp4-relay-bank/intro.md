@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 11+
 prereqs: [cp1-cp4-relay-signals, cp1-cp5-binary]
 teaches: [cp1-input, cp1-output, relay, isolated-load, interference-suppression]
 ---

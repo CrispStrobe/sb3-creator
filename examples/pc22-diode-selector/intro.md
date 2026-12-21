@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc13-direct-diode, pc08-diode-polarity]
 teaches: [diode-or, back-feeding, redundant-supply, forward-drop]
 ---

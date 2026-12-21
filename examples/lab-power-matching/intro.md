@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 13+
 prereqs: [pc77-klemmenspannung, pc78-belastete-quelle]
 teaches: [internal-resistance, short-circuit-current, maximum-power-transfer, thevenin-source]
 ---

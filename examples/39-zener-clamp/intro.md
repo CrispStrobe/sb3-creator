@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [37-voltage-divider-basic]
 teaches: [zener-diode, voltage-clamping, overvoltage-protection]
 ---

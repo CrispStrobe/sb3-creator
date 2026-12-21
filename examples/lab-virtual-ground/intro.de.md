@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 14+
 prereqs: [pc02-voltage-divider, pc54-opamp-follower]
 teaches: [virtual-ground, buffer, loading, reference]
 ---

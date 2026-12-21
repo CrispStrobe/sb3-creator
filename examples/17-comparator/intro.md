@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [02-dimmer]
 teaches: [comparison, dual-adc, decision-logic]
 ---

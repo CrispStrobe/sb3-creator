@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-05-for-loop]
 teaches: [timer, led-sequence, tilt-sensor]
 ---

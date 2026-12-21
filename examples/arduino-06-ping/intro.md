@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-01-analog-read-serial]
 teaches: [ultrasonic-sensor, distance, echo-timing, serial-print]
 ---

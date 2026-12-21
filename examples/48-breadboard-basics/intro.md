@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: []
 teaches: [breadboard-layout, strip-connectivity, debugging]
 ---

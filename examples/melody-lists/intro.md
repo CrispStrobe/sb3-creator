@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [07-buzzer-siren, 11-toggle-button]
 teaches: [lists, sound, procedures, events]
 ---

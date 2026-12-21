@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-08-string-chars, arduino-08-string-length]
 teaches: [substring, letter-of, text-extraction]
 ---

@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [25-reaction-timer, dice-pips]
 teaches: [reaction-time, pseudo-random, game-logic]
 ---

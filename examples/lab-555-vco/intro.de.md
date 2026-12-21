@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 13+
 prereqs: [lab-555-inside, pc68-555-sirene]
 teaches: [voltage-controlled-oscillator, FSK, 555-timer, control-pin, modem]
 ---

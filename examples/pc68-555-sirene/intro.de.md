@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc67-555-tongenerator]
 teaches: [555-timer, astable, siren, pitch-control]
 ---

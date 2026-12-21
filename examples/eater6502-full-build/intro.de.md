@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [eater6502-bench]
 teaches: [full-build, lcd-4bit, ps2-keyboard, acia-serial, decoupling, reset-circuit]
 ---

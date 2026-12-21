@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc02-voltage-divider, pc37-selectable-reference]
 teaches: [op-amp, comparator, threshold-detection]
 ---

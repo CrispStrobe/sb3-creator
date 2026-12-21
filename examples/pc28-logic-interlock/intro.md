@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc36-series-interlock, pc01-led-resistor]
 teaches: [and-gate, logic-levels, pull-down-resistor, floating-input, truth-table]
 ---

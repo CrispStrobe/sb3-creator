@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [avr01-blink]
 teaches: [serial-output, adc, potentiometer, debugging]
 ---

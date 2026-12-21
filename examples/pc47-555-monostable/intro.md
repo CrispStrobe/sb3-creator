@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc06-rc-charge]
 teaches: [555-timer, monostable, pulse-generation]
 ---

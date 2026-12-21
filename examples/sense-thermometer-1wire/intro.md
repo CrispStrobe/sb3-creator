@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 11+
 prereqs: [04-thermostat, sense-distance-alarm]
 teaches: [sensors, buses, thresholds]
 ---

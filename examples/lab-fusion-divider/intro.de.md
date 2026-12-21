@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-opamp-blinker, lab-toggle-flip-flop]
 teaches: [flicker-fusion, astable, frequency-divider, duty-cycle, steering-diodes]
 ---

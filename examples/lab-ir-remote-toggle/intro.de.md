@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-toggle-flip-flop, lab-amp-horn]
 teaches: [infrared-remote, monoflop, toggle-flip-flop]
 ---

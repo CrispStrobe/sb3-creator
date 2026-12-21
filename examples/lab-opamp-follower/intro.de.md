@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc54-opamp-follower, lab-power-matching]
 teaches: [voltage-follower, input-impedance, loading, buffer]
 ---

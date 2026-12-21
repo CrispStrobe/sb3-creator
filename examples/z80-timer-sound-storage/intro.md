@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 13+
 prereqs: [gpio]
 teaches: [z80, z8430, ctc, ay-3-8912, compactflash, timer, interrupts, storage]
 ---

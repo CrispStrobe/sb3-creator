@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-opamp-blinker]
 teaches: [monostable, astable, comparator, diode-clamp, virtual-ground]
 ---

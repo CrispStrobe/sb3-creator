@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc67-555-tongenerator, pc25-relay-isolator]
 teaches: [optical-link, modulation, AC-coupling, optocoupler, light-barrier]
 ---

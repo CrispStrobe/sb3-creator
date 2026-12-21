@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [01-blink]
 teaches: [multi-output, timing, alternation]
 ---

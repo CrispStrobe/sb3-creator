@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc40-opamp-threshold]
 teaches: [voltage-follower, buffer, impedance-matching]
 ---

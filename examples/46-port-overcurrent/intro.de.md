@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [01-blink]
 teaches: [port-current-limit, aggregate-current, chip-protection]
 ---

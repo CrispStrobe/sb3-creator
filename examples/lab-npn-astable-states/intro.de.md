@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [lab-astable-blinker]
 teaches: [astable, feedback, signals]
 ---

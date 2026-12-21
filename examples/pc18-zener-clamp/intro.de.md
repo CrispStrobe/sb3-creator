@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc13-direct-diode, pc02-voltage-divider]
 teaches: [zener-diode, voltage-regulation, reverse-breakdown, load-line]
 ---

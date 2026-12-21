@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-opamp-blinker, lab-transistor-flip-flop]
 teaches: [comparator, positive-feedback, latch, astable, pnp-switch]
 ---

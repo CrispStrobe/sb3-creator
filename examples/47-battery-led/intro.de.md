@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: []
 teaches: [battery, portable-circuit, voltage-matching]
 ---

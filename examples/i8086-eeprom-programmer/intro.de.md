@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 13+
 prereqs: [gpio]
 teaches: [i8088, i8255, ppi, 28c256, eeprom, programming, bus]
 ---

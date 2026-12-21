@@ -1,6 +1,4 @@
 ---
-level: Einsteiger
-age: 8+
 prereqs: []
 teaches: [Variablen, Bedingungen, Steuerfeld, Tastenfeld, LCD-Anzeige]
 ---

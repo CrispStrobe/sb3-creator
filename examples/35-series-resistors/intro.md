@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [34-ohms-law]
 teaches: [series-resistance, voltage-drop]
 ---

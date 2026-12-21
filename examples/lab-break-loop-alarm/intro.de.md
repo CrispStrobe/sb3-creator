@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc76-alarmschaltung]
 teaches: [flip-flop, normally-closed, fail-safe, latch, alarm]
 ---

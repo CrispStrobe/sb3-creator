@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-05-for-loop]
 teaches: [bar-graph, led-display, analog-mapping]
 ---

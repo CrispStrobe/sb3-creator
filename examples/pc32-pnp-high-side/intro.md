@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc05-npn-switch, pc01-led-resistor]
 teaches: [pnp-transistor, high-side-switching, base-current, complementary-pair]
 ---

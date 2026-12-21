@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc88-lichtorgel, pc50-two-stage-rc]
 teaches: [high-pass, low-pass, cutoff-frequency, filters]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 teaches: [multiplexing, matrix-scan, seven-segment, transistor-driver, buttons]
 ---
 ## Die Konsole vom Schreibtisch, auf deiner Werkbank

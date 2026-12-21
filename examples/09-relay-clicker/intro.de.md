@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [01-blink]
 teaches: [relay, npn-driver, flyback-diode]
 ---

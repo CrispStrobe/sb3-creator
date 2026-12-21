@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc54-opamp-follower]
 teaches: [dac, binary-weighting, summing-amplifier]
 ---

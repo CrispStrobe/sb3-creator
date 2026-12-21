@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-charge-pump, lab-nand-pips]
 teaches: [charge-pump, voltage-doubler, schmitt-oscillator, diode]
 ---

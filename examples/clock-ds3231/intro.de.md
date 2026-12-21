@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 11+
 prereqs: [01-blink, sense-thermometer-1wire]
 teaches: [buses, time, events]
 ---

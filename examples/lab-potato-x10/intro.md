@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [lab-opamp-gain]
 teaches: [non-inverting-amplifier, gain, input-resistance, internal-resistance]
 ---

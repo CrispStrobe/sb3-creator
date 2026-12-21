@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc04-parallel-leds]
 teaches: [parallel-circuits, unequal-branches]
 ---

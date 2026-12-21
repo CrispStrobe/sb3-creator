@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-02-button]
 teaches: [debounce, edge-detection, button]
 ---

@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [arduino-01-analog-read-serial]
 teaches: [conditional, threshold, analog-input]
 ---

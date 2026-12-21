@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [arduino-07-bar-graph]
 teaches: [led-matrix, xy-control, multiplexing]
 ---

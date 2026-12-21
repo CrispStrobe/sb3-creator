@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [43-rc-timing]
 teaches: [555-timer, astable, oscillator]
 ---

@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [gpio]
 teaches: [cdp1802, cosmac, elf, front-panel, q-output, ef-switch]
 ---

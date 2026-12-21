@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-tilt-comparator]
 teaches: [integrator, ramp, timer, threshold-detector]
 ---

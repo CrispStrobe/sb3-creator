@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-opamp-blinker, lab-opamp-integrator]
 teaches: [charge-pump, integrator, counting, staircase, analog-to-digital]
 ---

@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [21-resistor-led]
 teaches: [zener-diode, voltage-regulation]
 ---

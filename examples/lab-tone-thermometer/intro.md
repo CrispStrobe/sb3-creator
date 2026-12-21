@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-wheatstone-bridge, lab-phase-shift]
 teaches: [bridge, null-detector, junction-thermometer, temperature-coefficient, audio-amplifier]
 ---

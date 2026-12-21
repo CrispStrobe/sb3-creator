@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [comparators]
 teaches: [lm393, comparator, 74hc32, h-bridge, motor, control]
 ---

@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [42-diode-rectifier, pc29-capacitor-discharge]
 teaches: [peak-detector, envelope-follower, attack-release, time-constant]
 ---

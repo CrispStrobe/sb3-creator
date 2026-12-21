@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [eater6502-vdp-hello]
 teaches: [w65c02, ay-3-8912, tms9918, via, sound, video]
 ---

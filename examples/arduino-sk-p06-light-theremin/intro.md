@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-03-calibration]
 teaches: [theremin, ldr, tone, auto-calibration, sensor-mapping]
 ---

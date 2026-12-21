@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 teaches: [oled, i2c, display, ssd1306]
 ---
 ## Was du siehst

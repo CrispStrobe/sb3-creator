@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc82-mini-roulette]
 teaches: [tilt-sensor, shake-trigger, 555-timer, CD4017, game]
 ---

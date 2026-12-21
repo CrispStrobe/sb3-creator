@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [01-blink]
 teaches: [morse-code, timing-patterns, encoding]
 ---

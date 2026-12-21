@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 9+
 prereqs: [01-blink]
 teaches: [logical-output, pin-level, active-low, active-high, retargeting]
 ---

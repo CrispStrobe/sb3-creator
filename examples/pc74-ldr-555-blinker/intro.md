@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [51-555-astable, pc48-ldr-comparator]
 teaches: [555-timer, LDR, light-controlled-frequency]
 ---

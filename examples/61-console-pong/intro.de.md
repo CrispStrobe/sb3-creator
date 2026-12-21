@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 12+
 teaches: [game-loop, cooperative-scheduling, multiplexing, state-machines]
 prereqs: [60-retro-console]
 ---

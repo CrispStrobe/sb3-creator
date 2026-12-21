@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [13-sos-morse]
 teaches: [procedures, morse-code, timing]
 ---

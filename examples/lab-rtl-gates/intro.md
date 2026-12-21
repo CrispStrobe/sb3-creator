@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc05-npn-switch, pc93-nand-is-universal]
 teaches: [transistor-switch, logic-gates, RTL, NAND, NOR, fan-out]
 ---

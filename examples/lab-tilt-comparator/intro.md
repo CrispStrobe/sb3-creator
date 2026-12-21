@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-diff-pair]
 teaches: [op-amp, comparator, open-loop-gain]
 ---

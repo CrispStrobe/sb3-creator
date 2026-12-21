@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-08-string-constructors]
 teaches: [type-conversion, string-to-number, arithmetic]
 ---

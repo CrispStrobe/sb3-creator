@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [43-rc-timing]
 teaches: [low-pass-filter, frequency-response, scope-reading]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 13+
 prereqs: [lab-opamp-gain, pc02-voltage-divider]
 teaches: [attenuator, voltage-divider, gain, clipping, headroom, audio]
 ---

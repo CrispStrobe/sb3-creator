@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc40-opamp-threshold]
 teaches: [LM358, integrator, comparator, triangle-wave, breathing-LED]
 ---

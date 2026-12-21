@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-08-string-addition]
 teaches: [string-case, text-formatting, join-operator]
 ---

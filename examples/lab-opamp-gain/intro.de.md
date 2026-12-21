@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc54-opamp-follower, pc40-opamp-threshold]
 teaches: [op-amp, negative-feedback, inverting-amplifier, non-inverting-amplifier, virtual-ground]
 ---

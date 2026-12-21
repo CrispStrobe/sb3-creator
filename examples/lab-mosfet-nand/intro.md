@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-dual-gate]
 teaches: [nand-gate, dual-gate-mosfet, logic]
 ---

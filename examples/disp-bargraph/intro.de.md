@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 teaches: [bargraph, adc, led, analog-input]
 ---
 ## Was du siehst

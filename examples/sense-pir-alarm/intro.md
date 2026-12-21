@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [01-blink, 11-toggle-button]
 teaches: [pir, digital-sensor, hold-time]
 ---

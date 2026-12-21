@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [pc01-led-resistor, pc08-diode-polarity]
 teaches: [diode-forward-drop, series-circuit, voltage-budget]
 ---

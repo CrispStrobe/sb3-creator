@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 teaches: [lcd, i2c, display, hd44780]
 ---
 ## What you see

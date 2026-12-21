@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-scr-pair]
 teaches: [thyristor, phase-angle-control, alternating-current, rc-phase-shift]
 ---

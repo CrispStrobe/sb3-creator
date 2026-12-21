@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [03-night-light]
 teaches: [ldr, calibration, averaging, counting]
 ---

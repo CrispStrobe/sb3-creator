@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [01-blink]
 teaches: [ldr, analog-sensing, threshold]
 ---

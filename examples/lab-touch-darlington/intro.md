@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [38-npn-switch, 44-darlington-motor]
 teaches: [darlington, current-gain, touch-switch, high-resistance-sensing]
 ---

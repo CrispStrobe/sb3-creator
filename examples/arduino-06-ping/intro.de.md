@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-01-digital-read-serial]
 teaches: [ultrasonic, distance, pulse-timing]
 ---

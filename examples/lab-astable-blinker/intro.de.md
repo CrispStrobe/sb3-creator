@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc05-npn-switch, pc06-rc-charge]
 teaches: [astable, multivibrator, positive-feedback, rc-time-constant]
 ---

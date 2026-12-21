@@ -1,6 +1,4 @@
 ---
-level: anfaenger
-age: 8+
 prereqs: []
 teaches: [variablen, bedingungen, ausdruecke, steuerfeld, oled-anzeige]
 ---

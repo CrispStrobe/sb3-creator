@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc06-rc-charge, pc16-mini-rc]
 teaches: [rc-time-constant, smoothing, low-pass-filter, step-response]
 ---

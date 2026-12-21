@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-led-light-sensor, lab-optical-bench]
 teaches: [photocurrent, wavelength, led-as-sensor, transimpedance-amplifier]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-opamp-integrator]
 teaches: [op-amp, integrator, first-order, time-constant, saturation]
 ---

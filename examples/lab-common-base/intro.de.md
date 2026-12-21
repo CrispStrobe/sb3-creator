@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-ce-vs-follower]
 teaches: [common-emitter, common-collector, common-base, gain, phase]
 ---

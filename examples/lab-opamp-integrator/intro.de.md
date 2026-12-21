@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-opamp-gain, pc06-rc-charge]
 teaches: [integrator, op-amp, virtual-ground, constant-current, ramp]
 ---

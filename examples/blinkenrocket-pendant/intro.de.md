@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [arduino-01-blink, arduino-05-for-loop]
 teaches: [multiplexing, led-matrix, polarity, column-scanning, attiny88]
 ---

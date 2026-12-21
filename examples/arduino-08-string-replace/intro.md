@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-08-string-indexof]
 teaches: [string-replace, text-transformation, find-and-swap]
 ---

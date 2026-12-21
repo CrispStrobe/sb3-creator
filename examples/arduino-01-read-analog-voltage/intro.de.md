@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-01-analog-read-serial]
 teaches: [analog-input, voltage-conversion, adc, serial-print]
 ---

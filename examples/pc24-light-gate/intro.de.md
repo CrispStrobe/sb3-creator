@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 12+
 prereqs: [pc23-transistor-switch, pc02-voltage-divider]
 teaches: [ldr, sensor-divider, threshold, base-bias]
 ---

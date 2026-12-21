@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-function-generator]
 teaches: [voltage-to-frequency, integrator, adc-by-counting, linearity]
 ---

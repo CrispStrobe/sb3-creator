@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [51-555-astable, 42-diode-rectifier]
 teaches: [charge-pump, voltage-doubler, capacitor, diode, output-resistance]
 ---

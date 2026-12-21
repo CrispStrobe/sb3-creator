@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [gpio]
 teaches: [6502, w65c02, mc6821, pia, parallel-io, memory-mapped-io]
 ---

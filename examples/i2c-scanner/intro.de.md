@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 11+
 prereqs: [clock-ds3231, eeprom-start-counter]
 teaches: [buses, loops, addresses]
 ---

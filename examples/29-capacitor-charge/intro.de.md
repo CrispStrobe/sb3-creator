@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [15-voltage-divider]
 teaches: [capacitor, rc-charging, adc-sampling]
 ---

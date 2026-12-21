@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [51-555-astable]
 teaches: [555-astable, clock-generation, manual-stepping, rc-timing]
 ---

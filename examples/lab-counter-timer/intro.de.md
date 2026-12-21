@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [51-555-astable, pc100-555-clock]
 teaches: [binary-counting, frequency-divider, ripple-counter, timer]
 ---

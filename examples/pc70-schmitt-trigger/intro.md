@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc69-nand-inverter, pc06-rc-charge]
 teaches: [Schmitt-trigger, hysteresis, clean-edges, RC-ramp]
 ---

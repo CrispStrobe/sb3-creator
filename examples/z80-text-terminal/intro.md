@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [z80-bench]
 teaches: [z80-cpu, crtc, text-terminal, ps2-keyboard, shared-ram]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [38-npn-switch, 17-comparator]
 teaches: [differential-pair, long-tailed-pair, common-mode, op-amp-input-stage]
 ---

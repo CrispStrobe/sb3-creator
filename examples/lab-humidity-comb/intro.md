@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-mosfet-vcr]
 teaches: [humidity-sensor, mosfet, high-impedance-input, sensor-threshold]
 ---

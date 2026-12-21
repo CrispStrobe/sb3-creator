@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc06-rc-charge, pc01-led-resistor]
 teaches: [bypass-capacitor, decoupling, charge-reservoir, parallel-circuit]
 ---

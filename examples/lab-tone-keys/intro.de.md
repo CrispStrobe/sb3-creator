@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [pc67-555-tongenerator, pc03-series-resistors]
 teaches: [series-resistors, parallel-resistors, 555-timer, pitch, frequency]
 ---

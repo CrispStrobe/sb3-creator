@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [arduino-01-blink]
 teaches: [digital-input, button, led-control]
 ---

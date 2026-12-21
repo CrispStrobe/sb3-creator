@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: []
 teaches: [diode-polarity, forward-bias, reverse-bias]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-mosfet-vcr, lab-opamp-integrator]
 teaches: [integrator, voltage-controlled-resistor, volume-control, analog-memory]
 ---

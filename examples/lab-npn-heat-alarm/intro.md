@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [lab-heat-alarm]
 teaches: [transistor, temperature, bias]
 ---

@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: []
 teaches: [variables, conditionals, expressions, controller-panel, oled-display]
 ---

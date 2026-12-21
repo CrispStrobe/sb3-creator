@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [09-relay-clicker, 02-dimmer]
 teaches: [motor-control, darlington, pwm]
 ---

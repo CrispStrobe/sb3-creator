@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc70-schmitt-trigger, pc54-opamp-follower]
 teaches: [integrator, schmitt-trigger, hysteresis, oscillator]
 ---

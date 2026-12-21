@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-02-tone-melody]
 teaches: [tone, buttons, musical-keyboard]
 ---

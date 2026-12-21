@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc55-ntc-indicator, pc05-npn-switch]
 teaches: [temperature-sensing, thermistor, bias, transistor-switch]
 ---

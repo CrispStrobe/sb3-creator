@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [06-active-low-high]
 teaches: [source-current, sink-current, wiring-conventions]
 ---

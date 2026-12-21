@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [02-dimmer, 03-night-light]
 teaches: [ldr, pwm, mapping, auto-ranging, rate-limiting]
 ---

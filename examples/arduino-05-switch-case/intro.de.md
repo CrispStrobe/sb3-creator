@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-05-if-statement]
 teaches: [switch-case, range-mapping, ldr]
 ---

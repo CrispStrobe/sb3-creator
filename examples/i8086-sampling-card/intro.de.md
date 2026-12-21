@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [gpio]
 teaches: [8086, 8088, adc0809, dac0832, 8255-ppi, analog-to-digital]
 ---

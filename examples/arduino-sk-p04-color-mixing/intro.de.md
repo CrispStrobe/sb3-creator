@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-04-read-ascii-string]
 teaches: [rgb-led, color-mixing, analog-input]
 ---

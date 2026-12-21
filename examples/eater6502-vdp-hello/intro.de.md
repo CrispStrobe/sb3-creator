@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 16+
 prereqs: [eater6502-bench]
 teaches: [vdp, video-output, retro-graphics]
 ---

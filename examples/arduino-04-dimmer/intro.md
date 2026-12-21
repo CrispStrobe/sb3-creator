@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-03-analog-in-out-serial]
 teaches: [pwm, analog-input, dimmer, brightness-control]
 ---

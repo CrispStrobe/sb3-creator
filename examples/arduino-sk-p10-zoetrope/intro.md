@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-sk-p09-motorized-pinwheel]
 teaches: [dc-motor, h-bridge, speed-control, direction, potentiometer]
 ---

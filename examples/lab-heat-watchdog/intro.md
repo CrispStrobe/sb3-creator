@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-heat-alarm, lab-nand-pips]
 teaches: [current-mirror, junction-temperature, drift-compensation, schmitt-trigger, alarm]
 ---

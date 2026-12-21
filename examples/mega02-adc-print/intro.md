@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [mega01-blink]
 teaches: [multi-channel-adc, serial-output, analog-scanning]
 ---

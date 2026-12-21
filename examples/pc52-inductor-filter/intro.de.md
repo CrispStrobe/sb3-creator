@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: []
 teaches: [inductor, low-pass-filter, energy-storage]
 ---

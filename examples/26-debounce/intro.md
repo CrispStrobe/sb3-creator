@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 8+
 prereqs: [05-counter-7seg]
 teaches: [debounce, switch-bounce, software-filter]
 ---

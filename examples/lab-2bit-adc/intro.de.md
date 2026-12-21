@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-window-comparator, pc92-and-or-xor-compared]
 teaches: [adc, flash-converter, quantisation, logic-gates]
 ---

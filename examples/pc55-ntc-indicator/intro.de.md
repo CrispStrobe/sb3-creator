@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc02-voltage-divider]
 teaches: [ntc-thermistor, temperature-sensing, indicator]
 ---

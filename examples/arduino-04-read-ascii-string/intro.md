@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-03-analog-in-out-serial]
 teaches: [analog-input, rgb-led, pwm, multi-channel]
 ---

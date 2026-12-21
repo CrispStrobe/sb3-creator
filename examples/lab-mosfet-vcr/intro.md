@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-mosfet-current-source]
 teaches: [mosfet, depletion-mode, pinch-off, voltage-controlled-resistor]
 ---

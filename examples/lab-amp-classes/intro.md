@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [lab-ce-vs-follower, lab-push-pull]
 teaches: [class-a, class-c, conduction-angle, bias]
 ---

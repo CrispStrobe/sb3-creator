@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc45-nand-test]
 teaches: [xor-gate, difference-detection, parity]
 ---

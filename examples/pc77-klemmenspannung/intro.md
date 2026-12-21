@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc02-voltage-divider]
 teaches: [terminal-voltage, open-circuit, internal-resistance, battery]
 ---

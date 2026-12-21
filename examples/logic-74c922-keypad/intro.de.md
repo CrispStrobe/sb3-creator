@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [languages-keypad-events, pc28-logic-interlock]
 teaches: [matrix-keypad, keypad-encoder, binary-code, tri-state-output, data-available]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [38-npn-switch, pc32-pnp-high-side]
 teaches: [current-sensing, overcurrent-protection, thyristor-latch, positive-feedback]
 ---

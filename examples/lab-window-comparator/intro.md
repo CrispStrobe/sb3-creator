@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc48-ldr-comparator]
 teaches: [window-comparator, open-collector, and-condition]
 ---

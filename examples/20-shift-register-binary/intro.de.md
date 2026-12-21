@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [08-led-chaser-595]
 teaches: [binary-counting, shift-register, digital-display]
 ---

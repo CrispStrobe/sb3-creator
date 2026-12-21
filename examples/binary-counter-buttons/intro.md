@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [01-blink, 11-toggle-button]
 teaches: [binary, place-value, procedures]
 ---

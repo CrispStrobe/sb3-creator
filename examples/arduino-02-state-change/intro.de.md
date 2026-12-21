@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-02-button]
 teaches: [edge-detection, state-change, counting]
 ---

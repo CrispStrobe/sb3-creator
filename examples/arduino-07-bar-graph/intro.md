@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [arduino-03-analog-input]
 teaches: [bar-graph, led-array, analog-mapping, threshold-levels]
 ---

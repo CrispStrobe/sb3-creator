@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc06-rc-charge, pc40-opamp-threshold]
 teaches: [monostable, comparator, rc-time-constant]
 ---

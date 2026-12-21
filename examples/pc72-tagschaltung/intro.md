@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc05-npn-switch, pc48-ldr-comparator]
 teaches: [LDR, transistor-switch, voltage-divider, light-sensor]
 ---

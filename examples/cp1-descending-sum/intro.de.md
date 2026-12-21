@@ -1,6 +1,4 @@
 ---
-level: foundation
-age: 11+
 prereqs: [cp1-first-display]
 teaches: [arithmetic, loops]
 ---

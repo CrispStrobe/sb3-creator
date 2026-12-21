@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [arduino-02-tone-melody]
 teaches: [tone, multiple-outputs, sequencing]
 ---

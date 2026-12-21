@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 10+
 prereqs: [27-led-dice, binary-counter-buttons]
 teaches: [pseudo-random, procedures, patterns]
 ---

@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 11+
 prereqs: [cp1-first-display]
 teaches: [single-step, cp3-memory, expansion-ports]
 ---

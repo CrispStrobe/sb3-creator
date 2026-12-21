@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [lab-counter-timer]
 teaches: [frequency-divider, binary-counter, octave, mixing]
 ---

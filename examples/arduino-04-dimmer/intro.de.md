@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 prereqs: [arduino-01-fade]
 teaches: [serial-input, pwm, brightness-control]
 ---

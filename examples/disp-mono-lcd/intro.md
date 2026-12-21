@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 10+
 teaches: [mono-lcd, i2c, display, graphics]
 ---
 ## What you see

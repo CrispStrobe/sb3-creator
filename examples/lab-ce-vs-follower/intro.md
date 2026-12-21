@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 14+
 prereqs: [lab-transistor-curves]
 teaches: [common-emitter, emitter-follower, voltage-gain, inversion]
 ---

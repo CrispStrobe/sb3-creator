@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 14+
 prereqs: [lab-ce-vs-follower]
 teaches: [common-emitter, inversion, cascade, analog-dimmer]
 ---

@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc26-motor-clamp]
 teaches: [motor-indicator, status-led, parallel-indicator]
 ---

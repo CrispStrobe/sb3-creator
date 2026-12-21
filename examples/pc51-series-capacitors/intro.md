@@ -1,6 +1,4 @@
 ---
-level: beginner
-age: 12+
 prereqs: [pc06-rc-charge]
 teaches: [series-capacitance, voltage-sharing, equivalent-capacitance]
 ---

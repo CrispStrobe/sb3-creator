@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 14+
 prereqs: [pc08-diode-polarity, lab-opamp-gain]
 teaches: [precision-rectifier, diode-threshold, negative-feedback, op-amp, AC-measurement]
 ---

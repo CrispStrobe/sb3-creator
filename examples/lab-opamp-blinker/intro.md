@@ -1,6 +1,4 @@
 ---
-level: intermediate
-age: 12+
 prereqs: [pc40-opamp-threshold, pc84-led-herz]
 teaches: [relaxation-oscillator, hysteresis, positive-feedback, RC-timing, op-amp]
 ---

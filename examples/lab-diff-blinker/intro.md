@@ -1,6 +1,4 @@
 ---
-level: advanced
-age: 15+
 prereqs: [lab-diff-comparator]
 teaches: [negative-feedback, phase-delay, oscillation, miller-compensation, stability]
 ---
