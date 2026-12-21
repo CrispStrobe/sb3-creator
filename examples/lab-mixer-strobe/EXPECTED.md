@@ -24,7 +24,7 @@ net sa612_13.in_b V 1.597 +-0.02
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@7758091` and `bw-circuit-ui@02cc56f` — the revisions pinned in
+> `bw-board@262f76e` and `bw-circuit-ui@02cc56f` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **15 of this page's 29** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;
