@@ -232,6 +232,9 @@ function asm(org, write) {
         if (f.abs) { out[f.at] = target & 0xff; out[f.at + 1] = target >> 8; }
         else {
             const d = target - f.from;
+            // Not a tuned threshold: a relative branch's operand is one signed byte
+            // (6502 Bxx, Z80 JR/DJNZ), so -128..127 is the encoding itself (checked
+            // against both operand formats 2026-12-21).
             if (d < -128 || d > 127) throw new Error(`branch to ${f.name} out of range (${d})`);
             out[f.at] = d & 0xff;
         }

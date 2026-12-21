@@ -445,8 +445,13 @@ describe('part/pin-binding first-class block round-trip', () => {
         const c2 = new SB3Creator();
         assert.equal(c2.decompile(c2.parse(dc1)), dc1);
 
-        const code = c1.generateC();
-        assert.match(code, /#define RF_CS_PIN 10\b/);
+        // The C export drives a real nRF24L01+ (since 2026-12-20), which needs CE as
+        // well as the chip select: a radio bound only by `SPI CS=` is refused with
+        // the wiring it lacks, not emitted as calls nothing defines.
+        assert.throws(() => c1.generateC(), /requires a named NRF24L01 PART: rf .*CE .*chip select/);
+        const c3 = new SB3Creator();
+        c3.parse(src.replace(/^.*\bradio\b.*$\n?/gm, '').replace(/^    .*$\n?/gm, ''));
+        const code = c3.generateC();
         assert.match(code, /#define CLK_I2C_ADDR 0x68\b/);
         assert.match(code, /#define MEM_I2C_ADDR 0x50\b/);
     });

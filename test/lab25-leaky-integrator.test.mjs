@@ -53,7 +53,9 @@ describe('lab25-leaky-integrator behaves as documented', { skip: SKIP }, () => {
         assert.deepEqual(buttons.map(w => [w.name, w.binding.partId]),
             [['Input step', 'sw_in'], ['High gain', 'sw_gain']]);
         const bench = loadBench();
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(bench.output()) < 0.01 -> observed 0.00005.
         assert.ok(Math.abs(bench.output()) < 0.01, 'open switches leave output at 0 V');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(bench.run(0.1).summing) < 0.01 -> observed 0.00005.
         assert.ok(Math.abs(bench.run(0.1).summing) < 0.01, 'inverting input is a virtual ground');
     });
 
@@ -65,6 +67,7 @@ describe('lab25-leaky-integrator behaves as documented', { skip: SKIP }, () => {
         close(atTau.output, 1 - Math.exp(-1), 0.03, 'step at 1 tau');
         const atTwoTau = bench.run(TAU_MS);
         close(atTwoTau.output, 1 - Math.exp(-2), 0.03, 'step at 2 tau');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(atTwoTau.capacitor + atTwoTau.output) < 0.02 -> observed 0.0000701.
         assert.ok(Math.abs(atTwoTau.capacitor + atTwoTau.output) < 0.02,
             'feedback capacitor stores the output voltage with the virtual ground at 0 V');
 
@@ -98,6 +101,7 @@ describe('lab25-leaky-integrator behaves as documented', { skip: SKIP }, () => {
         bench.gain(true);
         bench.run(20);
         const saturated = bench.output();
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): saturated < 4.5 -> observed 3.37; saturated > 3.0 -> observed 3.37.
         assert.ok(saturated > 3.0 && saturated < 4.5,
             `output should clamp below +5 V rail, got ${saturated}`);
         bench.run(10);
