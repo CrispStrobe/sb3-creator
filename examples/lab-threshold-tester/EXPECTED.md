@@ -39,7 +39,7 @@ net npn_16.collector V 7.24 +-0.1
 
 <!-- engine-provenance -->
 > **Engine provenance.** The measured numbers on this page were last held against
-> `bw-board@7758091` and `bw-circuit-ui@02cc56f` — the revisions pinned in
+> `bw-board@262f76e` and `bw-circuit-ui@02cc56f` — the revisions pinned in
 > `test/fixtures/siblings.json`. `test/expected-quantities-hold.test.mjs` compares
 > **6 of this page's 15** numeric claims against that engine
 > (0 of them disagreeing) and declines the rest with a stated reason;

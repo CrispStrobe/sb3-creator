@@ -64,8 +64,11 @@ describe('lab32-line-follower behaves as documented', { skip: SKIP }, () => {
         }
         const bench = loadBench();
         bench.sensors({ left: 0.2, center: 0.8, right: 0.2 });
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(bench.volts('U1', '1_neg') - 2.5) < 0.05 -> observed 0.
         assert.ok(Math.abs(bench.volts('U1', '1_neg') - 2.5) < 0.05, 'reference divider is 2.5 V');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(bench.volts('pot_l', 'wiper') - 1.0) < 0.05 -> observed 0.
         assert.ok(Math.abs(bench.volts('pot_l', 'wiper') - 1.0) < 0.05);
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(bench.volts('pot_c', 'wiper') - 4.0) < 0.05 -> observed 0.
         assert.ok(Math.abs(bench.volts('pot_c', 'wiper') - 4.0) < 0.05);
     });
 
@@ -79,7 +82,9 @@ describe('lab32-line-follower behaves as documented', { skip: SKIP }, () => {
                 right: R ? 0.8 : 0.2,
             });
             assert.deepEqual(bench.bits(), { left: L, center: C, right: R }, key);
+            // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): bench.volts('OR1', '1y') > 2.5 -> observed 0…5.
             assert.equal(bench.volts('OR1', '1y') > 2.5, C || R, `left drive for ${key}`);
+            // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): bench.volts('OR1', '2y') > 2.5 -> observed 0…5.
             assert.equal(bench.volts('OR1', '2y') > 2.5, C || L, `right drive for ${key}`);
         }
     });
@@ -91,21 +96,27 @@ describe('lab32-line-follower behaves as documented', { skip: SKIP }, () => {
         let motors = centre.motors();
         assert.equal(motors.left.direction, 'forward');
         assert.equal(motors.right.direction, 'forward');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): motors.right.velocity > 1 -> observed 16.6; motors.left.velocity > 1 -> observed 16.6.
         assert.ok(motors.left.velocity > 1 && motors.right.velocity > 1);
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(motors.left.velocity - motors.right.velocity) < 0.01 -> observed 0.
         assert.ok(Math.abs(motors.left.velocity - motors.right.velocity) < 0.01);
 
         const left = loadBench();
         left.sensors({ left: 0.8, center: 0.2, right: 0.2 });
         left.run(4);
         motors = left.motors();
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): motors.right.velocity > 2 -> observed 16.6.
         assert.ok(motors.right.velocity > 2, 'outer right wheel turns');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): motors.left.velocity < 0.01 -> observed 0.
         assert.ok(motors.left.velocity < 0.01, 'inner left wheel is braked');
 
         const right = loadBench();
         right.sensors({ left: 0.2, center: 0.2, right: 0.8 });
         right.run(4);
         motors = right.motors();
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): motors.left.velocity > 2 -> observed 16.6.
         assert.ok(motors.left.velocity > 2, 'outer left wheel turns');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): motors.right.velocity < 0.01 -> observed 0.
         assert.ok(motors.right.velocity < 0.01, 'inner right wheel is braked');
 
         const lost = loadBench();
@@ -115,7 +126,9 @@ describe('lab32-line-follower behaves as documented', { skip: SKIP }, () => {
         assert.deepEqual(lost.bits(), { left: false, center: false, right: false });
         lost.run(20);
         motors = lost.motors();
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(motors.left.velocity) < 0.05 -> observed 0.
         assert.ok(Math.abs(motors.left.velocity) < 0.05);
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(motors.right.velocity) < 0.05 -> observed 0.
         assert.ok(Math.abs(motors.right.velocity) < 0.05);
         assert.equal(motors.left.direction, 'stopped');
         assert.equal(motors.right.direction, 'stopped');
@@ -124,6 +137,7 @@ describe('lab32-line-follower behaves as documented', { skip: SKIP }, () => {
         motors = lost.motors();
         assert.equal(motors.left.direction, 'forward');
         assert.equal(motors.right.direction, 'forward');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): motors.right.velocity > 1 -> observed 16; motors.left.velocity > 1 -> observed 16.
         assert.ok(motors.left.velocity > 1 && motors.right.velocity > 1);
     });
 });

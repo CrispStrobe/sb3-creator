@@ -76,6 +76,13 @@ export const KNOWN_INERT = new Map([
         + 'room (world temperatureC 32 and seconds of thermal settling); this sweep runs 40 ms at the '
         + 'authored world, where the fan is still. test/lab-circuits-6.test.mjs drives that scenario '
         + 'and asserts the fan cycles on its own air (measured: without the gain it runs flat out).'],
+    ['dc_motor.kT',
+        'BLIND SPOT: bw-board dc-motor.js update() reads it (torque = kT * I). Its one bench, '
+        + 'lab32-line-follower, has three sensor pots with no authored position: at mid-travel every '
+        + 'comparator sits on its 2.5 V reference, the H-bridge brakes, and both motors read 0 rad/s '
+        + 'whatever kT is; this sweep does not turn potentiometers. MEASURED 2026-12-21 at bw-board '
+        + '77580913 (40 ms, line under the centre sensor: pots 0.2/0.8/0.2): kT 0.05 -> 35.8 rad/s, '
+        + 'kT 1.185 -> 143.8 rad/s on both motors. test/lab32-line-follower.test.mjs drives those states.'],
     ['vsource.loop',      'BLIND SPOT: PCM input control; an empty sample buffer cannot loop during this static probe.'],
     ['vsource.rate',      'BLIND SPOT: PCM input control; the shipped source has no samples until the debugger injects a waveform.'],
     ['vsource.samples',   'BLIND SPOT: the static probe cannot synthesize a replacement PCM array; debugger integration covers waveform injection.'],

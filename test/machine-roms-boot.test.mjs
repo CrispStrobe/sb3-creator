@@ -380,6 +380,7 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.equal(controller.mode, 'play');
         const status = controller.widgets.find(w => w.type === 'status');
         assert.equal(status?.name, 'Machine Status', 'the example declares the live CRTC/PS2 status widget');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): status.layout.h > 0 -> observed 104; status.layout.w > 0 -> observed 320.
         assert.ok(status.layout.w > 0 && status.layout.h > 0);
         const { extractZ80Machine } = await import(join(BOARD, 'src', 'z80-extract.js'));
         const { Z80Machine } = await import(join(BOARD, 'src', 'z80-machine.js'));
@@ -482,9 +483,11 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.equal(controller.mode, 'play');
         const audio = controller.widgets.find(w => w.type === 'audio');
         assert.equal(audio?.name, 'AY Audio', 'the example declares the live AY/VIA audio summary widget');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): audio.layout.h > 0 -> observed 110; audio.layout.w > 0 -> observed 260.
         assert.ok(audio.layout.w > 0 && audio.layout.h > 0);
         const status = controller.widgets.find(w => w.type === 'status');
         assert.equal(status?.name, 'VIA Status', 'the example declares the live VIA key/port-B status widget');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): status.layout.h > 0 -> observed 56; status.layout.w > 0 -> observed 260.
         assert.ok(status.layout.w > 0 && status.layout.h > 0);
         const { extract6502Machine } = await import(join(BOARD, 'src', 'm6502-extract.js'));
         const { M6502Machine } = await import(join(BOARD, 'src', 'm6502-machine.js'));
@@ -694,6 +697,7 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         // MEASURED 2026-08-29 (scripts/threshold-observe.mjs, 40-file sweep, box load 16-53):
         // isr > 100 -> observed 2201.
         assert.ok(isr > 100, `only ${isr} interrupts — the bench is not interrupting`);
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): fg > 0 -> observed 996691.
         assert.ok(fg > 0, 'the foreground never ran — a stuck ISR, not a bench');
 
         // 2. The period is the VIA's, not a number typed here: T1 free-running
@@ -709,6 +713,7 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         //    finishes the instruction in hand before vectoring, so entry is
         //    quantised by instruction length -- the period is never constant.
         //    A bench with zero jitter would teach the opposite of the truth.
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): new Set(periods).size > 1 -> observed 3.
         assert.ok(new Set(periods).size > 1,
             'every period identical — this bench exists to show that latency is a distribution');
         // MEASURED 2026-08-29 (scripts/threshold-observe.mjs, 40-file sweep, box load 16-53):
@@ -821,7 +826,9 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.equal(portValue('b').dir, 0xFF, 'port B must be configured as outputs');
         assert.equal(portValue('c').dir, 0xFF, 'port C must be configured as outputs');
         assert.equal(portValue('b').value, 0x00, 'with all switches open all eight LEDs are off');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): word(0x500) > 500 -> observed 1697.
         assert.ok(word(0x500) > 500, 'the main loop is counting');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): word(0x502) >= 2 -> observed 2.
         assert.ok(word(0x502) >= 2, `the PIT/PIC must have interrupted at least twice, saw ${word(0x502)}`);
         assert.equal(m.chips.pic1.isr & 0xFF, 0, 'the handler acknowledges the PIC with EOI');
 
@@ -839,8 +846,10 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
             if (now !== last) { hb.push(ms); last = now; }
         }
         const interrupts = word(0x502) - ticksBefore;
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): interrupts < 130 -> observed 109; interrupts > 80 -> observed 109.
         assert.ok(interrupts > 80 && interrupts < 130,
             `PIT divisor 16384 gives ~72.8 interrupts in 1.5 s; saw ${interrupts}`);
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): hb.length >= 2 -> observed 3.
         assert.ok(hb.length >= 2, `heartbeat toggled ${hb.length} times; expected at least 2`);
         assert.ok(word(0x500) > mainBefore, 'the foreground loop keeps running through interrupts');
         assert.equal(portValue('b').value, 0x81, 'the LED mirror is unaffected by the ISR');
@@ -1158,6 +1167,7 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         for (const [pot, expected] of [[0, 0], [0.5, 128], [1, 255]]) {
             board.setControl('pot0', pot);
             settle();
+            // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(code() - expected) <= 2 -> observed 0.
             assert.ok(Math.abs(code() - expected) <= 2,
                 `channel 0 at ${pot} should sample near ${expected}, got ${code()}`);
             assert.equal(dacCode(), code(), 'the DAC receives the same code as the LEDs');
@@ -1166,6 +1176,7 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         board.setControl('sel', 1);
         board.setControl('pot1', 0.25);
         settle();
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): Math.abs(code() - 64) <= 2 -> observed 0.
         assert.ok(Math.abs(code() - 64) <= 2, `channel 1 at 0.25 should sample near 64, got ${code()}`);
         assert.equal(dacCode(), code());
         assert.equal(adapter.machine.chips.ppi1.inA & 1, 1, 'the closed switch drives PPI PA0 high');
@@ -1318,8 +1329,10 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         assert.equal(e.files.assembly, 'cdp1802-elf/main.s');
         const rom = new Uint8Array(readFileSync(join(EXAMPLES, e.files.rom)));
         assert.equal(rom.length, 256, 'one 256-byte ELF page');
+        // B1 takes a page-absolute target: 0x22 is IDL (c0e5fc5d; cw-board#936
+        // made the engine branch the way the CDP1802 does).
         assert.deepEqual([...rom.slice(0, 12)], [
-            0x34, 0x20, 0x7b, 0xf8, 0x08, 0xa1, 0xf8, 0xff, 0xa2, 0x22, 0x82, 0x3a,
+            0x34, 0x22, 0x7b, 0xf8, 0x08, 0xa1, 0xf8, 0xff, 0xa2, 0x22, 0x82, 0x3a,
         ]);
         const { extractCdp1802Machine } = await import(join(BOARD, 'src', 'classic-cpu-extract.js'));
         const circuit = JSON.parse(readFileSync(join(EXAMPLES, e.files.circuit), 'utf8'));
@@ -1352,6 +1365,7 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         adapter.attachBoard(board);
         adapter.advanceNs(20_000_000);
         assert.equal(adapter.machine.waiting, false, 'open EF1 runs the blink loop');
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): adapter.machine.qEvents.length >= 2 -> observed 2.
         assert.ok(adapter.machine.qEvents.length >= 2, 'Q toggles high and low');
         let sawLit = false;
         for (let i = 0; i < 20 && !sawLit; i++) {
@@ -1523,6 +1537,7 @@ describe('machine benches boot the ROM they ship', { skip: gate.skip }, () => {
         board.setControl('sw1', 1);
         board.setControl('sw6', 1);
         adapter.advanceNs(20_000_000);
+        // MEASURED 2026-12-21 (scripts/threshold-observe.mjs, box load ~2): adapter.machine.mem[0x8002] >= 2 -> observed 74.
         assert.ok(adapter.machine.mem[0x8002] >= 2, 'CTC timer ISR advanced RAM 8002h');
         assert.deepEqual(Array.from(adapter.machine.chips.cf1.card.image.slice(0, 8)),
             [100, 0, 62, 15, 0, 0, 0, 0], 'AY state saved in CF sector 0');

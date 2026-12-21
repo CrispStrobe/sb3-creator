@@ -264,6 +264,7 @@ const KNOWN_GAPS = new Set([
     'photodiode',       // light sensor — circuit-level
     'relay_dpdt',       // double-pole relay — same as relay
     'soil_moisture',    // moisture sensor — needs "moisture level" reporter
+    'water_level_probe', // analog wetness probe (bw-board tier1-parts) — same gap as soil_moisture
     'solar_cell',       // power source — circuit-level
     'usb_a',            // USB connector — power/data, circuit-level
     'char_lcd_i2c',     // I2C LCD — same blocks as char_lcd, different wiring

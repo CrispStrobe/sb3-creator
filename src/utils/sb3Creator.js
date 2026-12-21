@@ -13707,9 +13707,11 @@ class SB3Creator {
         const arg = input && input[1];
         const part = Array.isArray(arg) && arg[0] === 10 && this.stcPart(arg[1]);
         if (!part || part.type !== 'nrf24l01')
-            throw new Error('Radio C export requires a named NRF24L01 PART: ' + this.dPartName(input));
-        if (!['arduino-uno', 'arduino-nano', 'arduino-mega', 'pico', 'stm32f030'].includes(this._cRadioTarget))
-            throw new Error('Radio C export supports Arduino Uno, classic Nano, Mega 2560, Pico, and STM32F030. Selected: ' + this._cRadioTarget);
+            throw new Error('Radio C export requires a named NRF24L01 PART: ' + this.dPartName(input)
+                + ' (declare its wiring, e.g. PART ' + this.dPartName(input)
+                + ' = NRF24L01 CE D9 CSN D10 SCK D13 MOSI D11 MISO D12; "radio on SPI CS=..." names only the chip select)');
+        if (!['arduino-uno', 'arduino-nano', 'arduino-mega', 'pico', 'stm32f030', 'stm32g030', 'attiny88'].includes(this._cRadioTarget))
+            throw new Error('Radio C export supports Arduino Uno, classic Nano, Mega 2560, Pico, STM32F030, STM32G030, and ATtiny88. Selected: ' + this._cRadioTarget);
         this._cRadioParts.set(part.name, part);
         return '&bw_rf_' + part.name;
     }
@@ -13723,6 +13725,10 @@ class SB3Creator {
             const pins = ['ce', 'csn', 'sck', 'mosi', 'miso'].map(role => {
                 const hw = avr ? this.avrHw(part[role]) : this.armHw(part[role]);
                 if (!hw) throw new Error('Radio requires a digital pin for ' + part.name + '.' + role);
+                if (this._cUses.print && this._cSoftSerial &&
+                    [this._cSoftSerial.tx, this._cSoftSerial.rx].includes(part[role].where.toUpperCase())) {
+                    throw new Error('Radio pin ' + part[role].where + ' is reserved for software serial when the program prints.');
+                }
                 if (avr) return `{ &PORT${hw.reg}, &PIN${hw.reg}, (1 << ${hw.bit}) }`;
                 if (!this._cStm32) return `(1UL << ${hw.gpio})`;
                 if (this._cUses.print && (hw.gpio === 9 || hw.gpio === 10)) {
@@ -22452,6 +22458,9 @@ class SB3Creator {
                 } else if (p.direction === 'analog' && hw && hw.bit <= 5) {
                     out.push(`    DIDR0 |= (1 << ${hw.bit});     /* ${p.name}: digital buffer off on ADC${hw.bit} */`);
                 }
+            }
+            if (this._cUses.adc) {
+                out.push('    ADCSRA = (1 << ADEN) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);  /* on, /128 */');
             }
             // 74HC595 PART pins: all three (data, clock, latch) are outputs.
             if (this._cUses.shiftOut) {
