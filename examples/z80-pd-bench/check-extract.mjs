@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 
 const boardDir = process.env.BW_BOARD_DIR;
 const {extractZ80Machine} = await import(boardDir ?
-    pathToFileURL(resolve(boardDir, 'src', 'z80-extract.js')) : 'bw-board/z80-extract.js');
+    pathToFileURL(resolve(boardDir, 'src', 'z80-extract.js')) : 'cw-board/z80-extract.js');
 const circuit = JSON.parse(readFileSync(new URL('./circuit.json', import.meta.url), 'utf8'));
 const result = extractZ80Machine(circuit);
 
