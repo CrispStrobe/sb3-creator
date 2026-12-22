@@ -1,6 +1,7 @@
 import {CRISPBASIC_PSEUDOCODE_MARKER, validateCrispBasicPseudocode, stripCrispBasicPseudocodeMarker, validateCrispBasicProject, crispBasicModeError, hasCrispBasicPinMap, crispBasicLogicalPin} from './crispBasicMode.js';
 import {validateProcedureParameterConstraints} from './procedureParameterConstraints.js';
 import {generateCowgol} from './cowgol.js';
+import {generateNQC} from './nqc.js';
 import {generateRiscvC} from './riscvConsole.js';
 import JSZip from 'jszip';
 // Auto-generated hardware-extension registry (scripts/gen-runtime-registry.mjs). Covers all
@@ -17574,6 +17575,16 @@ class SB3Creator {
     generateCowgol(project = this.project, opts = {}) {
         if (validateCrispBasicProject(project)) throw crispBasicModeError('generateCowgol');
         return generateCowgol(this, project, opts);
+    }
+
+    /**
+     * Blocks -> NQC for the LEGO RCX. Refuses by name what the brick cannot run
+     * (32 variables, 10 tasks, 8 subroutines, no nesting/recursion, integers only).
+     * @returns {{ok: boolean, nqc?: string, reasons: string[], warnings: string[]}}
+     */
+    generateNQC(project = this.project, opts = {}) {
+        if (validateCrispBasicProject(project)) throw crispBasicModeError('generateNQC');
+        return generateNQC(this, project, opts);
     }
 
     /** Checked console-only C for the RV32 bench's hosted GCC runtime. */
