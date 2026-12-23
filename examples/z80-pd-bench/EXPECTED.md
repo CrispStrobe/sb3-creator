@@ -38,7 +38,7 @@ node overlay/scratch-gui/examples/z80-pd-bench/check-extract.mjs
 ```
 
 The check verifies the decoded memory ranges and both port 0 devices. Set
-`BW_BOARD_DIR` to a bw-board checkout to use its extractor.
+`BW_BOARD_DIR` to a cw-board checkout to use its extractor.
 
 ```assert
 # Supply rail: VCC = 5.0V
