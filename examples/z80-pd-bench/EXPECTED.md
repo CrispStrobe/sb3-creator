@@ -31,7 +31,7 @@ carries all eight LEDs, with their resistors split across the last two boards.
 
 ## Check the wiring
 
-With Brickwright's dependencies installed, run this from the repository root.
+With CrispWright's dependencies installed, run this from the repository root.
 
 ```sh
 node overlay/scratch-gui/examples/z80-pd-bench/check-extract.mjs

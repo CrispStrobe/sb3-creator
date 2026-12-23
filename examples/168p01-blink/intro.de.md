@@ -11,7 +11,7 @@ Eine LED an einem Pin blinkt einmal pro Sekunde, genau wie das klassische 01-bli
 3. Vergleiche diesen Code nebeneinander mit 01-blink — beachte, wie die Logik identisch ist, sich aber Pinnamen und Chip-Deklaration unterscheiden.
 
 ## Was passiert hier
-Der ATmega168P ist ein AVR-Mikrocontroller, der häufig in Arduino Nano und älteren Arduino Uno Boards steckt. Er verwendet andere Pinnamen und Registerkonventionen als der STC12, aber die Grundidee ist dieselbe: Einen GPIO-Pin mit einer Verzögerung dazwischen ein- und ausschalten. Brickwright abstrahiert die chip-spezifischen Details hinter derselben Blocksprache, sodass das Programm nahezu identisch aussieht. Die DEVICE-Deklaration sagt dem Compiler, welchen Chip er ansteuern soll.
+Der ATmega168P ist ein AVR-Mikrocontroller, der häufig in Arduino Nano und älteren Arduino Uno Boards steckt. Er verwendet andere Pinnamen und Registerkonventionen als der STC12, aber die Grundidee ist dieselbe: Einen GPIO-Pin mit einer Verzögerung dazwischen ein- und ausschalten. CrispWright abstrahiert die chip-spezifischen Details hinter derselben Blocksprache, sodass das Programm nahezu identisch aussieht. Die DEVICE-Deklaration sagt dem Compiler, welchen Chip er ansteuern soll.
 
 ## Warum das wichtig ist
 Die Erkenntnis, dass dasselbe Programm auf verschiedenen Chips funktioniert, ist entscheidend. Der Algorithmus ändert sich nicht — nur die Hardware-Details. Genau dafür gibt es Hochsprachen und Abstraktionen: Man schreibt die Logik einmal und kann verschiedene Plattformen ansteuern.

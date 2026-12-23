@@ -4,7 +4,7 @@ Design note, 2026-08-08. **Tier 1 is built and verified** (see the end of this f
 board layer, the emulators and the designer UI are in progress. This records the architecture
 and the licence constraints so each piece does not have to re-derive them.
 
-Goal: run a BrickWright project against a *simulated board* — turn a pot and hear the buzzer
+Goal: run a CrispWright project against a *simulated board* — turn a pot and hear the buzzer
 change pitch, watch an LED dim, probe nodes with a virtual multimeter — for the STC12/8051
 first, then Arduino/AVR, then micro:bit. With a bench-style breadboard builder that infers
 what it can from the code and lets the user draw the rest.
@@ -84,7 +84,7 @@ do not let that block the rest.
 ## Shape
 
 ```
-BrickWright blocks
+CrispWright blocks
  ├─ generateC → .hex → emu8051 (WASM, MIT)      ─┐  tier 2, instruction-accurate
  ├─ (AVR)     → .hex → avr8js (MIT)             ─┤
  └─ generateJavaScript + driver:"simulator"     ─┘  tier 1, any target

@@ -24,19 +24,19 @@ dropdowns are preserved for explicit diagnostics; no value is guessed.
 Focused tests exercise
 every menu choice, menu edits, legacy migration and actual SB3 archive
 reconstruction. Integration remains pending: adopt the reviewed producer SHA
-in Brickwright Lite and qualify visible Blocks editing and persistence.
+in CrispWright Lite and qualify visible Blocks editing and persistence.
 Sibling fixture pins and other engine lanes are unchanged.
 
 Our shared components are actively developed in our own upstream repositories:
 `CrispStrobe/bw-board`, `CrispStrobe/bw-circuit-ui`, and `CrispStrobe/sb3-creator`.
 Publish reusable engine, renderer and generator fixes there first. Keep
-application preferences and packaging adaptations in Brickwright Lite.
+application preferences and packaging adaptations in CrispWright Lite.
 
 ## Current delivery shapes
 
 Do not apply one repository's adoption mechanism to all three:
 
-| upstream | Brickwright Lite consumes it as | integrity authority |
+| upstream | CrispWright Lite consumes it as | integrity authority |
 |---|---|---|
 | `bw-board` | npm dependency at an exact git SHA | Lite `vendor-pins.json` derives both package specs and the lockfile |
 | `bw-circuit-ui` | npm dependency at an exact git SHA | the same Lite pin derivation |

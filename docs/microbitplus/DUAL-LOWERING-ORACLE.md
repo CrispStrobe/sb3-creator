@@ -2,7 +2,7 @@
 
 The **dual-lowering oracle** is the acceptance test for the `microbitPlus`
 extension.  It proves that a program authored as **blocks** and a program
-authored in the **BrickWright dialect** converge on the **same MicroPython
+authored in the **CrispWright dialect** converge on the **same MicroPython
 output** \u2014 and therefore the same observable behaviour on the simulator or
 hardware.
 
@@ -13,7 +13,7 @@ Source: `stc/docs/MICROBIT-EXTENSION-STUDY.md` \u00a75.5 and
 
 ## 1. Why this matters
 
-The BrickWright pipeline has two entry points for the same program:
+The CrispWright pipeline has two entry points for the same program:
 
 ```
 dialect (.bw)  \u2500\u2500\u2192  parse()  \u2500\u2500\u2192  blocks  \u2500\u2500\u2192  generateMicroPython()  \u2500\u2500\u2192  .py
@@ -27,7 +27,7 @@ program, one of the two lowerings has a bug.  The oracle catches it.
 
 ## 2. The v1 mapping table
 
-Every row is one operation.  The **dialect** column is the BrickWright
+Every row is one operation.  The **dialect** column is the CrispWright
 pseudocode form; the **block** column is the `microbitPlus` opcode + args;
 the **MicroPython** column is the Backend-S output the dual lowering must
 converge on.

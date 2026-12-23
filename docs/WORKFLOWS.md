@@ -1,4 +1,4 @@
-# Write, convert and test a Brickwright program
+# Write, convert and test a CrispWright program
 
 ## Write and compile pseudocode
 
@@ -31,12 +31,12 @@ parser reports warnings with source line numbers.
   are usable in the body.
 - **Music:** `play note`, `play drum`, `rest for … beats`, `set/change tempo`.
 
-Open a generated `.sb3` in Brickwright or Scratch and press the green flag.
+Open a generated `.sb3` in CrispWright or Scratch and press the green flag.
 Use `--check` when you only need parsing and project-integrity diagnostics.
 
 ## Convert and round-trip a program
 
-In Brickwright, choose a supported text representation for your project and
+In CrispWright, choose a supported text representation for your project and
 review the generated source. When importing edited source, inspect the reader's
 diagnostics and run the resulting project with the same inputs as before.
 Readers support specific constructs and runtime calls. Review any declined
@@ -82,6 +82,6 @@ Chromium installation configured for your environment. The
 build fit together. For your own static host, serve `dist/` after `npm run build`
 and set the Vite base path for the intended mount point.
 
-Brickwright adopts a reviewed compiler commit and regenerates its vendored
+CrispWright adopts a reviewed compiler commit and regenerates its vendored
 files. The [adoption guide](UPSTREAM-WIP.md) describes the owning repository,
 sibling test pins and adoption steps.

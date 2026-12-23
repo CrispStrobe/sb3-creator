@@ -1,7 +1,7 @@
-# Cowgol and Brickwright Code
+# Cowgol and CrispWright Code
 
 The shared producer now provides `creator.generateCowgol(project, opts)` and
-the default `cowgolToPseudocode(source, opts)` reader. Brickwright consumes
+the default `cowgolToPseudocode(source, opts)` reader. CrispWright consumes
 these files through its existing pinned, transformed-source sync. The command
 line and embedded host entry points use the same implementation.
 
@@ -49,7 +49,7 @@ can use the fork's CP/M and DOS `brickwright.coh` console wrappers. Graphics and
 circuit calls require the corresponding host binding; a generic Cowgol compiler
 backend does not provide those bindings by itself.
 
-`DEVICE RISCV32` now identifies Brickwright's emulated RV32 console and survives
+`DEVICE RISCV32` now identifies CrispWright's emulated RV32 console and survives
 Cowgol conversion. Accepted console programs have a checked
 Cowgol → pseudocode → C → hosted `riscv32-gcc` route. This backend supports
 integer/text state, sequential control and console output. It rejects canvas,

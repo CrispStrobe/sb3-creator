@@ -76,7 +76,7 @@ without changing the output latch or LED state until execution resumes.
 
 ## Sources and authorship
 
-Authored independently on 2026-11-25 from Brickwright's existing parts, API and
+Authored independently on 2026-11-25 from CrispWright's existing parts, API and
 test conventions and the hardware descriptions in the
 [original CP5 manual](https://www.retrozone.ch/docs/cp1/CP5-Ein_Ausgabe-Universalinterface.pdf),
 PDF pages 2–3 (startup, switch polarity and bit order) and 6–7 (driver schematic).

@@ -1,7 +1,7 @@
 # The C front end — C → pseudocode (`cToPseudocode.js`)
 
 The fourth front end, alongside `pythonToPseudocode.js` and `javascriptToPseudocode.js`.
-It reads C and produces Brickwright pseudocode, making the C target two-way.
+It reads C and produces CrispWright pseudocode, making the C target two-way.
 
 ## What it does
 

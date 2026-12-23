@@ -39,7 +39,7 @@ it does not attempt to predict values at runtime or replace ROM behavior.
 ## Sources consulted and provenance
 
 Authored 2026-11-24 from the CP1 command/opcode, memory-cell and port facts supplied
-in the implementation task, and from Brickwright-owned module, test, example and
+in the implementation task, and from CrispWright-owned module, test, example and
 GUI conventions. The implementation did not read or translate the asig or
 lambdamikel CP1 emulators, any GPL CP1 emulator, or the prohibited local reference
 directory. No third-party assembler implementation was used. The three examples

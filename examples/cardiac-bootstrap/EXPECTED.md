@@ -1,6 +1,6 @@
 # Expected CARDIAC observation
 
-Original Brickwright example: cardiac-bootstrap.
+Original CrispWright example: cardiac-bootstrap.
 
 - Input values: 2, 800, 20, 80, 21, 180, 22, 281, 23, 680, 24, 580, 25, 900, 81, 7, 820, 35
 - Output values, in order: 42

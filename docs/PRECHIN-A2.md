@@ -1,7 +1,7 @@
 # PRECHIN A2 hardware contract
 
 Bench-verified on the STC89C52RC A2 board on 2026-08-25. This file is
-the BrickWright-side contract; the detailed measurements and vendor-DVD
+the CrispWright-side contract; the detailed measurements and vendor-DVD
 provenance live in `stc/docs/BOARD-PRECHIN-A2.md`.
 
 | Peripheral | MCU wiring | Important condition |

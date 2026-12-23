@@ -1,6 +1,6 @@
 # RISC-V console programs
 
-`DEVICE RISCV32` names Brickwright's emulated RV32 console. `RISCV`, `RISC-V`
+`DEVICE RISCV32` names CrispWright's emulated RV32 console. `RISCV`, `RISC-V`
 and `RV32` are declaration aliases. This machine has console output and exit
 calls; it has no GPIO, display, or qualified timer interface.
 
@@ -102,7 +102,7 @@ compiles emitted C under C99 with warnings treated as errors and executes
 it, checking actual output, short-circuit evaluation and runtime overflow
 failures. `test/riscv-console-machine.test.mjs` takes current generated C
 through the local service's real RV32 compiler and executes the resulting
-images on the exact Brickwright emulator. It verifies both the successful
+images on the exact CrispWright emulator. It verifies both the successful
 console output and the overflow exit status.
 
 Both suites run in the Cowgol integration workflow. The machine test pins

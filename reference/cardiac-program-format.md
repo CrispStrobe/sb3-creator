@@ -94,13 +94,13 @@ copied. The self-modifying exercise changes its `OUT` operand in RAM; its source
 must not be silently rewritten to pretend it remains the executing listing.
 
 The night-light uses numeric input/output. A circuit connection is explicitly a
-modern Brickwright adapter. The adapter's sampling, voltage conversion and
+modern CrispWright adapter. The adapter's sampling, voltage conversion and
 electrical output are additional behavior and require their own measurements.
 An expected number in this table does not establish an electrical observation.
 
 ## Authorship and verification
 
-Authored for Brickwright from the CARDIAC instruction, memory and I/O facts in
+Authored for CrispWright from the CARDIAC instruction, memory and I/O facts in
 the implementation task and the repository's existing parser/example/lesson
 conventions. No third-party CARDIAC emulator or assembler source, historical
 program listing, scan, or artwork was incorporated. The new parser, programs,

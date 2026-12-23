@@ -1,6 +1,6 @@
 # CP1 first display — acceptance observations
 
-Original Brickwright source, authored independently from the documented CP1 command format. No monitor ROM is included.
+Original CrispWright source, authored independently from the documented CP1 command format. No monitor ROM is included.
 
 Assembler checks: cells 0–2 are `[4,42]`, `[2,0]`, `[9,1]`; the base image is 256 bytes, opcode first. Changing VALUE changes only the first operand.
 

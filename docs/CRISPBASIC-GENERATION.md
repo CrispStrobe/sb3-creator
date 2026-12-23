@@ -1,17 +1,17 @@
 # Explicit CrispBASIC generation
 
-`sb3-creator` owns the shared generator and reverse reader. Brickwright adopts
+`sb3-creator` owns the shared generator and reverse reader. CrispWright adopts
 their exact producer commit through its existing transformed-source sync.
 Portable source round-trip development continues on
 `feature/crispbasic-roundtrip-20261128`. Its original generator baseline was
-deliberately based on Brickwright's
+deliberately based on CrispWright's
 `1c29f69fd22c86ecb0051938eedb246921cb3b88` pin, without unrelated newer gallery,
 runtime or dependency work.
 The baseline also retains the already-adopted `busch-microtronic-wired-io` gallery entry:
-Brickwright carried that entry beyond its recorded old pin. Its three source
+CrispWright carried that entry beyond its recorded old pin. Its three source
 files match the published upstream versions introduced by
 `312fa6b0feb72fd18fef8a6b865f708642acad9f` byte for byte; the entry itself is
-retained from Brickwright's existing catalogue. This baseline reconciliation
+retained from CrispWright's existing catalogue. This baseline reconciliation
 does not add or alter a consumer example.
 
 ```js
@@ -55,7 +55,7 @@ Stage persistence metadata without mutating the input. Referenced finite
 numeric scalar values are initialized from the serialized project; ambiguous
 variable scopes or unsupported initial values refuse.
 
-Logical IDs follow the existing Brickwright Circuit adapter:
+Logical IDs follow the existing CrispWright Circuit adapter:
 
 | Declared device | Supported digital terminals and IDs |
 | --- | --- |
@@ -286,7 +286,7 @@ argument evaluation, scope refusals and guarded computed waits.
 operand parsing. `test/crispbasic-machine-profiles.test.mjs` covers logical
 source pin mappings and their narrower alias/package boundaries.
 `.github/workflows/crispbasic.yml` runs the bounded producer suite on every
-`feature/crispbasic-*` branch's exact commit. Brickwright separately qualifies generated source in
+`feature/crispbasic-*` branch's exact commit. CrispWright separately qualifies generated source in
 the actual C/WASM interpreter, the electrical solver and its production UI.
 
 The complete focused producer command is:
@@ -301,5 +301,5 @@ all 474 executions of that suite passed locally and in
 [GitHub Actions run 46128672276](https://github.com/CrispStrobe/sb3-creator/actions/runs/46128672276),
 without failed or skipped tests. Another 252 local parser, code-generation,
 decompiler, round-trip and feature regressions passed. These results qualify
-this source boundary; the adopting Brickwright revision must still establish
+this source boundary; the adopting CrispWright revision must still establish
 execution parity on its actual interpreter and simulator backends.

@@ -68,7 +68,7 @@ display TEXT content** — a `text_line_0:`/`text_row_0:` line falls through to 
 
 | example | assertions |
 |---|---|
-| `disp-oled` (SSD1306) | `text_line_0: OLED DEMO`, `text_line_2: Brickwright` |
+| `disp-oled` (SSD1306) | `text_line_0: OLED DEMO`, `text_line_2: CrispWright` |
 | `disp-mono-lcd` (SSD1306) | `text_line_0: MONO LCD` |
 | `disp-lcd` (HD44780) | `text_row_0: LCD DEMO` |
 

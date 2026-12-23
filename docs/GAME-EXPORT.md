@@ -2,7 +2,7 @@
 
 ## Planned native and retro game output
 
-Continue the existing [Brickwright NA-03d C backend](https://github.com/CrispStrobe/brickwright/blob/main/docs/NATIVE-APP-COMPILATION-ROADMAP.md#na-03d--add-c-output-to-the-scratch-game-export-model) from bwgame, not a second parser or MakeCode backend. [RETRO-03 in PLAN](../PLAN.md#nes-and-amiga-native-compilation--14-december-2026) and the [shared NES/Amiga roadmap](https://github.com/CrispStrobe/brickwright/blob/main/docs/NES-AMIGA-ROADMAP.md) scope a later admitted guest subset after the headless C and desktop host gates. Preserve exact authored source/block IDs, assets, capability refusals and Scratch event semantics. Each .nes or Amiga image requires actual guest execution and memory/timing/debug acceptance; JS and Python routes are unchanged. No current C game or retro target claim.
+Continue the existing [CrispWright NA-03d C backend](https://github.com/CrispStrobe/brickwright/blob/main/docs/NATIVE-APP-COMPILATION-ROADMAP.md#na-03d--add-c-output-to-the-scratch-game-export-model) from bwgame, not a second parser or MakeCode backend. [RETRO-03 in PLAN](../PLAN.md#nes-and-amiga-native-compilation--14-december-2026) and the [shared NES/Amiga roadmap](https://github.com/CrispStrobe/brickwright/blob/main/docs/NES-AMIGA-ROADMAP.md) scope a later admitted guest subset after the headless C and desktop host gates. Preserve exact authored source/block IDs, assets, capability refusals and Scratch event semantics. Each .nes or Amiga image requires actual guest execution and memory/timing/debug acceptance; JS and Python routes are unchanged. No current C game or retro target claim.
 
 Turns the **current SB3 graph and its assets** into an editable game that runs
 outside the editor: a JavaScript web game or a Python + pygame project. Any
@@ -25,7 +25,7 @@ packs them.
 
 This implements the first slices of the G0 (semantic model + capability report),
 J3 (editable JS web game) and G1 (Python + pygame source/assets) gates of
-Brickwright's `docs/CODE-RUNTIME-AND-GAME-EXPORT.md`. It does not claim desktop
+CrispWright's `docs/CODE-RUNTIME-AND-GAME-EXPORT.md`. It does not claim desktop
 or mobile packaging, PWA/offline qualification, or Arcade-profile semantics.
 
 ## Pieces
@@ -107,7 +107,7 @@ that headless scratch-vm cannot judge.
 
 ## Next steps
 
-- Brickwright: vendor `src/game/*`, add "Export playable game" to the Code tab,
+- CrispWright: vendor `src/game/*`, add "Export playable game" to the Code tab,
   and qualify the rendered journey (build → export → open → play).
 - Arcade source profile (frame scheduler contract, tilemaps, overlaps).
 - Pixel-mask collision as an opt-in profile where both hosts can rasterize.
