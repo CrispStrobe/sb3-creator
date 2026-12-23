@@ -4,7 +4,7 @@ teaches: [cp1-cells, cp1-accumulator, seven-segment-display]
 ---
 ## Eine Zahl zum Nachverfolgen
 
-Dieses neu geschriebene Programm hat drei Zellen: `AKO 42` lädt eine Konstante, `ANZ` lässt die CP1-Firmware den Akkumulator anzeigen und `SPU display` springt zum Anzeigebefehl zurück. Die Wiederholung hält das Ergebnis sichtbar. Wähle im Debugger oder in Widgets **Brickwright-Monitor verwenden**. Du kannst auch ein kompatibles Monitor-ROM mit 2 KB importieren.
+Dieses neu geschriebene Programm hat drei Zellen: `AKO 42` lädt eine Konstante, `ANZ` lässt die CP1-Firmware den Akkumulator anzeigen und `SPU display` springt zum Anzeigebefehl zurück. Die Wiederholung hält das Ergebnis sichtbar. Wähle im Debugger oder in Widgets **CrispWright-Monitor verwenden**. Du kannst auch ein kompatibles Monitor-ROM mit 2 KB importieren.
 
 ## Ausprobieren
 

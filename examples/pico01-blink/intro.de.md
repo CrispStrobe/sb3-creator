@@ -14,7 +14,7 @@ Eine LED an einem GPIO-Pin des Raspberry Pi Pico blinkt einmal pro Sekunde an un
 Der Raspberry Pi Pico verwendet den RP2040-Chip mit 26 GPIO-Pins und einem 133-MHz-Doppelkern-ARM-Prozessor. Das Blink-Programm setzt einen Pin auf high, wartet, setzt ihn auf low und wartet — dasselbe Muster wie bei jedem anderen Mikrocontroller. Der Pico arbeitet mit 3,3-V-Logikpegeln, nicht 5 V wie die Arduino-Boards, daher muessen LEDs und Peripherie mit 3,3 V kompatibel sein. Die eingebaute LED am Pico liegt auf GPIO 25 (Pico) oder ist direkt mit dem Wireless-Chip verbunden (Pico W).
 
 ## Warum das wichtig ist
-Der Pico bringt moderne ARM-Rechenleistung zu sehr niedrigen Kosten. Er fuehrt MicroPython, C/C++ und jetzt Brickwright-Pseudocode aus. Mit Blink zu starten bestaetigt, dass das Board funktioniert, und legt die Grundlage fuer komplexere Projekte mit seinen Doppelkernen, PIO-Zustandsmaschinen und seinem reichhaltigen Peripherie-Angebot.
+Der Pico bringt moderne ARM-Rechenleistung zu sehr niedrigen Kosten. Er fuehrt MicroPython, C/C++ und jetzt CrispWright-Pseudocode aus. Mit Blink zu starten bestaetigt, dass das Board funktioniert, und legt die Grundlage fuer komplexere Projekte mit seinen Doppelkernen, PIO-Zustandsmaschinen und seinem reichhaltigen Peripherie-Angebot.
 
 ## Weiter geht's
 - [pico02-pot-print](../pico02-pot-print) — einen Analogeingang am Pico lesen.

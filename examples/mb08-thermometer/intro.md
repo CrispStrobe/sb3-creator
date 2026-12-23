@@ -29,7 +29,7 @@ The LED display shows one of three patterns that updates every 2 seconds:
 The micro:bit has a temperature sensor built into its processor chip.
 The program reads it every 2 seconds with `read temperature` and uses
 two `IF / ELSE` blocks to pick one of three icons. Because there is no
-`ELSE IF` in BrickWright, the second check is nested inside the first
+`ELSE IF` in CrispWright, the second check is nested inside the first
 `ELSE` block.
 
 ## Why it matters

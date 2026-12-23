@@ -1,6 +1,6 @@
 # Expected CARDIAC observation
 
-Original Brickwright example: cardiac-add.
+Original CrispWright example: cardiac-add.
 
 - Input values: 17, 25
 - Output values, in order: 42

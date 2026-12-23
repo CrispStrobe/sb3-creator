@@ -7,7 +7,7 @@
 > sync inventory predates the migration of `bw-board` and `bw-circuit-ui` to
 > exact-SHA npm dependencies and later pin-guard repairs. Re-measure before
 > acting on any listed finding. The current ownership/adoption rule is
-> [`UPSTREAM-WIP.md`](UPSTREAM-WIP.md); Brickwright Lite's current mechanical
+> [`UPSTREAM-WIP.md`](UPSTREAM-WIP.md); CrispWright Lite's current mechanical
 > regime is its `docs/VENDORING-REGIME.md`.
 
 Three defects this campaign found share one root, and it is not "a gate that passes wrongly".

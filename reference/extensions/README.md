@@ -1,6 +1,6 @@
 # Extension sources kept in-repo (read-only reference)
 
-Copies of Brickwright's gallery extensions, used as the reference for their opcodes and
+Copies of CrispWright's gallery extensions, used as the reference for their opcodes and
 semantics when mapping them to Python/JavaScript in the codegen (`src/utils/sb3Creator.js` —
 `pyRep`/`jsRep`/`pyCond`/`jsCond`), and consumed by `scripts/gen-runtime-registry.mjs`.
 

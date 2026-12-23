@@ -89,6 +89,6 @@ The focused source and CLI boundary suite is:
 node --test test/crispbasic-*.test.mjs test/basic-sweep.test.mjs test/basic-linemap.test.mjs test/basic-trace.test.mjs
 ```
 
-Brickwright adds real-interpreter qualification of original and regenerated
+CrispWright adds real-interpreter qualification of original and regenerated
 programs, comparing output bytes and complete ordered GPIO traces. Source
 acceptance by itself does not establish execution parity on a new backend.

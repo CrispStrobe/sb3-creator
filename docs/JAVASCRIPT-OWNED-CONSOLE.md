@@ -7,7 +7,7 @@ JavaScript output, including its existing async and driver options.
 
 The owning cross-repository claim is
 [`brickwright/lanes/2026-11-27-javascript-owned-console-tasks.md`](https://github.com/CrispStrobe/brickwright/blob/93c991254e51f5457ccfc0f85fa96381f6b896c9/lanes/2026-11-27-javascript-owned-console-tasks.md).
-This upstream change does not move Brickwright's dependency pin or enable the
+This upstream change does not move CrispWright's dependency pin or enable the
 option in its Code tab. Those require qualified upstream adoption.
 
 ## Source and host contract
@@ -67,7 +67,7 @@ owner continues to perform. Independent sibling scopes retain their own work.
 The host owns entry evaluation, registered tasks, input, waits, output and
 completion. It must wait for the admitted task lifetime, report rejections,
 bound resources and execution, and dispose the run on Stop or failure. A
-generated source file does not implement that host service. Brickwright's
+generated source file does not implement that host service. CrispWright's
 worker service supplies it; this repository's tests use a small contract
 referee to inspect the actual emitted promises.
 

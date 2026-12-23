@@ -3,7 +3,7 @@
 Status: documented producer contract; new generators/readers deferred,
 2026-11-29. Source inspected: `83d8e519e15080525c26ff6f2d694144de6e42fe`.
 
-The [Brickwright language plan](https://github.com/CrispStrobe/brickwright/blob/main/docs/ACK-LANGUAGE-PLAN.md)
+The [CrispWright language plan](https://github.com/CrispStrobe/brickwright/blob/main/docs/ACK-LANGUAGE-PLAN.md)
 uses the existing [CrispStrobe/ack fork](https://github.com/CrispStrobe/ack), with
 compiler work tracked by its
 [integration plan](https://github.com/CrispStrobe/ack/blob/default/doc/BRICKWRIGHT-PLAN.md).
@@ -14,7 +14,7 @@ default-branch destinations; coordinated changes may initially be under review.
 
 This repository owns the shared IR, source generators, subset readers and
 conversion diagnostics. It does not gain a complete parser for a language when
-an external compiler is connected to Brickwright.
+an external compiler is connected to CrispWright.
 
 | Route | Existing contract | Consequence for ACK |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ current support.
 ## First phase: authored text can compile independently
 
 The first ACK implementation adds reproducible compiler/qualification helpers
-in the fork and media lab. Generalizing Brickwright's existing Pascal compile
+in the fork and media lab. Generalizing CrispWright's existing Pascal compile
 service for named languages and DOS86/CP/M remains pending its claim-first
 review process. The planned service route can compile authored source
 independently of adding an IR lowering or reverse reader here; actual execution
@@ -104,7 +104,7 @@ contract; it does not inherit BBC compatibility from the word BASIC.
 
 ### 5. Adopt the producer through the existing mechanism
 
-Land and qualify changes here first. Brickwright then reviews the full range
+Land and qualify changes here first. CrispWright then reviews the full range
 from its previous pin, adopts a full Git SHA, derives its transformed mirrors
 and runs the applicable consumer gates. Sibling test-fixture pins and the
 application's shipping pin remain distinct authorities. Do not introduce a
@@ -114,7 +114,7 @@ work.
 ## Dependencies and later work
 
 Compiler correctness belongs in the ACK fork; service request handling and
-editor routing belong in Brickwright; firmware toolchains stay in
+editor routing belong in CrispWright; firmware toolchains stay in
 `stc-compiler`; BBC semantics remain in `crispbasic`; compiled sample provenance
 and actual machine execution belong in the media lab and `bw-board` layers.
 New machine targets, a browser-hosted ACK compiler and an EM22 interpreter are

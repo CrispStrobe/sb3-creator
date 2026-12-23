@@ -87,7 +87,7 @@ DOS MZ format. This declaration adds no 32-bit code generation, protected-mode
 ABI, GPIO, timing, or board peripherals. Hardware declarations refuse during
 parsing, checked waits refuse during Cowgol generation, and ordinary device C
 generation refuses with a message directing the caller to the Cowgol route.
-`I80186` and `I80286` are not new parser aliases: Brickwright can select those
+`I80186` and `I80286` are not new parser aliases: CrispWright can select those
 execution CPUs for checked `I8086` source independently of the compiler target.
 
 A declaration-free console program can use any target. An explicit incompatible
@@ -184,7 +184,7 @@ These host executions qualify generator/language behavior; native machine
 execution is additionally exercised by `test/cowgol-native-machine.test.mjs`.
 That suite compiles actual Z80 CP/M, 8080-compatible CP/M, DOS, Eater, RISC-V and
 ATmega328P/Uno, classic Nano and bare ATmega168P images through the pinned service and runs them on cpmemu, emu2,
-Brickwright's exact 6502 and RV32 machines, and avr8js 0.21.1. It reuses the host
+CrispWright's exact 6502 and RV32 machines, and avr8js 0.21.1. It reuses the host
 suite's mathematical boundary oracle and all
 overflow cases, checks lazy conditions and loops, and requires no ROM writes
 plus restoration after reset for the Eater GPIO program. CP/M's runtime returns

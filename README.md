@@ -1,13 +1,13 @@
 # sb3-creator
 
-sb3-creator converts Brickwright pseudocode to Scratch 3 projects. The same
-compiler supplies Brickwright with text generators, source readers and a
+sb3-creator converts CrispWright pseudocode to Scratch 3 projects. The same
+compiler supplies CrispWright with text generators, source readers and a
 shared program representation for supported conversions between text and
 blocks.
 
 [Open the live editor](https://crispstrobe.github.io/sb3-creator/) to load
 an example, edit its pseudocode, and download an `.sb3` you can open in
-Brickwright or Scratch.
+CrispWright or Scratch.
 
 ## Quickstart
 
@@ -42,7 +42,7 @@ node bin/sb3c.mjs hello.txt hello.sb3
 | Generate desktop or device C | [C target selection](docs/WORKFLOWS.md#two-c-targets) |
 | Work with Cowgol or BBC BASIC source | [Cowgol conversion](docs/COWGOL-CONVERSION.md) and [CrispBASIC generation](docs/CRISPBASIC-GENERATION.md) |
 | Package a game for the web or pygame | [Game export](docs/GAME-EXPORT.md) |
-| Test a change or update Brickwright's compiler pin | [Development and adoption](docs/WORKFLOWS.md#develop-and-test-a-change) |
+| Test a change or update CrispWright's compiler pin | [Development and adoption](docs/WORKFLOWS.md#develop-and-test-a-change) |
 
 ## Licence
 

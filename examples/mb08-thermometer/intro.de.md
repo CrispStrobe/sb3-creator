@@ -30,7 +30,7 @@ aktualisiert:
 Der micro:bit hat einen Temperatursensor im Prozessorchip. Das Programm
 liest ihn alle 2 Sekunden mit `read temperature` aus und nutzt zwei
 `IF / ELSE`-Blöcke, um eines von drei Symbolen auszuwählen. Da es in
-BrickWright kein `ELSE IF` gibt, ist die zweite Prüfung im ersten
+CrispWright kein `ELSE IF` gibt, ist die zweite Prüfung im ersten
 `ELSE`-Block verschachtelt.
 
 ## Warum das wichtig ist

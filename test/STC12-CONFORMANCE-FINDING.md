@@ -27,7 +27,7 @@ the 8 bundled ones plus the whole `matrix_*` family (`matrix_setpx`, `matrix_get
 
 Both gaps are live on a shipped surface. `sb3Creator.js` gives `stc12` a gallery URL
 (`crispstrobe.github.io/extensions/CrispStrobe/stc12.js`), so a host without the bundled
-extension — web Brickwright, plain TurboWarp — fetches the **12-block** copy.
+extension — web CrispWright, plain TurboWarp — fetches the **12-block** copy.
 brickwright-lite bundles the **20-block** copy. Neither is the 28 the emitter writes.
 
 ## 2. Which layer is wrong: the downstream copies, not the emitter

@@ -4,7 +4,7 @@ teaches: [cp1-cells, cp1-accumulator, seven-segment-display]
 ---
 ## A number you can follow
 
-This original program has three cells: `AKO 42` loads a constant, `ANZ` asks the CP1 firmware to display the accumulator, and `SPU display` returns to the display command. Repeating the display command keeps the result visible. In Debugger or Widgets, choose **Use Brickwright monitor**. You can also import a compatible 2 KB monitor ROM.
+This original program has three cells: `AKO 42` loads a constant, `ANZ` asks the CP1 firmware to display the accumulator, and `SPU display` returns to the display command. Repeating the display command keeps the result visible. In Debugger or Widgets, choose **Use CrispWright monitor**. You can also import a compatible 2 KB monitor ROM.
 
 ## Try this
 

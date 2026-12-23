@@ -11,7 +11,7 @@ they must meet:
         ↕  boundary B — parts, probes, transducers
    circuit designer UI
         ↑  boundary C — inference from the project
-   BrickWright project (project.stc.pins)
+   CrispWright project (project.stc.pins)
 ```
 
 **Settle A before the emulator work gets further**, or each emulator grows its own ad-hoc

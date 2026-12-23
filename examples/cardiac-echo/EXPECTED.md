@@ -1,6 +1,6 @@
 # Expected CARDIAC observation
 
-Original Brickwright example: cardiac-echo.
+Original CrispWright example: cardiac-echo.
 
 - Input values: 42
 - Output values, in order: 42

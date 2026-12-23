@@ -1,7 +1,7 @@
 # The C target — blocks → C for the STC12 / 8051
 
 `SB3Creator.generateC(project, opts)` is the fifth code target, beside `decompile`
-(pseudocode), `generatePython` and `generateJavaScript`. It compiles a Brickwright project to
+(pseudocode), `generatePython` and `generateJavaScript`. It compiles a CrispWright project to
 C for an **STC12C5A60S2** and its relatives, ready for SDCC.
 
 **C is two-way as of 2026-08-08** — `src/utils/cToPseudocode.js` is the fourth front end,
