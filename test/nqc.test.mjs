@@ -114,5 +114,9 @@ test('a block with no integer equivalent is refused by its opcode', () => {
 test('every refusal is a reason, not a throw, and several limits report together', () => {
     const r = nqcOf('LIST l\nWHEN flag clicked:\n  CALL a\nDEFINE a:\n  CALL a\n');
     assert.equal(r.ok, false);
-    assert.ok(r.reasons.length >= 2);
+    // Both limits, each named once: the list and the recursion.
+    assert.deepEqual(r.reasons, [
+        'NQC has no lists or arrays on the RCX: list "l"',
+        'NQC subroutines cannot recurse: "a" calls itself'
+    ]);
 });
