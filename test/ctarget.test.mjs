@@ -1718,7 +1718,11 @@ test('stc12 blocks agree across gallery, bundled, and sb3-creator', async () => 
         gallery: [
             process.env.BW_GALLERY,
             new URL('../../extensions/extensions/CrispStrobe/stc12.js', import.meta.url).pathname,
-            new URL('../../lego/extensions/extensions/CrispStrobe/stc12.js', import.meta.url).pathname
+            new URL('../../lego/extensions/extensions/CrispStrobe/stc12.js', import.meta.url).pathname,
+            // Last resort, and the one CI always reaches: the pinned snapshot
+            // stc12-conformance vendors (MANIFEST.json names its upstream commit).
+            // Without it this test returned early -- a pass -- on every CI run.
+            new URL('./fixtures/downstream/gallery-stc12.js', import.meta.url).pathname
         ],
         bundled: [
             process.env.BW_LITE_STC12,
@@ -1728,7 +1732,8 @@ test('stc12 blocks agree across gallery, bundled, and sb3-creator', async () => 
             // spelled as one machine's absolute path, which is what this whole
             // convention exists to avoid.
             new URL('../../bw-bundle/lite/overlay/scratch-vm/src/extensions/crispstrobe/stc12/index.js',
-                import.meta.url).pathname
+                import.meta.url).pathname,
+            new URL('./fixtures/downstream/lite-stc12.js', import.meta.url).pathname
         ]
     };
     const findFirst = (list) => list.filter(Boolean).find((f) => {
@@ -1755,12 +1760,11 @@ test('stc12 blocks agree across gallery, bundled, and sb3-creator', async () => 
         return captured[0] && captured[0].getInfo();
     }
 
-    if (!GALLERY || !BUNDLED) {
-        // Say which one is missing and where it was looked for, so this reads as
-        // "not checked here" rather than "checked and fine".
-        console.log(`  (skipped: ${!GALLERY ? 'gallery' : 'bundled'} stc12 checkout not on this `
-            + 'machine; set BW_GALLERY / BW_LITE_STC12 to point at it)');
-        return;
+    // The vendored snapshots are tracked, so both are always found.
+    assert.ok(GALLERY && BUNDLED, `stc12 copies missing: gallery=${GALLERY} bundled=${BUNDLED}`);
+    if (GALLERY.includes('/fixtures/downstream/') || BUNDLED.includes('/fixtures/downstream/')) {
+        console.log(`  (compared against vendored snapshot(s): ${[GALLERY, BUNDLED]
+            .filter(f => f.includes('/fixtures/downstream/')).map(f => f.split('/').pop()).join(', ')})`);
     }
     const gallerySrc = readFileSync(GALLERY, 'utf8');
     const bundledSrc = readFileSync(BUNDLED, 'utf8');
@@ -1809,9 +1813,19 @@ test('stc12 blocks agree across gallery, bundled, and sb3-creator', async () => 
     for (const op of emitted) {
         assert.ok(declared.has(op), `sb3-creator emits stc12_${op} but no block declares it`);
     }
-    // Every declared block must be emitted (no orphan blocks).
+    // Every declared block must be emitted (no orphan blocks). Judged against the
+    // emitter's own block-construction lines, not the runtime registry: the registry
+    // only lists ops with a Python/JS export mapping, so measured against it 17
+    // emitted blocks (seg_*, led_*, matrix_*, chiptemp) read as orphans. That went
+    // unseen because this test returned early on every CI run.
+    const emitterSource = readFileSync(new URL('../src/utils/sb3Creator.js', import.meta.url), 'utf8');
+    const constructed = new Set();
+    for (const line of emitterSource.split('\n')) {
+        if (!/(?:createBlock|cmd|\bB|push)\(/.test(line)) continue;
+        for (const m of line.matchAll(/'stc12_([a-z0-9_]+)'/g)) constructed.add(m[1]);
+    }
     for (const op of declared) {
-        assert.ok(emitted.has(op), `block "${op}" is declared but sb3-creator never emits stc12_${op}`);
+        assert.ok(constructed.has(op), `block "${op}" is declared but sb3-creator never emits stc12_${op}`);
     }
 });
 
