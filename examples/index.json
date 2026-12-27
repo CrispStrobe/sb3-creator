@@ -8359,6 +8359,22 @@
   }
  },
  {
+  "id": "pc119-nested-returns",
+  "title": {
+   "en": "Three nested calls and the way back",
+   "de": "Drei verschachtelte Aufrufe und der Weg zur\u00fcck"
+  },
+  "category": "pure-circuit",
+  "difficulty": 5,
+  "kind": "circuit",
+  "files": {
+   "circuit": "pc119-nested-returns/circuit.json",
+   "expected": "pc119-nested-returns/EXPECTED.md",
+   "intro": "pc119-nested-returns/intro.md",
+   "introDE": "pc119-nested-returns/intro.de.md"
+  }
+ },
+ {
   "id": "logic-74c922-keypad",
   "title": {
    "en": "74C922 physical matrix-keypad encoder",
