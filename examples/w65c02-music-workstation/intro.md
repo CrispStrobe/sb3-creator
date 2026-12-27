@@ -14,7 +14,7 @@ B. Click the video and hold an arrow/WASD key to play a note.
 1. Click Run: the screen shows the note glyph, the Audio widget lists the
    three AY voices as silent and VIA B as `$55`, and the VIA Status widget
    shows the port-A key lines.
-2. Click the display and hold key 0 (down/W): VIA Status shows the pressed
+2. Click the display and hold key 0 (↓ or S): VIA Status shows the pressed
    key and VIA B `$10`; the Audio widget shows AY voice A on at 440 Hz.
 3. Hold a second key while keeping the first: the higher key wins, the AY
    period changes, and releasing it falls back to the held key.

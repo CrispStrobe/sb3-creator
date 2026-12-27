@@ -14,7 +14,7 @@ Klicke auf das Video und halte eine Pfeil-/WASD-Taste, um einen Ton zu spielen.
 1. Starte die Simulation: Der Bildschirm zeigt die Note, das Audio-Widget
    listet die drei AY-Stimmen als still und VIA B als `$55`, und das
    VIA-Status-Widget zeigt die Port-A-Tastenleitungen.
-2. Klicke auf die Anzeige und halte Taste 0 (unten/W): VIA Status zeigt die
+2. Klicke auf die Anzeige und halte Taste 0 (↓ oder S): VIA Status zeigt die
    gedrückte Taste und VIA B `$10`; das Audio-Widget zeigt AY-Stimme A aktiv
    bei 440 Hz.
 3. Halte eine zweite Taste dazu: Die höhere Taste gewinnt, die AY-Periode
