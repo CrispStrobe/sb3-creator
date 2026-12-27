@@ -6,7 +6,7 @@
  * and every primary/generated circuit must survive the same canonical
  * load-save-load path used by Circuit Designer without silent data loss.
  */
-import {describe, test} from 'node:test';
+import {before, describe, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, globSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -112,9 +112,38 @@ describe('example corpus: canonical Circuit Designer load/save/load',
     { skip: gate.skip }, () => {
         let Circuit;
 
-        test('engine and all part sidecars load', async () => {
+        before(async () => {
             ({Circuit} = await injectEngine({board: BWB, cui: CUI}));
             await registerSidecars(CUI);
+        });
+
+        test('engine and all part sidecars load', () => {
+            assert.equal(typeof Circuit.fromJSON, 'function');
+        });
+
+        test('pc119 still unwinds three nested calls after save and reload', () => {
+            const entry = index.find(item => item.id === 'pc119-nested-returns');
+            const source = JSON.parse(readFileSync(join(EXAMPLES, entry.files.circuit), 'utf8'));
+            const saved = Circuit.fromJSON(source).toJSON();
+            const {board} = Circuit.fromJSON(saved);
+            let now = 0n;
+            const set = (id, switches) => {
+                board.setPartParam(id, 'switches', switches);
+                board.advanceTo(now += 100_000n);
+                board.advanceTo(now += 100_000n);
+            };
+            const lamps = prefix => [0, 1, 2, 3].reduce((value, bit) =>
+                value | (board.ledBrightness(prefix + bit) > 0.05 ? 1 << bit : 0), 0);
+            set('swf', 4);
+            set('swf', 0);
+            for (const [pc, sp] of [[4, 15], [8, 14], [12, 13], [9, 14], [5, 15], [1, 0]]) {
+                for (let pulse = 0; pulse < 6; pulse++) {
+                    set('swc', 1);
+                    set('swc', 0);
+                }
+                assert.equal(lamps('led_pc'), pc);
+                assert.equal(lamps('led_sp'), sp);
+            }
         });
 
         test(`all ${circuitFiles.length} circuits load, preserve data, and reload electrically`, () => {
