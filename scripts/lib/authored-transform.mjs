@@ -344,6 +344,19 @@ export function transformAuthored(data, targetKind, pinMap, Circuit, pools, devi
     }
   }
 
+  // A Pico can take USB power on VBUS and feed VSYS through a
+  // switch. Mapping both to a single target VCC bypasses the switch.
+  // Keep the upstream net on its supply post and feed the target
+  // from the switched side only.
+  const at = (net, part, pin) => net.terminals.some(t =>
+    t.part === part && norm(t.terminal) === pin);
+  const vsys = nets.find(n => at(n, mcu.id, 'vsys'));
+  const vbus = nets.find(n => at(n, mcu.id, 'vbus'));
+  const post = vsys && vbus && vsys !== vbus && d.parts.find(p =>
+    p.kind === 'vcc' && at(vbus, p.id, 'vcc'));
+  const switched = post && d.parts.find(p => p.kind === 'slide_switch' &&
+    at(vsys, p.id, 'com') && (at(vbus, p.id, 'a') || at(vbus, p.id, 'b')));
+
   // One explicit wire from the mapped MCU terminal to EVERY other member
   // of its net (star): peripherals that met only in the MCU's strip stay
   // connected after the strip is vacated.
@@ -358,6 +371,16 @@ export function transformAuthored(data, targetKind, pinMap, Circuit, pools, devi
     // translating it would burn a target coordinate for nothing.
     if (!others.length) continue;
     for (const mt of mcuTerms) {
+      if (switched && n === vbus && norm(mt.terminal) === 'vbus') {
+        for (const o of others) {
+          if (o.part === post.id) continue;
+          if (!d.wires?.some(w => w.from === post.id && w.fromTerminal === 'vcc' &&
+            w.to === o.part && w.toTerminal === o.terminal)) {
+            netWires.push({from: post.id, fromTerminal: 'vcc', to: o.part, toTerminal: o.terminal});
+          }
+        }
+        continue;
+      }
       const nt = xlate(mt.terminal);
       if (nt == null) {
         return { ok: false, reason:
@@ -370,6 +393,12 @@ export function transformAuthored(data, targetKind, pinMap, Circuit, pools, devi
         netWires.push({ from: mcu.id, fromTerminal: nt, to: o.part, toTerminal: o.terminal });
       }
     }
+  }
+
+  // The ATtiny88 has a second supply pin. Leaving it implicit lets
+  // automatic seating connect AVCC to the unswitched breadboard rail.
+  if (switched && targetKind === 'attiny88') {
+    netWires.push({from: mcu.id, fromTerminal: 'avcc', to: switched.id, toTerminal: 'com'});
   }
 
   // ACTIVE-HIGH inputs (a key wired to +) idle correctly on the RP2040
