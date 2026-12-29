@@ -28,7 +28,8 @@
         "cathode"
       ],
       "x": 736,
-      "y": 255
+      "y": 255,
+      "declName": "greenLed"
     },
     {
       "id": "led2",
@@ -41,7 +42,8 @@
         "cathode"
       ],
       "x": 792,
-      "y": 255
+      "y": 255,
+      "declName": "redLed1"
     },
     {
       "id": "led3",
@@ -54,7 +56,8 @@
         "cathode"
       ],
       "x": 848,
-      "y": 255
+      "y": 255,
+      "declName": "redLed2"
     },
     {
       "id": "r1",
@@ -104,7 +107,8 @@
         "b"
       ],
       "x": 64,
-      "y": 671
+      "y": 671,
+      "declName": "btn"
     },
     {
       "id": "r4",

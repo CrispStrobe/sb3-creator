@@ -59,7 +59,8 @@
         "cathode"
       ],
       "x": 526,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     },
     {
       "id": "R_PU_btn",
@@ -83,7 +84,8 @@
         "b"
       ],
       "x": 582,
-      "y": 311
+      "y": 311,
+      "declName": "btn"
     }
   ],
   "wires": [

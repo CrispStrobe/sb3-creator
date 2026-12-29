@@ -47,7 +47,8 @@
         "wiper"
       ],
       "x": 64,
-      "y": 255
+      "y": 255,
+      "declName": "potA"
     },
     {
       "id": "POT_potB",
@@ -61,7 +62,8 @@
         "wiper"
       ],
       "x": 148,
-      "y": 255
+      "y": 255,
+      "declName": "potB"
     },
     {
       "id": "R_led1",
@@ -88,7 +90,8 @@
         "cathode"
       ],
       "x": 316,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     }
   ],
   "wires": [

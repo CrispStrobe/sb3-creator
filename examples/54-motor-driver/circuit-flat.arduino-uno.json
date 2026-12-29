@@ -59,7 +59,8 @@
         "cathode"
       ],
       "x": 456,
-      "y": 255
+      "y": 255,
+      "declName": "led"
     },
     {
       "id": "R_motor",

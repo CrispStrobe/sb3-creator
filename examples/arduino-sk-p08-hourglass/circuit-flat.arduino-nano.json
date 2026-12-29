@@ -64,7 +64,8 @@
         "cathode"
       ],
       "x": 442,
-      "y": 349
+      "y": 349,
+      "declName": "led2"
     },
     {
       "id": "R_led3",
@@ -91,7 +92,8 @@
         "cathode"
       ],
       "x": 498,
-      "y": 349
+      "y": 349,
+      "declName": "led3"
     },
     {
       "id": "R_led4",
@@ -118,7 +120,8 @@
         "cathode"
       ],
       "x": 554,
-      "y": 349
+      "y": 349,
+      "declName": "led4"
     },
     {
       "id": "R_led5",
@@ -145,7 +148,8 @@
         "cathode"
       ],
       "x": 610,
-      "y": 349
+      "y": 349,
+      "declName": "led5"
     },
     {
       "id": "R_led6",
@@ -172,7 +176,8 @@
         "cathode"
       ],
       "x": 666,
-      "y": 349
+      "y": 349,
+      "declName": "led6"
     },
     {
       "id": "R_led7",
@@ -199,7 +204,8 @@
         "cathode"
       ],
       "x": 722,
-      "y": 349
+      "y": 349,
+      "declName": "led7"
     },
     {
       "id": "R_PU_tilt",
@@ -223,7 +229,8 @@
         "b"
       ],
       "x": 778,
-      "y": 349
+      "y": 349,
+      "declName": "tilt"
     }
   ],
   "wires": [

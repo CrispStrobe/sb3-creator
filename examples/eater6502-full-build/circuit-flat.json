@@ -279,7 +279,8 @@
         "k"
       ],
       "x": 64,
-      "y": 615
+      "y": 615,
+      "declName": "lcd"
     },
     {
       "id": "kbd",
@@ -297,7 +298,8 @@
         "da"
       ],
       "x": 80,
-      "y": 60
+      "y": 60,
+      "declName": "keyboard"
     },
     {
       "id": "xtal",
@@ -314,7 +316,8 @@
         "vcc"
       ],
       "x": 64,
-      "y": 1391
+      "y": 1391,
+      "declName": "xtal_1.8432MHz"
     },
     {
       "id": "osc",
@@ -331,7 +334,8 @@
         "vcc"
       ],
       "x": 162,
-      "y": 1391
+      "y": 1391,
+      "declName": "clock_1MHz"
     },
     {
       "id": "resetBtn",
@@ -342,7 +346,8 @@
         "b"
       ],
       "x": 554,
-      "y": 1391
+      "y": 1391,
+      "declName": "reset"
     },
     {
       "id": "resetR",
@@ -446,7 +451,8 @@
         "cathode"
       ],
       "x": 512,
-      "y": 1335
+      "y": 1335,
+      "declName": "power"
     },
     {
       "id": "pwrR",

@@ -62,7 +62,8 @@
         "emitter"
       ],
       "x": 204,
-      "y": 255
+      "y": 255,
+      "declName": "opto"
     },
     {
       "id": "R_load",

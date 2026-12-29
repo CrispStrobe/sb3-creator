@@ -50,7 +50,8 @@
         "wiper"
       ],
       "x": 400,
-      "y": 255
+      "y": 255,
+      "declName": "pot"
     },
     {
       "id": "R_PU_btnFwd",
@@ -74,7 +75,8 @@
         "b"
       ],
       "x": 274,
-      "y": 671
+      "y": 671,
+      "declName": "btnFwd"
     },
     {
       "id": "R_PU_btnRev",
@@ -98,7 +100,8 @@
         "b"
       ],
       "x": 358,
-      "y": 671
+      "y": 671,
+      "declName": "btnRev"
     },
     {
       "id": "U_motorBridge",

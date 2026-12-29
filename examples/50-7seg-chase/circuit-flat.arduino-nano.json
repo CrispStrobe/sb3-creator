@@ -64,7 +64,8 @@
         "cathode"
       ],
       "x": 442,
-      "y": 349
+      "y": 349,
+      "declName": "sa"
     },
     {
       "id": "R_sb",
@@ -91,7 +92,8 @@
         "cathode"
       ],
       "x": 498,
-      "y": 349
+      "y": 349,
+      "declName": "sb"
     },
     {
       "id": "R_sc",
@@ -118,7 +120,8 @@
         "cathode"
       ],
       "x": 554,
-      "y": 349
+      "y": 349,
+      "declName": "sc"
     },
     {
       "id": "R_sd",
@@ -145,7 +148,8 @@
         "cathode"
       ],
       "x": 610,
-      "y": 349
+      "y": 349,
+      "declName": "sd"
     },
     {
       "id": "R_se",
@@ -172,7 +176,8 @@
         "cathode"
       ],
       "x": 666,
-      "y": 349
+      "y": 349,
+      "declName": "se"
     },
     {
       "id": "R_sf",
@@ -199,7 +204,8 @@
         "cathode"
       ],
       "x": 722,
-      "y": 349
+      "y": 349,
+      "declName": "sf"
     },
     {
       "id": "R_sg",
@@ -226,7 +232,8 @@
         "cathode"
       ],
       "x": 778,
-      "y": 349
+      "y": 349,
+      "declName": "sg"
     }
   ],
   "wires": [

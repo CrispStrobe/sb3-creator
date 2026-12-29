@@ -47,7 +47,8 @@
         "b"
       ],
       "x": 400,
-      "y": 349
+      "y": 349,
+      "declName": "piezo"
     },
     {
       "id": "R_DIV_piezo",
@@ -84,7 +85,8 @@
         "b"
       ],
       "x": 64,
-      "y": 671
+      "y": 671,
+      "declName": "btn"
     },
     {
       "id": "R_ledR",
@@ -111,7 +113,8 @@
         "cathode"
       ],
       "x": 148,
-      "y": 615
+      "y": 615,
+      "declName": "ledR"
     },
     {
       "id": "R_ledY",
@@ -138,7 +141,8 @@
         "cathode"
       ],
       "x": 204,
-      "y": 615
+      "y": 615,
+      "declName": "ledY"
     },
     {
       "id": "R_ledG",
@@ -165,7 +169,8 @@
         "cathode"
       ],
       "x": 260,
-      "y": 615
+      "y": 615,
+      "declName": "ledG"
     },
     {
       "id": "SERVO_servo",

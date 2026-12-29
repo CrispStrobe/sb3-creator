@@ -45,7 +45,8 @@
         "b"
       ],
       "x": 736,
-      "y": 255
+      "y": 255,
+      "declName": "thermistor"
     },
     {
       "id": "R_DIV_thermistor",
@@ -85,7 +86,8 @@
         "cathode"
       ],
       "x": 792,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     },
     {
       "id": "R_led2",
@@ -112,7 +114,8 @@
         "cathode"
       ],
       "x": 848,
-      "y": 255
+      "y": 255,
+      "declName": "led2"
     },
     {
       "id": "R_led3",
@@ -139,7 +142,8 @@
         "cathode"
       ],
       "x": 400,
-      "y": 349
+      "y": 349,
+      "declName": "led3"
     }
   ],
   "wires": [

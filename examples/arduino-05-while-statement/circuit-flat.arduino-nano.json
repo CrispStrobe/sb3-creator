@@ -50,7 +50,8 @@
         "b"
       ],
       "x": 694,
-      "y": 311
+      "y": 311,
+      "declName": "btn"
     },
     {
       "id": "r_btn",
@@ -74,7 +75,8 @@
         "b"
       ],
       "x": 778,
-      "y": 255
+      "y": 255,
+      "declName": "ldr"
     },
     {
       "id": "r_ldr",
@@ -100,7 +102,8 @@
         "cathode"
       ],
       "x": 834,
-      "y": 255
+      "y": 255,
+      "declName": "led"
     },
     {
       "id": "r_led",
@@ -126,7 +129,8 @@
         "cathode"
       ],
       "x": 778,
-      "y": 349
+      "y": 349,
+      "declName": "statusLed"
     },
     {
       "id": "r_status",
