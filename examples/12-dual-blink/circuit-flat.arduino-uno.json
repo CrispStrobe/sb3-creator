@@ -59,7 +59,8 @@
         "cathode"
       ],
       "x": 232,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     },
     {
       "id": "R_led2",
@@ -86,7 +87,8 @@
         "cathode"
       ],
       "x": 288,
-      "y": 255
+      "y": 255,
+      "declName": "led2"
     }
   ],
   "wires": [

@@ -66,7 +66,8 @@
         "cathode"
       ],
       "x": 316,
-      "y": 255
+      "y": 255,
+      "declName": "led2"
     },
     {
       "id": "led2",
@@ -79,7 +80,8 @@
         "cathode"
       ],
       "x": 358,
-      "y": 255
+      "y": 255,
+      "declName": "led3"
     },
     {
       "id": "led3",
@@ -92,7 +94,8 @@
         "cathode"
       ],
       "x": 400,
-      "y": 255
+      "y": 255,
+      "declName": "led4"
     },
     {
       "id": "r1",

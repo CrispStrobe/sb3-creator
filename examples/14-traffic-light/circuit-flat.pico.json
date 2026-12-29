@@ -60,7 +60,8 @@
         "cathode"
       ],
       "x": 652,
-      "y": 255
+      "y": 255,
+      "declName": "red"
     },
     {
       "id": "R_yellow",
@@ -87,7 +88,8 @@
         "cathode"
       ],
       "x": 708,
-      "y": 255
+      "y": 255,
+      "declName": "yellow"
     },
     {
       "id": "R_green",
@@ -114,7 +116,8 @@
         "cathode"
       ],
       "x": 764,
-      "y": 255
+      "y": 255,
+      "declName": "green"
     }
   ],
   "wires": [

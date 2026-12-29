@@ -45,7 +45,8 @@
         "b"
       ],
       "x": 694,
-      "y": 255
+      "y": 255,
+      "declName": "ldr"
     },
     {
       "id": "R_DIV_ldr",
@@ -85,7 +86,8 @@
         "cathode"
       ],
       "x": 750,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     },
     {
       "id": "R_led2",
@@ -112,7 +114,8 @@
         "cathode"
       ],
       "x": 806,
-      "y": 255
+      "y": 255,
+      "declName": "led2"
     },
     {
       "id": "R_led3",
@@ -139,7 +142,8 @@
         "cathode"
       ],
       "x": 358,
-      "y": 349
+      "y": 349,
+      "declName": "led3"
     }
   ],
   "wires": [

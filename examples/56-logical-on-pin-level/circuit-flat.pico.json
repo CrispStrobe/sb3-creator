@@ -58,7 +58,8 @@
         "cathode"
       ],
       "x": 484,
-      "y": 255
+      "y": 255,
+      "declName": "led"
     }
   ],
   "wires": [

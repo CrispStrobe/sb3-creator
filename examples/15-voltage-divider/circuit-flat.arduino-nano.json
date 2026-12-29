@@ -46,7 +46,8 @@
         "wiper"
       ],
       "x": 358,
-      "y": 255
+      "y": 255,
+      "declName": "sense"
     },
     {
       "id": "R_led1",
@@ -73,7 +74,8 @@
         "cathode"
       ],
       "x": 526,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     }
   ],
   "wires": [

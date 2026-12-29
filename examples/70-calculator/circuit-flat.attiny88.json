@@ -130,7 +130,8 @@
       ],
       "x": 722,
       "y": 671,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b9"
     },
     {
       "id": "k_b0",
@@ -142,7 +143,8 @@
       ],
       "x": 806,
       "y": 671,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b0"
     },
     {
       "id": "k_b1",
@@ -154,7 +156,8 @@
       ],
       "x": 64,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b1"
     },
     {
       "id": "k_b2",
@@ -166,7 +169,8 @@
       ],
       "x": 148,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b2"
     },
     {
       "id": "k_b3",
@@ -178,7 +182,8 @@
       ],
       "x": 232,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b3"
     },
     {
       "id": "k_b4",
@@ -190,7 +195,8 @@
       ],
       "x": 316,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b4"
     },
     {
       "id": "k_b5",
@@ -202,7 +208,8 @@
       ],
       "x": 400,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b5"
     },
     {
       "id": "k_b6",
@@ -214,7 +221,8 @@
       ],
       "x": 484,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b6"
     },
     {
       "id": "k_b7",
@@ -226,7 +234,8 @@
       ],
       "x": 568,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b7"
     },
     {
       "id": "k_b8",
@@ -238,7 +247,8 @@
       ],
       "x": 652,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "b8"
     },
     {
       "id": "k_bplus",
@@ -250,7 +260,8 @@
       ],
       "x": 736,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "bplus"
     },
     {
       "id": "k_bminus",
@@ -262,7 +273,8 @@
       ],
       "x": 820,
       "y": 1031,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "bminus"
     },
     {
       "id": "k_btimes",
@@ -274,7 +286,8 @@
       ],
       "x": 64,
       "y": 1391,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "btimes"
     },
     {
       "id": "k_bdiv",
@@ -286,7 +299,8 @@
       ],
       "x": 148,
       "y": 1391,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "bdiv"
     },
     {
       "id": "k_bexe",
@@ -298,7 +312,8 @@
       ],
       "x": 232,
       "y": 1391,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "bexe"
     },
     {
       "id": "k_bclr",
@@ -310,7 +325,8 @@
       ],
       "x": 316,
       "y": 1391,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "bclr"
     },
     {
       "id": "k_bac",
@@ -322,7 +338,8 @@
       ],
       "x": 400,
       "y": 1391,
-      "rotation": 0
+      "rotation": 0,
+      "declName": "bac"
     },
     {
       "id": "R_PD_b9",

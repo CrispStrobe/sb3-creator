@@ -95,7 +95,8 @@
         "wiper"
       ],
       "x": 568,
-      "y": 255
+      "y": 255,
+      "declName": "pot"
     }
   ],
   "wires": [

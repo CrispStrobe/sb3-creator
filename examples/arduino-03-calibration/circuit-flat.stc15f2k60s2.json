@@ -28,7 +28,8 @@
         "b"
       ],
       "x": 400,
-      "y": 255
+      "y": 255,
+      "declName": "sensor"
     },
     {
       "id": "led1",
@@ -41,7 +42,8 @@
         "cathode"
       ],
       "x": 652,
-      "y": 255
+      "y": 255,
+      "declName": "led"
     },
     {
       "id": "r1",
@@ -67,7 +69,8 @@
         "cathode"
       ],
       "x": 708,
-      "y": 255
+      "y": 255,
+      "declName": "statusLed"
     },
     {
       "id": "r2",

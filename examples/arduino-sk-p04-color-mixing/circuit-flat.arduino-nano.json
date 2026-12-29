@@ -75,7 +75,8 @@
         "b"
       ],
       "x": 358,
-      "y": 255
+      "y": 255,
+      "declName": "sensorR"
     },
     {
       "id": "pot2",
@@ -89,7 +90,8 @@
         "b"
       ],
       "x": 470,
-      "y": 255
+      "y": 255,
+      "declName": "sensorG"
     },
     {
       "id": "pot3",
@@ -103,7 +105,8 @@
         "b"
       ],
       "x": 582,
-      "y": 255
+      "y": 255,
+      "declName": "sensorB"
     },
     {
       "id": "R_ledR",

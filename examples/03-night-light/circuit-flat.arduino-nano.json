@@ -59,7 +59,8 @@
         "cathode"
       ],
       "x": 526,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     },
     {
       "id": "LDR_ldr",
@@ -70,7 +71,8 @@
         "b"
       ],
       "x": 582,
-      "y": 255
+      "y": 255,
+      "declName": "ldr"
     },
     {
       "id": "R_DIV_ldr",

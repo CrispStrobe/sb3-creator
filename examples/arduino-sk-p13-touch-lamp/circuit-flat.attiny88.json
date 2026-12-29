@@ -58,7 +58,8 @@
         "b"
       ],
       "x": 484,
-      "y": 311
+      "y": 311,
+      "declName": "touch"
     },
     {
       "id": "R_led",
@@ -85,7 +86,8 @@
         "cathode"
       ],
       "x": 568,
-      "y": 255
+      "y": 255,
+      "declName": "led"
     }
   ],
   "wires": [

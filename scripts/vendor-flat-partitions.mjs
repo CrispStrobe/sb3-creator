@@ -138,7 +138,7 @@ const engineSha = (() => {
 
 const entries = [];
 const updates = [];
-let regenerated = 0, alreadyFaithful = 0, restoredSupplies = 0;
+let regenerated = 0, alreadyFaithful = 0, restoredSupplies = 0, restoredNames = 0;
 const failures = [];
 for (const { dir, flat, twin } of pairs) {
   const fp = join(EXAMPLES, dir, flat), tp = join(EXAMPLES, dir, twin);
@@ -166,13 +166,25 @@ for (const { dir, flat, twin } of pairs) {
   }
   const doc = faithful ? JSON.parse(text) : derive(rawTwin);
   const flatData = doc.circuit ?? doc;
+  // Connectivity cannot tell us which name the program uses. Keep hand
+  // placement and wires while restoring the seated twin's declarations.
+  const names = new Map(rawTwin.parts.map(p => [p.id, p.declName]));
+  let renamed = 0;
+  for (const part of flatData.parts) {
+    const name = names.get(part.id);
+    if (name !== undefined && part.declName !== name) {
+      part.declName = name;
+      renamed++;
+    }
+  }
+  restoredNames += renamed;
   const restored = declareFlatSupplyTerminals(flatData);
   const lost = undeclaredEndpoints(flatData);
   if (lost.length) {
     failures.push(`${dir}/${flat}: wires undeclared ${lost.map((item) => `${item.part}.${item.terminal}`).join(', ')}`);
     continue;
   }
-  if (!faithful || restored) {
+  if (!faithful || restored || renamed) {
     text = JSON.stringify(doc, null, 2) + '\n';
     // Verify the exact text that will be written, including the restored pins.
     const parsed = JSON.parse(text);
@@ -211,7 +223,7 @@ const manifest = {
   pairs: entries.length,
   entries,
 };
-console.log(`pairs=${pairs.length} regenerated=${regenerated} alreadyFaithful=${alreadyFaithful} restoredSupplies=${restoredSupplies} manifestEntries=${entries.length} engine=${engineSha.slice(0, 7)}`);
+console.log(`pairs=${pairs.length} regenerated=${regenerated} alreadyFaithful=${alreadyFaithful} restoredSupplies=${restoredSupplies} restoredNames=${restoredNames} manifestEntries=${entries.length} engine=${engineSha.slice(0, 7)}`);
 if (WRITE) {
   for (const {file, text} of updates) writeFileSync(file, text);
   writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');

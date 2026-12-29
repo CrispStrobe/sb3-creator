@@ -16,7 +16,8 @@
         "gnd"
       ],
       "x": 240,
-      "y": -12
+      "y": -12,
+      "declName": "board"
     },
     {
       "id": "vcc1",
@@ -52,7 +53,8 @@
         "b"
       ],
       "x": 64,
-      "y": 255
+      "y": 255,
+      "declName": "sensorR"
     },
     {
       "id": "pot2",
@@ -66,7 +68,8 @@
         "b"
       ],
       "x": 176,
-      "y": 255
+      "y": 255,
+      "declName": "sensorG"
     },
     {
       "id": "pot3",
@@ -80,7 +83,8 @@
         "b"
       ],
       "x": 288,
-      "y": 255
+      "y": 255,
+      "declName": "sensorB"
     },
     {
       "id": "R_ledR",

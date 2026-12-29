@@ -60,7 +60,8 @@
         "row7"
       ],
       "x": 64,
-      "y": 311
+      "y": 311,
+      "declName": "matrix"
     },
     {
       "id": "btnL",
@@ -71,7 +72,8 @@
         "b"
       ],
       "x": 680,
-      "y": 311
+      "y": 311,
+      "declName": "btnLeft"
     },
     {
       "id": "btnR",
@@ -82,7 +84,8 @@
         "b"
       ],
       "x": 764,
-      "y": 311
+      "y": 311,
+      "declName": "btnRight"
     },
     {
       "id": "rL",
@@ -125,7 +128,8 @@
         "vcc"
       ],
       "x": 400,
-      "y": 349
+      "y": 349,
+      "declName": "animationStore"
     },
     {
       "id": "modemIn",
@@ -144,7 +148,8 @@
         "neg"
       ],
       "x": 670,
-      "y": 107
+      "y": 107,
+      "declName": "audioModem"
     },
     {
       "id": "vcc1",

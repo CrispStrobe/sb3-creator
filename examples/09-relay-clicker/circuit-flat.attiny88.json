@@ -112,7 +112,8 @@
         "cathode"
       ],
       "x": 722,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     }
   ],
   "wires": [

@@ -59,7 +59,8 @@
         "cathode"
       ],
       "x": 568,
-      "y": 255
+      "y": 255,
+      "declName": "led1"
     },
     {
       "id": "POT_pot",
@@ -73,7 +74,8 @@
         "wiper"
       ],
       "x": 484,
-      "y": 255
+      "y": 255,
+      "declName": "pot"
     }
   ],
   "wires": [

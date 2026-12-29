@@ -106,21 +106,25 @@ describe('flat twins are guarded without sibling checkouts', () => {
       }
       // Two MCUs can expose the same connected terminals (Uno and Mega
       // both use A0, 5V and GND2 in Serial Pot). Check their kinds too.
-      const kinds = new Map((flat.parts || []).map(p => [p.id, p.kind]));
-      for (const {id, kind} of twin.parts || []) {
-        if (kinds.has(id) && kinds.get(id) !== kind) {
-          problems.push(`${e.dir}/${e.flat}: ${id} is ${kinds.get(id)}, expected ${kind}`);
+      const byId = new Map((flat.parts || []).map(p => [p.id, p]));
+      for (const {id, kind, declName} of twin.parts || []) {
+        const part = byId.get(id);
+        if (part && declName !== undefined && part.declName !== declName) {
+          problems.push(`${e.dir}/${e.flat}: ${id} declaration is ${part.declName}, expected ${declName}`);
+        }
+        if (part && part.kind !== kind) {
+          problems.push(`${e.dir}/${e.flat}: ${id} is ${part.kind}, expected ${kind}`);
         }
       }
 
       const t = new Set((twin.parts || []).filter((p) => !/^breadboard/.test(p.kind)).map((p) => p.id));
-      const missing = [...t].filter((id) => !kinds.has(id));
-      const extra = [...kinds.keys()].filter((id) => !t.has(id));
+      const missing = [...t].filter((id) => !byId.has(id));
+      const extra = [...byId.keys()].filter((id) => !t.has(id));
       if (missing.length || extra.length) {
         problems.push(`${e.dir}/${e.flat}: parts differ (missing ${missing.slice(0,3)}, extra ${extra.slice(0,3)})`);
       }
     }
-    assert.deepEqual(problems.slice(0, 15), [], `${problems.length} flat twin(s) are structurally wrong`);
+    assert.deepEqual(problems.slice(0, 15), [], `${problems.length} structural problems in flat twins`);
   });
 
   // A gate that cannot fail consumes the alarm a real defect would raise.
