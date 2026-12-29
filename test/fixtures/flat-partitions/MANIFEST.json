@@ -6610,7 +6610,7 @@
       "dir": "arduino-sk-p14-serial-pot",
       "flat": "circuit-flat.json",
       "twin": "circuit.json",
-      "flatSha": "1849c40e37fa1d395e39fe63a0bace0d87d4ec4135edd358513ff629ac3e7582",
+      "flatSha": "5e05da64c875998c19e5542943635b06d2f51d880bb260e8e92e588a08c33a4b",
       "twinSha": "c1c53a9faba236ce91d5fe269a70d0e84f8b433c0e48f40a88adb94779b25b92",
       "partitionSha": "70f30370744f6da2eafb93f981cd95e9cea3bbb7b62b8071fe5ccdcce8f4cd31"
     },

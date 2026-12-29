@@ -150,7 +150,18 @@ for (const { dir, flat, twin } of pairs) {
   let text = existsSync(fp) ? readFileSync(fp, 'utf8') : null;
   let faithful = false;
   if (text !== null) {
-    try { resetIds(); faithful = partition(Circuit.fromJSON(JSON.parse(text).circuit ?? JSON.parse(text))) === want; }
+    try {
+      const parsed = JSON.parse(text);
+      const flatData = parsed.circuit ?? parsed;
+      // The same net partition can describe different devices. Keep a
+      // hand-positioned twin only when the component identities match.
+      const kinds = new Map(flatData.parts.map(p => [p.id, p.kind]));
+      const parts = rawTwin.parts.filter(p => !/^breadboard/.test(p.kind));
+      resetIds();
+      faithful = parts.length === flatData.parts.length &&
+        parts.every(p => kinds.get(p.id) === p.kind) &&
+        partition(Circuit.fromJSON(flatData)) === want;
+    }
     catch { faithful = false; }
   }
   const doc = faithful ? JSON.parse(text) : derive(rawTwin);

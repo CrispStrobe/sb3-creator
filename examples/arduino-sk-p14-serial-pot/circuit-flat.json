@@ -23,15 +23,15 @@
     },
     {
       "id": "MCU",
-      "kind": "arduino_mega",
+      "kind": "arduino_uno",
       "params": {},
       "terminals": [
         "a0",
         "5v",
         "gnd2"
       ],
-      "x": 475,
-      "y": -5
+      "x": 392,
+      "y": -12
     },
     {
       "id": "POT_pot",
@@ -39,6 +39,7 @@
       "params": {
         "ohms": 10000
       },
+      "declName": "pot",
       "terminals": [
         "a",
         "b",
@@ -63,7 +64,7 @@
     },
     {
       "id": "w_flat_1",
-      "netId": "bb1:rail-b-",
+      "netId": "bb1:rail-t-",
       "from": {
         "part": "GND",
         "terminal": "gnd"
@@ -75,7 +76,7 @@
     },
     {
       "id": "w_flat_2",
-      "netId": "bb1:rail-b-",
+      "netId": "bb1:rail-t-",
       "from": {
         "part": "GND",
         "terminal": "gnd"
