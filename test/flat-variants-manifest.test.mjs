@@ -104,10 +104,18 @@ describe('flat twins are guarded without sibling checkouts', () => {
       if ((flat.parts || []).some((p) => /^breadboard/.test(p.kind))) {
         problems.push(`${e.dir}/${e.flat}: still has a breadboard`); continue;
       }
-      const f = new Set((flat.parts || []).map((p) => p.id));
+      // Two MCUs can expose the same connected terminals (Uno and Mega
+      // both use A0, 5V and GND2 in Serial Pot). Check their kinds too.
+      const kinds = new Map((flat.parts || []).map(p => [p.id, p.kind]));
+      for (const {id, kind} of twin.parts || []) {
+        if (kinds.has(id) && kinds.get(id) !== kind) {
+          problems.push(`${e.dir}/${e.flat}: ${id} is ${kinds.get(id)}, expected ${kind}`);
+        }
+      }
+
       const t = new Set((twin.parts || []).filter((p) => !/^breadboard/.test(p.kind)).map((p) => p.id));
-      const missing = [...t].filter((id) => !f.has(id));
-      const extra = [...f].filter((id) => !t.has(id));
+      const missing = [...t].filter((id) => !kinds.has(id));
+      const extra = [...kinds.keys()].filter((id) => !t.has(id));
       if (missing.length || extra.length) {
         problems.push(`${e.dir}/${e.flat}: parts differ (missing ${missing.slice(0,3)}, extra ${extra.slice(0,3)})`);
       }
