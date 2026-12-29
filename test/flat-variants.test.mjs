@@ -113,3 +113,34 @@ describe('flat variants match their breadboarded twin',
         + problems.slice(0, 20).join('\n  '));
     });
   });
+
+test('both Pocket Calculators keep the OLED and controller behind the power switch', {skip: gate.skip}, async () => {
+  const {Circuit} = await injectEngine({board: BWB, cui: CUI});
+  await registerSidecars(CUI);
+  for (const name of ['70-calculator', '70-calculator-simple']) {
+    const dir = join(EXAMPLES, name);
+    const files = readdirSync(dir).filter(f => /^circuit(-flat)?(\.[\w-]+)?\.json$/.test(f));
+    assert.ok(files.length >= 12, name);
+    for (const file of files) {
+      const raw = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+      const data = raw.circuit ?? raw;
+      const c = Circuit.fromJSON(data);
+      const context = name + '/' + file;
+      const net = (id, pin) => {
+        const match = c.resolvedNets.find(n => n.terminals.some(t =>
+          t.part === id && t.terminal.toLowerCase() === pin));
+        assert.ok(match, context + ' missing ' + id + '.' + pin);
+        return match;
+      };
+      const feed = net('pwr', 'a'), load = net('pwr', 'com');
+      assert.notEqual(feed, load, context + ' bypasses the switch');
+      assert.equal(feed, net('vcc1', 'vcc'), context);
+      assert.equal(load, net('oled1', 'vcc'), context);
+      const cpu = data.parts.find(p => ['pi_pico','arduino_mega','attiny88','mcu','stc_mcu','stc15_mcu'].includes(p.kind));
+      assert.ok(cpu, context);
+      const supply = {pi_pico:'vsys', arduino_mega:'5v'}[cpu.kind] || 'vcc';
+      assert.equal(load, net(cpu.id, supply), context);
+      if (cpu.kind === 'attiny88') assert.equal(load, net(cpu.id, 'avcc'), context);
+    }
+  }
+});

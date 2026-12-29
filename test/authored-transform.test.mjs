@@ -258,3 +258,23 @@ test('every DEVPART target kind has a POWER_EQUIV row', async () => {
         `these DEVPART target kinds have no POWER_EQUIV row, so transformAuthored ` +
         `throws on the first authored circuit that reaches them: ${missing.join(', ')}`);
 });
+
+test('Pico VBUS and switched VSYS stay separate when retargeted to a single VCC', async () => {
+    const {transformAuthored} = await import('../scripts/lib/authored-transform.mjs');
+    const parts = [{id:'cpu', kind:'pi_pico'}, {id:'post', kind:'vcc'},
+        {id:'sw', kind:'slide_switch'}, {id:'screen', kind:'oled'}];
+    const net = (...pairs) => ({terminals: pairs.map(([part, terminal]) => ({part, terminal}))});
+    const Circuit = {fromJSON: () => ({resolvedNets: [
+        net(['cpu','vbus'], ['post','vcc'], ['sw','a']),
+        net(['cpu','vsys'], ['sw','com'], ['screen','vcc']),
+    ]})};
+    const result = transformAuthored({parts, wires: []}, 'attiny88', [], Circuit, {}, 'attiny88', []);
+    assert.equal(result.ok, true, result.reason);
+    const wires = result.out.wires;
+    assert.ok(wires.some(w => w.from === 'post' && w.to === 'sw' && w.toTerminal === 'a'));
+    assert.ok(!wires.some(w => w.from === 'cpu' && (w.to === 'post' || w.toTerminal === 'a')));
+    for (const pin of ['vcc', 'avcc']) {
+        assert.ok(wires.some(w => w.from === 'cpu' && w.fromTerminal === pin &&
+            w.to === 'sw' && w.toTerminal === 'com'), pin);
+    }
+});
